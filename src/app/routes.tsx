@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router';
 import { AppLayout } from '@/app/layout/AppLayout';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { HomePage } from '@/features/home/HomePage';
+import { LazyPlaygroundPage } from '@/features/playground/LazyPlaygroundPage';
 import { LibraryPage } from '@/features/library/LibraryPage';
 import { PracticePage } from '@/features/practice/PracticePage';
 import { ProfilePage } from '@/features/profile/ProfilePage';
@@ -16,6 +17,10 @@ export const routes: RouteObject[] = [
       { path: 'review', element: <ReviewPage /> },
       { path: 'library', element: <LibraryPage /> },
       { path: 'profile', element: <ProfilePage /> },
+      {
+        path: 'playground',
+        element: <LazyPlaygroundPage />,
+      },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

@@ -3,7 +3,8 @@
 CLI command trainer for CCNA 200-301: spaced repetition, IOS-style prompts and troubleshooting
 drills. React + TypeScript PWA.
 
-> **Status:** early development (Phase 0: project skeleton). See [docs/PROGRESS.md](docs/PROGRESS.md).
+> **Status:** early development. Phase 0 (project skeleton) is done; Phase 1 (command engine) is next.
+> Live: https://netdrill.vercel.app · Progress: [docs/PROGRESS.md](docs/PROGRESS.md)
 
 ## What it will do
 

@@ -1,0 +1,32 @@
+{
+  "id": "stp",
+  "modes": {
+    "priv-exec": [
+      {
+        "pattern": "show spanning-tree",
+        "atom": "stp.show-spanning-tree",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show spanning-tree vlan <vlan-id>",
+        "atom": "stp.show-spanning-tree",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show spanning-tree summary",
+        "atom": "stp.show-spanning-tree-summary",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show spanning-tree interface <interface> [detail]",
+        "atom": "stp.show-spanning-tree-interface",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show interfaces status err-disabled",
+        "atom": "stp.show-err-disabled",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ]
+  }
+}

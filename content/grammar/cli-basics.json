@@ -1,0 +1,205 @@
+{
+  "id": "cli-basics",
+  "modes": {
+    "user-exec": [
+      {
+        "pattern": "enable",
+        "enters": "priv-exec",
+        "atom": "cli-basics.enable"
+      },
+      {
+        "pattern": "show version",
+        "atom": "cli-basics.show-version"
+      },
+      {
+        "pattern": "show history",
+        "atom": "cli-basics.show-history"
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "disable",
+        "enters": "user-exec",
+        "atom": "cli-basics.disable"
+      },
+      {
+        "pattern": "enable",
+        "enters": "priv-exec",
+        "atom": "cli-basics.enable"
+      },
+      {
+        "pattern": "configure terminal",
+        "enters": "global",
+        "atom": "cli-basics.configure-terminal"
+      },
+      {
+        "pattern": "copy running-config startup-config",
+        "atom": "cli-basics.copy-run-start"
+      },
+      {
+        "pattern": "write memory",
+        "atom": "cli-basics.write-memory"
+      },
+      {
+        "pattern": "write",
+        "aliasOf": "write memory",
+        "atom": "cli-basics.write-memory"
+      },
+      {
+        "pattern": "write erase",
+        "atom": "cli-basics.erase-startup"
+      },
+      {
+        "pattern": "erase startup-config",
+        "atom": "cli-basics.erase-startup"
+      },
+      {
+        "pattern": "reload",
+        "atom": "cli-basics.reload"
+      },
+      {
+        "pattern": "show running-config",
+        "atom": "cli-basics.show-running-config"
+      },
+      {
+        "pattern": "show startup-config",
+        "atom": "cli-basics.show-startup-config"
+      },
+      {
+        "pattern": "show version",
+        "atom": "cli-basics.show-version"
+      },
+      {
+        "pattern": "show history",
+        "atom": "cli-basics.show-history"
+      },
+      {
+        "pattern": "show ip interface brief",
+        "atom": "interfaces-ipv4.show-ip-interface-brief"
+      },
+      {
+        "pattern": "show ip interface [<interface>]",
+        "atom": "interfaces-ipv4.show-ip-interface"
+      },
+      {
+        "pattern": "show interfaces [<interface>]",
+        "atom": "interfaces-ipv4.show-interfaces"
+      },
+      {
+        "pattern": "show interfaces status",
+        "atom": "interfaces-ipv4.show-interfaces-status",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ],
+    "global": [
+      {
+        "pattern": "hostname <word>",
+        "atom": "device-hardening.hostname",
+        "negatable": true,
+        "noPattern": "hostname [<word>]"
+      },
+      {
+        "pattern": "interface <interface>",
+        "enters": "config-if",
+        "atom": "cli-basics.interface"
+      },
+      {
+        "pattern": "interface range <interface-range>",
+        "enters": "config-if-range",
+        "atom": "interfaces-ipv4.range"
+      }
+    ],
+    "config-if": [
+      {
+        "pattern": "shutdown",
+        "negatable": true,
+        "atom": "interfaces-ipv4.shutdown"
+      },
+      {
+        "pattern": "description <line>",
+        "negatable": true,
+        "atom": "interfaces-ipv4.description",
+        "noPattern": "description [<line>]"
+      },
+      {
+        "pattern": "ip address <ipv4> <mask>",
+        "negatable": true,
+        "atom": "interfaces-ipv4.ip-address",
+        "noPattern": "ip address [<ipv4> <mask>]"
+      }
+    ]
+  },
+  "siblings": {
+    "user-exec": [
+      "connect",
+      "disable",
+      "disconnect",
+      "enable",
+      "exit",
+      "logout",
+      "ping",
+      "show",
+      "ssh",
+      "telnet",
+      "terminal",
+      "traceroute"
+    ],
+    "priv-exec": [
+      "clear",
+      "clock",
+      "configure",
+      "connect",
+      "copy",
+      "debug",
+      "delete",
+      "dir",
+      "disable",
+      "disconnect",
+      "enable",
+      "erase",
+      "exit",
+      "logout",
+      "more",
+      "no",
+      "ping",
+      "reload",
+      "setup",
+      "show",
+      "ssh",
+      "telnet",
+      "terminal",
+      "traceroute",
+      "undebug",
+      "write"
+    ],
+    "global": [
+      "access-list",
+      "banner",
+      "boot",
+      "cdp",
+      "clock",
+      "crypto",
+      "default",
+      "enable",
+      "errdisable",
+      "hostname",
+      "interface",
+      "ip",
+      "ipv6",
+      "line",
+      "lldp",
+      "logging",
+      "mac",
+      "ntp",
+      "port-channel",
+      "router",
+      "security",
+      "service",
+      "snmp-server",
+      "spanning-tree",
+      "username",
+      "vlan",
+      "vtp"
+    ]
+  }
+}

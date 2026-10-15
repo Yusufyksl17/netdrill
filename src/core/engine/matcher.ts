@@ -1,0 +1,292 @@
+import { runSession, type SessionLine, type SessionOptions } from './normalize';
+import type { LinePart } from './resolve';
+import type { CliState, CommandAnswer, ErrorClass, GradeResult } from './types';
+
+/**
+ * Compare a learner's answer with the expected answer (spec §5.5).
+ * Both sides go through the same parser, so abbreviations and interface forms never matter.
+ */
+
+export interface GradeInput {
+  /** What the learner typed (one or more lines). */
+  input: string;
+  /** Where the learner starts, e.g. SW1 in global configuration. */
+  start: CliState;
+  answer: CommandAnswer;
+  /** Hint, `?` or Tab was used (spec §3.4). */
+  assisted?: boolean;
+}
+
+interface Keyed {
+  key: string;
+  line: SessionLine;
+  /** Index of the line in its session. */
+  index: number;
+}
+
+/** Text compared between answer and input; passwords keep their case (spec §5.5). */
+function partsKey(parts: LinePart[], insensitive: boolean): string {
+  return parts
+    .map((p) =>
+      insensitive && (p.type === 'word' || p.type === 'line') ? p.text.toLowerCase() : p.text,
+    )
+    .join(' ');
+}
+
+/**
+ * Where a line really ran. EXEC commands (and `do …`) all count as EXEC; a mode-entering
+ * command typed in a sub-mode ran in global configuration (IOS jumps there, spec §5.4).
+ */
+function placeOf(line: SessionLine): string {
+  if (line.parsed?.inner) return 'exec|';
+  if (line.viaGlobal) return 'global|';
+  const { mode, context } = line.before;
+  if (mode === 'user-exec' || mode === 'priv-exec') return 'exec|';
+  return `${mode}|${context ?? ''}`;
+}
+
+function keyOf(line: SessionLine, answer: CommandAnswer): string {
+  const parsed = line.parsed;
+  if (!parsed) return line.text;
+  const insensitive = (answer.nameCase ?? 'insensitive') === 'insensitive';
+  // `do show …` in config mode and `show …` after leaving config mode are the same answer.
+  const text = partsKey(parsed.inner?.parts ?? parsed.parts, insensitive);
+  // `any` is multiset equality of the lines (spec §5.5); the other rules also check the context.
+  return answer.order === 'any' ? text : `${placeOf(line)}|${text}`;
+}
+
+function isExitOrEnd(line: SessionLine): boolean {
+  return line.navigation === 'exit' || line.navigation === 'end';
+}
+
+/** `show …` in EXEC mode or `do show …` in a config mode. */
+function isShowLine(line: SessionLine): boolean {
+  const parsed = line.parsed;
+  if (!parsed) return false;
+  if (parsed.inner) return parsed.inner.parts[0]?.text === 'show';
+  return placeOf(line) === 'exec|' && parsed.parts[0]?.text === 'show';
+}
+
+function keyed(lines: SessionLine[], answer: CommandAnswer): Keyed[] {
+  return lines.map((line, index) => ({ key: keyOf(line, answer), line, index }));
+}
+
+/** The command form of a line, used to pair "same command, other value" lines. */
+function formOf(line: SessionLine): string | undefined {
+  const parsed = line.parsed?.inner ?? line.parsed;
+  if (!parsed) return undefined;
+  return `${parsed.negated ? 'no ' : ''}${parsed.signature.signature.pattern}`;
+}
+
+function partsOf(line: SessionLine): LinePart[] {
+  return line.parsed?.inner?.parts ?? line.parsed?.parts ?? [];
+}
+
+/** The line that entered the context `line` ran in (e.g. `vlan 41` for `name SALES`). */
+function enteringLine(lines: SessionLine[], index: number): number | undefined {
+  const { mode, context } = lines[index]!.before;
+  for (let j = index - 1; j >= 0; j--) {
+    const l = lines[j]!;
+    const entered = l.before.mode !== l.after.mode || l.before.context !== l.after.context;
+    if (entered && l.after.mode === mode && l.after.context === context) return j;
+  }
+  return undefined;
+}
+
+type Diff = NonNullable<GradeResult['diff']>;
+
+function tokenDiff(got: LinePart[], want: LinePart[], line: number): Diff {
+  const diff: Diff = [];
+  for (let t = 0; t < Math.max(got.length, want.length); t++) {
+    if (got[t]?.text !== want[t]?.text) {
+      diff.push({ line, tokenIndex: t, expected: want[t]?.text, got: got[t]?.text });
+    }
+  }
+  return diff;
+}
+
+/** Diff of a learner line against the expected line of the same form. */
+function lineDiff(u: Keyed, e: Keyed, userLines: SessionLine[], expLines: SessionLine[]): Diff {
+  const diff = tokenDiff(partsOf(u.line), partsOf(e.line), u.index);
+  if (diff.length > 0) return diff;
+  // Same words, different context: the difference is in the line that entered the context.
+  const uj = enteringLine(userLines, u.index);
+  const ej = enteringLine(expLines, e.index);
+  if (uj !== undefined && ej !== undefined) {
+    const d = tokenDiff(partsOf(userLines[uj]!), partsOf(expLines[ej]!), uj);
+    if (d.length > 0) return d;
+  }
+  return [
+    { line: u.index, tokenIndex: 0, expected: e.line.before.context, got: u.line.before.context },
+  ];
+}
+
+interface Comparison {
+  outcome: GradeResult['outcome'];
+  errorClass?: ErrorClass;
+  diff?: GradeResult['diff'];
+  score: number;
+}
+
+/** Strict order: the expected lines appear in order; anything in between must be tolerated. */
+function inOrder(user: Keyed[], expected: Keyed[], tolerated: (k: Keyed) => boolean): boolean {
+  let k = 0;
+  for (const u of user) {
+    if (k < expected.length && u.key === expected[k]!.key) k++;
+    else if (!tolerated(u)) return false;
+  }
+  return k === expected.length;
+}
+
+function compare(
+  user: Keyed[],
+  expected: Keyed[],
+  answer: CommandAnswer,
+  tolerated: (k: Keyed) => boolean,
+  userLines: SessionLine[],
+  expLines: SessionLine[],
+): Comparison {
+  const remaining = [...expected];
+  const extra: Keyed[] = [];
+  let matched = 0;
+  for (const u of user) {
+    const i = remaining.findIndex((e) => e.key === u.key);
+    if (i >= 0) {
+      remaining.splice(i, 1);
+      matched++;
+    } else {
+      extra.push(u);
+    }
+  }
+  const harmful = extra.filter((e) => !tolerated(e));
+  const score = matched - harmful.length - remaining.length;
+
+  if (remaining.length === 0 && harmful.length === 0) {
+    if (answer.order === 'strict' && !inOrder(user, expected, tolerated)) {
+      return { outcome: 'partial', errorClass: 'wrong-order', score: score - 0.5 };
+    }
+    return { outcome: 'correct', score };
+  }
+
+  // Same command, different value: pair each extra line with a missing line of the same form.
+  const unpaired = [...remaining];
+  const diff: Diff = [];
+  for (const e of harmful) {
+    const i = unpaired.findIndex((r) => formOf(r.line) === formOf(e.line));
+    if (i < 0) continue;
+    const [m] = unpaired.splice(i, 1);
+    for (const d of lineDiff(e, m!, userLines, expLines)) {
+      // A context difference points at the entering line, which may already be listed.
+      if (!diff.some((x) => x.line === d.line && x.tokenIndex === d.tokenIndex)) diff.push(d);
+    }
+  }
+  if (diff.length > 0) return { outcome: 'incorrect', errorClass: 'wrong-value', diff, score };
+
+  if (harmful.length === 0 && matched > 0) {
+    return { outcome: 'partial', errorClass: 'missing-line', score };
+  }
+  if (remaining.length === 0) return { outcome: 'incorrect', errorClass: 'extra-line', score };
+  if (matched === 0 && harmful.length === 0) {
+    return { outcome: 'incorrect', errorClass: 'missing-line', score };
+  }
+  return { outcome: 'incorrect', errorClass: 'wrong-command', score };
+}
+
+/** Answer-level detectors that need the task, not only the typed line (spec App. D). */
+function answerMisconceptions(user: SessionLine[], expected: SessionLine[]): string[] {
+  const ids: string[] = [];
+  const startsWith = (l: SessionLine, words: string[]) =>
+    words.every((w, i) => l.parsed?.parts[i]?.text === w);
+  const allowed = ['switchport', 'trunk', 'allowed', 'vlan'];
+  const expectsAdd = expected.some(
+    (l) => startsWith(l, allowed) && l.parsed?.parts[4]?.text === 'add',
+  );
+  const typedReplace = user.some(
+    (l) => !l.error && startsWith(l, allowed) && l.parsed?.parts[4]?.kind === 'arg',
+  );
+  if (expectsAdd && typedReplace) ids.push('M-ALLOWED-OVERWRITE');
+  return ids;
+}
+
+/** Parse an expected answer. A failure here is a content bug, so it throws. */
+export function parseExpected(
+  lines: string[],
+  start: CliState,
+  opts: SessionOptions,
+): SessionLine[] {
+  const session = runSession(lines.join('\n'), start, opts);
+  const bad = session.lines.find((l) => l.error);
+  if (bad) {
+    throw new Error(`Expected answer does not parse: "${bad.text}" (${bad.error!.message})`);
+  }
+  return session.lines;
+}
+
+export function grade(input: GradeInput, opts: SessionOptions): GradeResult {
+  const { answer, start } = input;
+  const session = runSession(input.input, start, opts);
+  const normalizedInput = session.lines.map((l) => l.parsed?.normalized ?? l.text);
+  const lineMisconceptions = new Set(session.lines.flatMap((l) => l.misconceptionIds));
+  const alternatives = [answer.lines, ...(answer.alternatives ?? [])].map((lines) =>
+    parseExpected(lines, start, opts),
+  );
+  const expected = alternatives[0]!.map((l) => l.parsed?.normalized ?? l.text);
+  const assisted = input.assisted ?? false;
+
+  const failed = session.lines.findIndex((l) => l.error);
+  if (failed >= 0) {
+    const line = session.lines[failed]!;
+    const e = line.error!;
+    return {
+      outcome: 'incorrect',
+      errorClass: e.errorClass,
+      normalizedInput,
+      expected,
+      iosMessage: { line: failed, text: e.message, caretColumn: e.caret },
+      misconceptionIds: [...lineMisconceptions],
+      assisted,
+    };
+  }
+
+  const allowNav = answer.allowExtra === 'navigation';
+  const user = keyed(session.lines, answer);
+  let best: Comparison | undefined;
+  for (const alt of alternatives) {
+    // exit/end are optional when navigation is allowed, and when the answer ends in a show
+    // command (leaving config mode first is as good as `do show …`, spec §5.4). An answer made
+    // only of navigation lines (e.g. `end`) still needs them.
+    const navOptional = allowNav || alt.some(isShowLine);
+    const onlyNav = alt.every(isExitOrEnd);
+    const required = keyed(alt, answer).filter(
+      (k) => onlyNav || !(navOptional && isExitOrEnd(k.line)),
+    );
+    const tolerated = (k: Keyed) =>
+      (navOptional && isExitOrEnd(k.line)) || (allowNav && isShowLine(k.line));
+    const c = compare(user, required, answer, tolerated, session.lines, alt);
+    if (!best || c.score > best.score || (c.outcome === 'correct' && best.outcome !== 'correct')) {
+      best = c;
+    }
+    if (c.outcome === 'correct') break;
+  }
+
+  // Misconception detectors run only when the answer is not correct (spec §5.2).
+  const misconceptionIds =
+    best!.outcome === 'correct'
+      ? []
+      : [
+          ...new Set([
+            ...lineMisconceptions,
+            ...answerMisconceptions(session.lines, alternatives[0]!),
+          ]),
+        ];
+
+  return {
+    outcome: best!.outcome,
+    errorClass: best!.errorClass,
+    normalizedInput,
+    expected,
+    diff: best!.diff,
+    misconceptionIds,
+    assisted,
+  };
+}

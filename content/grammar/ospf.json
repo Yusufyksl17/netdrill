@@ -1,0 +1,185 @@
+{
+  "id": "ospf",
+  "modes": {
+    "priv-exec": [
+      {
+        "pattern": "show ip ospf",
+        "atom": "ospf.show-ip-ospf"
+      },
+      {
+        "pattern": "show ip ospf neighbor",
+        "atom": "ospf.show-ip-ospf-neighbor"
+      },
+      {
+        "pattern": "show ip ospf interface [brief]",
+        "atom": "ospf.show-ip-ospf-interface"
+      },
+      {
+        "pattern": "show ip ospf database",
+        "atom": "ospf.show-ip-ospf-database"
+      },
+      {
+        "pattern": "show ip ospf interface <interface>",
+        "atom": "ospf.show-ip-ospf-interface"
+      },
+      {
+        "pattern": "show ip protocols",
+        "atom": "ospf.show-ip-protocols"
+      },
+      {
+        "pattern": "show ip route ospf",
+        "atom": "ospf.show-ip-route-ospf"
+      },
+      {
+        "pattern": "clear ip ospf process",
+        "atom": "ospf.clear-process"
+      }
+    ],
+    "global": [
+      {
+        "pattern": "router ospf <process-id>",
+        "enters": "config-router",
+        "negatable": true,
+        "atom": "ospf.router-ospf",
+        "models": ["c3560", "c3650", "isr2911", "isr4321"]
+      }
+    ],
+    "config-router": [
+      {
+        "pattern": "router-id <ipv4>",
+        "noPattern": "router-id [<ipv4>]",
+        "negatable": true,
+        "atom": "ospf.router-id"
+      },
+      {
+        "pattern": "network <ipv4> <wildcard> area <area>",
+        "negatable": true,
+        "atom": "ospf.network"
+      },
+      {
+        "pattern": "passive-interface <interface>",
+        "negatable": true,
+        "atom": "ospf.passive-interface"
+      },
+      {
+        "pattern": "passive-interface default",
+        "negatable": true,
+        "atom": "ospf.passive-default"
+      },
+      {
+        "pattern": "auto-cost reference-bandwidth <number:1-4294967>",
+        "noPattern": "auto-cost reference-bandwidth [<number:1-4294967>]",
+        "negatable": true,
+        "atom": "ospf.reference-bandwidth"
+      },
+      {
+        "pattern": "default-information originate [always]",
+        "negatable": true,
+        "atom": "ospf.default-information"
+      },
+      {
+        "pattern": "maximum-paths <number:1-32>",
+        "noPattern": "maximum-paths [<number:1-32>]",
+        "negatable": true,
+        "atom": "ospf.maximum-paths"
+      }
+    ],
+    "config-if": [
+      {
+        "pattern": "ip ospf <process-id> area <area>",
+        "negatable": true,
+        "atom": "ospf.ip-ospf-area",
+        "models": ["c3560", "c3650", "isr2911", "isr4321"]
+      },
+      {
+        "pattern": "ip ospf cost <number:1-65535>",
+        "noPattern": "ip ospf cost [<number:1-65535>]",
+        "negatable": true,
+        "atom": "ospf.ip-ospf-cost",
+        "models": ["c3560", "c3650", "isr2911", "isr4321"]
+      },
+      {
+        "pattern": "ip ospf priority <number:0-255>",
+        "noPattern": "ip ospf priority [<number:0-255>]",
+        "negatable": true,
+        "atom": "ospf.ip-ospf-priority",
+        "models": ["c3560", "c3650", "isr2911", "isr4321"]
+      },
+      {
+        "pattern": "ip ospf network {point-to-point|broadcast}",
+        "noPattern": "ip ospf network [{point-to-point|broadcast}]",
+        "negatable": true,
+        "atom": "ospf.network-type",
+        "models": ["c3560", "c3650", "isr2911", "isr4321"]
+      },
+      {
+        "pattern": "ip ospf hello-interval <number:1-65535>",
+        "noPattern": "ip ospf hello-interval [<number:1-65535>]",
+        "negatable": true,
+        "atom": "ospf.timers",
+        "models": ["c3560", "c3650", "isr2911", "isr4321"]
+      },
+      {
+        "pattern": "ip ospf dead-interval <number:1-65535>",
+        "noPattern": "ip ospf dead-interval [<number:1-65535>]",
+        "negatable": true,
+        "atom": "ospf.timers",
+        "models": ["c3560", "c3650", "isr2911", "isr4321"]
+      }
+    ],
+    "config-subif": [
+      {
+        "pattern": "ip ospf <process-id> area <area>",
+        "negatable": true,
+        "atom": "ospf.ip-ospf-area"
+      },
+      {
+        "pattern": "ip ospf cost <number:1-65535>",
+        "noPattern": "ip ospf cost [<number:1-65535>]",
+        "negatable": true,
+        "atom": "ospf.ip-ospf-cost"
+      },
+      {
+        "pattern": "ip ospf priority <number:0-255>",
+        "noPattern": "ip ospf priority [<number:0-255>]",
+        "negatable": true,
+        "atom": "ospf.ip-ospf-priority"
+      },
+      {
+        "pattern": "ip ospf network {point-to-point|broadcast}",
+        "noPattern": "ip ospf network [{point-to-point|broadcast}]",
+        "negatable": true,
+        "atom": "ospf.network-type"
+      },
+      {
+        "pattern": "ip ospf hello-interval <number:1-65535>",
+        "noPattern": "ip ospf hello-interval [<number:1-65535>]",
+        "negatable": true,
+        "atom": "ospf.timers"
+      },
+      {
+        "pattern": "ip ospf dead-interval <number:1-65535>",
+        "noPattern": "ip ospf dead-interval [<number:1-65535>]",
+        "negatable": true,
+        "atom": "ospf.timers"
+      }
+    ]
+  },
+  "siblings": {
+    "config-router": [
+      "area",
+      "auto-cost",
+      "default",
+      "default-information",
+      "default-metric",
+      "distance",
+      "exit",
+      "maximum-paths",
+      "network",
+      "no",
+      "passive-interface",
+      "redistribute",
+      "router-id"
+    ]
+  }
+}

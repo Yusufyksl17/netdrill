@@ -51,3 +51,22 @@ describe('theme', () => {
     expect(localStorage.getItem('netdrill.theme')).toBe('light');
   });
 });
+
+describe('engine playground', () => {
+  it('shows normalised commands and IOS errors for typed lines', async () => {
+    renderAt('/playground');
+    const input = await screen.findByLabelText('Commands');
+    await userEvent.clear(input);
+    await userEvent.type(input, 'en{enter}conf t{enter}c');
+    expect(screen.getByText('→ configure terminal', { exact: false })).toBeInTheDocument();
+    expect(screen.getByText(/% Invalid input detected|% Ambiguous command/)).toBeInTheDocument();
+  });
+
+  it('is reachable from Profile', () => {
+    renderAt('/profile');
+    expect(screen.getByRole('link', { name: 'Engine playground' })).toHaveAttribute(
+      'href',
+      '/playground',
+    );
+  });
+});

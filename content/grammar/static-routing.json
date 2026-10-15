@@ -1,0 +1,35 @@
+{
+  "id": "static-routing",
+  "modes": {
+    "priv-exec": [
+      {
+        "pattern": "show ip route [static]",
+        "atom": "static-routing.show-ip-route"
+      },
+      {
+        "pattern": "show ip route <ipv4>",
+        "atom": "static-routing.show-ip-route-prefix"
+      }
+    ],
+    "global": [
+      {
+        "pattern": "ip route <ipv4> <mask> <ipv4> [<number:1-255>]",
+        "negatable": true,
+        "atom": "static-routing.ip-route",
+        "models": ["c3560", "c3650", "isr2911", "isr4321"]
+      },
+      {
+        "pattern": "ip route <ipv4> <mask> <interface> [<ipv4>] [<number:1-255>]",
+        "negatable": true,
+        "atom": "static-routing.ip-route",
+        "models": ["c3560", "c3650", "isr2911", "isr4321"]
+      },
+      {
+        "pattern": "ip routing",
+        "negatable": true,
+        "atom": "inter-vlan.ip-routing",
+        "models": ["c3560", "c3650", "isr2911", "isr4321"]
+      }
+    ]
+  }
+}

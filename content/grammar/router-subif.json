@@ -1,0 +1,39 @@
+{
+  "id": "router-subif",
+  "modes": {
+    "priv-exec": [
+      {
+        "pattern": "show vlans",
+        "atom": "inter-vlan.show-vlans",
+        "models": ["isr2911", "isr4321"]
+      }
+    ],
+    "config-subif": [
+      {
+        "pattern": "encapsulation dot1q <vlan-id> [native]",
+        "atom": "inter-vlan.roas-encapsulation"
+      },
+      {
+        "pattern": "ip address <ipv4> <mask>",
+        "noPattern": "ip address [<ipv4> <mask>]",
+        "negatable": true,
+        "atom": "interfaces-ipv4.ip-address",
+        "rule": "subif-encapsulation-required"
+      },
+      {
+        "pattern": "shutdown",
+        "negatable": true,
+        "atom": "interfaces-ipv4.shutdown"
+      },
+      {
+        "pattern": "description <line>",
+        "noPattern": "description [<line>]",
+        "negatable": true,
+        "atom": "interfaces-ipv4.description"
+      }
+    ]
+  },
+  "siblings": {
+    "config-subif": ["description", "encapsulation", "ip", "ipv6", "shutdown"]
+  }
+}

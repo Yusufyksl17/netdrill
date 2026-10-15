@@ -1,0 +1,179 @@
+{
+  "id": "l2-access-trunk",
+  "modes": {
+    "priv-exec": [
+      {
+        "pattern": "show vlan [brief]",
+        "atom": "vlans.show-vlan-brief",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show vlan id <vlan-id>",
+        "atom": "vlans.show-vlan-id",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show interfaces trunk",
+        "atom": "trunking.show-interfaces-trunk",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show interfaces <interface> switchport",
+        "atom": "vlans.show-interfaces-switchport",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show vtp status",
+        "atom": "trunking.show-vtp-status",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ],
+    "global": [
+      {
+        "pattern": "vlan <vlan-id>",
+        "enters": "config-vlan",
+        "negatable": true,
+        "atom": "vlans.vlan",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "vlan <vlan-list>",
+        "enters": "config-vlan",
+        "negatable": true,
+        "atom": "vlans.vlan",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "vtp mode {server|client|transparent|off}",
+        "noPattern": "vtp mode [{server|client|transparent|off}]",
+        "negatable": true,
+        "atom": "trunking.vtp-mode",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "vtp domain <word>",
+        "atom": "trunking.vtp-domain",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "vtp password <password>",
+        "noPattern": "vtp password [<password>]",
+        "negatable": true,
+        "atom": "trunking.vtp-password",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "vtp version {1|2|3}",
+        "noPattern": "vtp version [{1|2|3}]",
+        "negatable": true,
+        "atom": "trunking.vtp-version",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ],
+    "config-vlan": [
+      {
+        "pattern": "name <word>",
+        "noPattern": "name [<word>]",
+        "negatable": true,
+        "atom": "vlans.name"
+      }
+    ],
+    "config-if": [
+      {
+        "pattern": "switchport mode access",
+        "noPattern": "switchport mode [access]",
+        "negatable": true,
+        "atom": "vlans.mode-access",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "switchport mode trunk",
+        "negatable": true,
+        "atom": "trunking.mode-trunk",
+        "models": ["c2960", "c3560", "c3650"],
+        "rule": "trunk-encapsulation-required"
+      },
+      {
+        "pattern": "switchport mode dynamic {auto|desirable}",
+        "negatable": true,
+        "atom": "trunking.dtp-modes",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "switchport access vlan <vlan-id>",
+        "noPattern": "switchport access vlan [<vlan-id>]",
+        "negatable": true,
+        "atom": "vlans.access-vlan",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "switchport voice vlan <vlan-id>",
+        "noPattern": "switchport voice vlan [<vlan-id>]",
+        "negatable": true,
+        "atom": "vlans.voice-vlan",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "switchport trunk encapsulation {dot1q|isl|negotiate}",
+        "noPattern": "switchport trunk encapsulation [{dot1q|isl|negotiate}]",
+        "negatable": true,
+        "atom": "trunking.encapsulation",
+        "models": ["c3560"]
+      },
+      {
+        "pattern": "switchport trunk native vlan <vlan-id>",
+        "noPattern": "switchport trunk native vlan [<vlan-id>]",
+        "negatable": true,
+        "atom": "trunking.native",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "switchport trunk allowed vlan <vlan-list>",
+        "noPattern": "switchport trunk allowed vlan [<vlan-list>]",
+        "negatable": true,
+        "atom": "trunking.allowed-vlan",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "switchport trunk allowed vlan {add|remove|except} <vlan-list>",
+        "atom": "trunking.allowed-vlan-add",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "switchport trunk allowed vlan {all|none}",
+        "atom": "trunking.allowed-vlan",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "switchport nonegotiate",
+        "negatable": true,
+        "atom": "trunking.nonegotiate",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ]
+  },
+  "siblings": {
+    "config-if": [
+      "arp",
+      "bandwidth",
+      "cdp",
+      "channel-group",
+      "channel-protocol",
+      "delay",
+      "description",
+      "duplex",
+      "exit",
+      "ip",
+      "ipv6",
+      "lldp",
+      "mdix",
+      "no",
+      "shutdown",
+      "spanning-tree",
+      "speed",
+      "storm-control",
+      "switchport"
+    ],
+    "config-vlan": ["exit", "name", "no", "shutdown", "state"]
+  }
+}

@@ -1,5 +1,6 @@
-import { Moon, Sun } from 'lucide-react';
+import { Moon, Sun, Terminal } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { getTheme, setTheme, type Theme } from '@/app/theme';
 import { PagePlaceholder } from '@/components/PagePlaceholder';
 import { Button } from '@/components/ui/button';
@@ -38,6 +39,20 @@ export function ProfilePage() {
             <Sun aria-hidden="true" /> Light
           </Button>
         </div>
+      </section>
+
+      <section aria-labelledby="dev-title" className="space-y-2">
+        <h2 id="dev-title" className="text-lg font-semibold">
+          Developer tools
+        </h2>
+        <p className="text-sm text-muted">
+          Try the command engine directly: abbreviations, modes and IOS error messages.
+        </p>
+        <Button variant="outline" asChild>
+          <Link to="/playground">
+            <Terminal aria-hidden="true" /> Engine playground
+          </Link>
+        </Button>
       </section>
 
       <section aria-labelledby="about-title" className="space-y-2">

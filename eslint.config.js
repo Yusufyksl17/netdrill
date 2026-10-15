@@ -26,5 +26,38 @@ export default defineConfig([
     files: ['src/components/ui/**/*.{ts,tsx}'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },
+  {
+    // Boundary rule (spec §8.2): the core is pure TypeScript.
+    files: ['src/core/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: [
+                'react',
+                'react-dom',
+                'react-router',
+                '@/features/*',
+                '@/components/*',
+                '@/data/*',
+                '@/app/*',
+              ],
+              message: 'src/core must not depend on UI, data or app code.',
+            },
+          ],
+        },
+      ],
+      'no-restricted-globals': [
+        'error',
+        'window',
+        'document',
+        'localStorage',
+        'navigator',
+        'indexedDB',
+      ],
+    },
+  },
   prettier,
 ]);
