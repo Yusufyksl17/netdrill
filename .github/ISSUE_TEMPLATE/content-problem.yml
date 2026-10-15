@@ -1,0 +1,33 @@
+name: Content problem
+description: Report a wrong command, output, explanation or answer in a question.
+title: '[content] '
+labels: [content]
+body:
+  - type: input
+    id: question-id
+    attributes:
+      label: Question ID
+      description: Shown in the feedback panel, e.g. trunking.allowed-vlan-add.mcq.001
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: What the app says, and what you think is correct.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Packet Tracer / real IOS output, or a reference. Paste CLI output as text.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where did you check?
+      options:
+        - Packet Tracer
+        - Real IOS / CML
+        - Documentation
+        - Not checked
