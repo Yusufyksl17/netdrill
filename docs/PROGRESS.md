@@ -14,7 +14,8 @@ Joseph's check and this file updated.
   - [x] CI green on GitHub
   - [x] Vercel project connected; production URL live: https://netdrill.vercel.app
   - [x] Joseph's check (phone + PC)
-- [ ] **P1 Engine core** — all §5.9 cases pass; playground shows normalised output + errors
+- [x] **P1 Engine core** — all §5.9 cases pass; playground shows normalised output + errors
+      (done 2026-10-15)
   - [x] `src/core/engine`: tokenizer, grammar loader (pattern DSL), prefix resolution,
         interface and value parsing, mode tracker, matcher, IOS error messages
   - [x] Misconception detectors: M-WRONG-MODE, M-SHOW-IN-CONFIG, M-TRUNK-ENCAP-AUTO,
@@ -22,9 +23,9 @@ Joseph's check and this file updated.
   - [x] Grammar packs: `cli-basics`, `l2-access-trunk` (VLANs + trunking), `router-subif`,
         plus `static-routing`, `ospf`, `stp`, `etherchannel` (see DECISIONS D-P1-01/02)
   - [x] Tests: every §5.9 case, App. C abbreviations, DSL, all pack paths, matcher, and a
-        regression test for each bug found in the engine review (394 tests)
+        regression test for each bug found in the engine review (519 tests)
   - [x] Dev playground at `/playground` (Profile → Developer tools)
-  - [ ] Joseph's check (below)
+  - [x] Joseph's check (below), PC (Catalyst 3560) and phone
   - [ ] Packet Tracer checks in `docs/VERIFY.md` (V-001 … V-017); not blocking Phase 2
 - [ ] **P2 Content system**
 - [ ] **P3 Practice MVP**
@@ -82,7 +83,14 @@ On PC and on phone:
 - Next: Joseph's check for Phase 1, then Phase 2 (content system: Zod schemas, loader,
   params + PRNG, `content:check`, misconceptions file, seed content for 3 topics).
 - Reviewed the engine adversarially (five areas, each claim reproduced or refuted): about 37
-  bugs confirmed and fixed with regression tests (394 tests). Main fixes: `no` forms without a
+  bugs confirmed and fixed with regression tests (519 tests). Main fixes: `no` forms without a
   value, mode-aware grading of blocks typed in any order, navigation lines in answers, Ctrl+Z
   crash, output filters and VLAN lists in grading, device-model gating, the subinterface
   encapsulation rule. Decisions D-P1-09…14; Packet Tracer items V-010…V-017.
+- Joseph squash-merged PR #2 (engine + playground) into `main`; the site redeployed. PR #1
+  (Phase 0 docs, already part of #2) was closed.
+- Joseph's check for Phase 1 passed on PC (Catalyst 3560) and phone. **Phase 1 done.**
+- Joseph paused for the day. Phase 2 starts when Joseph says so.
+- Next: Phase 2 (content system): Zod schemas (§4, grammar packs included), content loader,
+  params + seeded PRNG, `npm run content:check` (also in CI), misconceptions file, seed content
+  for 3 topics (~60 templates).
