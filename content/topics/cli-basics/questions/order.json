@@ -1,0 +1,44 @@
+[
+  {
+    "id": "cli-basics.configure-terminal.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "cli-basics",
+    "atoms": [
+      "cli-basics.enable",
+      "cli-basics.configure-terminal",
+      "cli-basics.interface",
+      "cli-basics.end",
+      "cli-basics.copy-run-start"
+    ],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "SW1 is at the SW1> prompt. Put the commands in order to enter interface Gi0/1, return to privileged EXEC and save the configuration.",
+    "context": {
+      "device": "SW1",
+      "mode": "user-exec",
+      "prompt": "SW1>",
+      "model": "c2960"
+    },
+    "lines": [
+      "enable",
+      "configure terminal",
+      "interface g0/1",
+      "end",
+      "copy running-config startup-config"
+    ],
+    "blockOrder": "strict",
+    "distractors": ["disable", "erase startup-config"],
+    "explanation": {
+      "en": "Each mode is reached from the one before it: enable, then configure terminal, then interface. 'end' returns to privileged EXEC, where the configuration is saved."
+    },
+    "status": "review"
+  }
+]

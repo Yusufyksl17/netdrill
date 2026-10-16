@@ -1,0 +1,447 @@
+[
+  {
+    "id": "cli-basics.enable.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.enable"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "SW1 shows the prompt SW1>. Which command moves you to privileged EXEC mode?",
+    "context": {
+      "device": "SW1",
+      "mode": "user-exec",
+      "prompt": "SW1>",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "configure terminal"
+      },
+      {
+        "id": "b",
+        "text": "enable"
+      },
+      {
+        "id": "c",
+        "text": "disable"
+      },
+      {
+        "id": "d",
+        "text": "exit"
+      }
+    ],
+    "correct": ["b"],
+    "optionFeedback": {
+      "a": {
+        "en": "configure terminal only works from privileged EXEC (#), so you need enable first."
+      },
+      "c": {
+        "en": "disable goes the other way: from privileged EXEC back to user EXEC."
+      },
+      "d": {
+        "en": "exit at the > prompt ends the session."
+      }
+    },
+    "explanation": {
+      "en": "'enable' moves from user EXEC (>) to privileged EXEC (#). Configuration mode is only reachable from privileged EXEC."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.memory-types.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.memory-types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Where does a Cisco router keep its startup configuration?",
+    "options": [
+      {
+        "id": "a",
+        "text": "RAM"
+      },
+      {
+        "id": "b",
+        "text": "NVRAM"
+      },
+      {
+        "id": "c",
+        "text": "Flash"
+      },
+      {
+        "id": "d",
+        "text": "ROM"
+      }
+    ],
+    "correct": ["b"],
+    "optionFeedback": {
+      "a": {
+        "en": "RAM holds the running configuration, which is lost when the device restarts."
+      },
+      "c": {
+        "en": "Flash holds the IOS image (and vlan.dat on switches)."
+      },
+      "d": {
+        "en": "ROM holds the bootstrap code, not the configuration."
+      }
+    },
+    "explanation": {
+      "en": "The startup configuration is saved in NVRAM, so it survives a power cycle. The running configuration lives in RAM and the IOS image in flash."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.copy-run-start.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.copy-run-start"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "You finished configuring R1 and want the changes to survive a reload. Which command do you use?",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "copy running-config startup-config"
+      },
+      {
+        "id": "b",
+        "text": "copy startup-config running-config"
+      },
+      {
+        "id": "c",
+        "text": "erase startup-config"
+      },
+      {
+        "id": "d",
+        "text": "show startup-config"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "This copies in the other direction: from NVRAM into the running configuration."
+      },
+      "c": {
+        "en": "This deletes the saved configuration instead of saving it."
+      },
+      "d": {
+        "en": "This only displays the saved configuration."
+      }
+    },
+    "explanation": {
+      "en": "Configuration changes go into the running configuration (RAM) at once. 'copy running-config startup-config' writes them to NVRAM; check with 'show startup-config'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.do.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.do"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "At SW1(config-if)# you type show ip interface brief and IOS rejects it. Which command shows the output without leaving configuration mode?",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "do show ip interface brief"
+      },
+      {
+        "id": "b",
+        "text": "end show ip interface brief"
+      },
+      {
+        "id": "c",
+        "text": "exit show ip interface brief"
+      },
+      {
+        "id": "d",
+        "text": "show ip interface brief do"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "'end' takes no arguments; it only returns to privileged EXEC."
+      },
+      "c": {
+        "en": "'exit' takes no arguments; it only goes up one mode."
+      },
+      "d": {
+        "en": "'do' must come first, before the EXEC command."
+      }
+    },
+    "explanation": {
+      "en": "Show commands are EXEC commands, so configuration mode rejects them. Put 'do' in front to run an EXEC command from any configuration mode."
+    },
+    "misconceptions": ["M-SHOW-IN-CONFIG"],
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.end.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.end", "cli-basics.exit"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "You are at SW1(config-if)#. Which command takes you straight back to privileged EXEC mode?",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "exit"
+      },
+      {
+        "id": "b",
+        "text": "end"
+      },
+      {
+        "id": "c",
+        "text": "disable"
+      },
+      {
+        "id": "d",
+        "text": "enable"
+      }
+    ],
+    "correct": ["b"],
+    "optionFeedback": {
+      "a": {
+        "en": "exit goes up one level only: from interface configuration to global configuration."
+      },
+      "c": {
+        "en": "disable is a privileged EXEC command that returns to user EXEC."
+      },
+      "d": {
+        "en": "enable is used at the > prompt to reach privileged EXEC."
+      }
+    },
+    "explanation": {
+      "en": "'end' (or Ctrl+Z) leaves any configuration mode and returns to SW1#. 'exit' only goes up one level."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.abbreviations.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.abbreviations", "cli-basics.help"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "At R1# you type the single letter c and press Enter. What does IOS print?",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "% Ambiguous command:  \"c\""
+      },
+      {
+        "id": "b",
+        "text": "% Incomplete command."
+      },
+      {
+        "id": "c",
+        "text": "% Invalid input detected at '^' marker."
+      },
+      {
+        "id": "d",
+        "text": "R1(config)#"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Incomplete means a known command is missing its arguments, e.g. \"interface\" alone."
+      },
+      "c": {
+        "en": "Invalid input means no command matches; here several commands match."
+      },
+      "d": {
+        "en": "c is not a unique prefix of configure, so IOS does not run it."
+      }
+    },
+    "explanation": {
+      "en": "Several privileged EXEC commands start with c (clear, clock, configure, copy …), so the prefix is not unique. IOS reports it as ambiguous; type more letters, or use ? to list the matches."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.erase-startup.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.erase-startup"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "You run erase startup-config on SW1 but do not reload it. What happens to the running configuration?",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing: it keeps running until the next reload."
+      },
+      {
+        "id": "b",
+        "text": "It is erased at once and the switch stops forwarding."
+      },
+      {
+        "id": "c",
+        "text": "It is replaced by the configuration stored in flash."
+      },
+      {
+        "id": "d",
+        "text": "It is saved again to NVRAM automatically."
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Erasing NVRAM does not touch RAM; the change is only seen after a reload."
+      },
+      "c": {
+        "en": "Flash holds the IOS image, not a configuration that is loaded at once."
+      },
+      "d": {
+        "en": "IOS never saves the configuration on its own."
+      }
+    },
+    "explanation": {
+      "en": "'erase startup-config' deletes only the saved configuration in NVRAM. The running configuration in RAM keeps working until the next reload."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.show-running-config.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.show-running-config"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Which command shows the configuration the device is using right now?",
+    "options": [
+      {
+        "id": "a",
+        "text": "show startup-config"
+      },
+      {
+        "id": "b",
+        "text": "show running-config"
+      },
+      {
+        "id": "c",
+        "text": "show version"
+      },
+      {
+        "id": "d",
+        "text": "show history"
+      }
+    ],
+    "correct": ["b"],
+    "optionFeedback": {
+      "a": {
+        "en": "This is the saved configuration, which can differ from the active one."
+      },
+      "c": {
+        "en": "This shows the IOS version, uptime and hardware."
+      },
+      "d": {
+        "en": "This lists the commands you typed recently."
+      }
+    },
+    "explanation": {
+      "en": "'show running-config' displays the active configuration in RAM. 'show startup-config' shows what is saved in NVRAM for the next boot."
+    },
+    "status": "review"
+  }
+]

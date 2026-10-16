@@ -1,0 +1,392 @@
+[
+  {
+    "id": "vlans.create-name.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "vlans",
+    "atoms": ["vlans.vlan", "vlans.name"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "vname": {
+        "kind": "choice",
+        "values": ["SALES", "HR", "ENGINEERING", "GUEST", "FINANCE"]
+      }
+    },
+    "stem": "On SW1, create VLAN {vid} and name it {vname}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["vlan {vid}", "name {vname}"],
+      "order": "mode-aware",
+      "allowExtra": "navigation",
+      "nameCase": "insensitive"
+    },
+    "hint": {
+      "en": "Creating a VLAN moves you into VLAN configuration mode."
+    },
+    "explanation": {
+      "en": "'vlan <id>' creates the VLAN and enters SW1(config-vlan)#, where 'name' sets its name. Verify with 'show vlan brief'.",
+      "tr": "'vlan <id>' VLAN'ı oluşturur ve SW1(config-vlan)# moduna geçirir; isim bu modda 'name' ile verilir. Doğrulama: 'show vlan brief'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.access-vlan.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "vlans",
+    "atoms": ["vlans.mode-access", "vlans.access-vlan"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "Make this port a static access port in VLAN {vid}.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["switchport mode access", "switchport access vlan {vid}"],
+      "order": "any",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "'switchport mode access' stops trunk negotiation and 'switchport access vlan {vid}' sets the data VLAN. Verify with 'show interfaces <if> switchport'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.access-vlan.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "vlans",
+    "atoms": ["vlans.mode-access", "vlans.access-vlan"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "intf": {
+        "kind": "choice",
+        "values": [
+          "FastEthernet0/2",
+          "FastEthernet0/5",
+          "FastEthernet0/11",
+          "FastEthernet0/18",
+          "FastEthernet0/23"
+        ]
+      },
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "Make {intf} a static access port in VLAN {vid}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["interface {intf}", "switchport mode access", "switchport access vlan {vid}"],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "Select the interface first; the switchport commands then apply to it. Verify with 'show vlan brief'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.voice-vlan.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "vlans",
+    "atoms": ["vlans.mode-access", "vlans.access-vlan", "vlans.voice-vlan"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "data": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 199
+      },
+      "voice": {
+        "kind": "vlanId",
+        "min": 200,
+        "max": 299
+      }
+    },
+    "paramConstraints": {
+      "distinct": [["data", "voice"]]
+    },
+    "stem": "An IP phone with a PC behind it connects to this port. Make it a static access port with data VLAN {data} and voice VLAN {voice}.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": [
+        "switchport mode access",
+        "switchport access vlan {data}",
+        "switchport voice vlan {voice}"
+      ],
+      "order": "any",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "The PC's untagged traffic uses the access VLAN; the phone uses the voice VLAN. Verify with 'show interfaces <if> switchport' (Access Mode VLAN and Voice VLAN)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.no-vlan.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "vlans",
+    "atoms": ["vlans.no-vlan"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "Delete VLAN {vid} from SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["no vlan {vid}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'no vlan {vid}' deletes the VLAN. Ports that were in it stay assigned and become inactive, so move them first."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.show-vlan-brief.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "vlans",
+    "atoms": ["vlans.show-vlan-brief"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "Display every VLAN on SW1 with its access ports, in the short table form.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show vlan brief"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'show vlan brief' (short: 'sh vlan br') lists VLAN ID, name, status and access ports."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.show-vlan-id.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "vlans",
+    "atoms": ["vlans.show-vlan-id"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "Display the details of VLAN {vid} only.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show vlan id {vid}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'show vlan id <id>' shows one VLAN: its name, status and ports."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.interface-range.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "vlans",
+    "atoms": ["vlans.interface-range", "vlans.mode-access", "vlans.access-vlan"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "first": {
+        "kind": "int",
+        "min": 1,
+        "max": 8
+      },
+      "last": {
+        "kind": "int",
+        "min": 9,
+        "max": 24
+      },
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "Make FastEthernet0/{first} to FastEthernet0/{last} static access ports in VLAN {vid}, using one interface range.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": [
+        "interface range f0/{first} - {last}",
+        "switchport mode access",
+        "switchport access vlan {vid}"
+      ],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "'interface range' applies the next commands to every port in the range. Verify with 'show vlan brief'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.show-interfaces-switchport.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "vlans",
+    "atoms": ["vlans.show-interfaces-switchport"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "intf": {
+        "kind": "choice",
+        "values": [
+          "FastEthernet0/2",
+          "FastEthernet0/5",
+          "FastEthernet0/11",
+          "FastEthernet0/18",
+          "FastEthernet0/23"
+        ]
+      }
+    },
+    "stem": "Show the switchport settings (mode, access VLAN, voice VLAN) of {intf}.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show interfaces {intf} switchport"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'show interfaces <if> switchport' shows the administrative and operational mode and the VLANs of one port."
+    },
+    "status": "review"
+  }
+]

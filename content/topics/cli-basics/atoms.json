@@ -1,0 +1,426 @@
+[
+  {
+    "id": "cli-basics.enable",
+    "topicId": "cli-basics",
+    "kind": "exec",
+    "mode": "user-exec",
+    "syntax": "enable",
+    "example": "enable",
+    "title": "Enter privileged EXEC mode",
+    "purpose": {
+      "en": "Moves from user EXEC (`>`) to privileged EXEC (`#`), where show, copy and configure commands are available."
+    },
+    "gotchas": [
+      {
+        "en": "If an enable secret or password is set, IOS asks for it before showing the `#` prompt."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.disable",
+    "topicId": "cli-basics",
+    "kind": "exec",
+    "mode": "priv-exec",
+    "syntax": "disable",
+    "example": "disable",
+    "title": "Return to user EXEC mode",
+    "purpose": {
+      "en": "Leaves privileged EXEC and returns to user EXEC (`>`)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.configure-terminal",
+    "topicId": "cli-basics",
+    "kind": "exec",
+    "mode": "priv-exec",
+    "syntax": "configure terminal",
+    "example": "conf t",
+    "title": "Enter global configuration mode",
+    "purpose": {
+      "en": "Starts configuring from the terminal: the prompt changes to `(config)#`."
+    },
+    "anatomy": [
+      {
+        "token": "configure",
+        "meaning": {
+          "en": "Start configuration mode"
+        }
+      },
+      {
+        "token": "terminal",
+        "meaning": {
+          "en": "Read commands from this terminal session"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "Only works from privileged EXEC: type `enable` first."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.interface",
+    "topicId": "cli-basics",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "interface <interface>",
+    "example": "interface g0/1",
+    "title": "Enter interface configuration mode",
+    "purpose": {
+      "en": "Selects an interface so the following commands apply to it; the prompt becomes `(config-if)#`."
+    },
+    "gotchas": [
+      {
+        "en": "Interface names can be abbreviated: `int g0/1` is GigabitEthernet0/1."
+      }
+    ],
+    "verifyWith": ["cli-basics.show-running-config"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.exit",
+    "topicId": "cli-basics",
+    "kind": "exec",
+    "mode": "global",
+    "syntax": "exit",
+    "example": "exit",
+    "title": "Go up one mode",
+    "purpose": {
+      "en": "Leaves the current mode and goes up one level: from an interface to global configuration, from global configuration to privileged EXEC."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.end",
+    "topicId": "cli-basics",
+    "kind": "exec",
+    "mode": "global",
+    "syntax": "end",
+    "example": "end",
+    "title": "Return to privileged EXEC",
+    "purpose": {
+      "en": "Leaves any configuration mode and goes straight back to privileged EXEC. Ctrl+Z does the same."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.do",
+    "topicId": "cli-basics",
+    "kind": "exec",
+    "mode": "global",
+    "syntax": "do <exec command>",
+    "example": "do show ip interface brief",
+    "title": "Run an EXEC command from configuration mode",
+    "purpose": {
+      "en": "Runs a privileged EXEC command (usually a show command) without leaving configuration mode."
+    },
+    "gotchas": [
+      {
+        "en": "Without `do`, a show command typed in configuration mode is rejected."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.copy-run-start",
+    "topicId": "cli-basics",
+    "kind": "exec",
+    "mode": "priv-exec",
+    "syntax": "copy running-config startup-config",
+    "example": "copy run start",
+    "title": "Save the configuration",
+    "purpose": {
+      "en": "Copies the active configuration (RAM) to the startup configuration (NVRAM), so it survives a reload."
+    },
+    "verifyWith": ["cli-basics.show-startup-config"],
+    "gotchas": [
+      {
+        "en": "Changes are active immediately but are lost on reload until they are saved."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.write-memory",
+    "topicId": "cli-basics",
+    "kind": "exec",
+    "mode": "priv-exec",
+    "syntax": "write memory",
+    "example": "wr",
+    "title": "Save the configuration (older form)",
+    "purpose": {
+      "en": "An older command with the same result as `copy running-config startup-config`."
+    },
+    "verifyWith": ["cli-basics.show-startup-config"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.erase-startup",
+    "topicId": "cli-basics",
+    "kind": "exec",
+    "mode": "priv-exec",
+    "syntax": "erase startup-config",
+    "example": "write erase",
+    "title": "Erase the saved configuration",
+    "purpose": {
+      "en": "Deletes the startup configuration in NVRAM. After the next reload the device starts with no configuration."
+    },
+    "gotchas": [
+      {
+        "en": "The running configuration is unchanged until the device reloads."
+      },
+      {
+        "en": "VLANs live in vlan.dat in flash, so they are not removed by erasing the startup configuration."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.reload",
+    "topicId": "cli-basics",
+    "kind": "exec",
+    "mode": "priv-exec",
+    "syntax": "reload",
+    "example": "reload",
+    "title": "Restart the device",
+    "purpose": {
+      "en": "Restarts the device; it boots with the startup configuration."
+    },
+    "gotchas": [
+      {
+        "en": "Unsaved changes in the running configuration are lost."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.show-running-config",
+    "topicId": "cli-basics",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show running-config",
+    "example": "show run",
+    "title": "Show the active configuration",
+    "purpose": {
+      "en": "Displays the configuration the device is using now (RAM)."
+    },
+    "lookFor": {
+      "en": "The commands you just entered, under the right interface or section."
+    },
+    "gotchas": [
+      {
+        "en": "Needs privileged EXEC."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.show-startup-config",
+    "topicId": "cli-basics",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show startup-config",
+    "example": "show start",
+    "title": "Show the saved configuration",
+    "purpose": {
+      "en": "Displays the configuration saved in NVRAM, used at the next boot."
+    },
+    "lookFor": {
+      "en": "Whether your latest changes were saved: compare with the running configuration."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.show-version",
+    "topicId": "cli-basics",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show version",
+    "example": "sh ver",
+    "title": "Show IOS version and hardware",
+    "purpose": {
+      "en": "Displays the IOS version, uptime, model, memory and the configuration register."
+    },
+    "lookFor": {
+      "en": "IOS version, uptime, model number and the configuration register value."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.show-history",
+    "topicId": "cli-basics",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show history",
+    "example": "show history",
+    "title": "Show recent commands",
+    "purpose": {
+      "en": "Lists the commands typed recently in this session."
+    },
+    "lookFor": {
+      "en": "The last commands you typed (10 by default)."
+    },
+    "defaults": {
+      "en": "The history buffer keeps 10 commands by default."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.output-filters",
+    "topicId": "cli-basics",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show <command> | {include|exclude|begin|section} <text>",
+    "example": "show running-config | include hostname",
+    "title": "Filter show output",
+    "purpose": {
+      "en": "Pipes the output of a show command through a filter so only the matching lines are shown."
+    },
+    "lookFor": {
+      "en": "Only the lines (or section) that match the text."
+    },
+    "anatomy": [
+      {
+        "token": "include",
+        "meaning": {
+          "en": "Lines that contain the text"
+        }
+      },
+      {
+        "token": "exclude",
+        "meaning": {
+          "en": "Lines that do not contain the text"
+        }
+      },
+      {
+        "token": "begin",
+        "meaning": {
+          "en": "Everything from the first matching line"
+        }
+      },
+      {
+        "token": "section",
+        "meaning": {
+          "en": "Matching sections with their indented lines"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "The filter text is case-sensitive."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ]
+  },
+  {
+    "id": "cli-basics.memory-types",
+    "topicId": "cli-basics",
+    "kind": "fact",
+    "title": "Where configurations are stored",
+    "purpose": {
+      "en": "RAM holds the running configuration, NVRAM the startup configuration, and flash the IOS image (and vlan.dat on switches)."
+    }
+  },
+  {
+    "id": "cli-basics.help",
+    "topicId": "cli-basics",
+    "kind": "fact",
+    "title": "Context help and Tab completion",
+    "purpose": {
+      "en": "`?` lists the commands or keywords available at this point; Tab completes a partly typed keyword."
+    }
+  },
+  {
+    "id": "cli-basics.abbreviations",
+    "topicId": "cli-basics",
+    "kind": "fact",
+    "title": "Abbreviated commands",
+    "purpose": {
+      "en": "IOS accepts any prefix of a keyword that matches only one command in the current mode, e.g. `conf t` for `configure terminal`. A prefix that matches several commands is ambiguous."
+    }
+  }
+]

@@ -1,0 +1,250 @@
+[
+  {
+    "id": "vlans.vlan",
+    "topicId": "vlans",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "vlan <vlan-id>",
+    "example": "vlan 10",
+    "title": "Create a VLAN",
+    "purpose": {
+      "en": "Creates the VLAN (if it does not exist) and enters VLAN configuration mode, `(config-vlan)#`."
+    },
+    "verifyWith": ["vlans.show-vlan-brief"],
+    "gotchas": [
+      {
+        "en": "VLANs 1002–1005 are reserved and cannot be created or deleted."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ]
+  },
+  {
+    "id": "vlans.name",
+    "topicId": "vlans",
+    "kind": "config",
+    "mode": "config-vlan",
+    "syntax": "name <word>",
+    "example": "name SALES",
+    "title": "Name a VLAN",
+    "purpose": {
+      "en": "Gives the VLAN a name, shown by `show vlan brief`."
+    },
+    "verifyWith": ["vlans.show-vlan-brief"],
+    "defaults": {
+      "en": "An unnamed VLAN is called VLANxxxx, e.g. VLAN0010."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ]
+  },
+  {
+    "id": "vlans.no-vlan",
+    "topicId": "vlans",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "no vlan <vlan-id>",
+    "example": "no vlan 10",
+    "title": "Delete a VLAN",
+    "purpose": {
+      "en": "Deletes the VLAN from the switch."
+    },
+    "verifyWith": ["vlans.show-vlan-brief"],
+    "gotchas": [
+      {
+        "en": "Ports assigned to the deleted VLAN keep that assignment and become inactive: they forward no traffic until you move them or create the VLAN again."
+      },
+      {
+        "en": "VLAN 1 cannot be deleted."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ]
+  },
+  {
+    "id": "vlans.mode-access",
+    "topicId": "vlans",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport mode access",
+    "example": "switchport mode access",
+    "title": "Make a port a static access port",
+    "purpose": {
+      "en": "Sets the port to access mode permanently, so it carries one data VLAN and does not become a trunk."
+    },
+    "verifyWith": ["vlans.show-interfaces-switchport"],
+    "gotchas": [
+      {
+        "en": "Without it the port stays in a dynamic (DTP) mode."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ]
+  },
+  {
+    "id": "vlans.access-vlan",
+    "topicId": "vlans",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport access vlan <vlan-id>",
+    "example": "switchport access vlan 10",
+    "title": "Put an access port in a VLAN",
+    "purpose": {
+      "en": "Sets the data VLAN of an access port."
+    },
+    "verifyWith": ["vlans.show-vlan-brief", "vlans.show-interfaces-switchport"],
+    "defaults": {
+      "en": "Every port starts in VLAN 1."
+    },
+    "gotchas": [
+      {
+        "en": "If the VLAN does not exist yet, IOS creates it (without a name) and prints \"% Access VLAN does not exist. Creating vlan …\"."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ]
+  },
+  {
+    "id": "vlans.voice-vlan",
+    "topicId": "vlans",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport voice vlan <vlan-id>",
+    "example": "switchport voice vlan 20",
+    "title": "Set the voice VLAN of a port",
+    "purpose": {
+      "en": "Adds a voice VLAN for an IP phone on an access port; the PC behind the phone stays in the access (data) VLAN."
+    },
+    "verifyWith": ["vlans.show-interfaces-switchport"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ]
+  },
+  {
+    "id": "vlans.interface-range",
+    "topicId": "vlans",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "interface range <interface-range>",
+    "example": "interface range f0/1 - 12",
+    "title": "Configure several ports at once",
+    "purpose": {
+      "en": "Selects a range of interfaces; the commands that follow apply to every port in it. The prompt becomes `(config-if-range)#`."
+    },
+    "verifyWith": ["vlans.show-vlan-brief"],
+    "gotchas": [
+      {
+        "en": "Ranges stay within one module: `f0/1 - 12` means f0/1 to f0/12."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ]
+  },
+  {
+    "id": "vlans.show-vlan-brief",
+    "topicId": "vlans",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show vlan brief",
+    "example": "sh vlan br",
+    "title": "List VLANs and their access ports",
+    "purpose": {
+      "en": "Lists every VLAN with its name, status and the access ports in it."
+    },
+    "lookFor": {
+      "en": "VLAN ID, name, status (active) and the access ports of each VLAN. Trunk ports are not listed."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ]
+  },
+  {
+    "id": "vlans.show-vlan-id",
+    "topicId": "vlans",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show vlan id <vlan-id>",
+    "example": "show vlan id 10",
+    "title": "Show one VLAN",
+    "purpose": {
+      "en": "Shows the name, status and ports of a single VLAN."
+    },
+    "lookFor": {
+      "en": "Whether the VLAN exists and which ports are in it."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ]
+  },
+  {
+    "id": "vlans.show-interfaces-switchport",
+    "topicId": "vlans",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show interfaces <interface> switchport",
+    "example": "show interfaces f0/1 switchport",
+    "title": "Show a port's switchport settings",
+    "purpose": {
+      "en": "Shows the administrative and operational mode of a port, its access VLAN, voice VLAN and trunk settings."
+    },
+    "lookFor": {
+      "en": "Administrative Mode vs Operational Mode, Access Mode VLAN and Voice VLAN."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ]
+  },
+  {
+    "id": "vlans.ranges",
+    "topicId": "vlans",
+    "kind": "fact",
+    "title": "VLAN ranges",
+    "purpose": {
+      "en": "VLAN 1 is the default VLAN. The normal range is 1–1005, with 1002–1005 reserved; the extended range is 1006–4094."
+    }
+  },
+  {
+    "id": "vlans.vlan-dat",
+    "topicId": "vlans",
+    "kind": "fact",
+    "title": "Where VLANs are stored",
+    "purpose": {
+      "en": "In VTP server and client mode, VLANs are stored in vlan.dat in flash, not in the running configuration."
+    }
+  }
+]

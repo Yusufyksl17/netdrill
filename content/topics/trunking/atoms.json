@@ -1,0 +1,366 @@
+[
+  {
+    "id": "trunking.mode-trunk",
+    "topicId": "trunking",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport mode trunk",
+    "example": "switchport mode trunk",
+    "title": "Make a port a static trunk",
+    "purpose": {
+      "en": "Sets the port to trunk mode permanently, so it carries frames of many VLANs with 802.1Q tags."
+    },
+    "verifyWith": ["trunking.show-interfaces-trunk"],
+    "gotchas": [
+      {
+        "en": "On a 3560 the trunk encapsulation must be set to dot1q first."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ]
+  },
+  {
+    "id": "trunking.encapsulation",
+    "topicId": "trunking",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport trunk encapsulation {dot1q|isl|negotiate}",
+    "example": "switchport trunk encapsulation dot1q",
+    "title": "Choose the trunk encapsulation",
+    "purpose": {
+      "en": "Selects 802.1Q (or ISL) on switches that support both, such as the 3560."
+    },
+    "verifyWith": ["trunking.show-interfaces-trunk"],
+    "defaults": {
+      "en": "negotiate on the 3560."
+    },
+    "gotchas": [
+      {
+        "en": "Must come before `switchport mode trunk` on a 3560."
+      },
+      {
+        "en": "Does not exist on the 2960 or 3650: they support only 802.1Q."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ]
+  },
+  {
+    "id": "trunking.native",
+    "topicId": "trunking",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport trunk native vlan <vlan-id>",
+    "example": "switchport trunk native vlan 999",
+    "title": "Set the native VLAN",
+    "purpose": {
+      "en": "Sets the VLAN whose frames cross the trunk untagged."
+    },
+    "verifyWith": ["trunking.show-interfaces-trunk"],
+    "defaults": {
+      "en": "VLAN 1."
+    },
+    "gotchas": [
+      {
+        "en": "Must match on both ends of the trunk."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ]
+  },
+  {
+    "id": "trunking.allowed-vlan",
+    "topicId": "trunking",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport trunk allowed vlan {<vlan-list>|all|none}",
+    "example": "switchport trunk allowed vlan 10,20,30",
+    "title": "Set the allowed VLAN list",
+    "purpose": {
+      "en": "Replaces the list of VLANs allowed on the trunk."
+    },
+    "verifyWith": ["trunking.show-interfaces-trunk"],
+    "defaults": {
+      "en": "All VLANs are allowed."
+    },
+    "gotchas": [
+      {
+        "en": "The list replaces the old one."
+      },
+      {
+        "en": "No spaces after commas; ranges like 10-20 are allowed."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ]
+  },
+  {
+    "id": "trunking.allowed-vlan-add",
+    "topicId": "trunking",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport trunk allowed vlan {add|remove|except} <vlan-list>",
+    "example": "switchport trunk allowed vlan add 30",
+    "title": "Edit the allowed VLAN list",
+    "purpose": {
+      "en": "Adds VLANs to, removes VLANs from, or allows all except some VLANs on a trunk, without retyping the whole list."
+    },
+    "verifyWith": ["trunking.show-interfaces-trunk"],
+    "anatomy": [
+      {
+        "token": "add",
+        "meaning": {
+          "en": "Append VLANs to the current list"
+        }
+      },
+      {
+        "token": "remove",
+        "meaning": {
+          "en": "Take VLANs out of the current list"
+        }
+      },
+      {
+        "token": "except",
+        "meaning": {
+          "en": "Allow every VLAN except these"
+        }
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ]
+  },
+  {
+    "id": "trunking.nonegotiate",
+    "topicId": "trunking",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport nonegotiate",
+    "example": "switchport nonegotiate",
+    "title": "Turn off DTP",
+    "purpose": {
+      "en": "Stops the port from sending DTP frames. Used with static trunk or access ports."
+    },
+    "verifyWith": ["vlans.show-interfaces-switchport"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ]
+  },
+  {
+    "id": "trunking.dtp-modes",
+    "topicId": "trunking",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport mode dynamic {auto|desirable}",
+    "example": "switchport mode dynamic desirable",
+    "title": "Negotiate trunking with DTP",
+    "purpose": {
+      "en": "Lets the port negotiate trunking with DTP: desirable actively asks to trunk, auto only answers."
+    },
+    "verifyWith": ["vlans.show-interfaces-switchport"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ]
+  },
+  {
+    "id": "trunking.vtp-mode",
+    "topicId": "trunking",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "vtp mode {server|client|transparent}",
+    "example": "vtp mode transparent",
+    "title": "Set the VTP mode",
+    "purpose": {
+      "en": "Sets the switch's VTP role: server, client or transparent."
+    },
+    "verifyWith": ["trunking.show-vtp-status"],
+    "defaults": {
+      "en": "Server."
+    },
+    "gotchas": [
+      {
+        "en": "A client cannot create, change or delete VLANs."
+      },
+      {
+        "en": "A transparent switch keeps its own VLANs and does not sync from the domain."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ]
+  },
+  {
+    "id": "trunking.vtp-domain",
+    "topicId": "trunking",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "vtp domain <word>",
+    "example": "vtp domain LAB",
+    "title": "Set the VTP domain name",
+    "purpose": {
+      "en": "Sets the VTP domain the switch belongs to."
+    },
+    "verifyWith": ["trunking.show-vtp-status"],
+    "defaults": {
+      "en": "No domain name (null)."
+    },
+    "gotchas": [
+      {
+        "en": "The domain name is case-sensitive."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ]
+  },
+  {
+    "id": "trunking.vtp-password",
+    "topicId": "trunking",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "vtp password <password>",
+    "example": "vtp password Secr3t",
+    "title": "Set the VTP password",
+    "purpose": {
+      "en": "Sets the password that VTP advertisements in the domain must carry."
+    },
+    "verifyWith": ["trunking.show-vtp-status"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ]
+  },
+  {
+    "id": "trunking.vtp-version",
+    "topicId": "trunking",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "vtp version {1|2|3}",
+    "example": "vtp version 2",
+    "title": "Set the VTP version",
+    "purpose": {
+      "en": "Selects the VTP version used in the domain."
+    },
+    "verifyWith": ["trunking.show-vtp-status"],
+    "defaults": {
+      "en": "Version 1."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ]
+  },
+  {
+    "id": "trunking.show-interfaces-trunk",
+    "topicId": "trunking",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show interfaces trunk",
+    "example": "sh int trunk",
+    "title": "Show trunk ports",
+    "purpose": {
+      "en": "Lists the ports that are trunking, with their mode, encapsulation, native VLAN and VLAN lists."
+    },
+    "lookFor": {
+      "en": "Status `trunking`, the native VLAN, VLANs allowed, allowed and active, and forwarding (not pruned)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ]
+  },
+  {
+    "id": "trunking.show-vtp-status",
+    "topicId": "trunking",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show vtp status",
+    "example": "show vtp status",
+    "title": "Show VTP settings",
+    "purpose": {
+      "en": "Shows the VTP version, domain name, mode and configuration revision."
+    },
+    "lookFor": {
+      "en": "VTP operating mode, domain name and configuration revision number."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ]
+  },
+  {
+    "id": "trunking.dtp-matrix",
+    "topicId": "trunking",
+    "kind": "fact",
+    "title": "DTP results",
+    "purpose": {
+      "en": "trunk + trunk/desirable/auto → trunk; desirable + desirable/auto → trunk; auto + auto → access; access + anything except trunk → access; trunk + access is a misconfiguration."
+    }
+  },
+  {
+    "id": "trunking.native-default",
+    "topicId": "trunking",
+    "kind": "fact",
+    "title": "Native VLAN default",
+    "purpose": {
+      "en": "The native VLAN is VLAN 1 by default, and it must match on both ends of a trunk."
+    }
+  },
+  {
+    "id": "trunking.vtp-defaults",
+    "topicId": "trunking",
+    "kind": "fact",
+    "title": "VTP defaults",
+    "purpose": {
+      "en": "VTP defaults: server mode, version 1, no domain name."
+    }
+  },
+  {
+    "id": "trunking.vtp-revision",
+    "topicId": "trunking",
+    "kind": "fact",
+    "title": "VTP configuration revision",
+    "purpose": {
+      "en": "Each VLAN change on a VTP server raises the configuration revision. A switch with a higher revision in the same domain can overwrite the VLANs of every switch in it."
+    }
+  }
+]

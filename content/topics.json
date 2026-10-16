@@ -1,0 +1,548 @@
+[
+  {
+    "id": "cli-basics",
+    "title": "CLI navigation, modes, saving",
+    "domain": "access",
+    "order": 1,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "examWeight": "supporting",
+    "prerequisites": [],
+    "summary": {
+      "en": "Move between IOS modes, use help and abbreviations, and save or erase the configuration."
+    }
+  },
+  {
+    "id": "device-hardening",
+    "title": "Hostname, passwords, lines, banner",
+    "domain": "access",
+    "order": 2,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["cli-basics"],
+    "summary": {
+      "en": "Name the device, protect privileged EXEC and the console/VTY lines, and set a login banner."
+    }
+  },
+  {
+    "id": "interfaces-ipv4",
+    "title": "Interfaces and IPv4 addressing",
+    "domain": "addressing",
+    "order": 3,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["cli-basics"],
+    "summary": {
+      "en": "Address and enable interfaces, and read interface status and counters."
+    }
+  },
+  {
+    "id": "switch-basics",
+    "title": "MAC table, switch management SVI",
+    "domain": "switching",
+    "order": 4,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "examWeight": "supporting",
+    "prerequisites": ["cli-basics"],
+    "summary": {
+      "en": "How a switch learns MAC addresses, and how to give it a management IP address."
+    }
+  },
+  {
+    "id": "vlans",
+    "title": "VLANs and access ports",
+    "domain": "switching",
+    "order": 5,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["cli-basics"],
+    "summary": {
+      "en": "Create and name VLANs, put access ports in them, and verify which ports belong where."
+    }
+  },
+  {
+    "id": "trunking",
+    "title": "802.1Q trunks, native VLAN, DTP, VTP",
+    "domain": "switching",
+    "order": 6,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["vlans"],
+    "summary": {
+      "en": "Carry several VLANs over one link: static and negotiated trunks, the native VLAN, allowed lists and VTP."
+    }
+  },
+  {
+    "id": "inter-vlan",
+    "title": "ROAS, SVIs, routed ports",
+    "domain": "routing",
+    "order": 7,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["trunking", "interfaces-ipv4"],
+    "summary": {
+      "en": "Route between VLANs with router-on-a-stick, switch virtual interfaces or routed ports."
+    }
+  },
+  {
+    "id": "stp",
+    "title": "STP/RSTP, root, PortFast, guards",
+    "domain": "switching",
+    "order": 8,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["trunking"],
+    "summary": {
+      "en": "Prevent loops with spanning tree: root election, port roles, PortFast and BPDU Guard."
+    }
+  },
+  {
+    "id": "etherchannel",
+    "title": "LACP/PAgP/static, L2 and L3",
+    "domain": "switching",
+    "order": 9,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["trunking"],
+    "summary": {
+      "en": "Bundle parallel links into one logical link with LACP, PAgP or a static channel."
+    }
+  },
+  {
+    "id": "static-routing",
+    "title": "IPv4/IPv6 static, default, floating",
+    "domain": "routing",
+    "order": 10,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["interfaces-ipv4"],
+    "summary": {
+      "en": "Write static, default and floating static routes and read the routing table."
+    }
+  },
+  {
+    "id": "rip",
+    "title": "RIPv2",
+    "domain": "routing",
+    "order": 11,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ],
+    "examWeight": "extra",
+    "prerequisites": ["static-routing"],
+    "summary": {
+      "en": "Configure RIPv2 and recognise its routes, metric and administrative distance."
+    }
+  },
+  {
+    "id": "eigrp",
+    "title": "EIGRP",
+    "domain": "routing",
+    "order": 12,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ],
+    "examWeight": "extra",
+    "prerequisites": ["static-routing"],
+    "summary": {
+      "en": "Configure EIGRP and recognise its routes, metric and administrative distance."
+    }
+  },
+  {
+    "id": "ospf",
+    "title": "Single-area OSPFv2",
+    "domain": "routing",
+    "order": 13,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["static-routing"],
+    "summary": {
+      "en": "Configure single-area OSPFv2, form neighbors, and control the router ID, cost and passive interfaces."
+    }
+  },
+  {
+    "id": "fhrp",
+    "title": "HSRP (+ VRRP/GLBP concepts)",
+    "domain": "routing",
+    "order": 14,
+    "wave": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "examWeight": "supporting",
+    "prerequisites": ["interfaces-ipv4"],
+    "summary": {
+      "en": "Give hosts a redundant default gateway with HSRP."
+    }
+  },
+  {
+    "id": "ipv6",
+    "title": "IPv6 addressing",
+    "domain": "addressing",
+    "order": 15,
+    "wave": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["interfaces-ipv4"],
+    "summary": {
+      "en": "Configure and verify IPv6 addresses, including EUI-64 and link-local addresses."
+    }
+  },
+  {
+    "id": "acl",
+    "title": "Standard, extended, named ACLs",
+    "domain": "security",
+    "order": 16,
+    "wave": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["interfaces-ipv4"],
+    "summary": {
+      "en": "Filter traffic with standard, extended and named access lists, placed and applied correctly."
+    }
+  },
+  {
+    "id": "cdp-lldp",
+    "title": "CDP and LLDP",
+    "domain": "switching",
+    "order": 17,
+    "wave": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["cli-basics"],
+    "summary": {
+      "en": "Discover neighboring devices with CDP and LLDP."
+    }
+  },
+  {
+    "id": "ntp",
+    "title": "NTP client/server, clock",
+    "domain": "services",
+    "order": 18,
+    "wave": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["cli-basics"],
+    "summary": {
+      "en": "Set the clock and keep it in sync with NTP."
+    }
+  },
+  {
+    "id": "dns",
+    "title": "DNS on IOS",
+    "domain": "services",
+    "order": 19,
+    "wave": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "examWeight": "supporting",
+    "prerequisites": ["cli-basics"],
+    "summary": {
+      "en": "Name resolution on IOS devices."
+    }
+  },
+  {
+    "id": "dhcp",
+    "title": "DHCP server, relay, client",
+    "domain": "services",
+    "order": 20,
+    "wave": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["interfaces-ipv4"],
+    "summary": {
+      "en": "Run a DHCP server on a router, relay requests, and make an interface a DHCP client."
+    }
+  },
+  {
+    "id": "snmp",
+    "title": "SNMP basics",
+    "domain": "services",
+    "order": 21,
+    "wave": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "examWeight": "supporting",
+    "prerequisites": ["cli-basics"],
+    "summary": {
+      "en": "What SNMP does and its basic configuration."
+    }
+  },
+  {
+    "id": "syslog",
+    "title": "Syslog levels and config",
+    "domain": "services",
+    "order": 22,
+    "wave": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "examWeight": "supporting",
+    "prerequisites": ["cli-basics"],
+    "summary": {
+      "en": "Syslog severity levels and sending logs to a server."
+    }
+  },
+  {
+    "id": "ssh",
+    "title": "SSH remote access",
+    "domain": "access",
+    "order": 23,
+    "wave": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["device-hardening"],
+    "summary": {
+      "en": "Replace Telnet with SSH for remote management."
+    }
+  },
+  {
+    "id": "nat",
+    "title": "Static, dynamic NAT, PAT",
+    "domain": "services",
+    "order": 24,
+    "wave": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["acl"],
+    "summary": {
+      "en": "Translate private addresses with static NAT, dynamic NAT and PAT."
+    }
+  },
+  {
+    "id": "port-security",
+    "title": "Port security",
+    "domain": "security",
+    "order": 25,
+    "wave": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["vlans"],
+    "summary": {
+      "en": "Limit which MAC addresses may use a switch port, and what happens on a violation."
+    }
+  },
+  {
+    "id": "dhcp-snooping",
+    "title": "DHCP snooping",
+    "domain": "security",
+    "order": 26,
+    "wave": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["dhcp", "vlans"],
+    "summary": {
+      "en": "Block rogue DHCP servers with DHCP snooping and trusted ports."
+    }
+  },
+  {
+    "id": "dai",
+    "title": "Dynamic ARP Inspection",
+    "domain": "security",
+    "order": 27,
+    "wave": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "examWeight": "core",
+    "prerequisites": ["dhcp-snooping"],
+    "summary": {
+      "en": "Stop ARP spoofing with Dynamic ARP Inspection."
+    }
+  },
+  {
+    "id": "host-os",
+    "title": "Windows/macOS/Linux IP commands",
+    "domain": "addressing",
+    "order": 28,
+    "wave": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "examWeight": "supporting",
+    "prerequisites": [],
+    "summary": {
+      "en": "Check a host's IP settings from Windows, macOS and Linux."
+    }
+  },
+  {
+    "id": "troubleshooting-tools",
+    "title": "ping, traceroute, filters, debug, cross-topic diagnosis",
+    "domain": "tools",
+    "order": 29,
+    "wave": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
+    "examWeight": "supporting",
+    "prerequisites": ["cli-basics"],
+    "summary": {
+      "en": "Find faults with ping, traceroute, output filters and the right show commands."
+    }
+  }
+]

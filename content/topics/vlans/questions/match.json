@@ -1,0 +1,86 @@
+[
+  {
+    "id": "vlans.show-vlan-brief.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "vlans",
+    "atoms": [
+      "vlans.show-vlan-brief",
+      "vlans.show-vlan-id",
+      "vlans.show-interfaces-switchport",
+      "trunking.show-interfaces-trunk"
+    ],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "Match each command with what it shows.",
+    "pairs": [
+      {
+        "left": "show vlan brief",
+        "right": "Every VLAN with its access ports"
+      },
+      {
+        "left": "show vlan id 10",
+        "right": "Name, status and ports of VLAN 10 only"
+      },
+      {
+        "left": "show interfaces f0/1 switchport",
+        "right": "Administrative and operational mode of one port"
+      },
+      {
+        "left": "show interfaces trunk",
+        "right": "Trunking ports and their VLAN lists"
+      }
+    ],
+    "extraRight": ["IOS version and uptime"],
+    "explanation": {
+      "en": "Use show vlan brief for access ports per VLAN, show interfaces trunk for trunks, and the switchport view for the full settings of one port."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.ranges.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "vlans",
+    "atoms": ["vlans.ranges"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "Match each VLAN ID or range with its description.",
+    "pairs": [
+      {
+        "left": "VLAN 1",
+        "right": "Default VLAN; cannot be deleted"
+      },
+      {
+        "left": "VLANs 2–1001",
+        "right": "Normal range, free to use"
+      },
+      {
+        "left": "VLANs 1002–1005",
+        "right": "Reserved"
+      },
+      {
+        "left": "VLANs 1006–4094",
+        "right": "Extended range"
+      }
+    ],
+    "explanation": {
+      "en": "VLAN 1 is the default and cannot be deleted. 2–1001 and 1006–4094 are yours to use; 1002–1005 are reserved."
+    },
+    "status": "review"
+  }
+]

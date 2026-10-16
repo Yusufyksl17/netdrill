@@ -1,0 +1,298 @@
+[
+  {
+    "id": "cli-basics.enable.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.enable"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Move from user EXEC to privileged EXEC mode.",
+    "context": {
+      "device": "SW1",
+      "mode": "user-exec",
+      "prompt": "SW1>",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["enable"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'enable' changes the prompt from SW1> to SW1#."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.configure-terminal.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.enable", "cli-basics.configure-terminal"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Go from user EXEC to global configuration mode.",
+    "context": {
+      "device": "SW1",
+      "mode": "user-exec",
+      "prompt": "SW1>",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["enable", "configure terminal"],
+      "order": "strict"
+    },
+    "hint": {
+      "en": "Configuration mode is only reachable from privileged EXEC."
+    },
+    "explanation": {
+      "en": "First 'enable' (SW1#), then 'configure terminal' (SW1(config)#). Abbreviations such as 'en' and 'conf t' are fine."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.copy-run-start.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.copy-run-start", "cli-basics.write-memory"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Save the running configuration of R1 to NVRAM.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["copy running-config startup-config"],
+      "order": "strict",
+      "alternatives": [["write memory"]]
+    },
+    "explanation": {
+      "en": "'copy running-config startup-config' (or 'write memory') saves the active configuration. Check it with 'show startup-config'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.do.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.do", "cli-basics.show-running-config"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Without leaving global configuration mode, display the running configuration.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["do show running-config"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Show commands are EXEC commands; 'do' runs them from configuration mode."
+    },
+    "misconceptions": ["M-SHOW-IN-CONFIG"],
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.end.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.end"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Return from interface configuration straight to privileged EXEC mode with one command.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["end"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'end' (or Ctrl+Z) leaves every configuration mode at once. 'exit' would stop at global configuration."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.show-version.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.show-version"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Display the IOS version, uptime and configuration register of R1.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show version"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'show version' (short: 'sh ver') shows the software and hardware summary of the device."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.erase-startup.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.erase-startup"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Delete the saved configuration from NVRAM on R1.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["erase startup-config"],
+      "order": "strict",
+      "alternatives": [["write erase"]]
+    },
+    "explanation": {
+      "en": "'erase startup-config' (or 'write erase') empties NVRAM; the device boots without a configuration after the next reload."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.output-filters.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.output-filters", "cli-basics.show-running-config"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Show only the lines of the running configuration that contain the word hostname.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show running-config | include hostname"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'| include <text>' keeps only the matching lines. The text is case-sensitive."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.interface.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.interface"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "params": {
+      "intf": {
+        "kind": "choice",
+        "values": [
+          "GigabitEthernet0/1",
+          "GigabitEthernet0/2",
+          "FastEthernet0/1",
+          "FastEthernet0/24"
+        ]
+      }
+    },
+    "stem": "Enter interface configuration mode for {intf}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["interface {intf}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'interface <name>' selects the interface; the prompt becomes SW1(config-if)#. Short names like 'g0/1' or 'f0/1' are accepted."
+    },
+    "status": "review"
+  }
+]

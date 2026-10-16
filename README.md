@@ -3,7 +3,8 @@
 CLI command trainer for CCNA 200-301: spaced repetition, IOS-style prompts and troubleshooting
 drills. React + TypeScript PWA.
 
-> **Status:** early development. Phase 0 (project skeleton) is done; Phase 1 (command engine) is next.
+> **Status:** early development. Phases 0–1 (skeleton, command engine) are done; Phase 2 (content
+> system) is in review.
 > Live: https://netdrill.vercel.app · Progress: [docs/PROGRESS.md](docs/PROGRESS.md)
 
 ## What it will do
@@ -26,18 +27,19 @@ npm run dev
 
 Then open http://localhost:5173.
 
-| Command             | What it does                   |
-| ------------------- | ------------------------------ |
-| `npm run dev`       | Start the dev server           |
-| `npm run typecheck` | TypeScript check (strict)      |
-| `npm run lint`      | ESLint + Prettier check        |
-| `npm run format`    | Format all files with Prettier |
-| `npm run test`      | Unit tests (Vitest)            |
-| `npm run build`     | Production build into `dist/`  |
+| Command                 | What it does                                      |
+| ----------------------- | ------------------------------------------------- |
+| `npm run dev`           | Start the dev server                              |
+| `npm run typecheck`     | TypeScript check (strict)                         |
+| `npm run lint`          | ESLint + Prettier check                           |
+| `npm run format`        | Format all files with Prettier                    |
+| `npm run test`          | Unit tests (Vitest)                               |
+| `npm run content:check` | Validate `content/` and self-grade every question |
+| `npm run build`         | Production build into `dist/`                     |
 
 ## Tech stack
 
-React, TypeScript (strict), Vite, Tailwind CSS, shadcn/ui, React Router, Vitest. Hosted on
+React, TypeScript (strict), Vite, Tailwind CSS, shadcn/ui, React Router, Zod, Vitest. Hosted on
 Vercel. Later phases add Dexie (IndexedDB), ts-fsrs, Supabase and a PWA service worker.
 
 ## Licences

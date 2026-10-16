@@ -2,6 +2,65 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-16 — Phase 2 content system
+
+**D-P2-01 · Content files and schema details.**
+Schemas are strict Zod objects in `src/core/content/schema.ts`, so a misspelt field is an error.
+Questions live in one file per type per topic (`content/topics/<topic>/questions/mcq.json`, …);
+a file holds a list (a single question also works). Each misconception has an extra field,
+`detector`: `engine` when `src/core/engine` reports it, `content` when only questions test it;
+`content:check` keeps that in sync with the engine. `topics.json` lists all 29 topics from §4.2
+now, so prerequisites and misconception topics resolve; the prerequisites were chosen by Claude.
+
+**D-P2-02 · Graders for every non-lab type live in `src/core/content/grade.ts`.**
+Self-grading (§8.10) needs a grader per type, so they are built now rather than in Phase 3.
+Choices follow §4.4 (multi-select: all = correct, some and none wrong = partial). A fill-blank
+is graded per blank: the learner's word is put into the line and the line goes through the
+engine, so `tr` for `trunk` passes; one wrong blank of two is partial. In order-lines, lines that
+are in no block count as blocks of one; right lines in a wrong order are partial; using a
+distractor is incorrect. `exhibit` and `investigate` grade their sub-items. Labs are graded on
+device state in Phase 7, so `content:check` only validates their shape.
+
+**D-P2-03 · Parameter details the spec leaves open.**
+An `ipv4Subnet` value is written `a.b.c.d/p` (default pool `192.168.0.0/16`); `derived` params
+give its parts. Params are drawn in the order they are listed, then `distinct` groups are
+retried up to 500 times with the same random stream, so a seed still gives one variant. The
+hash is 32-bit FNV-1a and the generator mulberry32.
+
+**D-P2-04 · Seed questions are `review`, not `draft`.**
+§4.9 has draft → check → Joseph's review → published. The seed questions use only commands
+already in the grammar packs and pass `content:check`, so they are `review` (shown in Phase 3).
+Exact IOS messages and defaults they quote are listed in `VERIFY.md` (V-018 … V-023) for a
+Packet Tracer spot check. One question that depends on V-004 (`| section` in PT) is `draft`.
+
+**D-P2-05 · Only App. B.1 and B.6 are copied into `content/`.**
+App. B asks for its samples to be the first seed items. B.1 (trunking) and B.6 (VLANs) are seed
+topics and are in `content/` as written. The others belong to topics that have no atoms yet
+(OSPF, inter-VLAN, troubleshooting tools); a test checks that all ten samples fit the schema,
+and they are added with their topics.
+
+**D-P2-06 · Grammar packs are validated by Zod in `content:check` (closes D-P1-07).**
+The engine keeps its own `validatePack`, so `src/core/engine` does not depend on the content
+schema; `content:check` also validates every pack against `GrammarPackSchema` and checks that
+the atoms they name exist once a topic has atoms.
+
+**D-P2-07 · `tsx` runs the TypeScript scripts; `scripts/` has its own tsconfig.**
+`npm run content:check` is `tsx scripts/content-check.ts`. `tsconfig.scripts.json` gives the
+scripts Node types without adding them to the browser code. Zod 4.6.7 and tsx 4.23.15 are
+pinned.
+
+**D-P2-08 · Content preview page instead of the build-time index for now.**
+`/content-preview` (Profile → Developer tools) loads all content with `import.meta.glob`, runs
+the checks on 5 variants per template and shows each question with its answer, so the phase
+has something to look at on the live site. The per-topic lazy packs and
+`scripts/build-content-index.ts` of §8.3 come in Phase 3, when the practice screens need them.
+
+**D-P2-09 · 76 seed templates instead of ~60.**
+cli-basics 26, vlans 21, trunking 29: every atom with a command has at least one L3
+`type-command` item, and every topic has all six L1–L3 types. A typed answer of `end` then
+`show …` still counts the same as `do show …` (D-P1-05), including in
+`cli-basics.do.type.001`.
+
 ## 2026-10-15 — Phase 1 engine review fixes
 
 An adversarial review of the engine confirmed about 37 bugs; the fixes needed these choices.
@@ -119,6 +178,8 @@ still runs on every push and PR. Branch protection is turned on when the repo be
 **D-P0-04 · `content:check` not in CI yet.**
 Spec §8.9 lists `npm run content:check` as a CI step. The script is built in Phase 2, so CI
 runs typecheck, lint, test and build until then. The step is added in Phase 2.
+
+Update (2026-10-16): Phase 2 added `npm run content:check` to CI, between test and build.
 
 **D-P0-03 · `npm run lint` also runs `prettier --check`.**
 Formatting is checked in CI through the lint step, so unformatted code fails the build. Line

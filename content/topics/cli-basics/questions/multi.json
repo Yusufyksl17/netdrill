@@ -1,0 +1,114 @@
+[
+  {
+    "id": "cli-basics.copy-run-start.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.copy-run-start", "cli-basics.write-memory"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two commands save the running configuration to NVRAM? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "copy running-config startup-config"
+      },
+      {
+        "id": "b",
+        "text": "write memory"
+      },
+      {
+        "id": "c",
+        "text": "copy startup-config running-config"
+      },
+      {
+        "id": "d",
+        "text": "erase startup-config"
+      },
+      {
+        "id": "e",
+        "text": "reload"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "This copies NVRAM into RAM, the opposite direction."
+      },
+      "d": {
+        "en": "This deletes the saved configuration."
+      },
+      "e": {
+        "en": "reload restarts the device; unsaved changes are lost."
+      }
+    },
+    "explanation": {
+      "en": "'copy running-config startup-config' and the older 'write memory' do the same thing. Verify with 'show startup-config'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.show-version.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.show-version"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two items does show version display? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "The IOS software version"
+      },
+      {
+        "id": "b",
+        "text": "The configuration register value"
+      },
+      {
+        "id": "c",
+        "text": "The VLANs and their access ports"
+      },
+      {
+        "id": "d",
+        "text": "The IP address of every interface"
+      },
+      {
+        "id": "e",
+        "text": "The MAC address table"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "That is 'show vlan brief'."
+      },
+      "d": {
+        "en": "That is 'show ip interface brief'."
+      },
+      "e": {
+        "en": "That is 'show mac address-table'."
+      }
+    },
+    "explanation": {
+      "en": "'show version' reports the IOS version, uptime, model, memory and the configuration register. VLANs, IP addresses and MAC addresses have their own show commands."
+    },
+    "status": "review"
+  }
+]

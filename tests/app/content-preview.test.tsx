@@ -1,0 +1,42 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { describe, expect, it } from 'vitest';
+import { routes } from '@/app/routes';
+
+function renderAt(path: string) {
+  render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
+}
+
+describe('content preview', () => {
+  it('shows the seed content and that it grades itself', async () => {
+    renderAt('/content-preview');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Content preview' }, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Every item grades itself correct/)).toBeInTheDocument();
+    expect(screen.queryAllByText('Self-grade:').length).toBeGreaterThan(0);
+    for (const outcome of screen.getAllByText(/^(correct|partial|incorrect)$/)) {
+      expect(outcome.textContent).toBe('correct');
+    }
+  });
+
+  it('switches topics and grades a typed answer', async () => {
+    renderAt('/content-preview');
+    const topics = await screen.findByRole('group', { name: 'Topic' }, { timeout: 5000 });
+    await userEvent.click(within(topics).getByRole('button', { name: /802\.1Q trunks/ }));
+    expect(screen.getByText('trunking.mode-trunk.type.001')).toBeInTheDocument();
+
+    const card = screen.getByText('trunking.mode-trunk.type.001').closest('li')!;
+    await userEvent.type(within(card).getByRole('textbox'), 'sw mo tr');
+    expect(within(card).getByRole('status')).toHaveTextContent(/^correct$/);
+  });
+
+  it('is linked from the profile page', () => {
+    renderAt('/profile');
+    expect(screen.getByRole('link', { name: 'Content preview' })).toHaveAttribute(
+      'href',
+      '/content-preview',
+    );
+  });
+});

@@ -1,0 +1,120 @@
+[
+  {
+    "id": "cli-basics.modes.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.enable", "cli-basics.configure-terminal", "cli-basics.interface"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Match each prompt with its IOS mode.",
+    "pairs": [
+      {
+        "left": "R1>",
+        "right": "User EXEC"
+      },
+      {
+        "left": "R1#",
+        "right": "Privileged EXEC"
+      },
+      {
+        "left": "R1(config)#",
+        "right": "Global configuration"
+      },
+      {
+        "left": "R1(config-if)#",
+        "right": "Interface configuration"
+      }
+    ],
+    "extraRight": ["VLAN configuration"],
+    "explanation": {
+      "en": "The prompt always tells you the mode: > is user EXEC, # is privileged EXEC, and the text in brackets names the configuration mode."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.output-filters.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.output-filters"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Match each output filter with what it shows.",
+    "pairs": [
+      {
+        "left": "| include",
+        "right": "Only lines that contain the text"
+      },
+      {
+        "left": "| exclude",
+        "right": "Only lines that do not contain the text"
+      },
+      {
+        "left": "| begin",
+        "right": "Everything from the first matching line on"
+      },
+      {
+        "left": "| section",
+        "right": "Matching sections with their indented lines"
+      }
+    ],
+    "explanation": {
+      "en": "Filters go after a pipe, e.g. 'show running-config | include hostname'. The text after the keyword is case-sensitive."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "cli-basics.memory-types.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.memory-types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Match each type of memory with what it stores.",
+    "pairs": [
+      {
+        "left": "RAM",
+        "right": "Running configuration"
+      },
+      {
+        "left": "NVRAM",
+        "right": "Startup configuration"
+      },
+      {
+        "left": "Flash",
+        "right": "IOS image"
+      },
+      {
+        "left": "ROM",
+        "right": "Bootstrap program"
+      }
+    ],
+    "explanation": {
+      "en": "RAM holds the running configuration, NVRAM the startup configuration and flash the IOS image. ROM holds the bootstrap code that starts the device."
+    },
+    "status": "review"
+  }
+]

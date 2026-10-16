@@ -1,0 +1,443 @@
+[
+  {
+    "id": "trunking.mode-trunk.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.mode-trunk"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Make this Catalyst 2960 port a static trunk.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["switchport mode trunk"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The 2960 supports only 802.1Q, so 'switchport mode trunk' is all it needs. Verify with 'show interfaces trunk'."
+    },
+    "misconceptions": ["M-ENCAP-NOT-SUPPORTED"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.mode-trunk.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.encapsulation", "trunking.mode-trunk"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Make this Catalyst 3560 port a static 802.1Q trunk.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c3560"
+    },
+    "answer": {
+      "lines": ["switchport trunk encapsulation dot1q", "switchport mode trunk"],
+      "order": "strict"
+    },
+    "hint": {
+      "en": "This model supports two trunk encapsulations."
+    },
+    "explanation": {
+      "en": "Set 'switchport trunk encapsulation dot1q' first; the 3560 rejects 'switchport mode trunk' while the encapsulation is negotiate."
+    },
+    "misconceptions": ["M-TRUNK-ENCAP-AUTO"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.mode-trunk.type.003",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.mode-trunk", "trunking.native"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "params": {
+      "intf": {
+        "kind": "choice",
+        "values": ["GigabitEthernet0/1", "GigabitEthernet0/2"]
+      },
+      "native": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "Make {intf} on SW1 (a Catalyst 2960) a static trunk with native VLAN {native}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": [
+        "interface {intf}",
+        "switchport mode trunk",
+        "switchport trunk native vlan {native}"
+      ],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "Select the interface, then set the trunk mode and the native VLAN. Verify with 'show interfaces trunk' and set the same native VLAN on the other end."
+    },
+    "misconceptions": ["M-NATIVE-MISMATCH"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.native.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.native"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "params": {
+      "native": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "Set the native VLAN of this trunk to {native}.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["switchport trunk native vlan {native}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'switchport trunk native vlan <id>' sets the untagged VLAN; it must match on both ends."
+    },
+    "status": "review"
+  },
+  {
+    "id": "trunking.allowed-vlan.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.allowed-vlan"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "params": {
+      "a": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 99
+      },
+      "b": {
+        "kind": "vlanId",
+        "min": 100,
+        "max": 199
+      },
+      "c": {
+        "kind": "vlanId",
+        "min": 200,
+        "max": 299
+      }
+    },
+    "stem": "Allow only VLANs {a}, {b} and {c} on this trunk.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["switchport trunk allowed vlan {a},{b},{c}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "A plain list replaces the allowed VLANs. Write it without spaces: {a},{b},{c}."
+    },
+    "misconceptions": ["M-ALLOWED-SPACES"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.allowed-vlan-add.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.allowed-vlan-add"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "This trunk already allows some VLANs. Add VLAN {vid} to the list without removing the others.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["switchport trunk allowed vlan add {vid}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'add' appends to the allowed list; without it the list would be replaced. Verify with 'show interfaces trunk'."
+    },
+    "misconceptions": ["M-ALLOWED-OVERWRITE"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.allowed-vlan-add.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.allowed-vlan-add"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "Stop VLAN {vid} from crossing this trunk, and keep every other allowed VLAN.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["switchport trunk allowed vlan remove {vid}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'remove' takes VLANs out of the allowed list without retyping it."
+    },
+    "status": "review"
+  },
+  {
+    "id": "trunking.dtp-modes.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.dtp-modes"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Make this port actively ask the neighbor to form a trunk using DTP.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["switchport mode dynamic desirable"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'dynamic desirable' sends DTP requests; it trunks with a trunk, desirable or auto neighbor."
+    },
+    "status": "review"
+  },
+  {
+    "id": "trunking.vtp-mode.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.vtp-mode"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Make SW1 keep its own VLANs and ignore the VTP domain database.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["vtp mode transparent"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'vtp mode transparent' keeps VLANs local. Verify with 'show vtp status'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "trunking.vtp-domain.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.vtp-domain"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "params": {
+      "dom": {
+        "kind": "choice",
+        "values": ["CCNA", "Lab", "Campus", "NetDrill"]
+      }
+    },
+    "stem": "Set the VTP domain name of SW1 to {dom}, exactly as written.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["vtp domain {dom}"],
+      "order": "strict",
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "'vtp domain <name>' sets the domain. The name is case-sensitive, so {dom} and its lower-case form are different domains."
+    },
+    "status": "review"
+  },
+  {
+    "id": "trunking.show-interfaces-trunk.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.show-interfaces-trunk"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "List the trunking ports of SW1 with their native VLAN and allowed VLANs.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show interfaces trunk"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'show interfaces trunk' (short: 'sh int trunk') shows every port that is trunking."
+    },
+    "status": "review"
+  },
+  {
+    "id": "trunking.show-vtp-status.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.show-vtp-status"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Display the VTP mode, domain and configuration revision of SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show vtp status"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'show vtp status' shows the VTP version, domain name, operating mode and configuration revision."
+    },
+    "status": "review"
+  }
+]

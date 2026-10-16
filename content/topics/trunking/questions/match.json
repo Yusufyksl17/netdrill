@@ -1,0 +1,91 @@
+[
+  {
+    "id": "trunking.allowed-vlan-add.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "trunking",
+    "atoms": ["trunking.allowed-vlan", "trunking.allowed-vlan-add"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Match each command with its effect on the trunk.",
+    "pairs": [
+      {
+        "left": "switchport trunk allowed vlan add 30",
+        "right": "VLAN 30 joins the current list"
+      },
+      {
+        "left": "switchport trunk allowed vlan remove 20",
+        "right": "VLAN 20 leaves the current list"
+      },
+      {
+        "left": "switchport trunk allowed vlan except 1-9",
+        "right": "Every VLAN except 1 to 9 is allowed"
+      },
+      {
+        "left": "switchport trunk allowed vlan 30",
+        "right": "Only VLAN 30 is allowed"
+      },
+      {
+        "left": "switchport trunk allowed vlan none",
+        "right": "No VLAN is allowed"
+      }
+    ],
+    "explanation": {
+      "en": "Only 'add', 'remove' and 'except' edit the list relative to what is there; a plain list replaces it."
+    },
+    "misconceptions": ["M-ALLOWED-OVERWRITE"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.show-interfaces-trunk.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "trunking",
+    "atoms": [
+      "trunking.show-interfaces-trunk",
+      "trunking.show-vtp-status",
+      "vlans.show-interfaces-switchport",
+      "vlans.show-vlan-brief"
+    ],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Match each command with what you check in its output.",
+    "pairs": [
+      {
+        "left": "show interfaces trunk",
+        "right": "Native VLAN and allowed VLANs of each trunk"
+      },
+      {
+        "left": "show vtp status",
+        "right": "VTP mode and configuration revision"
+      },
+      {
+        "left": "show interfaces g0/1 switchport",
+        "right": "Administrative and operational mode of one port"
+      },
+      {
+        "left": "show vlan brief",
+        "right": "Access ports in each VLAN"
+      }
+    ],
+    "extraRight": ["Spanning-tree root bridge"],
+    "explanation": {
+      "en": "Each configuration has a verify command: trunks with show interfaces trunk, VTP with show vtp status, one port with the switchport view, access ports with show vlan brief."
+    },
+    "status": "review"
+  }
+]

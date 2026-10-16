@@ -1,0 +1,428 @@
+[
+  {
+    "id": "trunking.allowed-vlan-add.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "trunking",
+    "atoms": ["trunking.allowed-vlan-add"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Trunk Gi0/1 on SW1 currently allows VLANs 10 and 20. Which command adds VLAN 30 without removing the existing VLANs?",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "switchport trunk allowed vlan 30"
+      },
+      {
+        "id": "b",
+        "text": "switchport trunk allowed vlan add 30"
+      },
+      {
+        "id": "c",
+        "text": "switchport trunk add vlan 30"
+      },
+      {
+        "id": "d",
+        "text": "switchport access vlan 30"
+      }
+    ],
+    "correct": ["b"],
+    "optionFeedback": {
+      "a": {
+        "en": "Without 'add' the command replaces the whole list: the trunk would allow only VLAN 30."
+      },
+      "c": {
+        "en": "Invalid syntax: 'add' comes after 'allowed vlan'."
+      },
+      "d": {
+        "en": "This sets the access VLAN, which is not used while the port operates as a trunk."
+      }
+    },
+    "explanation": {
+      "en": "'switchport trunk allowed vlan add <list>' appends VLANs to the allowed list. The same command without 'add' overwrites the list.",
+      "tr": "'add' anahtar kelimesi VLAN'ı mevcut listeye ekler. 'add' olmadan yazılan komut listeyi tamamen değiştirir."
+    },
+    "misconceptions": ["M-ALLOWED-OVERWRITE"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.dtp-matrix.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "trunking",
+    "atoms": ["trunking.dtp-matrix", "trunking.dtp-modes"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Both ends of a link between SW1 and SW2 are set to switchport mode dynamic auto. What does the link become?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An access link"
+      },
+      {
+        "id": "b",
+        "text": "A trunk"
+      },
+      {
+        "id": "c",
+        "text": "An err-disabled link"
+      },
+      {
+        "id": "d",
+        "text": "A trunk on one end and an access port on the other"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "A trunk needs at least one end that actively asks for it (trunk or desirable)."
+      },
+      "c": {
+        "en": "DTP does not err-disable ports; the link simply stays access."
+      },
+      "d": {
+        "en": "Both ends reach the same result: access."
+      }
+    },
+    "explanation": {
+      "en": "dynamic auto only answers DTP requests and never starts one, so two auto ports both wait and the link stays an access link. One end must be trunk or dynamic desirable."
+    },
+    "misconceptions": ["M-DTP-AUTO-AUTO"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.encapsulation.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "trunking",
+    "atoms": ["trunking.encapsulation", "trunking.mode-trunk"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "On a Catalyst 3560, switchport mode trunk is rejected on Gi0/1. What must you configure first?",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c3560"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "switchport trunk encapsulation dot1q"
+      },
+      {
+        "id": "b",
+        "text": "switchport nonegotiate"
+      },
+      {
+        "id": "c",
+        "text": "switchport trunk native vlan 1"
+      },
+      {
+        "id": "d",
+        "text": "switchport mode dynamic desirable"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "nonegotiate turns off DTP; it does not choose an encapsulation."
+      },
+      "c": {
+        "en": "The native VLAN is already 1 by default and is not the problem."
+      },
+      "d": {
+        "en": "This makes the port negotiate instead of becoming a static trunk."
+      }
+    },
+    "explanation": {
+      "en": "A 3560 supports ISL and 802.1Q, and its default encapsulation is negotiate, so it cannot become a static trunk yet. Set 'switchport trunk encapsulation dot1q' first, then 'switchport mode trunk'."
+    },
+    "misconceptions": ["M-TRUNK-ENCAP-AUTO"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.encapsulation.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "trunking",
+    "atoms": ["trunking.encapsulation"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Why is switchport trunk encapsulation dot1q rejected on a Catalyst 2960?",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "The 2960 supports only 802.1Q, so the command does not exist."
+      },
+      {
+        "id": "b",
+        "text": "The port must be shut down first."
+      },
+      {
+        "id": "c",
+        "text": "The command belongs in global configuration mode."
+      },
+      {
+        "id": "d",
+        "text": "switchport mode trunk must be entered first."
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Shutting the port changes nothing; the keyword does not exist on this model."
+      },
+      "c": {
+        "en": "It is an interface command where it exists (e.g. on a 3560)."
+      },
+      "d": {
+        "en": "On a 3560 the order is the other way round; on a 2960 the command does not exist."
+      }
+    },
+    "explanation": {
+      "en": "The 2960 supports only 802.1Q, so it has no encapsulation command at all. Go straight to 'switchport mode trunk'."
+    },
+    "misconceptions": ["M-ENCAP-NOT-SUPPORTED"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.native.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "trunking",
+    "atoms": ["trunking.native", "trunking.native-default"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Which VLAN is the native VLAN of an 802.1Q trunk by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "VLAN 1"
+      },
+      {
+        "id": "b",
+        "text": "VLAN 1002"
+      },
+      {
+        "id": "c",
+        "text": "VLAN 4094"
+      },
+      {
+        "id": "d",
+        "text": "There is no native VLAN by default"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "1002 is one of the reserved VLANs."
+      },
+      "c": {
+        "en": "4094 is the top of the extended range, not a default."
+      },
+      "d": {
+        "en": "802.1Q always has a native VLAN; by default it is VLAN 1."
+      }
+    },
+    "explanation": {
+      "en": "The native VLAN is VLAN 1 unless you change it with 'switchport trunk native vlan'. Its frames cross the trunk untagged."
+    },
+    "status": "review"
+  },
+  {
+    "id": "trunking.native.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "trunking",
+    "atoms": ["trunking.native"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "On the trunk between SW1 and SW2, SW1 uses native VLAN 99 and SW2 uses native VLAN 1. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CDP reports a native VLAN mismatch and untagged traffic leaks between VLAN 99 and VLAN 1."
+      },
+      {
+        "id": "b",
+        "text": "The trunk is err-disabled."
+      },
+      {
+        "id": "c",
+        "text": "All VLANs stop crossing the trunk."
+      },
+      {
+        "id": "d",
+        "text": "Nothing: the native VLAN only matters on one end."
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "The mismatch is logged, but the port stays up."
+      },
+      "c": {
+        "en": "Tagged VLANs are not affected."
+      },
+      "d": {
+        "en": "The native VLAN must match on both ends."
+      }
+    },
+    "explanation": {
+      "en": "Untagged frames sent in VLAN 99 arrive in VLAN 1 on the other side (and the other way round), and CDP logs a native VLAN mismatch. Tagged VLANs keep working; compare the Native vlan column of 'show interfaces trunk' on both switches."
+    },
+    "misconceptions": ["M-NATIVE-MISMATCH"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.vtp-revision.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "trunking",
+    "atoms": ["trunking.vtp-revision"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "A used switch in VTP server mode, with the same VTP domain and password and configuration revision 50, is connected by a trunk to your network, whose revision is 12. What is the risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its VLAN database can overwrite the VLANs of every switch in the domain."
+      },
+      {
+        "id": "b",
+        "text": "It learns the domain VLANs, because its revision is higher."
+      },
+      {
+        "id": "c",
+        "text": "Nothing: two VTP servers never exchange VLANs."
+      },
+      {
+        "id": "d",
+        "text": "It changes to client mode automatically."
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "It is the other way round: the higher revision wins and is copied to the others."
+      },
+      "c": {
+        "en": "Servers do exchange VLAN information with the domain."
+      },
+      "d": {
+        "en": "VTP never changes the mode by itself."
+      }
+    },
+    "explanation": {
+      "en": "VTP trusts the highest configuration revision in the domain, so the new switch can overwrite the VLANs of every switch. Reset its revision before connecting it, for example by changing its domain name or using transparent mode."
+    },
+    "misconceptions": ["M-VTP-REVISION"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.vtp-mode.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "trunking",
+    "atoms": ["trunking.vtp-mode"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Which VTP mode keeps its own VLANs and does not take VLAN changes from the domain?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Transparent"
+      },
+      {
+        "id": "b",
+        "text": "Server"
+      },
+      {
+        "id": "c",
+        "text": "Client"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "A server shares its VLANs with the domain and accepts newer ones from it."
+      },
+      "c": {
+        "en": "A client takes every VLAN from the domain and cannot change them."
+      }
+    },
+    "explanation": {
+      "en": "A transparent switch manages its own VLANs locally and ignores the domain database. A client takes all VLANs from the server and cannot create its own."
+    },
+    "status": "review"
+  }
+]

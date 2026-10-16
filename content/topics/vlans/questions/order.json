@@ -1,0 +1,59 @@
+[
+  {
+    "id": "vlans.interface-range.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "vlans",
+    "atoms": [
+      "vlans.vlan",
+      "vlans.name",
+      "vlans.interface-range",
+      "vlans.mode-access",
+      "vlans.access-vlan"
+    ],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "vname": {
+        "kind": "choice",
+        "values": ["SALES", "HR", "ENGINEERING", "GUEST", "FINANCE"]
+      }
+    },
+    "stem": "Put the commands in order: create VLAN {vid} named {vname}, then make Fa0/1 to Fa0/12 static access ports in it.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "lines": [
+      "vlan {vid}",
+      "name {vname}",
+      "interface range f0/1 - 12",
+      "switchport mode access",
+      "switchport access vlan {vid}"
+    ],
+    "blocks": [
+      [0, 1],
+      [2, 3, 4]
+    ],
+    "blockOrder": "any",
+    "distractors": ["switchport mode trunk", "switchport trunk allowed vlan {vid}"],
+    "explanation": {
+      "en": "The VLAN block and the interface block may come in either order, but each block starts with the command that enters its mode. Verify with show vlan brief."
+    },
+    "status": "review"
+  }
+]

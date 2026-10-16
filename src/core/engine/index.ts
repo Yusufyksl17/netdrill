@@ -7,3 +7,4 @@ export { runSession, type SessionLine, type SessionResult, type SessionOptions }
 export { grade, parseExpected, type GradeInput } from './matcher';
 export { ERROR_FEEDBACK } from './feedback';
 export { defaultGrammar, GRAMMAR_PACKS } from './defaultGrammar';
+export { DETECTED_MISCONCEPTIONS } from './misconceptions';

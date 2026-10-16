@@ -1,0 +1,472 @@
+[
+  {
+    "id": "M-NOSHUT",
+    "title": "Router interface left shut down",
+    "detect": "Router interface configured without `no shutdown` where the task needs the link up",
+    "detector": "content",
+    "feedback": {
+      "en": "Router interfaces are administratively down by default. Add `no shutdown`."
+    },
+    "topics": ["interfaces-ipv4", "inter-vlan"]
+  },
+  {
+    "id": "M-WRONG-MODE",
+    "title": "Command typed in the wrong mode",
+    "detect": "A valid command typed in a mode where it does not exist",
+    "detector": "engine",
+    "feedback": {
+      "en": "This command belongs to another mode. Move to that mode first (for example `exit` or `interface …`), then type it again."
+    },
+    "topics": ["cli-basics"]
+  },
+  {
+    "id": "M-SHOW-IN-CONFIG",
+    "title": "show typed in configuration mode",
+    "detect": "`show …` typed in a configuration mode",
+    "detector": "engine",
+    "feedback": {
+      "en": "Show commands are EXEC commands. In configuration mode use `do show …`, or leave with `end` first."
+    },
+    "topics": ["cli-basics"]
+  },
+  {
+    "id": "M-ALLOWED-OVERWRITE",
+    "title": "Allowed VLAN list replaced instead of extended",
+    "detect": "`switchport trunk allowed vlan X` when the task says to add VLANs",
+    "detector": "engine",
+    "feedback": {
+      "en": "Without `add` the allowed list is replaced: only the VLANs you typed stay allowed. Use `switchport trunk allowed vlan add X`."
+    },
+    "topics": ["trunking"]
+  },
+  {
+    "id": "M-ALLOWED-SPACES",
+    "title": "Spaces in a VLAN list",
+    "detect": "A space after a comma in a VLAN list",
+    "detector": "engine",
+    "feedback": {
+      "en": "IOS rejects spaces inside a VLAN list. Write it as `10,20,30` (ranges like `10-20` are fine)."
+    },
+    "topics": ["trunking", "vlans"]
+  },
+  {
+    "id": "M-TRUNK-ENCAP-AUTO",
+    "title": "Trunk mode before encapsulation on a 3560",
+    "detect": "`switchport mode trunk` on a c3560 whose trunk encapsulation is still negotiate",
+    "detector": "engine",
+    "feedback": {
+      "en": "3560-class switches support ISL and 802.1Q, so the encapsulation must be chosen first: `switchport trunk encapsulation dot1q`, then `switchport mode trunk`."
+    },
+    "topics": ["trunking"]
+  },
+  {
+    "id": "M-ENCAP-NOT-SUPPORTED",
+    "title": "Encapsulation command on an 802.1Q-only switch",
+    "detect": "`switchport trunk encapsulation …` on a c2960 or c3650",
+    "detector": "engine",
+    "feedback": {
+      "en": "These switches support only 802.1Q, so the encapsulation command does not exist there. Go straight to `switchport mode trunk`."
+    },
+    "topics": ["trunking"]
+  },
+  {
+    "id": "M-NATIVE-MISMATCH",
+    "title": "Native VLAN differs on the two ends",
+    "detect": "The native VLAN is different on each end of a trunk",
+    "detector": "content",
+    "feedback": {
+      "en": "The native VLAN must match on both ends of a trunk. CDP reports a native VLAN mismatch, and untagged traffic leaks between the two VLANs."
+    },
+    "topics": ["trunking"]
+  },
+  {
+    "id": "M-DTP-AUTO-AUTO",
+    "title": "Expecting auto + auto to form a trunk",
+    "detect": "Both ends set to `dynamic auto` and expected to trunk",
+    "detector": "content",
+    "feedback": {
+      "en": "Two dynamic auto ports both wait for the other side, so the link stays an access link. One end must be trunk or dynamic desirable."
+    },
+    "topics": ["trunking"]
+  },
+  {
+    "id": "M-VTP-REVISION",
+    "title": "Adding a switch with a higher VTP revision",
+    "detect": "A switch with a higher configuration revision joins the VTP domain",
+    "detector": "content",
+    "feedback": {
+      "en": "A server or client with a higher revision number can overwrite the VLANs of the whole domain. Reset its revision first (for example by changing the domain name or using transparent mode)."
+    },
+    "topics": ["trunking"]
+  },
+  {
+    "id": "M-ACCESS-VLAN-AUTOCREATE",
+    "title": "Assigning a port to a VLAN that does not exist",
+    "detect": "Access VLAN assigned before the VLAN was created",
+    "detector": "content",
+    "feedback": {
+      "en": "IOS creates the missing VLAN automatically (\"% Access VLAN does not exist. Creating vlan …\"), but without a name. Create and name VLANs first."
+    },
+    "topics": ["vlans"]
+  },
+  {
+    "id": "M-SUBIF-IP-BEFORE-ENCAP",
+    "title": "IP address before encapsulation on a subinterface",
+    "detect": "`ip address` on a subinterface before `encapsulation dot1q`",
+    "detector": "engine",
+    "feedback": {
+      "en": "A router subinterface needs `encapsulation dot1q <vlan>` before it accepts an IP address."
+    },
+    "topics": ["inter-vlan"]
+  },
+  {
+    "id": "M-IP-ROUTING-MISSING",
+    "title": "Multilayer switch without ip routing",
+    "detect": "Inter-VLAN task on an L3 switch without `ip routing`",
+    "detector": "content",
+    "feedback": {
+      "en": "Multilayer switches route between SVIs only after `ip routing` is enabled."
+    },
+    "topics": ["inter-vlan"]
+  },
+  {
+    "id": "M-SVI-DOWN",
+    "title": "SVI stays down",
+    "detect": "SVI is down although it is configured",
+    "detector": "content",
+    "feedback": {
+      "en": "An SVI comes up only when its VLAN exists, at least one port in that VLAN is up (access or trunk), and the SVI is not shut down."
+    },
+    "topics": ["inter-vlan", "switch-basics"]
+  },
+  {
+    "id": "M-STP-PRIORITY-STEP",
+    "title": "Bridge priority not a multiple of 4096",
+    "detect": "Bridge priority that is not a multiple of 4096",
+    "detector": "content",
+    "feedback": {
+      "en": "Bridge priority goes in steps of 4096: 0, 4096, 8192 … 61440."
+    },
+    "topics": ["stp"]
+  },
+  {
+    "id": "M-PORTFAST-ON-TRUNK",
+    "title": "PortFast on a switch-to-switch link",
+    "detect": "PortFast enabled on a link to another switch",
+    "detector": "content",
+    "feedback": {
+      "en": "PortFast is for ports that connect end hosts. On a switch-to-switch link it can create a temporary loop."
+    },
+    "topics": ["stp"]
+  },
+  {
+    "id": "M-ERRDISABLE-RECOVERY",
+    "title": "err-disabled port not reset",
+    "detect": "Port err-disabled and only the cause is fixed",
+    "detector": "content",
+    "feedback": {
+      "en": "Fixing the cause is not enough: also bounce the port with `shutdown` then `no shutdown` (or configure errdisable recovery)."
+    },
+    "topics": ["stp", "port-security"]
+  },
+  {
+    "id": "M-ROOT-PORT-VS-ROOT-BRIDGE",
+    "title": "Root port confused with root bridge",
+    "detect": "Root port and root bridge treated as the same thing",
+    "detector": "content",
+    "feedback": {
+      "en": "The root bridge is a switch. A root port is the best port on a non-root switch toward the root bridge."
+    },
+    "topics": ["stp"]
+  },
+  {
+    "id": "M-EC-ORDER",
+    "title": "Port-channel before members",
+    "detect": "Port-channel configured before its members, or with mismatched settings",
+    "detector": "content",
+    "feedback": {
+      "en": "Put the member ports in the bundle with `channel-group` first, with matching settings, then configure the Port-channel interface."
+    },
+    "topics": ["etherchannel"]
+  },
+  {
+    "id": "M-CHANNEL-PROTOCOL",
+    "title": "channel-protocol instead of channel-group",
+    "detect": "`channel-protocol` used to bundle ports",
+    "detector": "content",
+    "feedback": {
+      "en": "`channel-protocol` only limits which protocol a port may use; `channel-group` is the command that bundles ports."
+    },
+    "topics": ["etherchannel"]
+  },
+  {
+    "id": "M-LACP-PASSIVE-PASSIVE",
+    "title": "Both ends passive",
+    "detect": "Both ends passive (LACP) or auto (PAgP)",
+    "detector": "content",
+    "feedback": {
+      "en": "Passive and auto only answer; at least one end must actively negotiate (active or desirable)."
+    },
+    "topics": ["etherchannel"]
+  },
+  {
+    "id": "M-STATIC-WRONG-MASK",
+    "title": "Static route with the wrong mask",
+    "detect": "Static route mask does not match the destination network",
+    "detector": "content",
+    "feedback": {
+      "en": "Use the destination network's own mask in the static route."
+    },
+    "topics": ["static-routing"]
+  },
+  {
+    "id": "M-DEFAULT-ROUTE-MASK",
+    "title": "Default route with a host mask",
+    "detect": "Default route written as `0.0.0.0 255.255.255.255`",
+    "detector": "content",
+    "feedback": {
+      "en": "A default route is `ip route 0.0.0.0 0.0.0.0 <next hop>`."
+    },
+    "topics": ["static-routing"]
+  },
+  {
+    "id": "M-FLOATING-AD-LOW",
+    "title": "Floating static route AD too low",
+    "detect": "Floating static route with an AD lower than or equal to the primary route",
+    "detector": "content",
+    "feedback": {
+      "en": "A floating static route needs a higher administrative distance than the route it backs up."
+    },
+    "topics": ["static-routing"]
+  },
+  {
+    "id": "M-NO-RETURN-ROUTE",
+    "title": "No route back",
+    "detect": "Routing configured in one direction only",
+    "detector": "content",
+    "feedback": {
+      "en": "Traffic needs a route back to the source as well."
+    },
+    "topics": ["static-routing", "troubleshooting-tools"]
+  },
+  {
+    "id": "M-LINK-LOCAL-NEEDS-EXIT-IF",
+    "title": "Link-local next hop without exit interface",
+    "detect": "IPv6 static route via `fe80::` without an exit interface",
+    "detector": "content",
+    "feedback": {
+      "en": "A link-local next hop is ambiguous on its own; name the exit interface too."
+    },
+    "topics": ["static-routing", "ipv6"]
+  },
+  {
+    "id": "M-MASK-AS-WILDCARD",
+    "title": "Subnet mask where a wildcard is expected",
+    "detect": "Subnet mask typed where a wildcard mask is expected (OSPF/EIGRP network, ACL)",
+    "detector": "engine",
+    "feedback": {
+      "en": "These commands take a wildcard mask: 255.255.255.255 minus the subnet mask (/30 → 0.0.0.3)."
+    },
+    "topics": ["ospf", "eigrp", "acl"]
+  },
+  {
+    "id": "M-OSPF-PID-MATCH",
+    "title": "Believing OSPF process IDs must match",
+    "detect": "OSPF process IDs assumed to need to match between neighbors",
+    "detector": "content",
+    "feedback": {
+      "en": "The OSPF process ID is local to the router; neighbors may use different ones."
+    },
+    "topics": ["ospf"]
+  },
+  {
+    "id": "M-OSPF-RID-NO-CLEAR",
+    "title": "New OSPF router ID not active",
+    "detect": "New router-id configured but not active",
+    "detector": "content",
+    "feedback": {
+      "en": "A new router ID takes effect after `clear ip ospf process` (or a reload)."
+    },
+    "topics": ["ospf"]
+  },
+  {
+    "id": "M-PASSIVE-TOWARD-NEIGHBOR",
+    "title": "Passive interface toward a neighbor",
+    "detect": "Passive interface on a link that has an OSPF neighbor",
+    "detector": "content",
+    "feedback": {
+      "en": "A passive interface sends no hellos, so no adjacency forms on it."
+    },
+    "topics": ["ospf"]
+  },
+  {
+    "id": "M-REFBW-INCONSISTENT",
+    "title": "Different reference bandwidth",
+    "detect": "Different `auto-cost reference-bandwidth` across routers",
+    "detector": "content",
+    "feedback": {
+      "en": "Set the same reference bandwidth on every router so costs stay consistent."
+    },
+    "topics": ["ospf"]
+  },
+  {
+    "id": "M-OSPF-TIMER-MISMATCH",
+    "title": "Hello/dead timers differ",
+    "detect": "Hello or dead intervals differ between neighbors",
+    "detector": "content",
+    "feedback": {
+      "en": "Hello and dead intervals must match for routers to become neighbors."
+    },
+    "topics": ["ospf"]
+  },
+  {
+    "id": "M-OSPF-AREA-MISMATCH",
+    "title": "Area differs on a shared link",
+    "detect": "Area ID differs on the two ends of a link",
+    "detector": "content",
+    "feedback": {
+      "en": "Both ends of a link must be in the same area."
+    },
+    "topics": ["ospf"]
+  },
+  {
+    "id": "M-OSPF-NETTYPE-MISMATCH",
+    "title": "OSPF network type mismatch",
+    "detect": "Broadcast on one end, point-to-point on the other",
+    "detector": "content",
+    "feedback": {
+      "en": "The adjacency may form but routes misbehave; use the same network type on both ends."
+    },
+    "topics": ["ospf"]
+  },
+  {
+    "id": "M-ACL-IMPLICIT-DENY",
+    "title": "Forgetting the implicit deny",
+    "detect": "No `permit any` after deny lines",
+    "detector": "content",
+    "feedback": {
+      "en": "Every ACL ends with an implicit deny any; add a permit line for the traffic that should pass."
+    },
+    "topics": ["acl"]
+  },
+  {
+    "id": "M-ACL-PLACEMENT",
+    "title": "Standard ACL placed near the source",
+    "detect": "Standard ACL applied close to the source",
+    "detector": "content",
+    "feedback": {
+      "en": "Place standard ACLs near the destination and extended ACLs near the source."
+    },
+    "topics": ["acl"]
+  },
+  {
+    "id": "M-ACL-DIRECTION",
+    "title": "ACL direction reversed",
+    "detect": "`in` and `out` reversed when applying an ACL",
+    "detector": "content",
+    "feedback": {
+      "en": "Think from the router's point of view on that interface: in = arriving, out = leaving."
+    },
+    "topics": ["acl"]
+  },
+  {
+    "id": "M-NAT-INSIDE-OUTSIDE-SWAP",
+    "title": "NAT inside/outside swapped",
+    "detect": "`ip nat inside` and `ip nat outside` reversed",
+    "detector": "content",
+    "feedback": {
+      "en": "Inside is the private LAN side; outside faces the public network."
+    },
+    "topics": ["nat"]
+  },
+  {
+    "id": "M-NAT-ACL-MISMATCH",
+    "title": "NAT ACL does not match the inside subnet",
+    "detect": "The NAT ACL does not match the inside subnet",
+    "detector": "content",
+    "feedback": {
+      "en": "The ACL selects which inside addresses get translated; it must match the inside subnet."
+    },
+    "topics": ["nat"]
+  },
+  {
+    "id": "M-HELPER-WRONG-INTERFACE",
+    "title": "ip helper-address on the wrong interface",
+    "detect": "`ip helper-address` not on the interface that faces the clients",
+    "detector": "content",
+    "feedback": {
+      "en": "Configure the helper address on the interface where the client broadcasts arrive."
+    },
+    "topics": ["dhcp"]
+  },
+  {
+    "id": "M-SSH-NO-DOMAIN",
+    "title": "RSA keys without hostname or domain",
+    "detect": "Key generation without a hostname or domain name",
+    "detector": "content",
+    "feedback": {
+      "en": "Set a hostname and `ip domain-name` before `crypto key generate rsa`."
+    },
+    "topics": ["ssh"]
+  },
+  {
+    "id": "M-LOGIN-LOCAL-NO-USER",
+    "title": "login local without a user",
+    "detect": "`login local` without any local username",
+    "detector": "content",
+    "feedback": {
+      "en": "Create a local user with `username … secret …` first."
+    },
+    "topics": ["device-hardening", "ssh"]
+  },
+  {
+    "id": "M-LOGIN-NO-PASSWORD",
+    "title": "login without a line password",
+    "detect": "`login` on a line without a `password`",
+    "detector": "content",
+    "feedback": {
+      "en": "Set a line password, or use `login local` with a local user."
+    },
+    "topics": ["device-hardening"]
+  },
+  {
+    "id": "M-ENABLE-PASSWORD-VS-SECRET",
+    "title": "enable password alongside enable secret",
+    "detect": "Expecting `enable password` to work when an enable secret exists",
+    "detector": "content",
+    "feedback": {
+      "en": "When both are set, the enable secret is used and the enable password is ignored."
+    },
+    "topics": ["device-hardening"]
+  },
+  {
+    "id": "M-PORTSEC-DYNAMIC",
+    "title": "Port security on a dynamic port",
+    "detect": "Port security enabled on a dynamic port",
+    "detector": "content",
+    "feedback": {
+      "en": "Port security needs a static port: make it `switchport mode access` first."
+    },
+    "topics": ["port-security"]
+  },
+  {
+    "id": "M-SNOOPING-TRUST-MISSING",
+    "title": "DHCP snooping without a trusted uplink",
+    "detect": "DHCP fails after enabling snooping",
+    "detector": "content",
+    "feedback": {
+      "en": "Trust the port toward the DHCP server or uplink with `ip dhcp snooping trust`."
+    },
+    "topics": ["dhcp-snooping"]
+  },
+  {
+    "id": "M-DUPLEX-MISMATCH",
+    "title": "Duplex mismatch",
+    "detect": "Late collisions or CRC errors on a link",
+    "detector": "content",
+    "feedback": {
+      "en": "Match speed and duplex on both ends, or leave both on auto."
+    },
+    "topics": ["interfaces-ipv4", "troubleshooting-tools"]
+  }
+]

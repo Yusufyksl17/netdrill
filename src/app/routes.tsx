@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router';
 import { AppLayout } from '@/app/layout/AppLayout';
 import { NotFoundPage } from '@/app/NotFoundPage';
+import { LazyContentPreviewPage } from '@/features/content-preview/LazyContentPreviewPage';
 import { HomePage } from '@/features/home/HomePage';
 import { LazyPlaygroundPage } from '@/features/playground/LazyPlaygroundPage';
 import { LibraryPage } from '@/features/library/LibraryPage';
@@ -21,6 +22,7 @@ export const routes: RouteObject[] = [
         path: 'playground',
         element: <LazyPlaygroundPage />,
       },
+      { path: 'content-preview', element: <LazyContentPreviewPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

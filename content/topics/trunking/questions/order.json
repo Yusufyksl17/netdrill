@@ -1,0 +1,67 @@
+[
+  {
+    "id": "trunking.mode-trunk.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "trunking",
+    "atoms": ["trunking.encapsulation", "trunking.mode-trunk"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Put the commands in order to make Gi0/1 on a Catalyst 3560 an 802.1Q trunk.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c3560"
+    },
+    "lines": ["interface g0/1", "switchport trunk encapsulation dot1q", "switchport mode trunk"],
+    "distractors": ["switchport mode dynamic auto", "switchport trunk encapsulation negotiate"],
+    "explanation": {
+      "en": "Select the interface, set the encapsulation, then the trunk mode; the 3560 rejects trunk mode while the encapsulation is still negotiate."
+    },
+    "misconceptions": ["M-TRUNK-ENCAP-AUTO"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.nonegotiate.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "trunking",
+    "atoms": ["trunking.mode-trunk", "trunking.nonegotiate", "trunking.show-interfaces-trunk"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Put the commands in order to make Gi0/2 a static trunk that sends no DTP frames, then verify it.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "lines": [
+      "interface g0/2",
+      "switchport mode trunk",
+      "switchport nonegotiate",
+      "end",
+      "show interfaces trunk"
+    ],
+    "distractors": ["switchport mode dynamic desirable", "show vlan brief"],
+    "explanation": {
+      "en": "The port must be a static trunk before DTP can be turned off with 'switchport nonegotiate'. Leave configuration mode, then check the trunk with 'show interfaces trunk'."
+    },
+    "status": "review"
+  }
+]

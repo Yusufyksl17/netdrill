@@ -1,0 +1,109 @@
+[
+  {
+    "id": "cli-basics.configure-terminal.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.configure-terminal"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Complete the command that enters global configuration mode.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "template": ["configure {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["terminal"],
+        "choices": ["terminal", "global", "config"]
+      }
+    },
+    "explanation": {
+      "en": "'configure terminal' (short: 'conf t') enters global configuration mode from privileged EXEC."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.copy-run-start.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.copy-run-start"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Complete the command that saves the active configuration so it survives a reload.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "template": ["copy {{1}} {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["running-config"],
+        "choices": ["running-config", "startup-config", "flash"]
+      },
+      "2": {
+        "accept": ["startup-config"],
+        "choices": ["startup-config", "running-config", "flash"]
+      }
+    },
+    "explanation": {
+      "en": "The source comes first, then the destination: running-config (RAM) to startup-config (NVRAM)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.do.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.do"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "You are in global configuration mode. Complete the line so the running configuration is shown without leaving the mode.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["{{1}} show running-config"],
+    "blanks": {
+      "1": {
+        "accept": ["do"],
+        "choices": ["do", "run", "exec"]
+      }
+    },
+    "explanation": {
+      "en": "'do' runs an EXEC command from any configuration mode."
+    },
+    "misconceptions": ["M-SHOW-IN-CONFIG"],
+    "status": "review"
+  }
+]

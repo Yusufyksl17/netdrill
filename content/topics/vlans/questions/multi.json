@@ -1,0 +1,126 @@
+[
+  {
+    "id": "vlans.mode-access.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "vlans",
+    "atoms": ["vlans.mode-access", "vlans.access-vlan"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two interface commands make Fa0/2 a static access port in VLAN 15? (Choose two.)",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "switchport mode access"
+      },
+      {
+        "id": "b",
+        "text": "switchport access vlan 15"
+      },
+      {
+        "id": "c",
+        "text": "switchport trunk native vlan 15"
+      },
+      {
+        "id": "d",
+        "text": "switchport mode dynamic auto"
+      },
+      {
+        "id": "e",
+        "text": "switchport voice vlan 15"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "The native VLAN is a trunk setting."
+      },
+      "d": {
+        "en": "This leaves the port dynamic, so it could still become a trunk."
+      },
+      "e": {
+        "en": "The voice VLAN is for IP phones, not the data VLAN of the port."
+      }
+    },
+    "explanation": {
+      "en": "'switchport mode access' stops the port from becoming a trunk; 'switchport access vlan 15' sets its VLAN. Verify with 'show interfaces f0/2 switchport'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.show-interfaces-switchport.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "vlans",
+    "atoms": ["vlans.show-interfaces-switchport"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two facts can you read from show interfaces f0/1 switchport? (Choose two.)",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "The operational mode of the port (access or trunk)"
+      },
+      {
+        "id": "b",
+        "text": "The access VLAN of the port"
+      },
+      {
+        "id": "c",
+        "text": "The MAC addresses learned on the port"
+      },
+      {
+        "id": "d",
+        "text": "The IOS version of the switch"
+      },
+      {
+        "id": "e",
+        "text": "The IP address of the switch"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "That is 'show mac address-table'."
+      },
+      "d": {
+        "en": "That is 'show version'."
+      },
+      "e": {
+        "en": "That is 'show ip interface brief'."
+      }
+    },
+    "explanation": {
+      "en": "'show interfaces <if> switchport' shows the administrative and operational mode, the access VLAN, the voice VLAN and the trunk settings of one port."
+    },
+    "status": "review"
+  }
+]

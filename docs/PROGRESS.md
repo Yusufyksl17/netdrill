@@ -27,7 +27,20 @@ Joseph's check and this file updated.
   - [x] Dev playground at `/playground` (Profile → Developer tools)
   - [x] Joseph's check (below), PC (Catalyst 3560) and phone
   - [ ] Packet Tracer checks in `docs/VERIFY.md` (V-001 … V-017); not blocking Phase 2
-- [ ] **P2 Content system**
+- [ ] **P2 Content system** — `content:check` passes; every seed item self-grades
+  - [x] Zod schemas for topics, atoms, all ten question types, params, misconceptions,
+        topologies and grammar packs (`src/core/content/schema.ts`)
+  - [x] Loader (`loader.ts`), seeded PRNG (`prng.ts`), params and variants (`params.ts`)
+  - [x] Graders for mcq, multi-select, match, fill-blank, order-lines, type-command, exhibit,
+        investigate (`grade.ts`) and the cross-file checks (`check.ts`)
+  - [x] `npm run content:check` (`scripts/content-check.ts`), also in CI
+  - [x] `content/topics.json` (29 topics), `content/misconceptions.json` (47, App. D)
+  - [x] Seed content: 48 atoms and 76 question templates for cli-basics (26), vlans (21),
+        trunking (29); 1056 variants self-grade correct
+  - [x] Developer page `/content-preview` (Profile → Developer tools)
+  - [x] Tests: params, PRNG, graders, checks (with broken fixtures), seed content, App. B samples
+  - [ ] Joseph's check (below)
+  - [ ] Packet Tracer checks V-018 … V-024 in `docs/VERIFY.md`; not blocking Phase 3
 - [ ] **P3 Practice MVP**
 - [ ] **P4 SRS + mastery**
 - [ ] **P5 Topology + diagnose**
@@ -65,6 +78,23 @@ On PC and on phone:
    `name sales`: the result says **Correct**.
 7. Phone: the page fits the screen; no sideways scrolling.
 
+## Joseph's check — Phase 2
+
+Open https://netdrill.vercel.app/content-preview (or Profile → Developer tools → Content
+preview). On PC and on phone:
+
+1. The box at the top says **Every item grades itself correct** in green.
+2. Three topic buttons: CLI navigation (26), VLANs (21), 802.1Q trunks (29).
+3. VLANs → the card "On SW1, create VLAN … and name it …": press **New variant** a few times.
+   The VLAN number and name change in the question and in the answer; Self-grade stays
+   **correct**.
+4. 802.1Q trunks → the card "Make this Catalyst 3560 port a static 802.1Q trunk". Type
+   `sw mo tr`: the result is **incorrect** with the "Command rejected" message. Replace it with
+   `sw tr enc dot1q`, Enter, `sw mo tr`: the result is **correct**.
+5. Read a few questions from topics you have studied. Anything that looks wrong: write it in the
+   chat.
+6. Phone: the page fits the screen; no sideways scrolling.
+
 ## Session log
 
 ### 2026-10-15
@@ -94,3 +124,15 @@ On PC and on phone:
 - Next: Phase 2 (content system): Zod schemas (§4, grammar packs included), content loader,
   params + seeded PRNG, `npm run content:check` (also in CI), misconceptions file, seed content
   for 3 topics (~60 templates).
+
+### 2026-10-16
+
+- Joseph said "Faz 2 başla". Phase 2 (content system) built on `claude/project-thread-osb71m`.
+- Zod schemas, loader, params + PRNG, graders for every non-lab question type, cross-file
+  checks and `npm run content:check` (now a CI step). Decisions D-P2-01 … D-P2-09.
+- Content: 29 topics, 47 misconceptions, 48 atoms, 76 question templates for cli-basics, vlans
+  and trunking; App. B.1 and B.6 copied in. `content:check` passes: 1056 variants self-grade.
+- Packet Tracer items V-018 … V-024 added to `docs/VERIFY.md` (not blocking).
+- Next: Joseph merges the PR and does the Phase 2 check. Then Phase 3 (Practice MVP) when
+  Joseph says "Faz 3 başla": topic grid, session player for the six L1–L3 types (+ token
+  builder), feedback panel, local attempts in Dexie, basic stats, Library v1.

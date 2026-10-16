@@ -1,4 +1,4 @@
-import { Moon, Sun, Terminal } from 'lucide-react';
+import { BookOpenCheck, Moon, Sun, Terminal } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { getTheme, setTheme, type Theme } from '@/app/theme';
@@ -46,13 +46,21 @@ export function ProfilePage() {
           Developer tools
         </h2>
         <p className="text-sm text-muted">
-          Try the command engine directly: abbreviations, modes and IOS error messages.
+          Try the command engine directly (abbreviations, modes and IOS error messages), or browse
+          the question content and check that every item grades itself.
         </p>
-        <Button variant="outline" asChild>
-          <Link to="/playground">
-            <Terminal aria-hidden="true" /> Engine playground
-          </Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" asChild>
+            <Link to="/playground">
+              <Terminal aria-hidden="true" /> Engine playground
+            </Link>
+          </Button>
+          <Button variant="outline" asChild>
+            <Link to="/content-preview">
+              <BookOpenCheck aria-hidden="true" /> Content preview
+            </Link>
+          </Button>
+        </div>
       </section>
 
       <section aria-labelledby="about-title" className="space-y-2">

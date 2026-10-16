@@ -1,0 +1,115 @@
+[
+  {
+    "id": "trunking.vtp-defaults.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "trunking",
+    "atoms": ["trunking.vtp-defaults"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two are VTP defaults on a new Catalyst switch? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Server mode"
+      },
+      {
+        "id": "b",
+        "text": "VTP version 1"
+      },
+      {
+        "id": "c",
+        "text": "Client mode"
+      },
+      {
+        "id": "d",
+        "text": "VTP version 3"
+      },
+      {
+        "id": "e",
+        "text": "Domain name \"cisco\""
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "Client mode has to be configured."
+      },
+      "d": {
+        "en": "Version 3 has to be configured."
+      },
+      "e": {
+        "en": "The domain name is empty (null) by default."
+      }
+    },
+    "explanation": {
+      "en": "A new switch is a VTP server running version 1 with no domain name. Check with 'show vtp status'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "trunking.dtp-matrix.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "trunking",
+    "atoms": ["trunking.dtp-matrix", "trunking.dtp-modes"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two combinations of switchport modes form a trunk? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "dynamic desirable + dynamic auto"
+      },
+      {
+        "id": "b",
+        "text": "trunk + dynamic auto"
+      },
+      {
+        "id": "c",
+        "text": "dynamic auto + dynamic auto"
+      },
+      {
+        "id": "d",
+        "text": "access + dynamic desirable"
+      },
+      {
+        "id": "e",
+        "text": "access + trunk"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "Both ends wait for the other: the result is access."
+      },
+      "d": {
+        "en": "An access port never trunks."
+      },
+      "e": {
+        "en": "This is a misconfiguration: one end trunks, the other does not."
+      }
+    },
+    "explanation": {
+      "en": "A trunk forms when one end is trunk or desirable and the other end is not access. auto + auto stays access, and trunk + access is a misconfiguration."
+    },
+    "misconceptions": ["M-DTP-AUTO-AUTO"],
+    "status": "review"
+  }
+]

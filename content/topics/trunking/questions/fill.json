@@ -1,0 +1,123 @@
+[
+  {
+    "id": "trunking.allowed-vlan-add.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "trunking",
+    "atoms": ["trunking.allowed-vlan-add"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "Allow VLAN {vid} on this trunk without removing the VLANs that are already allowed.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "template": ["switchport trunk allowed vlan {{1}} {vid}"],
+    "blanks": {
+      "1": {
+        "accept": ["add"],
+        "choices": ["add", "remove", "except", "plus"]
+      }
+    },
+    "explanation": {
+      "en": "'add' appends to the allowed list. Without it, the list would be replaced by VLAN {vid} alone."
+    },
+    "misconceptions": ["M-ALLOWED-OVERWRITE"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.encapsulation.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "trunking",
+    "atoms": ["trunking.encapsulation", "trunking.mode-trunk"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Make this Catalyst 3560 port an 802.1Q trunk.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c3560"
+    },
+    "template": ["switchport trunk encapsulation {{1}}", "switchport mode {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["dot1q"],
+        "choices": ["dot1q", "isl", "negotiate"]
+      },
+      "2": {
+        "accept": ["trunk"],
+        "choices": ["trunk", "access", "dynamic auto"]
+      }
+    },
+    "explanation": {
+      "en": "On a 3560 the encapsulation must be set to dot1q before 'switchport mode trunk' is accepted. Verify with 'show interfaces trunk'."
+    },
+    "misconceptions": ["M-TRUNK-ENCAP-AUTO"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.native.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "trunking",
+    "atoms": ["trunking.native"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "params": {
+      "native": {
+        "kind": "choice",
+        "values": ["99", "999", "100", "666"]
+      }
+    },
+    "stem": "Set the native VLAN of this trunk to {native}.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "template": ["switchport trunk {{1}} vlan {native}"],
+    "blanks": {
+      "1": {
+        "accept": ["native"],
+        "choices": ["native", "allowed", "access"]
+      }
+    },
+    "explanation": {
+      "en": "'switchport trunk native vlan {native}' changes which VLAN crosses the trunk untagged. Set the same value on the other end."
+    },
+    "status": "review"
+  }
+]

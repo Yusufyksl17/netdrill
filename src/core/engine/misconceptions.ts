@@ -5,8 +5,20 @@ import { ipv4ToNumber, isContiguousMask, isContiguousWildcard } from './values';
 
 /**
  * Misconception detectors (spec App. D). They only name the misconception; the learner-facing
- * text lives in `content/misconceptions.json` (Phase 2).
+ * text lives in `content/misconceptions.json`.
  */
+
+/** Every misconception id the engine can report (line detectors and the matcher). */
+export const DETECTED_MISCONCEPTIONS = [
+  'M-WRONG-MODE',
+  'M-SHOW-IN-CONFIG',
+  'M-TRUNK-ENCAP-AUTO',
+  'M-SUBIF-IP-BEFORE-ENCAP',
+  'M-ALLOWED-SPACES',
+  'M-ENCAP-NOT-SUPPORTED',
+  'M-MASK-AS-WILDCARD',
+  'M-ALLOWED-OVERWRITE',
+] as const;
 
 type LineInput = Omit<SessionLine, 'misconceptionIds'>;
 

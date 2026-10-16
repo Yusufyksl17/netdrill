@@ -1,0 +1,92 @@
+[
+  {
+    "id": "vlans.access-vlan.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "vlans",
+    "atoms": ["vlans.mode-access", "vlans.access-vlan"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "Make this port a static access port in VLAN {vid}.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "template": ["switchport mode {{1}}", "switchport {{2}} vlan {vid}"],
+    "blanks": {
+      "1": {
+        "accept": ["access"],
+        "choices": ["access", "trunk", "dynamic auto"]
+      },
+      "2": {
+        "accept": ["access"],
+        "choices": ["access", "voice", "native"]
+      }
+    },
+    "explanation": {
+      "en": "'switchport mode access' fixes the mode; 'switchport access vlan {vid}' sets the VLAN. Verify with 'show vlan brief'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.name.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "vlans",
+    "atoms": ["vlans.vlan", "vlans.name"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "vname": {
+        "kind": "choice",
+        "values": ["SALES", "HR", "ENGINEERING", "GUEST", "FINANCE"]
+      }
+    },
+    "stem": "Create VLAN {vid} and name it {vname}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["vlan {vid}", "{{1}} {vname}"],
+    "blanks": {
+      "1": {
+        "accept": ["name"],
+        "choices": ["name", "description", "vlan-name"]
+      }
+    },
+    "explanation": {
+      "en": "'vlan {vid}' enters VLAN configuration mode, where 'name' sets the name."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "vlans.ranges.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vlans",
+    "atoms": ["vlans.ranges"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "Which VLAN IDs are reserved and cannot be used for your own VLANs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1002–1005"
+      },
+      {
+        "id": "b",
+        "text": "1006–4094"
+      },
+      {
+        "id": "c",
+        "text": "2–1001"
+      },
+      {
+        "id": "d",
+        "text": "100–199"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "This is the extended range; those VLANs can be created."
+      },
+      "c": {
+        "en": "This is the normal range for your own VLANs."
+      },
+      "d": {
+        "en": "Nothing special about these IDs; they are ordinary normal-range VLANs."
+      }
+    },
+    "explanation": {
+      "en": "VLANs 1002–1005 are reserved for legacy FDDI and Token Ring and cannot be created or deleted. 2–1001 is the normal range and 1006–4094 the extended range."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.no-vlan.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vlans",
+    "atoms": ["vlans.no-vlan"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "You delete VLAN 30 with no vlan 30, but Fa0/5 is still an access port in VLAN 30. What happens to Fa0/5?",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "It stays assigned to VLAN 30 and becomes inactive."
+      },
+      {
+        "id": "b",
+        "text": "It moves to VLAN 1 automatically."
+      },
+      {
+        "id": "c",
+        "text": "It becomes a trunk port."
+      },
+      {
+        "id": "d",
+        "text": "It is shut down administratively."
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "IOS never reassigns the port by itself."
+      },
+      "c": {
+        "en": "Deleting a VLAN does not change the switchport mode."
+      },
+      "d": {
+        "en": "The port is not shut down; it simply has no active VLAN."
+      }
+    },
+    "explanation": {
+      "en": "Deleting a VLAN does not move its ports. They stay assigned to the missing VLAN and become inactive until you create the VLAN again or move them; check with show interfaces f0/5 switchport."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.access-vlan.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vlans",
+    "atoms": ["vlans.access-vlan"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "VLAN 40 does not exist on SW1. You type switchport access vlan 40 on Fa0/7. What does IOS do?",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "It creates VLAN 40 and puts the port in it."
+      },
+      {
+        "id": "b",
+        "text": "It rejects the command until VLAN 40 is created."
+      },
+      {
+        "id": "c",
+        "text": "It leaves the port in VLAN 1 until VLAN 40 is created."
+      },
+      {
+        "id": "d",
+        "text": "It shuts the port down."
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "The command is accepted; the VLAN is created for you."
+      },
+      "c": {
+        "en": "The port moves to VLAN 40 right away."
+      },
+      "d": {
+        "en": "The port stays up."
+      }
+    },
+    "explanation": {
+      "en": "IOS creates the missing VLAN automatically, without a name, and prints \"% Access VLAN does not exist. Creating vlan 40\". Creating and naming the VLAN first keeps show vlan brief readable."
+    },
+    "misconceptions": ["M-ACCESS-VLAN-AUTOCREATE"],
+    "status": "review"
+  },
+  {
+    "id": "vlans.show-vlan-brief.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vlans",
+    "atoms": ["vlans.show-vlan-brief"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "Gi0/1 on SW1 is a working trunk. Why is it missing from the output of show vlan brief?",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "show vlan brief lists only access ports; trunks appear in show interfaces trunk."
+      },
+      {
+        "id": "b",
+        "text": "The trunk must be down."
+      },
+      {
+        "id": "c",
+        "text": "Trunks carry only VLAN 1, which is hidden."
+      },
+      {
+        "id": "d",
+        "text": "show vlan brief lists only FastEthernet ports."
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "A trunk is never listed there, up or down."
+      },
+      "c": {
+        "en": "A trunk carries every allowed VLAN, and VLAN 1 is listed in show vlan brief."
+      },
+      "d": {
+        "en": "Access ports of any type are listed."
+      }
+    },
+    "explanation": {
+      "en": "'show vlan brief' lists the access ports of each VLAN. Trunk ports carry many VLANs and are shown by 'show interfaces trunk' instead."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.voice-vlan.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vlans",
+    "atoms": ["vlans.voice-vlan", "vlans.access-vlan"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "A PC is connected behind an IP phone on Fa0/3. The port has switchport access vlan 10 and switchport voice vlan 20. Which VLAN does the PC use?",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "VLAN 10"
+      },
+      {
+        "id": "b",
+        "text": "VLAN 20"
+      },
+      {
+        "id": "c",
+        "text": "VLAN 1"
+      },
+      {
+        "id": "d",
+        "text": "Both VLAN 10 and VLAN 20"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "VLAN 20 is for the phone itself."
+      },
+      "c": {
+        "en": "The port is no longer in VLAN 1 once an access VLAN is set."
+      },
+      "d": {
+        "en": "Each device uses one VLAN: the PC the data VLAN, the phone the voice VLAN."
+      }
+    },
+    "explanation": {
+      "en": "The phone sends its own traffic in the voice VLAN (20). The PC behind it sends untagged frames, which stay in the access VLAN (10)."
+    },
+    "status": "review"
+  }
+]
