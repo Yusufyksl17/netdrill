@@ -5,6 +5,7 @@ import { gradeQuestion, makeVariant, type QuestionResult } from '@/core/content'
 import { buildSession, requeue, type SessionItem } from '@/core/practice/session';
 import { ACTIVITIES, SESSION_LENGTHS, type Activity } from '@/core/srs/config';
 import { rateAnswer } from '@/core/srs/rating';
+import { RichText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
 import { db, recordAttempt, useAttempts, type Attempt } from '@/data/db';
 import { practiceContent, type PracticeQuestion } from '@/data/practice';
@@ -294,7 +295,9 @@ function Player({
         {hint && q.hint && (
           <p className="flex items-start gap-2 rounded-lg bg-warning/10 p-3 text-sm">
             <Lightbulb className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
-            {q.hint.en}
+            <span>
+              <RichText text={q.hint.en} />
+            </span>
           </p>
         )}
       </main>

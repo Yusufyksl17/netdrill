@@ -28,6 +28,17 @@ describe('Tab completion (spec §5.6)', () => {
     expect(r.candidates).toContain('configure');
   });
 
+  it('completes the exec command after do in configuration modes', () => {
+    expect(complete('do sho', 'global').line).toBe('do show ');
+    expect(complete('do show ru', 'global').line).toBe('do show running-config ');
+    expect(complete('do sh vl', 'config-if', 'c2960').line).toBe('do sh vlan ');
+    expect(complete('do', 'global').line).toBe('do ');
+    expect(complete('do ', 'global').completed).toBe(false);
+    expect(helpAt('do show ', { grammar, mode: 'global' })).toContain('running-config');
+    expect(helpAt('do ', { grammar, mode: 'global' })).toContain('show');
+    expect(helpAt('do sh', { grammar, mode: 'global' })).toEqual(['show']);
+  });
+
   it('adds a space after a complete keyword', () => {
     expect(complete('vlan', 'global').line).toBe('vlan ');
   });

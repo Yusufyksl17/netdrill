@@ -237,7 +237,7 @@
         "code": "2.8"
       }
     ],
-    "stem": "Show only the lines of the running configuration that contain the word hostname.",
+    "stem": "Show only the lines of the running configuration that contain the word hostname. Use an output filter.",
     "context": {
       "device": "R1",
       "mode": "priv-exec",
@@ -248,8 +248,11 @@
       "lines": ["show running-config | include hostname"],
       "order": "strict"
     },
+    "hint": {
+      "en": "Type the show command, then a pipe and a filter: `| include <word>`."
+    },
     "explanation": {
-      "en": "'| include <text>' keeps only the matching lines. The text is case-sensitive."
+      "en": "The pipe `|` sends the output through a filter. `include hostname` keeps only the lines that contain hostname. The word is case-sensitive."
     },
     "status": "review"
   },

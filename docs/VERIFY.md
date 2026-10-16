@@ -43,3 +43,9 @@ Facts used in the seed questions for `cli-basics`, `vlans` and `trunking`. The q
 | V-022 | `switchport nonegotiate` on a dynamic port | `trunking.nonegotiate.order.001` (the port must be trunk or access first)                | Fresh 2960: `interface g0/2`, `switchport nonegotiate` (before any `switchport mode`). Copy the message. Then `switchport mode trunk` and `switchport nonegotiate` again.                       | draft  |
 | V-023 | `show history` buffer size                 | atom `cli-basics.show-history` (defaults: 10 commands)                                   | 2911: type 12 different show commands, then `show history`. How many lines are listed?                                                                                                          | draft  |
 | V-024 | Output filter keywords                     | `cli-basics.output-filters.match.001` is `draft` until V-004 shows that PT has `section` | Same as V-004.                                                                                                                                                                                  | draft  |
+
+## Practice screen (Phase 3)
+
+| ID    | Item                   | Where it is used                                      | What to test in Packet Tracer                                                                            | Status |
+| ----- | ---------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------ |
+| V-025 | Tab and `?` after `do` | `completeLine` / `helpAt` treat the rest as priv-exec | 2960, `conf t`: type `do sho` + Tab (becomes `do show`?), then `do show ?` (lists exec `show` options?). | draft  |

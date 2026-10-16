@@ -41,7 +41,7 @@ Joseph's check and this file updated.
   - [x] Tests: params, PRNG, graders, checks (with broken fixtures), seed content, App. B samples
   - [x] Joseph's check (below), PC and phone
   - [ ] Packet Tracer checks V-018 … V-024 in `docs/VERIFY.md`; not blocking Phase 3
-- [ ] **P3 Practice MVP** — Joseph completes 3 sessions on phone and PC; no blocking bugs
+- [x] **P3 Practice MVP** — Joseph completes 3 sessions on phone and PC; no blocking bugs
   - [x] Topic grid (`/practice`) and topic page with Commands and Quiz activities (D-P3-09)
   - [x] Session player (`/session/<topic>`): one question at a time, progress bar, hint,
         relearning step, end-of-session summary
@@ -52,8 +52,8 @@ Joseph's check and this file updated.
   - [x] Basic stats (Profile → Stats); Home start button
   - [x] Library v1: search, atoms by topic, atom pages with "Practise this command"
   - [x] Tests: completion and help, session builder, token builder, rating, stats, each question
-        screen (answer → feedback), a full session (594 tests)
-  - [ ] Joseph's check (below), PC and phone
+        screen (answer → feedback), a full session (602 tests)
+  - [x] Joseph's check (below), PC and phone
 - [ ] **P4 SRS + mastery**
 - [ ] **P5 Topology + diagnose**
 - [ ] **P6 Accounts + sync**
@@ -191,3 +191,11 @@ Open https://netdrill.vercel.app on PC and on phone.
   (D-P3-10); topics offer Commands and Quiz instead of Quick / Standard / Long (D-P3-09).
 - Order questions: Check waits for a line per step; wrong lines are struck through with the
   right line next to them (D-P3-11).
+- PR #9 merged. Joseph's check for Phase 3 passed on PC and phone: no problems.
+  **Phase 3 done.**
+- He did not get the `show running-config | include hostname` question (output filters were
+  new to him). The question now says "Use an output filter", has a hint with `| include <word>`,
+  and a plainer explanation. Hints render `code` like explanations.
+- Joseph found that Tab did nothing after `do` (`do sho` + Tab). Tab and `?` now work on the
+  command after `do` as in privileged EXEC (V-025 to confirm in Packet Tracer).
+- Next: Phase 4 (SRS + mastery) when Joseph says "Faz 4 başla".

@@ -433,6 +433,25 @@ function resolveWithFilter(
   };
 }
 
+/**
+ * `do <exec command>` in a configuration mode: Tab and `?` work on the rest of the line as in
+ * privileged EXEC mode, like IOS. Undefined unless the first word is `do` and a space follows.
+ */
+function afterDo(line: string, opts: ResolveOptions) {
+  if (!isConfigMode(opts.mode)) return undefined;
+  const tokens = tokenize(line);
+  const first = tokens[0];
+  if (!first || (tokens.length === 1 && !/\s$/.test(line))) return undefined;
+  const word = completeLine(first.text, opts);
+  if (word.line.trim() !== 'do') return undefined;
+  const restStart = tokens[1]?.start ?? line.length;
+  return {
+    head: line.slice(0, restStart),
+    rest: line.slice(restStart),
+    opts: { ...opts, mode: 'priv-exec' as const },
+  };
+}
+
 export interface Completion {
   /** The line with the last word completed (and a trailing space), or unchanged. */
   line: string;
@@ -446,6 +465,11 @@ export interface Completion {
  * expected at that position starts with it. Arguments (numbers, names) are never completed.
  */
 export function completeLine(line: string, opts: ResolveOptions): Completion {
+  const inner = afterDo(line, opts);
+  if (inner) {
+    const c = completeLine(inner.rest, inner.opts);
+    return { ...c, line: inner.head + c.line };
+  }
   const unchanged = (candidates: string[] = []): Completion => ({
     line,
     completed: false,
@@ -479,6 +503,8 @@ export function completeLine(line: string, opts: ResolveOptions): Completion {
  * keywords that start with it.
  */
 export function helpAt(line: string, opts: ResolveOptions): string[] {
+  const inner = afterDo(line, opts);
+  if (inner) return helpAt(inner.rest, inner.opts);
   if (line.trim() !== '' && !/\s$/.test(line)) return completeLine(line, opts).candidates;
   const tokens = tokenize(line);
   if (tokens.some((t) => t.text === '|')) return [];
