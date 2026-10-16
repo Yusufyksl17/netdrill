@@ -27,7 +27,7 @@ Joseph's check and this file updated.
   - [x] Dev playground at `/playground` (Profile → Developer tools)
   - [x] Joseph's check (below), PC (Catalyst 3560) and phone
   - [ ] Packet Tracer checks in `docs/VERIFY.md` (V-001 … V-017); not blocking Phase 2
-- [ ] **P2 Content system** — `content:check` passes; every seed item self-grades
+- [x] **P2 Content system** — `content:check` passes; every seed item self-grades
   - [x] Zod schemas for topics, atoms, all ten question types, params, misconceptions,
         topologies and grammar packs (`src/core/content/schema.ts`)
   - [x] Loader (`loader.ts`), seeded PRNG (`prng.ts`), params and variants (`params.ts`)
@@ -39,7 +39,7 @@ Joseph's check and this file updated.
         trunking (29); 1056 variants self-grade correct
   - [x] Developer page `/content-preview` (Profile → Developer tools)
   - [x] Tests: params, PRNG, graders, checks (with broken fixtures), seed content, App. B samples
-  - [ ] Joseph's check (below)
+  - [x] Joseph's check (below), PC and phone
   - [ ] Packet Tracer checks V-018 … V-024 in `docs/VERIFY.md`; not blocking Phase 3
 - [ ] **P3 Practice MVP**
 - [ ] **P4 SRS + mastery**
@@ -136,3 +136,13 @@ preview). On PC and on phone:
 - Next: Joseph merges the PR and does the Phase 2 check. Then Phase 3 (Practice MVP) when
   Joseph says "Faz 3 başla": topic grid, session player for the six L1–L3 types (+ token
   builder), feedback panel, local attempts in Dexie, basic stats, Library v1.
+- PR #5: the answer box on `/content-preview` got a visible border and placeholder (Joseph could
+  not find it). PR #6: answers are checked only on Enter or **Check**, not while typing, and the
+  answer and details sit under "Answer and details".
+- Joseph's check for Phase 2 passed on PC and phone. **Phase 2 done.**
+- Joseph's input for the Phase 3 practice screen (from testing `/content-preview`):
+  - Little text on screen, one question at a time; simple and fun, closer to Duolingo.
+  - No grading while typing; feedback comes when he submits.
+  - Tab completion (`sw` + Tab) is expected (spec §5.6; marks the answer assisted).
+  - Choice options must be tappable (the preview only lists them).
+- Next: Phase 3 (Practice MVP) when Joseph says "Faz 3 başla".
