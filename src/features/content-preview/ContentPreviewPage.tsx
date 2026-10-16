@@ -113,48 +113,65 @@ function AnswerView({ q }: { q: Question }) {
 function TryCommand({ q }: { q: QuestionOf<'type-command'> }) {
   const id = useId();
   const [input, setInput] = useState('');
-  const result = useMemo(() => {
-    if (input.trim() === '') return undefined;
-    return gradeQuestion(q, { type: 'type-command', input });
-  }, [q, input]);
+  // Graded only when the learner asks for it, never while they are still typing.
+  const [result, setResult] = useState<QuestionResult>();
+  const multiLine = q.answer.lines.length > 1;
+
+  function check() {
+    if (input.trim() === '') return;
+    setResult(gradeQuestion(q, { type: 'type-command', input }));
+  }
+
   return (
     <div className="space-y-2">
-      <label htmlFor={id} className="text-sm font-medium">
-        Try it: type your answer
+      <label htmlFor={id} className="sr-only">
+        Your answer
       </label>
       <div className="rounded-md bg-term-bg p-3 font-mono text-sm text-[#e6edf3]">
         <span className="text-term-prompt">{q.context?.prompt}</span>
         <textarea
           id={id}
           value={input}
-          onChange={(e) => setInput(e.target.value)}
-          rows={Math.max(2, q.answer.lines.length)}
+          onChange={(e) => {
+            setInput(e.target.value);
+            setResult(undefined);
+          }}
+          onKeyDown={(e) => {
+            // Enter checks a one-line answer; multi-line answers use Ctrl+Enter or the button.
+            if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || (!multiLine && !e.shiftKey))) {
+              e.preventDefault();
+              check();
+            }
+          }}
+          rows={Math.max(1, q.answer.lines.length)}
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
-          placeholder="Tap here and type, one command per line"
+          placeholder={multiLine ? 'One command per line' : 'Type the command'}
           // A visible field: an unfocused borderless box on the dark terminal was easy to miss.
           className="mt-1 w-full resize-y rounded border border-white/30 bg-white/5 px-2 py-1 placeholder:text-[#8b98a5] focus-visible:outline-2 focus-visible:outline-accent"
         />
       </div>
-      <p role="status" className="text-sm">
-        {result?.command && (
-          <>
-            <span className={cn('font-semibold', OUTCOME_CLASS[result.outcome])}>
-              {result.outcome}
-            </span>
-            {result.command.errorClass && (
-              <span className="text-muted"> · {result.command.errorClass}</span>
-            )}
-            {result.command.iosMessage && (
-              <span className="font-mono text-muted"> · {result.command.iosMessage.text}</span>
-            )}
-            {result.command.misconceptionIds && result.command.misconceptionIds.length > 0 && (
-              <span className="text-warning"> · {result.command.misconceptionIds.join(', ')}</span>
-            )}
-          </>
-        )}
-      </p>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="sm" onClick={check} disabled={input.trim() === ''}>
+          Check
+        </Button>
+        <p role="status" className="text-sm">
+          {result?.command &&
+            (result.outcome === 'correct' ? (
+              <span className="font-semibold text-success">✓ Correct</span>
+            ) : (
+              <>
+                <span className={cn('font-semibold', OUTCOME_CLASS[result.outcome])}>
+                  {result.outcome === 'partial' ? 'Almost' : 'Not yet'}
+                </span>
+                {result.command.iosMessage && (
+                  <span className="font-mono text-muted"> · {result.command.iosMessage.text}</span>
+                )}
+              </>
+            ))}
+        </p>
+      </div>
     </div>
   );
 }
@@ -166,37 +183,46 @@ function QuestionCard({ question }: { question: Question }) {
   const self = isGradable(variant)
     ? gradeQuestion(variant, canonicalResponse(variant)).outcome
     : undefined;
+  const typed = variant.type === 'type-command';
 
+  // Only the task is shown up front; the answer and the authoring details are one tap away.
   return (
     <li className="space-y-3 rounded-lg border bg-surface p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <code className="text-xs break-all text-muted">{question.id}</code>
-        <Badge>{question.type}</Badge>
-        <Badge>L{question.level}</Badge>
-        <Badge>{question.status}</Badge>
-      </div>
-      {variant.context && (
-        <p className="font-mono text-sm text-muted">
-          {variant.context.prompt}
-          {variant.context.model && ` · ${variant.context.model}`}
-        </p>
-      )}
       <p className="font-medium">{variant.stem}</p>
-      <AnswerView q={variant} />
-      {variant.type === 'type-command' && <TryCommand key={attempt} q={variant} />}
-      <p className="text-sm text-muted">{variant.explanation.en}</p>
-      <div className="flex flex-wrap items-center gap-3 text-sm">
-        {self && (
-          <span>
-            Self-grade: <span className={cn('font-semibold', OUTCOME_CLASS[self])}>{self}</span>
-          </span>
-        )}
-        {hasParams && (
-          <Button variant="outline" size="sm" onClick={() => setAttempt((a) => a + 1)}>
-            New variant
-          </Button>
-        )}
-      </div>
+      {typed && <TryCommand key={attempt} q={variant} />}
+      {(variant.type === 'mcq' || variant.type === 'multi-select') && (
+        <ul className="space-y-1 text-sm">
+          {variant.options.map((o) => (
+            <li key={o.id}>
+              {o.id}) {o.text}
+            </li>
+          ))}
+        </ul>
+      )}
+      <details className="text-sm">
+        <summary className="cursor-pointer text-muted">Answer and details</summary>
+        <div className="mt-3 space-y-3">
+          <AnswerView q={variant} />
+          <p className="text-muted">{variant.explanation.en}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <code className="text-xs break-all text-muted">{question.id}</code>
+            <Badge>{question.type}</Badge>
+            <Badge>L{question.level}</Badge>
+            <Badge>{question.status}</Badge>
+            {variant.context?.model && <Badge>{variant.context.model}</Badge>}
+          </div>
+          {self && (
+            <p>
+              Self-grade: <span className={cn('font-semibold', OUTCOME_CLASS[self])}>{self}</span>
+            </p>
+          )}
+        </div>
+      </details>
+      {hasParams && (
+        <Button variant="outline" size="sm" onClick={() => setAttempt((a) => a + 1)}>
+          New variant
+        </Button>
+      )}
     </li>
   );
 }
@@ -234,8 +260,7 @@ export function ContentPreviewPage() {
           Content preview
         </h1>
         <p className="text-muted">
-          The seed questions as data: each card shows one variant, its answer, and whether that
-          answer grades itself correct.
+          Developer view of the seed questions. The real practice screen comes in Phase 3.
         </p>
       </header>
 

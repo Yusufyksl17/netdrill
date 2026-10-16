@@ -28,8 +28,17 @@ describe('content preview', () => {
     expect(screen.getByText('trunking.mode-trunk.type.001')).toBeInTheDocument();
 
     const card = screen.getByText('trunking.mode-trunk.type.001').closest('li')!;
-    await userEvent.type(within(card).getByRole('textbox'), 'sw mo tr');
-    expect(within(card).getByRole('status')).toHaveTextContent(/^correct$/);
+    const box = within(card).getByRole('textbox');
+    // Nothing is graded while typing.
+    await userEvent.type(box, 'sw');
+    expect(within(card).getByRole('status')).toHaveTextContent('');
+    await userEvent.type(box, ' mo tr{enter}');
+    expect(within(card).getByRole('status')).toHaveTextContent('Correct');
+    // Editing the answer clears the old result.
+    await userEvent.type(box, 'x');
+    expect(within(card).getByRole('status')).toHaveTextContent('');
+    await userEvent.click(within(card).getByRole('button', { name: 'Check' }));
+    expect(within(card).getByRole('status')).toHaveTextContent('Not yet');
   });
 
   it('is linked from the profile page', () => {
