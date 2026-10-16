@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { gradeQuestion, makeVariant, type QuestionResult } from '@/core/content';
 import { buildSession, requeue, type SessionItem } from '@/core/practice/session';
-import { SESSION_LENGTHS } from '@/core/srs/config';
+import { ACTIVITIES, SESSION_LENGTHS, type Activity } from '@/core/srs/config';
 import { rateAnswer } from '@/core/srs/rating';
 import { Button } from '@/components/ui/button';
 import { db, recordAttempt, useAttempts, type Attempt } from '@/data/db';
@@ -55,8 +55,10 @@ export function SessionPage() {
   const content = practiceContent();
   const topic = content.topics.find((t) => t.id === topicId);
   const questions = content.byTopic.get(topicId) ?? [];
-  const length = Number(search.get('n')) || SESSION_LENGTHS.standard;
+  const length = Number(search.get('n')) || SESSION_LENGTHS.activity;
   const atom = search.get('atom') ?? undefined;
+  const activity = search.get('mode');
+  const types = activity && activity in ACTIVITIES ? ACTIVITIES[activity as Activity] : undefined;
 
   if (!topic || questions.length === 0) {
     return (
@@ -81,6 +83,7 @@ export function SessionPage() {
       attempts={attempts}
       length={Math.min(Math.max(1, length), 50)}
       atom={atom}
+      types={types}
     />
   );
 }
@@ -92,6 +95,7 @@ interface PlayerProps {
   attempts: Attempt[];
   length: number;
   atom?: string;
+  types?: readonly string[];
   onRestart: () => void;
 }
 
@@ -102,6 +106,7 @@ function Player({
   attempts,
   length,
   atom,
+  types,
   onRestart,
 }: PlayerProps) {
   const navigate = useNavigate();
@@ -117,7 +122,7 @@ function Player({
         atoms: q.atoms,
         seen: seen.get(q.id) ?? 0,
       })),
-      { length, seed, atom },
+      { length, seed, atom, types },
     );
   });
   const [index, setIndex] = useState(0);
@@ -226,7 +231,7 @@ function Player({
   if (queue.length === 0) {
     return (
       <div className="mx-auto max-w-md space-y-4 p-8 text-center">
-        <p>There are no questions for this command yet.</p>
+        <p>There are no questions for this yet.</p>
         <Button asChild>
           <Link to={`/practice/${topicId}`}>Back</Link>
         </Button>

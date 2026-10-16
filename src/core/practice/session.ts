@@ -28,6 +28,8 @@ export interface BuildOptions {
   seed: number;
   /** Only questions that exercise this atom (Library "Practise this command"). */
   atom?: string;
+  /** Only these question types (the Commands and Quiz activities). */
+  types?: readonly string[];
 }
 
 function shuffle<T>(items: T[], rng: Rng): T[] {
@@ -64,7 +66,10 @@ export function mixTypes<T extends { type: string }>(items: T[]): T[] {
  */
 export function buildSession(candidates: SessionCandidate[], opts: BuildOptions): SessionItem[] {
   const rng = createRng(opts.seed);
-  const pool = opts.atom ? candidates.filter((c) => c.atoms.includes(opts.atom!)) : candidates;
+  const pool = candidates.filter(
+    (c) =>
+      (!opts.atom || c.atoms.includes(opts.atom)) && (!opts.types || opts.types.includes(c.type)),
+  );
   if (pool.length === 0 || opts.length <= 0) return [];
 
   const picked: (SessionCandidate & { round: number })[] = [];

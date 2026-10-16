@@ -105,3 +105,8 @@ export function basicStats(
     weakestAtoms,
   };
 }
+
+/** Question templates answered correctly at least once: the progress shown on topic rings. */
+export function solvedQuestions(attempts: AttemptLike[]): Set<string> {
+  return new Set(attempts.filter((a) => a.outcome === 'correct').map((a) => a.questionId));
+}

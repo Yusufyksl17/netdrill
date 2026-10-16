@@ -1,19 +1,18 @@
-import { ArrowLeft, BookOpen, Play } from 'lucide-react';
+import { ArrowLeft, BookOpen, ListChecks, Terminal } from 'lucide-react';
 import { Link, useParams } from 'react-router';
-import { SESSION_LENGTHS } from '@/core/srs/config';
-import { basicStats } from '@/core/stats/stats';
-import { Button } from '@/components/ui/button';
+import { ACTIVITIES, type Activity } from '@/core/srs/config';
+import { solvedQuestions } from '@/core/stats/stats';
 import { useAttempts } from '@/data/db';
 import { practiceContent } from '@/data/practice';
+import { cn } from '@/lib/utils';
 import { Ring } from './ui';
 
-const LENGTHS = [
-  { n: SESSION_LENGTHS.quick, label: 'Quick' },
-  { n: SESSION_LENGTHS.standard, label: 'Standard' },
-  { n: SESSION_LENGTHS.long, label: 'Long' },
-];
+const ACTIVITY_INFO: Record<Activity, { title: string; text: string; icon: typeof Terminal }> = {
+  commands: { title: 'Commands', text: 'Type IOS commands', icon: Terminal },
+  quiz: { title: 'Quiz', text: 'Choose, match, fill in, put in order', icon: ListChecks },
+};
 
-/** A topic: pick a session length and start (spec §3.6). */
+/** A topic: pick an activity and start (spec §3.6, D-P3-09). */
 export function TopicPage() {
   const { topicId = '' } = useParams();
   const content = practiceContent();
@@ -22,8 +21,11 @@ export function TopicPage() {
   if (!topic) {
     return <p className="text-muted">Topic not found.</p>;
   }
-  const count = content.byTopic.get(topic.id)?.length ?? 0;
-  const tally = basicStats(attempts, () => []).byTopic[topic.id];
+  const questions = content.byTopic.get(topic.id) ?? [];
+  const solved = solvedQuestions(attempts);
+  const progress = (list: typeof questions) =>
+    list.length > 0 ? list.filter((q) => solved.has(q.id)).length / list.length : 0;
+  const done = questions.filter((q) => solved.has(q.id)).length;
 
   return (
     <section aria-labelledby="page-title" className="mx-auto max-w-md space-y-6">
@@ -34,35 +36,50 @@ export function TopicPage() {
         <ArrowLeft className="size-4" aria-hidden="true" /> Topics
       </Link>
       <div className="flex items-center gap-4">
-        <Ring value={tally?.accuracy} size={72} label="Accuracy" />
+        <Ring value={progress(questions)} size={72} label="Progress" />
         <div className="min-w-0">
           <h1 id="page-title" className="text-2xl font-semibold tracking-tight">
             {topic.title}
           </h1>
           <p className="text-sm text-muted">
-            {tally ? `${tally.answered} answers so far` : `${count} questions`}
+            {done} of {questions.length} questions solved
           </p>
         </div>
       </div>
-      {count === 0 ? (
+      {questions.length === 0 ? (
         <p className="text-muted">Questions for this topic are coming soon.</p>
       ) : (
         <div className="grid gap-3">
-          {LENGTHS.map(({ n, label }) => (
-            <Button
-              key={n}
-              asChild
-              variant={n === SESSION_LENGTHS.standard ? 'default' : 'outline'}
-              className="h-14 justify-between rounded-2xl px-5 text-base font-semibold"
-            >
-              <Link to={`/session/${topic.id}?n=${n}`}>
-                <span className="flex items-center gap-2">
-                  <Play aria-hidden="true" /> {label}
+          {(Object.keys(ACTIVITIES) as Activity[]).map((activity, i) => {
+            const list = questions.filter((q) =>
+              (ACTIVITIES[activity] as readonly string[]).includes(q.type),
+            );
+            if (list.length === 0) return null;
+            const { title, text, icon: Icon } = ACTIVITY_INFO[activity];
+            return (
+              <Link
+                key={activity}
+                to={`/session/${topic.id}?mode=${activity}`}
+                className={cn(
+                  'flex items-center gap-4 rounded-2xl border-2 border-b-4 p-4 transition-colors duration-150',
+                  i === 0
+                    ? 'border-accent bg-accent text-accent-contrast hover:bg-accent/90'
+                    : 'bg-surface hover:border-accent',
+                )}
+              >
+                <Icon className="size-7 shrink-0" aria-hidden="true" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-lg font-semibold">{title}</span>
+                  <span className={cn('block text-sm', i === 0 ? 'opacity-80' : 'text-muted')}>
+                    {text}
+                  </span>
                 </span>
-                <span className="font-normal opacity-80">{n} questions</span>
+                <span className={cn('text-sm tabular-nums', i === 0 ? 'opacity-80' : 'text-muted')}>
+                  {Math.round(progress(list) * 100)}%
+                </span>
               </Link>
-            </Button>
-          ))}
+            );
+          })}
         </div>
       )}
       <Link

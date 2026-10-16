@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { buildSession, mixTypes, requeue, type SessionCandidate } from '@/core/practice/session';
 import { buildChips, chipsToInput, NEWLINE } from '@/core/practice/tokens';
+import { orderMarks } from '@/core/practice/orderMarks';
 import { rateAnswer } from '@/core/srs/rating';
-import { basicStats, localDate, type AttemptLike } from '@/core/stats/stats';
+import { basicStats, localDate, solvedQuestions, type AttemptLike } from '@/core/stats/stats';
 
 const cand = (id: string, type: string, level: number, seen = 0): SessionCandidate => ({
   id,
@@ -56,6 +57,14 @@ describe('buildSession (spec §3.6)', () => {
     const items = buildSession([cand('x', 'mcq', 1)], { length: 3, seed: 1 });
     expect(items.map((i) => i.questionId)).toEqual(['x', 'x', 'x']);
     expect(new Set(items.map((i) => i.variant)).size).toBe(3);
+  });
+
+  it('can be limited to question types (Commands / Quiz)', () => {
+    const items = buildSession(POOL, { length: 6, seed: 2, types: ['type-command'] });
+    expect(items).toHaveLength(6);
+    expect(new Set(items.map((i) => i.questionId))).toEqual(new Set(['g', 'h']));
+    const quiz = buildSession(POOL, { length: 6, seed: 2, types: ['mcq', 'match'] });
+    expect(quiz.every((i) => ['a', 'b', 'c', 'd'].includes(i.questionId))).toBe(true);
   });
 
   it('can be limited to one atom', () => {
@@ -195,7 +204,47 @@ describe('basic stats', () => {
     expect(stats.last7Days.reduce((n, d) => n + d.answered, 0)).toBe(4);
   });
 
+  it('counts a question as solved once it was answered correctly', () => {
+    expect(solvedQuestions(attempts)).toEqual(new Set(['vlans.a.mcq.001', 'trunking.b.mcq.001']));
+  });
+
   it('finds the weakest atoms', () => {
     expect(stats.weakestAtoms.map((w) => w.atom)).toEqual(['vlans.a']);
+  });
+});
+
+describe('order-lines marks', () => {
+  const q = { lines: ['vlan 10', 'name HR', 'interface f0/1', 'switchport mode access'] };
+
+  it('marks the lines in a right place and lists the missing ones', () => {
+    const r = orderMarks(q, ['vlan 10', 'name HR', 'interface f0/1', 'switchport mode trunk']);
+    expect(r.placed).toEqual([true, true, true, false]);
+    expect(r.expected[3]).toBe('switchport mode access');
+    expect(r.missing).toEqual(['switchport mode access']);
+  });
+
+  it('accepts any block order when blockOrder is any', () => {
+    const blocks = {
+      ...q,
+      blocks: [
+        [0, 1],
+        [2, 3],
+      ],
+      blockOrder: 'any' as const,
+    };
+    const r = orderMarks(blocks, [
+      'interface f0/1',
+      'switchport mode access',
+      'vlan 10',
+      'name HR',
+    ]);
+    expect(r.placed).toEqual([true, true, true, true]);
+    expect(r.missing).toEqual([]);
+  });
+
+  it('marks swapped lines', () => {
+    expect(
+      orderMarks(q, ['name HR', 'vlan 10', 'interface f0/1', 'switchport mode access']).placed,
+    ).toEqual([false, false, true, true]);
   });
 });

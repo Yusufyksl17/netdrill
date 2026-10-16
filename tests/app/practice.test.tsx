@@ -102,6 +102,22 @@ describe('question screens (spec §8.10: answer → feedback)', () => {
     expect(outcome()).toBe('correct');
   });
 
+  it('order-lines: Check waits for every step; wrong lines are marked', async () => {
+    const q = question('trunking.mode-trunk.order.001');
+    if (q.type !== 'order-lines') throw new Error('expected order-lines');
+    render(<Harness q={q} View={OrderLinesView} />);
+    const tray = () => screen.getByRole('group', { name: 'Lines' });
+    await userEvent.click(within(tray()).getByText(q.lines[0]!));
+    await userEvent.click(within(tray()).getByText(q.lines[1]!));
+    expect(screen.getByText(`2 / ${q.lines.length} lines`)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled();
+    await userEvent.click(within(tray()).getByText(q.distractors![0]!));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(outcome()).toBe('incorrect');
+    expect(screen.getByRole('button', { name: `Right: ${q.lines[0]}` })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: `Wrong: ${q.distractors![0]}` })).toBeInTheDocument();
+  });
+
   it('type-command: no grading while typing; Enter checks', async () => {
     const q = question('trunking.mode-trunk.type.001');
     render(<Harness q={q} View={TypeCommandView} />);
@@ -170,6 +186,31 @@ describe('practice flow', () => {
     expect(screen.getByText(/more topics coming/)).toBeInTheDocument();
   });
 
+  it('offers Commands and Quiz on a topic, and Commands only asks typing questions', async () => {
+    renderAt('/practice/vlans');
+    expect(
+      await screen.findByRole('link', { name: /Commands.*Type IOS commands/ }, { timeout: 5000 }),
+    ).toHaveAttribute('href', '/session/vlans?mode=commands');
+    expect(screen.getByRole('link', { name: /Quiz/ })).toHaveAttribute(
+      'href',
+      '/session/vlans?mode=quiz',
+    );
+    expect(screen.getByText('0 of 21 questions solved')).toBeInTheDocument();
+  });
+
+  it('a Commands session shows only typing questions', async () => {
+    renderAt('/session/vlans?mode=commands&n=3');
+    for (let i = 0; i < 3; i++) {
+      expect(
+        await screen.findByRole('textbox', { name: 'Command' }, { timeout: 5000 }),
+      ).toBeInTheDocument();
+      await userEvent.type(screen.getByRole('textbox', { name: 'Command' }), 'show vlan brief');
+      await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
+      if (screen.queryByText(/Session complete|Great session/)) break;
+    }
+  }, 15_000);
+
   it('runs a session: question, feedback, summary, and saves the attempts', async () => {
     renderAt('/session/cli-basics?atom=cli-basics.enable&n=2');
     for (let i = 0; i < 6; i++) {
@@ -185,8 +226,25 @@ describe('practice flow', () => {
           screen.queryByRole('group', { name: 'Options' }) ??
           screen.queryByRole('group', { name: 'Words' }) ??
           screen.queryByRole('group', { name: 'Lines' }) ??
+          screen.queryByRole('group', { name: 'Answers' }) ??
           screen.queryByRole('group', { name: 'Tokens' });
-        if (group) await userEvent.click(within(group).getAllByRole('button')[0]!);
+        if (group?.getAttribute('aria-label') === 'Lines') {
+          // Order-lines needs a line for every step before Check.
+          while (screen.getByRole('button', { name: 'Check' }).hasAttribute('disabled')) {
+            const free = within(group)
+              .getAllByRole('button')
+              .filter((b) => !b.hasAttribute('disabled'));
+            if (free.length === 0) break;
+            await userEvent.click(free[0]!);
+          }
+        } else if (group) {
+          // Tap options in turn until Check is ready (match and multi-blank need several).
+          const buttons = within(group).getAllByRole('button');
+          for (const b of buttons) {
+            await userEvent.click(b);
+            if (!screen.getByRole('button', { name: 'Check' }).hasAttribute('disabled')) break;
+          }
+        }
       }
       await userEvent.click(screen.getByRole('button', { name: 'Check' }));
       expect(screen.getByRole('region', { name: 'Feedback' })).toBeInTheDocument();

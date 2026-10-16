@@ -1,6 +1,6 @@
 import { ChevronRight, Lock } from 'lucide-react';
 import { Link } from 'react-router';
-import { basicStats } from '@/core/stats/stats';
+import { solvedQuestions } from '@/core/stats/stats';
 import { useAttempts } from '@/data/db';
 import { practiceContent } from '@/data/practice';
 import { DOMAIN_COLOR } from './domain';
@@ -10,7 +10,7 @@ import { Ring } from './ui';
 export function PracticePage() {
   const content = practiceContent();
   const attempts = useAttempts() ?? [];
-  const stats = basicStats(attempts, (id) => content.questions.get(id)?.atoms ?? []);
+  const solved = solvedQuestions(attempts);
   const ready = content.topics.filter((t) => (content.byTopic.get(t.id)?.length ?? 0) > 0);
   const coming = content.topics.filter((t) => !ready.includes(t));
 
@@ -21,14 +21,15 @@ export function PracticePage() {
       </h1>
       <ul className="grid gap-3 sm:grid-cols-2">
         {ready.map((t) => {
-          const tally = stats.byTopic[t.id];
+          const questions = content.byTopic.get(t.id)!;
+          const done = questions.filter((q) => solved.has(q.id)).length;
           return (
             <li key={t.id}>
               <Link
                 to={`/practice/${t.id}`}
                 className="flex items-center gap-4 rounded-2xl border-2 border-b-4 bg-surface p-4 transition-colors duration-150 hover:border-accent"
               >
-                <Ring value={tally?.accuracy} label={`${t.title} accuracy`} />
+                <Ring value={done / questions.length} label={`${t.title} progress`} />
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{t.title}</span>
                   <span className="flex items-center gap-1.5 text-sm text-muted">
@@ -37,7 +38,7 @@ export function PracticePage() {
                       className="inline-block size-2 rounded-full"
                       style={{ background: DOMAIN_COLOR[t.domain] }}
                     />
-                    {content.byTopic.get(t.id)!.length} questions
+                    {done}/{questions.length} solved
                   </span>
                 </span>
                 <ChevronRight className="size-5 text-muted" aria-hidden="true" />

@@ -42,7 +42,7 @@ Joseph's check and this file updated.
   - [x] Joseph's check (below), PC and phone
   - [ ] Packet Tracer checks V-018 … V-024 in `docs/VERIFY.md`; not blocking Phase 3
 - [ ] **P3 Practice MVP** — Joseph completes 3 sessions on phone and PC; no blocking bugs
-  - [x] Topic grid (`/practice`) and topic page with Quick / Standard / Long sessions
+  - [x] Topic grid (`/practice`) and topic page with Commands and Quiz activities (D-P3-09)
   - [x] Session player (`/session/<topic>`): one question at a time, progress bar, hint,
         relearning step, end-of-session summary
   - [x] Question screens: `mcq`, `multi-select`, `match`, `fill-blank`, `order-lines`,
@@ -111,8 +111,9 @@ preview). On PC and on phone:
 
 Open https://netdrill.vercel.app on PC and on phone.
 
-1. Practice → **802.1Q trunks** → **Quick**. Answer all 5 questions. The screen shows one
-   question at a time, and nothing turns red while you type.
+1. Practice → **802.1Q trunks** → **Commands**: only "type the command" questions. Then
+   **Quiz**: only choice, match, fill-in and order questions. Nothing turns red while you type.
+   The topic ring grows with questions solved (not accuracy).
 2. On a "Type the command" question (PC): type `sw`, press **Tab**: it becomes `switchport `.
    Type `mo ` and press `?`: a list (access, dynamic, trunk) appears.
 3. On phone, a typed question opens in **Tokens**: tap the word chips, then **Check**.
@@ -185,3 +186,8 @@ Open https://netdrill.vercel.app on PC and on phone.
 - Decisions D-P3-01 … D-P3-08. No new IOS syntax, so no new `VERIFY.md` items.
 - Next: Joseph merges the PR and does the Phase 3 check (3 sessions on phone and PC). Then
   Phase 4 (SRS + mastery) when Joseph says so.
+- Joseph's first check: the topic ring jumped to 50% after two answers (it showed accuracy),
+  and he wants typing separate from choice questions. Rings now show questions solved
+  (D-P3-10); topics offer Commands and Quiz instead of Quick / Standard / Long (D-P3-09).
+- Order questions: Check waits for a line per step; wrong lines are struck through with the
+  right line next to them (D-P3-11).

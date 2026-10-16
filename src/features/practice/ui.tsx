@@ -67,16 +67,18 @@ export function Ring({
     >
       <svg viewBox="0 0 36 36" className="size-full -rotate-90" aria-hidden="true">
         <circle cx="18" cy="18" r={r} fill="none" strokeWidth="3.5" className="stroke-border" />
-        <circle
-          cx="18"
-          cy="18"
-          r={r}
-          fill="none"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          className="stroke-accent transition-[stroke-dasharray] duration-500"
-          strokeDasharray={`${(pct / 100) * c} ${c}`}
-        />
+        {pct > 0 && (
+          <circle
+            cx="18"
+            cy="18"
+            r={r}
+            fill="none"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            className="stroke-accent transition-[stroke-dasharray] duration-500"
+            strokeDasharray={`${(pct / 100) * c} ${c}`}
+          />
+        )}
       </svg>
       <span
         aria-hidden="true"

@@ -4,6 +4,26 @@ Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first
 
 ## 2026-10-16 — Phase 3 practice MVP
 
+**D-P3-09 · Topic activities instead of session lengths (Joseph's Phase 3 check).**
+A topic page offers **Commands** (only `type-command`, typed or with tokens) and **Quiz**
+(`mcq`, `multi-select`, `match`, `fill-blank`, `order-lines`, mixed), so someone who wants to
+type commands is not sent through choice questions. This replaces the Quick / Standard / Long
+buttons; an activity session has 10 questions (`SESSION_LENGTHS.activity`). Spec §3.6 mixes all
+types in Topic Practice; the Library's "Practise this command" still mixes them for one atom.
+
+**D-P3-11 · Order-lines: a line for every step, marked per line.**
+Check is enabled once the learner has placed as many lines as the answer has steps ("4 / 5
+lines" under the terminal), so a forgotten last step is noticed before checking. After Check,
+each placed line is green when it sits where an accepted order has it; a wrong line is struck
+through in red with the right line next to it, like fill-blank. With `blockOrder: "any"` the
+accepted order closest to the answer is used. Grading itself is unchanged (D-P2-02).
+
+**D-P3-10 · Topic rings show progress, not accuracy.**
+After two answers (one right) a VLAN ring showed 50%, which read as "half done". The rings on
+the topic grid and topic page now show the share of the topic's questions solved at least
+once (1 of 21 → 5%). Accuracy stays in Profile → Stats. Phase 4 replaces this with mastery
+(§6.3).
+
 **D-P3-01 · Session player shaped by Joseph's feedback (Duolingo-like).**
 One question at a time on a full-screen page (no navigation bar), a progress bar, a short
 label per question type ("Type the command"), big tap targets and a coloured feedback bar at

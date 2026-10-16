@@ -23,8 +23,19 @@ export const ANSWER_MODE_WEIGHT: Record<AnswerMode, number> = {
   choice: 0.4,
 };
 
-/** Session lengths (spec §3.6). */
-export const SESSION_LENGTHS = { quick: 5, standard: 15, long: 30 } as const;
+/** Session lengths (spec §3.6). Topic activities use `activity` (D-P3-09). */
+export const SESSION_LENGTHS = { quick: 5, activity: 10, standard: 15, long: 30 } as const;
+
+/**
+ * Topic activities (Joseph, Phase 3 check): typing commands is its own activity, so someone who
+ * wants to type is not sent through choice questions, and the rest are mixed in Quiz.
+ */
+export const ACTIVITIES = {
+  commands: ['type-command'],
+  quiz: ['mcq', 'multi-select', 'match', 'fill-blank', 'order-lines'],
+} as const;
+
+export type Activity = keyof typeof ACTIVITIES;
 
 /** A wrong item comes back after this many other items (spec §3.6: 3–5). */
 export const RELEARN_GAP = { min: 3, max: 5 } as const;
