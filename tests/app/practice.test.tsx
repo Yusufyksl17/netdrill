@@ -1,0 +1,215 @@
+import { act, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
+import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { routes } from '@/app/routes';
+import { updateSettings } from '@/app/settings';
+import { gradeQuestion, makeVariant, type QuestionResult } from '@/core/content';
+import { db } from '@/data/db';
+import { practiceContent, type PracticeQuestion } from '@/data/practice';
+import { ChoiceView } from '@/features/practice/questions/ChoiceView';
+import { FillBlankView } from '@/features/practice/questions/FillBlankView';
+import { MatchView } from '@/features/practice/questions/MatchView';
+import { OrderLinesView } from '@/features/practice/questions/OrderLinesView';
+import { TypeCommandView } from '@/features/practice/questions/TypeCommandView';
+import type { Draft, QuestionViewProps } from '@/features/practice/questions/types';
+
+function question(id: string): PracticeQuestion {
+  const q = practiceContent().questions.get(id);
+  if (!q) throw new Error(`no question ${id}`);
+  return makeVariant(q, 1).question;
+}
+
+/** Renders one question view with a Check button, like the session player does. */
+function Harness({
+  q,
+  View,
+}: {
+  q: PracticeQuestion;
+  View: (props: QuestionViewProps<never>) => React.ReactNode;
+}) {
+  const [draft, setDraft] = useState<Draft>();
+  const [result, setResult] = useState<QuestionResult>();
+  const check = () => draft && setResult(gradeQuestion(q, draft.response));
+  const Any = View as (props: QuestionViewProps) => React.ReactNode;
+  return (
+    <MemoryRouter>
+      <Any question={q} seed={7} result={result} onDraft={setDraft} onSubmit={check} />
+      <button type="button" disabled={!draft} onClick={check}>
+        Check
+      </button>
+      <p data-testid="outcome">{result?.outcome ?? ''}</p>
+      <p data-testid="assisted">{draft?.assisted ? 'yes' : 'no'}</p>
+    </MemoryRouter>
+  );
+}
+
+const outcome = () => screen.getByTestId('outcome').textContent;
+
+beforeEach(() => {
+  updateSettings({ answerMode: 'type', cliHelp: true });
+});
+
+describe('question screens (spec §8.10: answer → feedback)', () => {
+  it('mcq: tap an option, check, see the right one', async () => {
+    const q = question('trunking.vtp-defaults.multi.001');
+    render(<Harness q={q} View={ChoiceView} />);
+    const options = screen.getByRole('group', { name: 'Options' });
+    await userEvent.click(within(options).getByRole('button', { name: /Server mode/ }));
+    await userEvent.click(within(options).getByRole('button', { name: /VTP version 1/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(outcome()).toBe('correct');
+  });
+
+  it('mcq: keys 1–5 choose an option', async () => {
+    const q = question('trunking.vtp-defaults.multi.001');
+    render(<Harness q={q} View={ChoiceView} />);
+    expect(screen.getByRole('button', { name: 'Check' })).toBeDisabled();
+    await userEvent.keyboard('1');
+    expect(screen.getByRole('button', { name: 'Check' })).toBeEnabled();
+  });
+
+  it('match: tap an item, then its answer', async () => {
+    const q = question('trunking.allowed-vlan-add.match.001');
+    if (q.type !== 'match') throw new Error('expected match');
+    render(<Harness q={q} View={MatchView} />);
+    for (const pair of q.pairs) {
+      await userEvent.click(screen.getByRole('button', { name: new RegExp(`^${pair.left}`) }));
+      const answers = screen.getByRole('group', { name: 'Answers' });
+      await userEvent.click(within(answers).getByRole('button', { name: pair.right }));
+    }
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(outcome()).toBe('correct');
+  });
+
+  it('fill-blank: tap a word chip', async () => {
+    const q = question('trunking.allowed-vlan-add.fill.001');
+    render(<Harness q={q} View={FillBlankView} />);
+    await userEvent.click(within(screen.getByRole('group', { name: 'Words' })).getByText('remove'));
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(outcome()).toBe('incorrect');
+  });
+
+  it('order-lines: tap lines in order; distractors stay out', async () => {
+    const q = question('trunking.mode-trunk.order.001');
+    if (q.type !== 'order-lines') throw new Error('expected order-lines');
+    render(<Harness q={q} View={OrderLinesView} />);
+    for (const line of q.lines) {
+      await userEvent.click(within(screen.getByRole('group', { name: 'Lines' })).getByText(line));
+    }
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(outcome()).toBe('correct');
+  });
+
+  it('type-command: no grading while typing; Enter checks', async () => {
+    const q = question('trunking.mode-trunk.type.001');
+    render(<Harness q={q} View={TypeCommandView} />);
+    const input = screen.getByRole('textbox', { name: 'Command' });
+    await userEvent.type(input, 'sw');
+    expect(outcome()).toBe('');
+    expect(screen.queryByText(/Invalid input/)).not.toBeInTheDocument();
+    await userEvent.type(input, ' mo tr{enter}');
+    expect(outcome()).toBe('correct');
+    expect(screen.getByTestId('assisted')).toHaveTextContent('no');
+  });
+
+  it('type-command: Tab completes like IOS and marks the answer helped', async () => {
+    const q = question('trunking.mode-trunk.type.001');
+    render(<Harness q={q} View={TypeCommandView} />);
+    const input = screen.getByRole('textbox', { name: 'Command' });
+    await userEvent.type(input, 'sw');
+    await userEvent.tab();
+    expect(input).toHaveValue('switchport ');
+    expect(input).toHaveFocus();
+    expect(screen.getByTestId('assisted')).toHaveTextContent('yes');
+    await userEvent.type(input, 'mode ?');
+    expect(screen.getByText(/trunk/)).toBeInTheDocument();
+    expect(input).toHaveValue('switchport mode ');
+  });
+
+  it('type-command: multi-line answers move the prompt with the mode', async () => {
+    const q = question('vlans.create-name.type.001');
+    if (q.type !== 'type-command') throw new Error('expected type-command');
+    render(<Harness q={q} View={TypeCommandView} />);
+    const input = screen.getByRole('textbox', { name: 'Command' });
+    await userEvent.type(input, `${q.answer.lines[0]}{enter}`);
+    expect(screen.getByText('SW1(config-vlan)#')).toBeInTheDocument();
+    expect(outcome()).toBe('');
+    await userEvent.type(input, `${q.answer.lines[1]}{enter}{enter}`);
+    expect(outcome()).toBe('correct');
+  });
+
+  it('type-command: the token builder builds the answer from chips', async () => {
+    const q = question('trunking.mode-trunk.type.001');
+    render(<Harness q={q} View={TypeCommandView} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Tokens' }));
+    const tray = screen.getByRole('group', { name: 'Tokens' });
+    for (const word of ['switchport', 'mode', 'trunk']) {
+      await userEvent.click(within(tray).getAllByRole('button', { name: word })[0]!);
+    }
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(outcome()).toBe('correct');
+  });
+});
+
+describe('practice flow', () => {
+  beforeEach(async () => {
+    await db.attempts.clear();
+  });
+
+  function renderAt(path: string) {
+    render(<RouterProvider router={createMemoryRouter(routes, { initialEntries: [path] })} />);
+  }
+
+  it('shows the topics that have questions', async () => {
+    renderAt('/practice');
+    expect(
+      await screen.findByRole('link', { name: /VLANs and access ports/ }, { timeout: 5000 }),
+    ).toHaveAttribute('href', '/practice/vlans');
+    expect(screen.getByText(/more topics coming/)).toBeInTheDocument();
+  });
+
+  it('runs a session: question, feedback, summary, and saves the attempts', async () => {
+    renderAt('/session/cli-basics?atom=cli-basics.enable&n=2');
+    for (let i = 0; i < 6; i++) {
+      const check = await screen
+        .findByRole('button', { name: 'Check' }, { timeout: 5000 })
+        .catch(() => undefined);
+      if (!check) break;
+      // Answer anything: the first option, word, line, or a typed command.
+      const input = screen.queryByRole('textbox', { name: 'Command' });
+      if (input) await userEvent.type(input, 'enable');
+      else {
+        const group =
+          screen.queryByRole('group', { name: 'Options' }) ??
+          screen.queryByRole('group', { name: 'Words' }) ??
+          screen.queryByRole('group', { name: 'Lines' }) ??
+          screen.queryByRole('group', { name: 'Tokens' });
+        if (group) await userEvent.click(within(group).getAllByRole('button')[0]!);
+      }
+      await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+      expect(screen.getByRole('region', { name: 'Feedback' })).toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
+      if (screen.queryByText(/Session complete|Great session/)) break;
+    }
+    expect(await screen.findByText(/Session complete|Great session/)).toBeInTheDocument();
+    await act(async () => {
+      expect(await db.attempts.count()).toBeGreaterThanOrEqual(2);
+    });
+  }, 15_000);
+
+  it('opens an atom page from the Library', async () => {
+    renderAt('/library');
+    await userEvent.click(
+      await screen.findByRole('link', { name: /Create a VLAN/ }, { timeout: 5000 }),
+    );
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Create a VLAN' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Practise this command/ })).toHaveAttribute(
+      'href',
+      '/session/vlans?atom=vlans.vlan&n=5',
+    );
+  });
+});

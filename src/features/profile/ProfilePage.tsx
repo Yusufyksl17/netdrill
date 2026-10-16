@@ -1,12 +1,23 @@
 import { BookOpenCheck, Moon, Sun, Terminal } from 'lucide-react';
 import { useState } from 'react';
+import { lazyPage } from '@/app/lazy';
+import { updateSettings, useSettings, type Settings } from '@/app/settings';
 import { Link } from 'react-router';
 import { getTheme, setTheme, type Theme } from '@/app/theme';
 import { PagePlaceholder } from '@/components/PagePlaceholder';
 import { Button } from '@/components/ui/button';
 
+const StatsSection = lazyPage(() => import('./StatsSection').then((m) => m.StatsSection));
+
+const ANSWER_MODES: { value: Settings['answerMode']; label: string }[] = [
+  { value: 'auto', label: 'Auto' },
+  { value: 'type', label: 'Type' },
+  { value: 'tokens', label: 'Tokens' },
+];
+
 export function ProfilePage() {
   const [theme, setThemeState] = useState<Theme>(getTheme);
+  const settings = useSettings();
 
   function choose(next: Theme) {
     setTheme(next);
@@ -16,9 +27,45 @@ export function ProfilePage() {
   return (
     <PagePlaceholder
       title="Profile"
-      description="Stats, account and sync, settings."
-      phase="Phase 4 (stats) and Phase 6 (account + sync)"
+      description="Stats, settings, account and sync."
+      phase="Phase 4 (mastery) and Phase 6 (account + sync)"
     >
+      <section aria-labelledby="stats-title" className="space-y-3">
+        <h2 id="stats-title" className="text-lg font-semibold">
+          Stats
+        </h2>
+        <StatsSection />
+      </section>
+
+      <section aria-labelledby="practice-title" className="space-y-3">
+        <h2 id="practice-title" className="text-lg font-semibold">
+          Practice
+        </h2>
+        <div className="space-y-1">
+          <p className="text-sm text-muted">Typed commands start in</p>
+          <div role="group" aria-label="Answer mode" className="flex gap-2">
+            {ANSWER_MODES.map(({ value, label }) => (
+              <Button
+                key={value}
+                variant={settings.answerMode === value ? 'default' : 'outline'}
+                aria-pressed={settings.answerMode === value}
+                onClick={() => updateSettings({ answerMode: value })}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
+        </div>
+        <label className="flex items-center gap-3 text-sm">
+          <input
+            type="checkbox"
+            checked={settings.cliHelp}
+            onChange={(e) => updateSettings({ cliHelp: e.target.checked })}
+            className="size-4 accent-[var(--accent)]"
+          />
+          Tab completion and ? help in the terminal (marks the answer as helped)
+        </label>
+      </section>
       <section aria-labelledby="appearance-title" className="space-y-3">
         <h2 id="appearance-title" className="text-lg font-semibold">
           Appearance

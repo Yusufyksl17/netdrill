@@ -1,11 +1,66 @@
-import { PagePlaceholder } from '@/components/PagePlaceholder';
+import { ChevronRight, Lock } from 'lucide-react';
+import { Link } from 'react-router';
+import { basicStats } from '@/core/stats/stats';
+import { useAttempts } from '@/data/db';
+import { practiceContent } from '@/data/practice';
+import { DOMAIN_COLOR } from './domain';
+import { Ring } from './ui';
 
+/** Topic grid (spec §7.1 Practice). Topics without questions yet are listed as coming. */
 export function PracticePage() {
+  const content = practiceContent();
+  const attempts = useAttempts() ?? [];
+  const stats = basicStats(attempts, (id) => content.questions.get(id)?.atoms ?? []);
+  const ready = content.topics.filter((t) => (content.byTopic.get(t.id)?.length ?? 0) > 0);
+  const coming = content.topics.filter((t) => !ready.includes(t));
+
   return (
-    <PagePlaceholder
-      title="Practice"
-      description="Topic grid with mastery rings, labs and scenarios."
-      phase="Phase 3 (Practice MVP)"
-    />
+    <section aria-labelledby="page-title" className="space-y-6">
+      <h1 id="page-title" className="text-2xl font-semibold tracking-tight">
+        Practice
+      </h1>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {ready.map((t) => {
+          const tally = stats.byTopic[t.id];
+          return (
+            <li key={t.id}>
+              <Link
+                to={`/practice/${t.id}`}
+                className="flex items-center gap-4 rounded-2xl border-2 border-b-4 bg-surface p-4 transition-colors duration-150 hover:border-accent"
+              >
+                <Ring value={tally?.accuracy} label={`${t.title} accuracy`} />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">{t.title}</span>
+                  <span className="flex items-center gap-1.5 text-sm text-muted">
+                    <span
+                      aria-hidden="true"
+                      className="inline-block size-2 rounded-full"
+                      style={{ background: DOMAIN_COLOR[t.domain] }}
+                    />
+                    {content.byTopic.get(t.id)!.length} questions
+                  </span>
+                </span>
+                <ChevronRight className="size-5 text-muted" aria-hidden="true" />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      {coming.length > 0 && (
+        <details className="rounded-xl border bg-surface p-4 text-sm">
+          <summary className="cursor-pointer text-muted">
+            {coming.length} more topics coming
+          </summary>
+          <ul className="mt-3 grid gap-1.5 sm:grid-cols-2">
+            {coming.map((t) => (
+              <li key={t.id} className="flex items-center gap-2 text-muted">
+                <Lock className="size-3.5" aria-hidden="true" />
+                {t.title}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
   );
 }

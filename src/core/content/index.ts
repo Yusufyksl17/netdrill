@@ -25,6 +25,8 @@ export {
   gradeQuestion,
   canonicalResponse,
   isGradable,
+  isIosContext,
+  startState,
   GRADABLE_TYPES,
   type GradableType,
   type Outcome,

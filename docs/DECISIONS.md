@@ -2,6 +2,58 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-16 — Phase 3 practice MVP
+
+**D-P3-01 · Session player shaped by Joseph's feedback (Duolingo-like).**
+One question at a time on a full-screen page (no navigation bar), a progress bar, a short
+label per question type ("Type the command"), big tap targets and a coloured feedback bar at
+the bottom: a one-word verdict, the right answer, one line on why, and "Why?" for the rest
+(explanation, anatomy, verify command, report link). Nothing is graded while typing. The
+feedback bar sits at the bottom on PC too (spec §7.2 says right side panel on desktop), so
+both look the same. A "N in a row" badge and the summary's best run add a little fun without
+points or leaderboards (§3.7).
+
+**D-P3-02 · Tab completion and `?` help are on by default.**
+Spec §5.6 has Tab "off by default for typed recall items". Joseph expects `sw` + Tab to work,
+so both are on by default; using them still marks the answer "helped" (assisted, §3.4), shown
+under the terminal. Profile → Practice turns them off. When a prefix is ambiguous, Tab lists
+the candidates (real IOS only redraws the line). `?` lists keywords, `<argument>` placeholders
+and `<cr>`, without the per-keyword descriptions of real IOS (the grammar has none yet).
+
+**D-P3-03 · Session selection before the scheduler.**
+Phase 4 brings FSRS. Until then a topic session takes the least-seen templates of each question
+type in turns (so a 5-question session mixes choosing, building and typing), puts easier levels
+first, and never shows one type three times in a row. A wrong answer comes back once, 3–5
+questions later, with new values (§3.6). Each template's variant changes per session.
+
+**D-P3-04 · Tap-only order-lines and match; values as chips in the token builder.**
+`order-lines` and `match` use tap-tap on every device; drag and drop (dnd-kit, §4.4) is not
+added, since the tap version works with mouse, touch and keyboard (§7.7) and keeps the bundle
+small. In the token builder, values (VLAN ids, names, interfaces) are chips like the keywords
+instead of a separate typed field, and a line break is its own chip (↵).
+
+**D-P3-05 · Answer mode "Auto" checks the pointer only.**
+§7.3: touch-only devices open typed questions in Tokens, others in Type. Switching to Type when
+a hardware key is pressed is not done; the Type / Tokens chip above the answer switches by hand,
+and Profile → Practice sets a fixed default.
+
+**D-P3-06 · Attempts in Dexie; settings in localStorage.**
+Attempts are stored as in §8.4 (Dexie 4.4.6, database `netdrill`), with the FSRS rating from
+§6.2 already filled in (`src/core/srs/rating.ts`), so Phase 4 can replay them. "I guessed"
+updates the stored attempt. The two practice settings live in localStorage next to the theme,
+because the screens need them synchronously; Phase 6 moves settings into sync. Tests use
+`fake-indexeddb` (dev dependency).
+
+**D-P3-07 · Content is one lazy chunk, not per-topic packs yet (updates D-P2-08).**
+The practice, Library and stats pages load on demand and share one content chunk (about 56 KB
+gzip, under the 150 KB per-pack budget of §8.11). Per-topic packs and the build-time index wait
+until the content grows (Wave 1, Phase 5). The first load is about 144 KB gzip (budget 250 KB).
+
+**D-P3-08 · Basic stats on Profile, a start button on Home.**
+Profile → Stats shows total and today's answers, accuracy per topic and per answer mode, the
+last 7 days and the atoms that need work. Home has a "Start practising" button and today's
+count; the daily goal ring and streak are Phase 4.
+
 ## 2026-10-16 — Phase 2 content system
 
 **D-P2-01 · Content files and schema details.**

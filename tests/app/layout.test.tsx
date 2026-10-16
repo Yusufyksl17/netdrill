@@ -21,12 +21,14 @@ describe('app shell', () => {
 
   it('navigates between sections and marks the active link', async () => {
     renderAt('/');
-    expect(screen.getByRole('heading', { level: 1, name: 'Home' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: /Welcome/ })).toBeInTheDocument();
 
     const [sidebar] = screen.getAllByRole('navigation', { name: 'Main' });
     await userEvent.click(within(sidebar!).getByRole('link', { name: 'Library' }));
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Library' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Library' }, { timeout: 5000 }),
+    ).toBeInTheDocument();
     expect(within(sidebar!).getByRole('link', { name: 'Library' })).toHaveAttribute(
       'aria-current',
       'page',

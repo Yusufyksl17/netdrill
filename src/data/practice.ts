@@ -1,0 +1,80 @@
+import {
+  isGradable,
+  isIosContext,
+  type CommandAtom,
+  type GradableType,
+  type Misconception,
+  type QuestionOf,
+  type Topic,
+} from '@/core/content';
+import { loadBundledContent } from './content';
+
+/**
+ * The content the practice screens use: questions a learner can answer now (Phase 3 types,
+ * not drafts), grouped by topic, plus atoms and misconceptions for feedback and the Library.
+ */
+
+export const PRACTICE_TYPES = [
+  'mcq',
+  'multi-select',
+  'match',
+  'fill-blank',
+  'order-lines',
+  'type-command',
+] as const;
+
+export type PracticeQuestion = QuestionOf<(typeof PRACTICE_TYPES)[number]>;
+
+export interface PracticeContent {
+  topics: Topic[];
+  questions: Map<string, PracticeQuestion>;
+  byTopic: Map<string, PracticeQuestion[]>;
+  atoms: Map<string, CommandAtom>;
+  atomsByTopic: Map<string, CommandAtom[]>;
+  misconceptions: Map<string, Misconception>;
+  /** Words from the typed answers of each topic, for token-builder distractors. */
+  tokenPool: Map<string, string[]>;
+}
+
+function isPracticeQuestion(q: QuestionOf<GradableType>): q is PracticeQuestion {
+  if (!(PRACTICE_TYPES as readonly string[]).includes(q.type)) return false;
+  if (q.type === 'type-command' && !isIosContext(q.context)) return false;
+  return true;
+}
+
+let cached: PracticeContent | undefined;
+
+export function practiceContent(): PracticeContent {
+  if (cached) return cached;
+  const { bundle } = loadBundledContent();
+  const questions = new Map<string, PracticeQuestion>();
+  const byTopic = new Map<string, PracticeQuestion[]>();
+  const tokenPool = new Map<string, string[]>();
+  for (const { item } of bundle.questions) {
+    if (item.status === 'draft' || !isGradable(item) || !isPracticeQuestion(item)) continue;
+    questions.set(item.id, item);
+    byTopic.set(item.topicId, [...(byTopic.get(item.topicId) ?? []), item]);
+    if (item.type === 'type-command') {
+      // Lines with {params} still in them are skipped; their words are not real tokens.
+      const words = item.answer.lines
+        .flatMap((l) => l.split(/\s+/))
+        .filter((w) => w !== '' && !w.includes('{'));
+      tokenPool.set(item.topicId, [...(tokenPool.get(item.topicId) ?? []), ...words]);
+    }
+  }
+  const atoms = new Map(bundle.atoms.map(({ item }) => [item.id, item]));
+  const atomsByTopic = new Map<string, CommandAtom[]>();
+  for (const atom of atoms.values()) {
+    atomsByTopic.set(atom.topicId, [...(atomsByTopic.get(atom.topicId) ?? []), atom]);
+  }
+  cached = {
+    topics: [...bundle.topics].sort((a, b) => a.order - b.order),
+    questions,
+    byTopic,
+    atoms,
+    atomsByTopic,
+    misconceptions: new Map(bundle.misconceptions.map((m) => [m.id, m])),
+    tokenPool,
+  };
+  return cached;
+}

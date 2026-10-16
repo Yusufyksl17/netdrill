@@ -41,7 +41,19 @@ Joseph's check and this file updated.
   - [x] Tests: params, PRNG, graders, checks (with broken fixtures), seed content, App. B samples
   - [x] Joseph's check (below), PC and phone
   - [ ] Packet Tracer checks V-018 … V-024 in `docs/VERIFY.md`; not blocking Phase 3
-- [ ] **P3 Practice MVP**
+- [ ] **P3 Practice MVP** — Joseph completes 3 sessions on phone and PC; no blocking bugs
+  - [x] Topic grid (`/practice`) and topic page with Quick / Standard / Long sessions
+  - [x] Session player (`/session/<topic>`): one question at a time, progress bar, hint,
+        relearning step, end-of-session summary
+  - [x] Question screens: `mcq`, `multi-select`, `match`, `fill-blank`, `order-lines`,
+        `type-command` (mini terminal with Tab completion and `?` help, plus token builder)
+  - [x] Feedback bar: verdict, right answer, IOS error with `^`, misconception, "Why?" details
+  - [x] Local attempts in Dexie with FSRS rating (§6.2); "I guessed"
+  - [x] Basic stats (Profile → Stats); Home start button
+  - [x] Library v1: search, atoms by topic, atom pages with "Practise this command"
+  - [x] Tests: completion and help, session builder, token builder, rating, stats, each question
+        screen (answer → feedback), a full session (594 tests)
+  - [ ] Joseph's check (below), PC and phone
 - [ ] **P4 SRS + mastery**
 - [ ] **P5 Topology + diagnose**
 - [ ] **P6 Accounts + sync**
@@ -95,6 +107,21 @@ preview). On PC and on phone:
    chat.
 6. Phone: the page fits the screen; no sideways scrolling.
 
+## Joseph's check — Phase 3
+
+Open https://netdrill.vercel.app on PC and on phone.
+
+1. Practice → **802.1Q trunks** → **Quick**. Answer all 5 questions. The screen shows one
+   question at a time, and nothing turns red while you type.
+2. On a "Type the command" question (PC): type `sw`, press **Tab**: it becomes `switchport `.
+   Type `mo ` and press `?`: a list (access, dynamic, trunk) appears.
+3. On phone, a typed question opens in **Tokens**: tap the word chips, then **Check**.
+4. Answer one question wrong on purpose: it comes back a few questions later ("Try again").
+5. Finish 3 sessions in total (any topics, PC and phone together). Profile → Stats shows your
+   answers.
+6. Library → **Create a VLAN** → **Practise this command** starts a short session.
+7. Anything that feels slow, confusing or boring: write it in the chat.
+
 ## Session log
 
 ### 2026-10-15
@@ -146,3 +173,15 @@ preview). On PC and on phone:
   - Tab completion (`sw` + Tab) is expected (spec §5.6; marks the answer assisted).
   - Choice options must be tappable (the preview only lists them).
 - Next: Phase 3 (Practice MVP) when Joseph says "Faz 3 başla".
+
+### 2026-10-16 (Phase 3)
+
+- Joseph said "Faz 3 başla". Phase 3 (practice MVP) built on `claude/phase-3-practice-koeg7n`,
+  shaped by his feedback: simple, little text, Duolingo-like, grading only on Check, Tab
+  completion like IOS, tappable options.
+- Engine: `completeLine` (Tab) and `helpAt` (`?`) on top of the prefix resolver.
+- Practice: topic grid, session player for the six L1–L3 types with token builder, feedback
+  bar, relearning step, summary. Attempts in Dexie; basic stats; Library v1.
+- Decisions D-P3-01 … D-P3-08. No new IOS syntax, so no new `VERIFY.md` items.
+- Next: Joseph merges the PR and does the Phase 3 check (3 sessions on phone and PC). Then
+  Phase 4 (SRS + mastery) when Joseph says so.

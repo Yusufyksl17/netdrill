@@ -1,0 +1,272 @@
+import { ChevronDown, Flame } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router';
+import type { QuestionResult } from '@/core/content';
+import { ERROR_FEEDBACK } from '@/core/engine';
+import { RichText } from '@/components/RichText';
+import { Button } from '@/components/ui/button';
+import { practiceContent, type PracticeQuestion } from '@/data/practice';
+import { cn } from '@/lib/utils';
+import { promptsFor } from './cli';
+import { PromptLine, TerminalBox } from './ui';
+
+const HEADLINES = {
+  correct: ['Correct!', 'Nice!', 'Well done!', 'Spot on!'],
+  partial: ['Almost!'],
+  incorrect: ['Not quite'],
+} as const;
+
+const REPO_ISSUES = 'https://github.com/Yusufyksl17/netdrill/issues/new';
+
+interface FeedbackProps {
+  question: PracticeQuestion;
+  result: QuestionResult;
+  /** The learner's own typed text (type-command). */
+  typed?: string;
+  /** Correct answers in a row, this one included. */
+  combo: number;
+  seed: number;
+  guessed: boolean;
+  onGuessed?: (guessed: boolean) => void;
+  onContinue: () => void;
+}
+
+/** Correct answer of a question, as terminal lines (only for answers that are commands). */
+function answerLines(q: PracticeQuestion): string[] | undefined {
+  switch (q.type) {
+    case 'type-command':
+      return q.answer.lines;
+    case 'order-lines':
+      return undefined; // shown in the question itself
+    case 'fill-blank':
+      return q.template.map((l) =>
+        l.replace(/\{\{(\d+)\}\}/g, (_, k: string) => q.blanks[k]?.accept[0] ?? ''),
+      );
+    default:
+      return undefined;
+  }
+}
+
+/** The `^` marker under the line IOS rejected (spec App. E). */
+function IosError({
+  q,
+  typed,
+  result,
+}: {
+  q: PracticeQuestion;
+  typed: string;
+  result: QuestionResult;
+}) {
+  const msg = result.command?.iosMessage;
+  if (!msg) return null;
+  const lines = typed.split('\n').filter((l) => l.trim() !== '');
+  const line = lines[msg.line] ?? '';
+  const prompt = promptsFor(lines, q.context)[msg.line] ?? '';
+  return (
+    <TerminalBox className="text-sm leading-6">
+      <PromptLine prompt={prompt}>{line}</PromptLine>
+      {msg.caretColumn !== undefined && (
+        <div className="whitespace-pre text-danger" aria-hidden="true">
+          {' '.repeat(prompt.length + 1 + msg.caretColumn)}^
+        </div>
+      )}
+      <div className="text-[#e6edf3]">{msg.text}</div>
+    </TerminalBox>
+  );
+}
+
+/**
+ * Feedback after Check (spec §3.5), short by default: the verdict, the right answer and one
+ * line on why. "Why?" opens the explanation, the command anatomy and how to verify.
+ */
+export function Feedback({
+  question: q,
+  result,
+  typed,
+  combo,
+  seed,
+  guessed,
+  onGuessed,
+  onContinue,
+}: FeedbackProps) {
+  const [open, setOpen] = useState(false);
+  const content = practiceContent();
+  const { outcome } = result;
+  const options = HEADLINES[outcome];
+  const headline = options[seed % options.length]!;
+
+  const command = result.command;
+  const misconception = command?.misconceptionIds
+    ?.map((id) => content.misconceptions.get(id)?.feedback.en)
+    .find(Boolean);
+  // The IOS message already says what is wrong with a line; the generic text is for the rest.
+  const errorLine =
+    misconception ??
+    (command?.errorClass && outcome !== 'correct' && !command.iosMessage
+      ? ERROR_FEEDBACK[command.errorClass]
+      : undefined);
+  const lines = answerLines(q);
+  const showAnswer = outcome !== 'correct' && lines;
+  // Abbreviations are expanded so the learner sees the full form (spec §3.5).
+  const fullForm =
+    outcome === 'correct' &&
+    command &&
+    typed !== undefined &&
+    command.normalizedInput.join('\n').toLowerCase() !==
+      typed
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .join('\n')
+        .toLowerCase()
+      ? command.normalizedInput
+      : undefined;
+  const atoms = q.atoms.map((id) => content.atoms.get(id)).filter((a) => a !== undefined);
+
+  const tone = {
+    correct: 'border-success bg-success/10 text-success',
+    partial: 'border-warning bg-warning/10 text-warning',
+    incorrect: 'border-danger bg-danger/10 text-danger',
+  }[outcome];
+
+  return (
+    <section
+      aria-label="Feedback"
+      className={cn(
+        'animate-in slide-in-from-bottom-4 fade-in border-t-4 bg-surface duration-200',
+        tone.split(' ')[0],
+      )}
+    >
+      <div className="mx-auto max-w-2xl space-y-3 px-4 py-4">
+        <div className="flex items-center gap-3">
+          <p role="status" className={cn('text-xl font-bold', tone.split(' ')[2])}>
+            {headline}
+          </p>
+          {outcome === 'correct' && combo >= 3 && (
+            <span className="flex items-center gap-1 rounded-full bg-warning/15 px-2.5 py-0.5 text-sm font-semibold text-warning">
+              <Flame className="size-4" aria-hidden="true" /> {combo} in a row
+            </span>
+          )}
+        </div>
+
+        {typed !== undefined && outcome !== 'correct' && (
+          <IosError q={q} typed={typed} result={result} />
+        )}
+        {errorLine && (
+          <p className="text-sm">
+            <RichText text={errorLine} />
+          </p>
+        )}
+
+        {showAnswer && (
+          <div className="space-y-1">
+            <p className="text-sm font-medium text-success">Correct answer</p>
+            <TerminalBox className="text-sm leading-6">
+              {lines.map((l, i) => (
+                <PromptLine key={i} prompt={promptsFor(lines, q.context)[i] ?? ''}>
+                  {l}
+                </PromptLine>
+              ))}
+            </TerminalBox>
+          </div>
+        )}
+        {fullForm && (
+          <div className="space-y-1">
+            <p className="text-sm text-muted">Full form</p>
+            <TerminalBox className="text-sm leading-6">
+              {fullForm.map((l, i) => (
+                <PromptLine key={i} prompt={promptsFor(fullForm, q.context)[i] ?? ''}>
+                  {l}
+                </PromptLine>
+              ))}
+            </TerminalBox>
+          </div>
+        )}
+        {outcome !== 'correct' && !open && (
+          <p className="text-sm text-muted">
+            <RichText text={q.explanation.en} />
+          </p>
+        )}
+
+        {open && (
+          <div className="space-y-3 text-sm">
+            {outcome === 'correct' && (
+              <p>
+                <RichText text={q.explanation.en} />
+              </p>
+            )}
+            {atoms.map((atom) => (
+              <div key={atom.id} className="space-y-1.5 rounded-lg border p-3">
+                <Link
+                  to={`/library/${atom.id}`}
+                  className="font-medium text-accent hover:underline"
+                >
+                  {atom.title}
+                </Link>
+                {atom.syntax && <p className="font-mono text-xs text-muted">{atom.syntax}</p>}
+                {atom.anatomy && (
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+                    {atom.anatomy.map((a) => (
+                      <div key={a.token} className="contents">
+                        <dt className="font-mono text-accent">{a.token}</dt>
+                        <dd className="text-muted">
+                          <RichText text={a.meaning.en} />
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {atom.verifyWith?.map((v) => {
+                  const verify = content.atoms.get(v);
+                  return verify?.syntax ? (
+                    <p key={v} className="text-muted">
+                      Verify: <span className="font-mono text-text">{verify.syntax}</span>
+                    </p>
+                  ) : null;
+                })}
+              </div>
+            ))}
+            <a
+              href={`${REPO_ISSUES}?title=${encodeURIComponent(`Problem in ${q.id}`)}&body=${encodeURIComponent(`Question: ${q.id} (rev ${q.rev})\n\nWhat is wrong:\n`)}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-block text-xs text-muted underline"
+            >
+              Report a problem
+            </a>
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <Button
+            variant="ghost"
+            size="sm"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+            className="text-muted"
+          >
+            Why? <ChevronDown className={cn('transition-transform', open && 'rotate-180')} />
+          </Button>
+          {onGuessed && outcome === 'correct' && (
+            <label className="flex items-center gap-2 text-sm text-muted">
+              <input
+                type="checkbox"
+                checked={guessed}
+                onChange={(e) => onGuessed(e.target.checked)}
+                className="size-4 accent-[var(--accent)]"
+              />
+              I guessed
+            </label>
+          )}
+          <Button
+            autoFocus
+            onClick={onContinue}
+            className="ml-auto h-12 min-w-36 rounded-xl text-base font-semibold"
+          >
+            Continue
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}

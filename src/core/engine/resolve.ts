@@ -192,6 +192,50 @@ export function resolveLine(line: string, opts: ResolveOptions): LineResult {
     return resolveWithFilter(line, tokens, pipeAt, opts);
   }
 
+  const { byPos, best } = walk(line, tokens, opts, tokens.length);
+
+  const done = byPos.get(tokens.length) ?? [];
+  const complete = done.find((s) => s.elem === s.path.length);
+  if (complete) return finish(complete, line, opts);
+  if (done.length > 0) return errorAt('incomplete', tokens.length, IOS_MESSAGES.incomplete);
+  const err = best ?? errorAt('invalid', 0, IOS_MESSAGES.invalid, 0);
+  // In EXEC modes IOS treats an unknown single word as a host name to connect to (spec App. E).
+  if (
+    err.kind === 'invalid' &&
+    err.tokenIndex === 0 &&
+    tokens.length === 1 &&
+    !isConfigMode(opts.mode)
+  ) {
+    return errorAt('unknown-command', 0, IOS_MESSAGES.unknown);
+  }
+  return err;
+}
+
+interface Walk {
+  byPos: Map<number, State[]>;
+  best?: LineError;
+}
+
+/** Keywords that may come next for the live states at token position `p`. */
+function keywordsAt(live: State[], p: number, opts: ResolveOptions) {
+  const words = new Set<string>();
+  for (const s of live) {
+    const el = s.path[s.elem]!;
+    if (el.kind === 'kw') words.add(el.word);
+  }
+  const siblingWords = new Set<string>();
+  const afterNo = p === 1 && live.some((s) => s.negated && s.elem === 1);
+  if (p === 0 || afterNo) {
+    for (const w of opts.grammar[opts.mode].siblings) {
+      if (p === 1 && (w === 'no' || w === 'do' || w === 'exit' || w === 'end')) continue;
+      siblingWords.add(w);
+    }
+  }
+  return { words, siblingWords, afterNo };
+}
+
+/** Run the parser over the tokens before `stopAt`; states are keyed by token position. */
+function walk(line: string, tokens: Token[], opts: ResolveOptions, stopAt: number): Walk {
   const byPos = new Map<number, State[]>();
   byPos.set(0, initialStates(opts));
   let best: LineError | undefined;
@@ -199,29 +243,14 @@ export function resolveLine(line: string, opts: ResolveOptions): LineResult {
     if (!best || e.tokenIndex >= best.tokenIndex) best = e;
   };
 
-  for (let p = 0; p < tokens.length; p++) {
+  for (let p = 0; p < stopAt; p++) {
     const states = byPos.get(p);
     if (!states || states.length === 0) continue;
     byPos.delete(p);
     const tok = tokens[p]!;
     const typed = tok.text.toLowerCase();
     const live = states.filter((s) => s.elem < s.path.length);
-
-    // Keyword candidates at this position.
-    const words = new Set<string>();
-    for (const s of live) {
-      const el = s.path[s.elem]!;
-      if (el.kind === 'kw') words.add(el.word);
-    }
-    const siblingWords = new Set<string>();
-    const afterNo = p === 1 && live.some((s) => s.negated && s.elem === 1);
-    const firstWord = p === 0 || afterNo;
-    if (firstWord) {
-      for (const w of opts.grammar[opts.mode].siblings) {
-        if (p === 1 && (w === 'no' || w === 'do' || w === 'exit' || w === 'end')) continue;
-        siblingWords.add(w);
-      }
-    }
+    const { words, siblingWords, afterNo } = keywordsAt(live, p, opts);
     const candidates = [...new Set([...words, ...siblingWords])].filter((w) => w.startsWith(typed));
 
     if (candidates.length > 0) {
@@ -290,21 +319,7 @@ export function resolveLine(line: string, opts: ResolveOptions): LineResult {
     }
   }
 
-  const done = byPos.get(tokens.length) ?? [];
-  const complete = done.find((s) => s.elem === s.path.length);
-  if (complete) return finish(complete, line, opts);
-  if (done.length > 0) return errorAt('incomplete', tokens.length, IOS_MESSAGES.incomplete);
-  const err = best ?? errorAt('invalid', 0, IOS_MESSAGES.invalid, 0);
-  // In EXEC modes IOS treats an unknown single word as a host name to connect to (spec App. E).
-  if (
-    err.kind === 'invalid' &&
-    err.tokenIndex === 0 &&
-    tokens.length === 1 &&
-    !isConfigMode(opts.mode)
-  ) {
-    return errorAt('unknown-command', 0, IOS_MESSAGES.unknown);
-  }
-  return err;
+  return { byPos, best };
 }
 
 /** True when some signature (for any model) starts with `word` (after `no` when negated). */
@@ -416,4 +431,70 @@ function resolveWithFilter(
     ],
     filter: { keyword, pattern },
   };
+}
+
+export interface Completion {
+  /** The line with the last word completed (and a trailing space), or unchanged. */
+  line: string;
+  completed: boolean;
+  /** Keywords that start with the last word (sorted). */
+  candidates: string[];
+}
+
+/**
+ * IOS-style Tab completion (spec §5.6): the last word is completed when exactly one keyword
+ * expected at that position starts with it. Arguments (numbers, names) are never completed.
+ */
+export function completeLine(line: string, opts: ResolveOptions): Completion {
+  const unchanged = (candidates: string[] = []): Completion => ({
+    line,
+    completed: false,
+    candidates,
+  });
+  if (line === '' || /\s$/.test(line)) return unchanged();
+  const tokens = tokenize(line);
+  const last = tokens.length - 1;
+  const tok = tokens[last];
+  if (!tok || tokens.some((t) => t.text === '|')) return unchanged();
+  const { byPos } = walk(line, tokens, opts, last);
+  const live = (byPos.get(last) ?? []).filter((s) => s.elem < s.path.length);
+  if (live.length === 0) return unchanged();
+  const { words, siblingWords } = keywordsAt(live, last, opts);
+  const typed = tok.text.toLowerCase();
+  const candidates = [...new Set([...words, ...siblingWords])]
+    .filter((w) => w.startsWith(typed))
+    .sort();
+  const word = candidates.includes(typed)
+    ? typed
+    : candidates.length === 1
+      ? candidates[0]
+      : undefined;
+  if (!word) return unchanged(candidates);
+  return { line: `${line.slice(0, tok.start)}${word} `, completed: true, candidates };
+}
+
+/**
+ * IOS-style `?` help (spec §5.6). After a space: what may come next (keywords, `<argument>`
+ * placeholders and `<cr>` when the command is already complete). After a partial word: the
+ * keywords that start with it.
+ */
+export function helpAt(line: string, opts: ResolveOptions): string[] {
+  if (line.trim() !== '' && !/\s$/.test(line)) return completeLine(line, opts).candidates;
+  const tokens = tokenize(line);
+  if (tokens.some((t) => t.text === '|')) return [];
+  const { byPos } = walk(line, tokens, opts, tokens.length);
+  const states = byPos.get(tokens.length) ?? [];
+  const live = states.filter((s) => s.elem < s.path.length);
+  const { words, siblingWords } = keywordsAt(live, tokens.length, opts);
+  const args = new Set<string>();
+  for (const s of live) {
+    const el = s.path[s.elem]!;
+    if (el.kind === 'arg') {
+      args.add(el.min !== undefined ? `<${el.min}-${el.max}>` : `<${el.type}>`);
+    }
+  }
+  const out = [...new Set([...words, ...siblingWords])].sort();
+  out.push(...[...args].sort());
+  if (tokens.length > 0 && states.some((s) => s.elem === s.path.length)) out.push('<cr>');
+  return out;
 }
