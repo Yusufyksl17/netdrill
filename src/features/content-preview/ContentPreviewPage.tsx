@@ -132,7 +132,9 @@ function TryCommand({ q }: { q: QuestionOf<'type-command'> }) {
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}
-          className="mt-1 w-full resize-y bg-transparent focus-visible:outline-2 focus-visible:outline-accent"
+          placeholder="Tap here and type, one command per line"
+          // A visible field: an unfocused borderless box on the dark terminal was easy to miss.
+          className="mt-1 w-full resize-y rounded border border-white/30 bg-white/5 px-2 py-1 placeholder:text-[#8b98a5] focus-visible:outline-2 focus-visible:outline-accent"
         />
       </div>
       <p role="status" className="text-sm">
