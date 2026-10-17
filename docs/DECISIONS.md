@@ -4,6 +4,14 @@ Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first
 
 ## 2026-10-17 — Phase 4 SRS + mastery
 
+**D-P4-11 · Stale tabs after a deploy reload once by themselves.**
+Joseph got "Failed to fetch dynamically imported module" on a tab opened before the Phase 4
+deploy: the old build's lazy chunk no longer existed. A failed chunk (route error or Vite's
+`vite:preloadError`) now reloads the page once; a timestamp in sessionStorage stops a loop.
+Every route has a friendly error screen with a Reload button instead of React Router's raw
+error. `vercel.json` no longer rewrites `/assets/*` to `index.html`, so a missing chunk is a
+plain 404 instead of HTML served as JavaScript.
+
 **D-P4-01 · Cards are computed in memory; no Dexie migration.**
 Cards are rebuilt from the attempt log on each change (§6.1) with `ts-fsrs` 5.4.2. With a few
 hundred templates this takes milliseconds, so the `cards` table stays unused (it is only a

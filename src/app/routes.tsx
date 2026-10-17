@@ -2,6 +2,7 @@ import type { RouteObject } from 'react-router';
 import { AppLayout } from '@/app/layout/AppLayout';
 import { lazyPage } from '@/app/lazy';
 import { NotFoundPage } from '@/app/NotFoundPage';
+import { RouteError } from '@/app/RouteError';
 import { LazyContentPreviewPage } from '@/features/content-preview/LazyContentPreviewPage';
 import { LazyPlaygroundPage } from '@/features/playground/LazyPlaygroundPage';
 import { ProfilePage } from '@/features/profile/ProfilePage';
@@ -28,26 +29,32 @@ const LibraryPage = lazyPage(() =>
 const AtomPage = lazyPage(() => import('@/features/library/AtomPage').then((m) => m.AtomPage));
 
 export const routes: RouteObject[] = [
-  // The session player is full screen, without the navigation (spec §7.2).
-  { path: 'session/:topicId', element: <SessionPage /> },
-  { path: 'review/session', element: <ReviewSessionPage /> },
-  { path: 'welcome', element: <WelcomePage /> },
   {
-    element: <AppLayout />,
+    // One friendly error screen for every page (a failed lazy chunk reloads once).
+    errorElement: <RouteError />,
     children: [
-      { index: true, element: <HomePage /> },
-      { path: 'practice', element: <PracticePage /> },
-      { path: 'practice/:topicId', element: <TopicPage /> },
-      { path: 'review', element: <ReviewPage /> },
-      { path: 'library', element: <LibraryPage /> },
-      { path: 'library/:atomId', element: <AtomPage /> },
-      { path: 'profile', element: <ProfilePage /> },
+      // The session player is full screen, without the navigation (spec §7.2).
+      { path: 'session/:topicId', element: <SessionPage /> },
+      { path: 'review/session', element: <ReviewSessionPage /> },
+      { path: 'welcome', element: <WelcomePage /> },
       {
-        path: 'playground',
-        element: <LazyPlaygroundPage />,
+        element: <AppLayout />,
+        children: [
+          { index: true, element: <HomePage /> },
+          { path: 'practice', element: <PracticePage /> },
+          { path: 'practice/:topicId', element: <TopicPage /> },
+          { path: 'review', element: <ReviewPage /> },
+          { path: 'library', element: <LibraryPage /> },
+          { path: 'library/:atomId', element: <AtomPage /> },
+          { path: 'profile', element: <ProfilePage /> },
+          {
+            path: 'playground',
+            element: <LazyPlaygroundPage />,
+          },
+          { path: 'content-preview', element: <LazyContentPreviewPage /> },
+          { path: '*', element: <NotFoundPage /> },
+        ],
       },
-      { path: 'content-preview', element: <LazyContentPreviewPage /> },
-      { path: '*', element: <NotFoundPage /> },
     ],
   },
 ];
