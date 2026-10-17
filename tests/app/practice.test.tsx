@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router';
@@ -81,6 +81,31 @@ describe('question screens (spec §8.10: answer → feedback)', () => {
     }
     await userEvent.click(screen.getByRole('button', { name: 'Check' }));
     expect(outcome()).toBe('correct');
+  });
+
+  it('match: a right pair turns done; a wrong first try is remembered', async () => {
+    const q = question('trunking.allowed-vlan-add.match.001');
+    if (q.type !== 'match') throw new Error('expected match');
+    render(<Harness q={q} View={MatchView} />);
+    const items = screen.getByRole('group', { name: 'Items' });
+    const answers = screen.getByRole('group', { name: 'Answers' });
+    const [first, second] = q.pairs;
+    // Wrong pair first: nothing is matched.
+    await userEvent.click(within(items).getByRole('button', { name: first!.left }));
+    await userEvent.click(within(answers).getByRole('button', { name: second!.right }));
+    expect(within(items).getByRole('button', { name: first!.left })).toBeEnabled();
+    // Right pairs, answer tile first this time.
+    for (const pair of q.pairs) {
+      await userEvent.click(within(answers).getByRole('button', { name: pair.right }));
+      await userEvent.click(
+        within(items).getByRole('button', { name: new RegExp(`^${pair.left}`) }),
+      );
+      expect(
+        within(items).getByRole('button', { name: new RegExp(`^${pair.left}`) }),
+      ).toBeDisabled();
+    }
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    expect(outcome()).not.toBe('correct');
   });
 
   it('fill-blank: tap a word chip', async () => {
@@ -172,11 +197,19 @@ describe('question screens (spec §8.10: answer → feedback)', () => {
 /** Wait for the next question; a Learn card (L0) for a new command is passed with "Got it". */
 async function nextQuestion(): Promise<HTMLElement | undefined> {
   for (;;) {
-    const button = await screen
-      .findByRole('button', { name: /^(Check|Got it)$/ }, { timeout: 5000 })
-      .catch(() => undefined);
-    if (button?.textContent !== 'Got it') return button;
-    await userEvent.click(button);
+    // A match question has no Check button: it checks itself.
+    const found = await waitFor(
+      () => {
+        const el =
+          screen.queryByRole('button', { name: /^(Check|Got it)$/ }) ??
+          screen.queryByRole('group', { name: 'Items' });
+        if (!el) throw new Error('no question yet');
+        return el;
+      },
+      { timeout: 5000 },
+    ).catch(() => undefined);
+    if (found?.textContent !== 'Got it') return found;
+    await userEvent.click(found);
   }
 }
 
@@ -228,6 +261,24 @@ describe('practice flow', () => {
       if (!check) break;
       // Answer anything: the first option, word, line, or a typed command.
       const input = screen.queryByRole('textbox', { name: 'Command' });
+      const items = screen.queryByRole('group', { name: 'Items' });
+      if (items) {
+        // Match: tap an item, then answers until it is matched; the round checks itself.
+        for (const item of within(items).getAllByRole('button')) {
+          for (const answer of within(screen.getByRole('group', { name: 'Answers' })).getAllByRole(
+            'button',
+          )) {
+            if (item.hasAttribute('disabled')) break;
+            if (answer.hasAttribute('disabled')) continue;
+            await userEvent.click(item);
+            await userEvent.click(answer);
+          }
+        }
+        await screen.findByRole('region', { name: 'Feedback' }, { timeout: 3000 });
+        await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
+        if (screen.queryByText(/Session complete|Great session/)) break;
+        continue;
+      }
       if (input) await userEvent.type(input, 'enable');
       else {
         const group =

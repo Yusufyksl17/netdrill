@@ -90,19 +90,25 @@ export function StatsSection() {
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-sm font-medium text-muted">Mastery by topic</h3>
+        <h3 className="text-sm font-medium text-muted">Commands mastered</h3>
         <ul className="space-y-2 text-sm">
           {content.topics
             .filter((t) => stats.byTopic[t.id])
             .map((t) => {
-              const m = learning.topicMastery(t.id);
+              const atoms = (content.atomsByTopic.get(t.id) ?? []).filter((a) =>
+                learning.mastery.has(a.id),
+              );
+              const mastered = atoms.filter((a) => learning.mastery.get(a.id)!.mastered).length;
+              const m = atoms.length > 0 ? mastered / atoms.length : 0;
               return (
                 <li key={t.id} className="space-y-1">
                   <div className="flex justify-between">
                     <Link to={`/practice/${t.id}`} className="hover:underline">
                       {t.title}
                     </Link>
-                    <span className="text-muted tabular-nums">{pct(m)}</span>
+                    <span className="text-muted tabular-nums">
+                      {mastered}/{atoms.length}
+                    </span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-border">
                     <div className="h-full rounded-full bg-accent" style={{ width: pct(m) }} />

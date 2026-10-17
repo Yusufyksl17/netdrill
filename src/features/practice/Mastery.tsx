@@ -1,17 +1,16 @@
-import { Check, ChevronDown, Lock } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router';
 import type { CommandAtom } from '@/core/content';
 import {
   ANSWER_MODE_WEIGHT,
   LEVEL_NAMES,
   LEVELS,
+  MASTERED_LEVEL,
   PASS_POINTS,
-  PASS_RETRIEVABILITY,
+  type Level,
 } from '@/core/srs/config';
 import type { AtomMastery, LevelProgress } from '@/core/srs/mastery';
 import { cn } from '@/lib/utils';
-
-const pct = (v: number) => `${Math.round(v * 100)}%`;
 
 /** One pip per ladder level: filled when passed, outlined when it has points. */
 export function LevelPips({ mastery }: { mastery: AtomMastery | undefined }) {
@@ -41,12 +40,29 @@ export function LevelPips({ mastery }: { mastery: AtomMastery | undefined }) {
 
 function levelText(l: LevelProgress): string {
   if (l.passed) return 'Passed';
-  if (!l.unlocked && l.points === 0) return `Opens after a correct answer at L${l.level - 1}`;
-  if (l.points >= PASS_POINTS) {
-    return `Memory ${pct(l.memory ?? 0)}, needs ${pct(PASS_RETRIEVABILITY)}: review it to pass`;
-  }
-  const memory = l.memory !== undefined ? ` · memory ${pct(l.memory)}` : '';
-  return `${l.points.toFixed(1)} / ${PASS_POINTS.toFixed(1)} points${memory}`;
+  if (l.points === 0) return 'Not started';
+  if (l.points >= PASS_POINTS) return 'Almost: review it once more';
+  return `${l.points.toFixed(1)} of ${PASS_POINTS} points`;
+}
+
+/**
+ * The level the learner is working on: the highest one with a correct answer without help.
+ * Shown instead of a percentage, which stays tiny for days (Joseph, Phase 4 check).
+ */
+function currentLevel(m: AtomMastery): Level | undefined {
+  return m.levels.filter((l) => l.points > 0 || l.passed).at(-1)?.level;
+}
+
+/** "Mastered", "Level 2 · Assemble" or "New". */
+export function LevelLabel({ mastery: m }: { mastery: AtomMastery }) {
+  if (m.mastered) return <span className="font-semibold text-success">Mastered</span>;
+  const level = currentLevel(m);
+  if (level === undefined) return <span className="text-muted">New</span>;
+  return (
+    <span>
+      Level {level} <span className="text-muted">· {LEVEL_NAMES[level]}</span>
+    </span>
+  );
 }
 
 /** Why an atom's mastery is what it is (spec §6.3: tap → breakdown). */
@@ -62,13 +78,7 @@ export function MasteryBreakdown({ mastery }: { mastery: AtomMastery }) {
                 l.passed ? 'bg-success text-white' : 'bg-border text-muted',
               )}
             >
-              {l.passed ? (
-                <Check className="size-3" aria-hidden="true" />
-              ) : !l.unlocked && l.points === 0 ? (
-                <Lock className="size-3" aria-hidden="true" />
-              ) : (
-                l.level
-              )}
+              {l.passed ? <Check className="size-3" aria-hidden="true" /> : l.level}
             </span>
             <span>
               <span className="font-medium">
@@ -80,12 +90,10 @@ export function MasteryBreakdown({ mastery }: { mastery: AtomMastery }) {
         ))}
       </ul>
       <p className="text-xs text-muted">
-        Mastery {pct(mastery.mastery)} = ({mastery.highestPassed} passed
-        {mastery.next ? ` + ${mastery.partial.toFixed(2)} of L${mastery.next.level}` : ''}) / 5. A
-        level passes with {PASS_POINTS} points from correct answers on different days, without help,
-        and memory ≥ {pct(PASS_RETRIEVABILITY)}. Points per day: typed {ANSWER_MODE_WEIGHT.typed},
-        tokens {ANSWER_MODE_WEIGHT.tokens}, fill / order {ANSWER_MODE_WEIGHT.ordered}, choice{' '}
-        {ANSWER_MODE_WEIGHT.choice}.
+        A level is passed with {PASS_POINTS} points: correct answers on different days, without
+        hints. One day typing = {ANSWER_MODE_WEIGHT.typed} point, tokens {ANSWER_MODE_WEIGHT.tokens}
+        , fill or order {ANSWER_MODE_WEIGHT.ordered}, choice {ANSWER_MODE_WEIGHT.choice}. Recall
+        (Level {MASTERED_LEVEL}) passed = mastered.
       </p>
     </div>
   );
@@ -111,12 +119,8 @@ export function AtomMasteryList({
                   <span className="block truncate text-sm font-medium">{atom.title}</span>
                   <LevelPips mastery={m} />
                 </span>
-                <span className="text-sm text-muted tabular-nums">
-                  {m.mastered ? (
-                    <span className="font-semibold text-success">Mastered</span>
-                  ) : (
-                    pct(m.mastery)
-                  )}
+                <span className="text-sm">
+                  <LevelLabel mastery={m} />
                 </span>
                 <ChevronDown
                   className="size-4 text-muted transition-transform group-open:rotate-180"

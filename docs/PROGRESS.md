@@ -234,3 +234,8 @@ Open https://netdrill.vercel.app on PC and on phone.
   Daily Review, Mistakes, goal ring and streak, onboarding, Learn cards, exam-date cap
   (D-P4-01 … D-P4-10). No database change: Phase 3 attempts are used as they are.
 - Next: Joseph merges the PR, then the Phase 4 check (it needs two days: item 5).
+- After deploys, an old open tab crashed on a missing chunk; it now reloads once and shows a
+  friendly screen otherwise (D-P4-11).
+- Joseph's check: the match question felt like a chore and the percentages were confusing.
+  Match is now a tile game that checks itself (D-P4-12); the topic page shows levels per
+  command and "X of Y mastered" instead of small percentages (D-P4-13).

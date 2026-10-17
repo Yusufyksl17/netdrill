@@ -384,16 +384,23 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
                       <Lightbulb aria-hidden="true" /> Hint
                     </Button>
                   )}
-                  <Button
-                    onClick={check}
-                    disabled={!draft}
-                    className={cn(
-                      'ml-auto h-12 min-w-36 rounded-xl text-base font-semibold',
-                      !draft && 'opacity-40',
-                    )}
-                  >
-                    Check
-                  </Button>
+                  {q.type === 'match' ? (
+                    // Match checks itself when every pair is found (D-P4-12).
+                    <p className="ml-auto flex h-12 items-center text-sm text-muted">
+                      Tap two tiles that go together
+                    </p>
+                  ) : (
+                    <Button
+                      onClick={check}
+                      disabled={!draft}
+                      className={cn(
+                        'ml-auto h-12 min-w-36 rounded-xl text-base font-semibold',
+                        !draft && 'opacity-40',
+                      )}
+                    >
+                      Check
+                    </Button>
+                  )}
                 </div>
               </div>
             )}

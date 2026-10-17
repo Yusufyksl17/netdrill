@@ -4,6 +4,21 @@ Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first
 
 ## 2026-10-17 — Phase 4 SRS + mastery
 
+**D-P4-12 · Match is a two-column tile game that checks itself (Joseph's Phase 4 check).**
+The list with "…" rows and a pile of chips felt like a chore. Items and answers are now two
+columns of tiles: tap one on either side, then its partner. A right pair turns green and stays
+done; a wrong pair shakes red and lets go. When every item is matched the round checks itself
+(no Check button). This is the one place with feedback before the end, because finding pairs
+is the game; grading still uses the first answer tried for each item, so a wrong first try
+makes the answer partial (Hard) and a lucky retry does not count as correct.
+
+**D-P4-13 · Levels instead of tiny mastery percentages (updates D-P4-07).**
+On the topic page the ring said 62%, the activities 75% and 53%, and mastery 2%, which read as
+contradictory. The ring and the activities show questions solved (now as "9/12"); the command
+list shows each command's current level ("Level 2 · Assemble", "New", "Mastered") with the
+pips, and the header says "N of M commands mastered". No mastery percentage is shown; Stats
+shows commands mastered per topic. The tap-to-open breakdown explains points per level.
+
 **D-P4-11 · Stale tabs after a deploy reload once by themselves.**
 Joseph got "Failed to fetch dynamically imported module" on a tab opened before the Phase 4
 deploy: the old build's lazy chunk no longer existed. A failed chunk (route error or Vite's

@@ -51,8 +51,7 @@ export function TopicPage() {
           </p>
           {atoms.length > 0 && (
             <p className="text-sm text-muted">
-              Mastery {Math.round(learning.topicMastery(topic.id) * 100)}% · {masteredCount} of{' '}
-              {atoms.length} commands mastered
+              {masteredCount} of {atoms.length} commands mastered
             </p>
           )}
         </div>
@@ -86,7 +85,7 @@ export function TopicPage() {
                   </span>
                 </span>
                 <span className={cn('text-sm tabular-nums', i === 0 ? 'opacity-80' : 'text-muted')}>
-                  {Math.round(progress(list) * 100)}%
+                  {list.filter((q) => solved.has(q.id)).length}/{list.length}
                 </span>
               </Link>
             );
@@ -99,8 +98,9 @@ export function TopicPage() {
             id="mastery-title"
             className="text-sm font-semibold tracking-wide text-muted uppercase"
           >
-            Mastery
+            Your level per command
           </h2>
+          <p className="text-sm text-muted">Tap a command to see what the next level needs.</p>
           <AtomMasteryList atoms={atoms} mastery={mastery} />
         </section>
       )}

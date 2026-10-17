@@ -1,19 +1,30 @@
-import { Check, X } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { Check } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { QuestionOf } from '@/core/content';
 import { cn } from '@/lib/utils';
 import { seededShuffle } from './shuffle';
 import type { QuestionViewProps } from './types';
 
+type Side = 'left' | 'right';
+
+/** How long a wrong pair stays red before it can be tried again. */
+const WRONG_MS = 600;
+/** Pause after the last pair, so the learner sees it turn green before the feedback bar. */
+const FINISH_MS = 450;
+
 /**
- * `match` (spec §4.4), tap-tap: tap an item, then the answer that goes with it. Works the same
- * with a mouse, a finger or the keyboard (Tab + Enter).
+ * `match` (spec §4.4) as a two-column tile game (Joseph, Phase 4 check: the list with "…" rows
+ * felt like a chore). Tap a tile on either side, then its partner: a right pair turns green and
+ * stays done, a wrong pair shakes red and lets go. The round checks itself when every item is
+ * matched. Grading uses the first answer tried for each item, so a lucky second try does not
+ * count as correct (D-P4-12).
  */
 export function MatchView({
   question: q,
   seed,
   result,
   onDraft,
+  onSubmit,
 }: QuestionViewProps<QuestionOf<'match'>>) {
   const lefts = useMemo(
     () =>
@@ -27,100 +38,92 @@ export function MatchView({
     () => seededShuffle([...q.pairs.map((p) => p.right), ...(q.extraRight ?? [])], seed + 1),
     [q, seed],
   );
-  const [pairs, setPairs] = useState<Record<string, string>>({});
-  const [active, setActive] = useState<string | undefined>(lefts[0]);
+  const answer = useMemo(() => new Map(q.pairs.map((p) => [p.left, p.right])), [q]);
+  const [selected, setSelected] = useState<{ side: Side; value: string }>();
+  const [done, setDone] = useState<Set<string>>(() => new Set());
+  const [wrong, setWrong] = useState<{ left: string; right: string }>();
+  const firstTry = useRef<Record<string, string>>({});
+  const submit = useRef(onSubmit);
+  useEffect(() => {
+    submit.current = onSubmit;
+  });
   const checked = result !== undefined;
+  const finished = done.size === lefts.length;
 
-  function update(next: Record<string, string>) {
-    setPairs(next);
-    const done = lefts.every((l) => next[l] !== undefined);
-    onDraft(
-      done
-        ? { response: { type: 'match', pairs: next }, answerMode: 'choice', assisted: false }
-        : undefined,
-    );
-    // Move on to the next item without an answer.
-    setActive(lefts.find((l) => next[l] === undefined));
-  }
+  // The round checks itself once every item is matched.
+  useEffect(() => {
+    if (!finished || checked) return;
+    const timer = window.setTimeout(() => submit.current(), FINISH_MS);
+    return () => window.clearTimeout(timer);
+  }, [finished, checked]);
 
-  function chooseRight(right: string) {
-    if (checked || active === undefined) return;
-    const next = Object.fromEntries(Object.entries(pairs).filter(([, r]) => r !== right));
-    next[active] = right;
-    update(next);
-  }
-
-  function chooseLeft(left: string) {
-    if (checked) return;
-    if (pairs[left] !== undefined && active === left) {
-      const next = { ...pairs };
-      delete next[left];
-      setPairs(next);
-      onDraft(undefined);
+  function tryPair(left: string, right: string) {
+    if (firstTry.current[left] === undefined) firstTry.current[left] = right;
+    setSelected(undefined);
+    if (answer.get(left) !== right) {
+      setWrong({ left, right });
+      window.setTimeout(() => setWrong(undefined), WRONG_MS);
       return;
     }
-    setActive(left);
+    const next = new Set(done).add(left);
+    setDone(next);
+    if (next.size === lefts.length) {
+      onDraft({
+        response: { type: 'match', pairs: { ...firstTry.current } },
+        answerMode: 'choice',
+        assisted: false,
+      });
+    }
   }
 
-  const used = new Set(Object.values(pairs));
-  const rightOf = (left: string) => q.pairs.find((p) => p.left === left)?.right;
+  function tap(side: Side, value: string) {
+    if (checked || finished) return;
+    if (!selected || selected.side === side) {
+      setSelected(
+        selected?.side === side && selected.value === value ? undefined : { side, value },
+      );
+      return;
+    }
+    if (side === 'left') tryPair(value, selected.value);
+    else tryPair(selected.value, value);
+  }
+
+  const doneRights = new Set([...done].map((l) => answer.get(l)!));
+
+  function tile(side: Side, value: string) {
+    const isDone = side === 'left' ? done.has(value) : doneRights.has(value);
+    const isWrong = side === 'left' ? wrong?.left === value : wrong?.right === value;
+    const isSelected = selected?.side === side && selected.value === value;
+    return (
+      <button
+        key={value}
+        type="button"
+        disabled={isDone || checked}
+        aria-pressed={isSelected}
+        onClick={() => tap(side, value)}
+        className={cn(
+          'flex min-h-16 w-full items-center gap-2 rounded-2xl border-2 border-b-4 bg-surface px-3 py-2 text-left text-sm leading-snug transition-all duration-150 active:translate-y-0.5 disabled:cursor-default',
+          side === 'left' && 'font-mono break-words',
+          !isDone && !isWrong && 'hover:border-accent',
+          isSelected && 'border-accent bg-accent/15',
+          isWrong && 'animate-shake border-danger bg-danger/15',
+          isDone && 'border-success/50 bg-success/10 text-muted',
+        )}
+      >
+        <span className="min-w-0 flex-1">{value}</span>
+        {isDone && <Check aria-label="matched" className="size-4 shrink-0 text-success" />}
+      </button>
+    );
+  }
 
   return (
-    <div className="space-y-5">
-      <ul className="space-y-2">
-        {lefts.map((left) => {
-          const chosen = pairs[left];
-          const ok = checked ? result.parts?.[left] === 'correct' : undefined;
-          return (
-            <li key={left}>
-              <button
-                type="button"
-                disabled={checked}
-                aria-pressed={active === left}
-                onClick={() => chooseLeft(left)}
-                className={cn(
-                  'w-full rounded-xl border-2 bg-surface px-4 py-3 text-left transition-colors duration-150 disabled:cursor-default',
-                  !checked && active === left && 'border-accent',
-                  ok === true && 'border-success bg-success/10',
-                  ok === false && 'border-danger bg-danger/10',
-                )}
-              >
-                <span className="block font-mono text-sm break-words">{left}</span>
-                <span
-                  className={cn(
-                    'mt-1 flex items-center gap-1.5 text-sm',
-                    chosen ? 'text-text' : 'text-muted',
-                  )}
-                >
-                  {ok === true && <Check aria-label="correct" className="size-4 text-success" />}
-                  {ok === false && <X aria-label="wrong" className="size-4 text-danger" />}
-                  {chosen ?? (active === left ? 'Tap an answer below' : '…')}
-                </span>
-                {ok === false && (
-                  <span className="mt-1 block text-sm text-success">→ {rightOf(left)}</span>
-                )}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      {!checked && (
-        <div role="group" aria-label="Answers" className="flex flex-wrap gap-2">
-          {rights.map((right) => (
-            <button
-              key={right}
-              type="button"
-              onClick={() => chooseRight(right)}
-              className={cn(
-                'rounded-full border-2 bg-surface px-4 py-2 text-sm transition-colors duration-150 hover:border-accent',
-                used.has(right) && 'opacity-40',
-              )}
-            >
-              {right}
-            </button>
-          ))}
-        </div>
-      )}
+    <div className="grid grid-cols-2 gap-3">
+      <div role="group" aria-label="Items" className="space-y-3">
+        {lefts.map((l) => tile('left', l))}
+      </div>
+      <div role="group" aria-label="Answers" className="space-y-3">
+        {rights.map((r) => tile('right', r))}
+      </div>
     </div>
   );
 }

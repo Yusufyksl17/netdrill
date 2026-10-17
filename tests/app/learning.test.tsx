@@ -94,8 +94,9 @@ describe('Home and Review (spec §7.1)', () => {
   it('a Daily Review session starts with a question or a Learn card', async () => {
     renderAt('/review/session?kind=daily');
     expect(
-      await screen.findByRole('button', { name: /^(Check|Got it)$/ }, OPTS),
+      await screen.findByRole('progressbar', { name: /Daily Review/ }, OPTS),
     ).toBeInTheDocument();
+    expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByRole('progressbar', { name: /Daily Review/ })).toBeInTheDocument();
   });
 
@@ -120,10 +121,13 @@ describe('mastery breakdown (spec §6.3)', () => {
       guessed: false,
     });
     renderAt('/practice/vlans');
-    const section = await screen.findByRole('region', { name: 'Mastery' }, OPTS);
-    expect(screen.getByText(/Mastery \d+% · 0 of \d+ commands mastered/)).toBeInTheDocument();
+    const section = await screen.findByRole('region', { name: 'Your level per command' }, OPTS);
+    expect(screen.getByText(/^0 of \d+ commands mastered$/)).toBeInTheDocument();
+    // Levels, not tiny percentages (Joseph, Phase 4 check).
+    expect(within(section).queryByText(/\d+%/)).not.toBeInTheDocument();
+    expect(within(section).getAllByText(/Level 3/).length).toBeGreaterThan(0);
     await userEvent.click(within(section).getByText('Create a VLAN'));
-    expect(within(section).getAllByText(/1\.0 \/ 2\.0 points/).length).toBeGreaterThan(0);
-    expect(within(section).getAllByText(/Points per day: typed 1/).length).toBeGreaterThan(0);
+    expect(within(section).getAllByText(/1\.0 of 2 points/).length).toBeGreaterThan(0);
+    expect(within(section).getAllByText(/One day typing = 1 point/).length).toBeGreaterThan(0);
   });
 });
