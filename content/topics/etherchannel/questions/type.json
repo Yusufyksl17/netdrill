@@ -1,0 +1,446 @@
+[
+  {
+    "id": "etherchannel.channel-group-lacp.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.channel-group-lacp"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Bundle these ports into Port-channel {grp} with LACP, starting the negotiation.",
+    "params": {
+      "grp": {
+        "kind": "int",
+        "min": 1,
+        "max": 6
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "config-if-range",
+      "prompt": "SW1(config-if-range)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["channel-group {grp} mode active"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "active starts LACP. Verify with 'show etherchannel summary'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.channel-group-lacp.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.channel-group-lacp", "etherchannel.mode-matrix"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "SW1's side of the link uses LACP active. Bundle SW2's ports into Port-channel {grp} so they only answer LACP.",
+    "params": {
+      "grp": {
+        "kind": "int",
+        "min": 1,
+        "max": 6
+      }
+    },
+    "context": {
+      "device": "SW2",
+      "mode": "config-if-range",
+      "prompt": "SW2(config-if-range)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["channel-group {grp} mode passive"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "passive answers an active neighbor, so the channel forms. Verify with 'show lacp neighbor'."
+    },
+    "misconceptions": ["M-LACP-PASSIVE-PASSIVE"],
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.channel-group-pagp.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.channel-group-pagp"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Bundle Fa0/{a} and Fa0/{b} on SW1 into Port-channel {grp} with PAgP, starting the negotiation.",
+    "params": {
+      "grp": {
+        "kind": "int",
+        "min": 1,
+        "max": 6
+      },
+      "a": {
+        "kind": "int",
+        "min": 1,
+        "max": 12
+      },
+      "b": {
+        "kind": "int",
+        "min": 13,
+        "max": 24
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": [
+        "interface range FastEthernet0/{a} , FastEthernet0/{b}",
+        "channel-group {grp} mode desirable"
+      ],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "hint": {
+      "en": "Use interface range with a comma between the two ports."
+    },
+    "explanation": {
+      "en": "Select both ports with interface range, then use PAgP desirable. Verify with 'show pagp neighbor'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.channel-group-on.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.channel-group-on"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Bundle these ports into Port-channel {grp} statically, with no negotiation protocol.",
+    "params": {
+      "grp": {
+        "kind": "int",
+        "min": 1,
+        "max": 6
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "config-if-range",
+      "prompt": "SW1(config-if-range)#",
+      "model": "c3560"
+    },
+    "answer": {
+      "lines": ["channel-group {grp} mode on"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Mode on needs mode on at the other end too. Verify with 'show etherchannel summary'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.interface-port-channel.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.interface-port-channel"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "The members of Port-channel {grp} are bundled. Make the Port-channel a static trunk.",
+    "params": {
+      "grp": {
+        "kind": "int",
+        "min": 1,
+        "max": 6
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["interface port-channel {grp}", "switchport mode trunk"],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "Configure the logical interface; IOS copies the setting to the members. Verify with 'show interfaces trunk' (Po{grp} listed)."
+    },
+    "misconceptions": ["M-EC-ORDER"],
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.load-balance.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.load-balance"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Make SW1 balance EtherChannel traffic with the {method} hash.",
+    "params": {
+      "method": {
+        "kind": "choice",
+        "values": ["src-dst-ip", "src-dst-mac", "dst-ip", "dst-mac"]
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["port-channel load-balance {method}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "One global command sets the method for every EtherChannel. Verify with 'show etherchannel load-balance'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.channel-protocol.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.channel-protocol"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Restrict this port to LACP.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["channel-protocol lacp"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "channel-protocol lacp only limits the protocol; channel-group still bundles the port. Verify with 'show etherchannel port-channel'."
+    },
+    "misconceptions": ["M-CHANNEL-PROTOCOL"],
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.no-switchport.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.no-switchport", "etherchannel.channel-group-lacp"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "On this 3560, make the selected ports routed ports and bundle them into LACP Port-channel {grp}, starting the negotiation.",
+    "params": {
+      "grp": {
+        "kind": "int",
+        "min": 1,
+        "max": 6
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "config-if-range",
+      "prompt": "SW1(config-if-range)#",
+      "model": "c3560"
+    },
+    "answer": {
+      "lines": ["no switchport", "channel-group {grp} mode active"],
+      "order": "strict"
+    },
+    "hint": {
+      "en": "The members must stop being switch ports first."
+    },
+    "explanation": {
+      "en": "Routed members first, then channel-group, so the Port-channel is created as a Layer 3 interface. Verify with 'show etherchannel summary' (RU)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.show-summary.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.show-summary"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Show one line per EtherChannel with its flags and member ports.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show etherchannel summary"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'show etherchannel summary' is the first check: SU/RU and (P) members mean a working bundle."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.show-lacp-neighbor.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.show-lacp-neighbor"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Show the LACP partner of each member port.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show lacp neighbor"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "If no partner is listed, the other end is not running LACP."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.show-pagp-neighbor.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.show-pagp-neighbor"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Show the PAgP partner of each member port.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show pagp neighbor"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The PAgP neighbor view lists the partner's hostname and port."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.show-load-balance.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.show-load-balance", "etherchannel.show-port-channel"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Show the hash method, then the protocol and members of each Port-channel.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show etherchannel load-balance", "show etherchannel port-channel"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The load-balance view shows the method; the port-channel view shows the protocol and members."
+    },
+    "status": "review"
+  }
+]

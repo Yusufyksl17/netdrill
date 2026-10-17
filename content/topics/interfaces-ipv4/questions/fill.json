@@ -1,0 +1,266 @@
+[
+  {
+    "id": "interfaces-ipv4.ip-address.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.ip-address", "interfaces-ipv4.shutdown"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": {
+      "net": { "kind": "ipv4Subnet", "prefix": 24 },
+      "ip": { "kind": "derived", "of": "net", "expr": "firstHost" },
+      "mask": { "kind": "derived", "of": "net", "expr": "mask" }
+    },
+    "stem": "Address G0/1 on R1 as {ip}/24 and bring it up.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "template": ["interface g0/1", "ip {{1}} {ip} {mask}", "{{2}}"],
+    "blanks": {
+      "1": { "accept": ["address"], "choices": ["address", "addr-set", "host", "default-gateway"] },
+      "2": { "accept": ["no shutdown"], "choices": ["no shutdown", "shutdown", "enable", "up"] }
+    },
+    "explanation": {
+      "en": "'ip address' sets the address and mask; router interfaces stay down until 'no shutdown'. Check with 'show ip interface brief'."
+    },
+    "misconceptions": ["M-NOSHUT"],
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.ip-address.fill.002",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.ip-address"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": {
+      "net": { "kind": "ipv4Subnet", "prefix": 26, "pool": "172.16.0.0/12" },
+      "ip": { "kind": "derived", "of": "net", "expr": "firstHost" }
+    },
+    "stem": "Give G0/0 on R1 the address {ip}/26. Fill in the subnet mask.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "template": ["ip address {ip} {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["255.255.255.192"],
+        "choices": ["255.255.255.192", "255.255.255.224", "255.255.255.128", "0.0.0.63"]
+      }
+    },
+    "hint": {
+      "en": "/24 is 255.255.255.0; each further bit adds 128, 64, 32 … to the last octet."
+    },
+    "explanation": {
+      "en": "/26 is 24 bits plus 2 more (128 + 64), so the mask is 255.255.255.192; 0.0.0.63 is its wildcard. Verify with 'show ip interface g0/0' (Internet address is {ip}/26)."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.speed.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.speed", "interfaces-ipv4.duplex"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "stem": "Fix F0/{port} on SW1 at 100 Mbit/s full duplex.",
+    "params": { "port": { "kind": "int", "min": 1, "max": 24 } },
+    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c2960" },
+    "template": ["interface f0/{port}", "{{1}} 100", "{{2}} full"],
+    "blanks": {
+      "1": { "accept": ["speed"], "choices": ["speed", "bandwidth", "rate", "clock"] },
+      "2": { "accept": ["duplex"], "choices": ["duplex", "mode", "speed", "mdix"] }
+    },
+    "explanation": {
+      "en": "'speed' and 'duplex' fix the values instead of autonegotiating; set the other end the same way. Verify with 'show interfaces status' or 'show interfaces f0/{port}'."
+    },
+    "misconceptions": ["M-DUPLEX-MISMATCH"],
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.range.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.range", "interfaces-ipv4.shutdown"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": { "first": { "kind": "int", "min": 2, "max": 23 } },
+    "stem": "Disable the unused ports F0/{first} to F0/24 on SW1 in one go.",
+    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c2960" },
+    "template": ["interface {{1}} f0/{first} - 24", "{{2}}"],
+    "blanks": {
+      "1": { "accept": ["range"], "choices": ["range", "group", "list", "all"] },
+      "2": { "accept": ["shutdown"], "choices": ["shutdown", "no shutdown", "disable", "down"] }
+    },
+    "explanation": {
+      "en": "'interface range' applies the next commands to every port in the range, and 'shutdown' disables them. 'show interfaces status' then lists them as disabled."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.show-ip-interface-brief.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.show-ip-interface-brief"],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "Show a one-line summary of every interface on R1 with its IP address and status.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "template": ["show ip {{1}} {{2}}"],
+    "blanks": {
+      "1": { "accept": ["interface"], "choices": ["interface", "route", "address", "protocols"] },
+      "2": { "accept": ["brief"], "choices": ["brief", "summary", "status", "all"] }
+    },
+    "explanation": {
+      "en": "'show ip interface brief' prints one line per interface: IP address, Status (layer 1) and Protocol (layer 2)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.loopback.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.loopback", "interfaces-ipv4.ip-address"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": { "n": { "kind": "int", "min": 1, "max": 9 } },
+    "stem": "Create Loopback0 on R{n} with the host address {n}.{n}.{n}.{n}/32.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "template": ["interface {{1}}0", "ip address {n}.{n}.{n}.{n} {{2}}"],
+    "blanks": {
+      "1": { "accept": ["loopback"], "choices": ["loopback", "vlan", "virtual", "null"] },
+      "2": {
+        "accept": ["255.255.255.255"],
+        "choices": ["255.255.255.255", "255.255.255.0", "0.0.0.0", "0.0.0.255"]
+      }
+    },
+    "explanation": {
+      "en": "'interface loopback0' creates the virtual interface, and a /32 mask is 255.255.255.255. No 'no shutdown' is needed; check with 'show ip interface brief'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.clock-rate.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.clock-rate"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "R1 has the DCE end of the serial cable on S0/0/0. Set the clock to 64000 bit/s.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "template": ["interface s0/0/0", "clock {{1}} 64000"],
+    "blanks": {
+      "1": { "accept": ["rate"], "choices": ["rate", "speed", "set", "bandwidth"] }
+    },
+    "explanation": {
+      "en": "'clock rate' on the DCE end supplies the clock for the link. 'show controllers serial0/0/0' shows the cable end and the clock rate."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "interfaces-ipv4.mdix.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.mdix", "interfaces-ipv4.speed", "interfaces-ipv4.duplex"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "stem": "Let F0/1 on SW1 work with either cable type. Auto MDI-X needs speed and duplex on auto.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "template": ["speed {{1}}", "duplex auto", "mdix {{2}}"],
+    "blanks": {
+      "1": { "accept": ["auto"], "choices": ["auto", "100", "1000", "full"] },
+      "2": { "accept": ["auto"], "choices": ["auto", "on", "enable", "cross"] }
+    },
+    "hint": { "en": "All three settings use the same keyword." },
+    "explanation": {
+      "en": "Auto MDI-X works only while speed and duplex autonegotiate, so all three are 'auto'. 'show interfaces f0/1' shows the result."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "interfaces-ipv4.show-ip-interface.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "interfaces-ipv4",
+    "atoms": [
+      "interfaces-ipv4.show-ip-interface",
+      "interfaces-ipv4.show-controllers",
+      "interfaces-ipv4.show-interfaces-description"
+    ],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "On R1: (1) see the ACLs applied to G0/0, (2) find which serial cable end S0/0/0 has, (3) list all interface descriptions.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "template": ["show ip {{1}} g0/0", "show {{2}} serial0/0/0", "show interfaces {{3}}"],
+    "blanks": {
+      "1": {
+        "accept": ["interface"],
+        "choices": ["interface", "route", "access-lists", "protocols"]
+      },
+      "2": {
+        "accept": ["controllers"],
+        "choices": ["controllers", "interfaces", "cable", "clock"]
+      },
+      "3": { "accept": ["description"], "choices": ["description", "status", "brief", "labels"] }
+    },
+    "hint": { "en": "Layer 3 details, hardware details, and a table of labels." },
+    "explanation": {
+      "en": "'show ip interface' holds layer 3 details such as ACLs, 'show controllers' shows the cable end and clock, and 'show interfaces description' lists the labels."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "interfaces-ipv4.show-interfaces-status.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.show-interfaces-status"],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "stem": "List SW1's ports with status, VLAN, duplex and speed.",
+    "context": { "device": "SW1", "mode": "priv-exec", "prompt": "SW1#", "model": "c2960" },
+    "template": ["show interfaces {{1}}"],
+    "blanks": {
+      "1": { "accept": ["status"], "choices": ["status", "brief", "summary", "trunk"] }
+    },
+    "explanation": {
+      "en": "'show interfaces status' gives one line per switch port. 'brief' belongs to 'show ip interface brief', and 'trunk' lists only trunks."
+    },
+    "status": "review"
+  }
+]

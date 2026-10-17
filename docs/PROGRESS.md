@@ -67,7 +67,22 @@ Joseph's check and this file updated.
   - [x] End-of-session "Level up!" and reviews due tomorrow; Stats: due forecast, mastery by topic
   - [x] Tests (scheduler, mastery, streak, review builder, learning state, screens): 643 tests
   - [ ] Joseph's check (below), PC and phone
-- [ ] **P5 Topology + diagnose**
+- [ ] **P5 Topology + diagnose** — Joseph solves an investigate scenario by typing show
+      commands on PC and by menu on phone
+  - [x] SVG topology renderer (`src/features/topology/TopologyView.tsx`): device glyphs, interface
+        labels, thicker trunks, EtherChannel oval, serial zigzag, annotations, text alternative
+  - [x] `exhibit` screen (outputs, configs, topology + questions) and `investigate` screen
+        (tap a device, type show commands with abbreviations, Tab, `?`, history and
+        `| include/exclude/begin/section`; command list on phone)
+  - [x] Stored-output engine (`src/core/diagnose/`) and `content:check` rules for outputs and
+        topologies
+  - [x] Diagnose activity on topic pages; exhibits and scenarios also come up in Daily Review
+  - [x] "Which protocol is this?" scenarios for RIP, EIGRP and OSPF (+ static/OSPF route
+        detective, OSPF passive-interface fault) in `troubleshooting-tools`; 4 topologies
+  - [x] Wave 1 content: 13 topics, 448 templates (30 exhibit/investigate), 214 atoms
+  - [x] Tests: stored outputs, filters, topology helpers, Wave 1 coverage (987 tests)
+  - [ ] Joseph's check (below), PC and phone
+  - [ ] Packet Tracer checks V-100 … V-204 in `docs/VERIFY.md`; not blocking Phase 6
 - [ ] **P6 Accounts + sync**
 - [ ] **P7 Config labs**
 - [ ] **P8 v1.0 release**
@@ -134,6 +149,19 @@ Open https://netdrill.vercel.app on PC and on phone.
    answers.
 6. Library → **Create a VLAN** → **Practise this command** starts a short session.
 7. Anything that feels slow, confusing or boring: write it in the chat.
+
+## Joseph's check — Phase 5
+
+Open https://netdrill.vercel.app on PC and on phone.
+
+1. Practice → **ping, traceroute, filters, debug, cross-topic diagnosis** (last topic) →
+   **Diagnose**.
+2. PC: on an "Investigate" question, tap a router in the drawing, type `sh ip prot` and press
+   Enter: the output appears. Try `sh ip route | include D` and Tab after `sh ip ro`.
+3. Answer the questions and press **Check**: each wrong answer is red, the right one green.
+4. Phone: the same question; open a router and tap a command in the list instead of typing.
+5. Practice → **OSPF** (or any Wave 1 topic): Commands, Quiz and Diagnose all have questions.
+6. Anything that is hard to read on the phone (drawing, outputs): write it in the chat.
 
 ## Joseph's check — Phase 4
 
@@ -247,3 +275,18 @@ Open https://netdrill.vercel.app on PC and on phone.
 - Fixes (D-QA-01 … D-QA-04): 9 questions so every atom can be practised and every command can
   reach "mastered"; facts show "Known"; the answer right after a Learn card is assisted; typed
   questions without a hint show the command's syntax. `content:check` warns about coverage gaps.
+
+### 2026-10-17 (Phase 5)
+
+- Joseph said go for Phase 5 (the Phase 4 two-day check is still open in its own thread).
+- Built the diagnose level: topology renderer, `exhibit` and `investigate` screens, stored
+  outputs with IOS output filters, a Diagnose activity, content checks for outputs and
+  topologies (D-P5-01 … D-P5-05).
+- Wave 1 content written per topic pair in parallel and reviewed: device-hardening,
+  switch-basics, interfaces-ipv4, inter-vlan, stp, etherchannel, static-routing, rip, eigrp,
+  ospf, plus the protocol-detective scenarios. 448 templates, `content:check` passes
+  (D-P5-06 … D-P5-09). Packet Tracer items V-100 … V-204.
+- Merged learning quality check 1 (#14). Its coverage check finds no gaps in Wave 1 except
+  draft questions waiting on Packet Tracer (V-1xx); added an EIGRP basics question.
+- Next: Joseph merges the PR and does the Phase 5 check. Then Phase 6 (accounts + sync) when
+  Joseph says so.

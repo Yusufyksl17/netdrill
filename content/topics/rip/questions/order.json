@@ -1,0 +1,54 @@
+[
+  {
+    "id": "rip.router-rip.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "rip",
+    "atoms": [
+      "rip.router-rip",
+      "rip.version",
+      "rip.auto-summary",
+      "rip.network",
+      "rip.show-ip-route-rip"
+    ],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "Put the commands in the usual order to run RIPv2 on R1's networks 10.0.0.0 and 192.168.1.0, then list the RIP routes.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "lines": [
+      "router rip",
+      "version 2",
+      "no auto-summary",
+      "network 10.0.0.0",
+      "network 192.168.1.0",
+      "end",
+      "show ip route rip"
+    ],
+    "distractors": ["network 10.0.0.0 0.255.255.255", "router rip 1"],
+    "explanation": {
+      "en": "Start the process, set the version and summarisation, then add one network line per classful network. Back in privileged EXEC, 'show ip route rip' lists the R routes learned from neighbours."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.passive-interface.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "rip",
+    "atoms": ["rip.passive-interface"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "R1 already runs RIP. Stop RIP updates out of the host LAN on Gi0/0, then check the RIP settings.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "lines": ["router rip", "passive-interface g0/0", "end", "show ip protocols"],
+    "distractors": ["interface g0/0", "no network 192.168.1.0"],
+    "explanation": {
+      "en": "passive-interface is a router-mode command, so enter 'router rip' first. Removing the network line would stop advertising the LAN too; 'show ip protocols' lists Gi0/0 under 'Passive Interface(s)'."
+    },
+    "status": "review"
+  }
+]

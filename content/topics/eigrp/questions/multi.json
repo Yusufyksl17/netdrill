@@ -1,0 +1,58 @@
+[
+  {
+    "id": "eigrp.metric.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.metric"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two values does EIGRP use to calculate its metric with the default K values? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "The lowest bandwidth on the path"
+      },
+      {
+        "id": "b",
+        "text": "The total delay on the path"
+      },
+      {
+        "id": "c",
+        "text": "The hop count"
+      },
+      {
+        "id": "d",
+        "text": "Interface cost from the reference bandwidth"
+      },
+      {
+        "id": "e",
+        "text": "Link reliability"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "Hop count is RIP's metric."
+      },
+      "d": {
+        "en": "Cost from a reference bandwidth is OSPF's metric."
+      },
+      "e": {
+        "en": "Reliability (K4, K5) and load (K2) have K value 0 by default."
+      }
+    },
+    "explanation": {
+      "en": "The default K values are K1=1 and K3=1, so only bandwidth (the slowest link) and delay (the sum along the path) count. show ip protocols lists the K values."
+    },
+    "status": "review"
+  }
+]

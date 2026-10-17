@@ -1,0 +1,99 @@
+[
+  {
+    "id": "etherchannel.channel-group-lacp.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "etherchannel",
+    "atoms": [
+      "etherchannel.channel-group-lacp",
+      "etherchannel.channel-group-pagp",
+      "etherchannel.channel-group-on"
+    ],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Match each channel-group mode with its behaviour.",
+    "pairs": [
+      {
+        "left": "active",
+        "right": "LACP, starts negotiation"
+      },
+      {
+        "left": "passive",
+        "right": "LACP, only answers"
+      },
+      {
+        "left": "desirable",
+        "right": "PAgP, starts negotiation"
+      },
+      {
+        "left": "auto",
+        "right": "PAgP, only answers"
+      },
+      {
+        "left": "on",
+        "right": "No protocol, always bundled"
+      }
+    ],
+    "explanation": {
+      "en": "active/passive are LACP, desirable/auto are PAgP; the first of each pair starts negotiation. on uses no protocol."
+    },
+    "misconceptions": ["M-LACP-PASSIVE-PASSIVE"],
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.show-summary.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "etherchannel",
+    "atoms": [
+      "etherchannel.show-summary",
+      "etherchannel.show-port-channel",
+      "etherchannel.show-load-balance",
+      "etherchannel.show-lacp-neighbor",
+      "etherchannel.show-pagp-neighbor"
+    ],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Match each command with what you check in its output.",
+    "pairs": [
+      {
+        "left": "show etherchannel summary",
+        "right": "Port-channel flags and which members are bundled"
+      },
+      {
+        "left": "show etherchannel port-channel",
+        "right": "Protocol and member list of each Port-channel"
+      },
+      {
+        "left": "show etherchannel load-balance",
+        "right": "The hash method in use"
+      },
+      {
+        "left": "show lacp neighbor",
+        "right": "The LACP partner of each member"
+      },
+      {
+        "left": "show pagp neighbor",
+        "right": "The PAgP partner of each member"
+      }
+    ],
+    "explanation": {
+      "en": "The summary is the first check; the neighbor commands show the partner per protocol."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "eigrp.route-codes.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.route-codes", "eigrp.ad"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "Match each routing table code with its meaning.",
+    "pairs": [
+      {
+        "left": "D",
+        "right": "EIGRP internal route, AD 90"
+      },
+      {
+        "left": "D EX",
+        "right": "EIGRP external route, AD 170"
+      },
+      {
+        "left": "S",
+        "right": "Static route, AD 1"
+      },
+      {
+        "left": "R",
+        "right": "RIP route, AD 120"
+      },
+      {
+        "left": "C",
+        "right": "Directly connected network"
+      }
+    ],
+    "extraRight": ["EIGRP summary route, AD 110"],
+    "explanation": {
+      "en": "D is from DUAL, EIGRP's algorithm; EX marks routes redistributed into EIGRP from another source, which get the higher AD of 170."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.show-commands.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "eigrp",
+    "atoms": [
+      "eigrp.show-ip-eigrp-neighbors",
+      "eigrp.show-ip-eigrp-topology",
+      "eigrp.show-ip-eigrp-interfaces",
+      "eigrp.show-ip-route-eigrp",
+      "eigrp.show-ip-protocols"
+    ],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "stem": "Match each command with what it shows.",
+    "pairs": [
+      {
+        "left": "show ip eigrp neighbors",
+        "right": "Neighbor addresses, hold time and uptime"
+      },
+      {
+        "left": "show ip eigrp topology",
+        "right": "Successors and feasible successors with FD/RD"
+      },
+      {
+        "left": "show ip eigrp interfaces",
+        "right": "Interfaces running EIGRP and their peer count"
+      },
+      {
+        "left": "show ip route eigrp",
+        "right": "D and D EX routes in the routing table"
+      },
+      {
+        "left": "show ip protocols",
+        "right": "AS number, K values, networks and passive interfaces"
+      }
+    ],
+    "explanation": {
+      "en": "The topology table holds every candidate path, the routing table only the best ones, and show ip protocols the configuration summary."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.router-commands.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "eigrp",
+    "atoms": [
+      "eigrp.no-auto-summary",
+      "eigrp.router-id",
+      "eigrp.passive-interface",
+      "eigrp.variance",
+      "eigrp.network"
+    ],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "stem": "Match each router-mode command with its effect in EIGRP.",
+    "pairs": [
+      {
+        "left": "no auto-summary",
+        "right": "Subnets are advertised without classful summarisation"
+      },
+      {
+        "left": "eigrp router-id 1.1.1.1",
+        "right": "Sets the router ID by hand"
+      },
+      {
+        "left": "passive-interface g0/2",
+        "right": "No hellos on G0/2, but its subnet is still advertised"
+      },
+      {
+        "left": "variance 2",
+        "right": "Feasible successors with up to twice the best metric are also used"
+      },
+      {
+        "left": "network 10.0.0.0",
+        "right": "Enables EIGRP on every interface in 10.0.0.0/8"
+      }
+    ],
+    "explanation": {
+      "en": "Without a wildcard, network is classful. passive-interface and variance change behaviour without removing any network from EIGRP."
+    },
+    "status": "review"
+  }
+]

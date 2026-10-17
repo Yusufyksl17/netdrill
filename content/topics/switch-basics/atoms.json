@@ -1,0 +1,151 @@
+[
+  {
+    "id": "switch-basics.show-mac-address-table",
+    "topicId": "switch-basics",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show mac address-table [dynamic|static] [vlan <vlan-id>|interface <interface>|address <mac>]",
+    "example": "show mac address-table",
+    "title": "Show the MAC address table",
+    "purpose": {
+      "en": "Lists the MAC addresses the switch knows, with their VLAN, type and port. The optional keywords narrow the list."
+    },
+    "anatomy": [
+      { "token": "dynamic", "meaning": { "en": "Only learned entries" } },
+      { "token": "vlan 10", "meaning": { "en": "Only entries in VLAN 10" } },
+      { "token": "interface f0/1", "meaning": { "en": "Only entries learned on Fa0/1" } }
+    ],
+    "lookFor": {
+      "en": "Which port a MAC address sits behind (Ports column), its VLAN, and whether it is DYNAMIC or STATIC."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+  },
+  {
+    "id": "switch-basics.clear-mac-address-table",
+    "topicId": "switch-basics",
+    "kind": "exec",
+    "mode": "priv-exec",
+    "syntax": "clear mac address-table dynamic [vlan <vlan-id>|interface <interface>]",
+    "example": "clear mac address-table dynamic",
+    "title": "Flush learned MAC addresses",
+    "purpose": {
+      "en": "Deletes the dynamically learned entries; the switch learns them again from the next frames. Static entries stay."
+    },
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Older releases used `clear mac-address-table dynamic` (V-110)."
+      }
+    ],
+    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+  },
+  {
+    "id": "switch-basics.mac-static",
+    "topicId": "switch-basics",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "mac address-table static <mac> vlan <vlan-id> interface <interface>",
+    "example": "mac address-table static 0011.2233.4455 vlan 10 interface f0/1",
+    "title": "Add a static MAC address entry",
+    "purpose": {
+      "en": "Pins a MAC address to one port in one VLAN; the entry never ages out."
+    },
+    "anatomy": [
+      { "token": "0011.2233.4455", "meaning": { "en": "MAC address in dotted Cisco format" } },
+      { "token": "vlan 10", "meaning": { "en": "VLAN of the entry" } },
+      { "token": "interface f0/1", "meaning": { "en": "Port where frames for that MAC are sent" } }
+    ],
+    "verifyWith": ["switch-basics.show-mac-address-table"],
+    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+  },
+  {
+    "id": "switch-basics.aging-time",
+    "topicId": "switch-basics",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "mac address-table aging-time <seconds>",
+    "example": "mac address-table aging-time 600",
+    "title": "Change the MAC aging time",
+    "purpose": {
+      "en": "Sets how long a dynamic entry stays in the table without new frames from that address."
+    },
+    "defaults": { "en": "300 seconds (5 minutes)." },
+    "verifyWith": ["switch-basics.show-mac-address-table"],
+    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+  },
+  {
+    "id": "switch-basics.management-svi",
+    "topicId": "switch-basics",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "interface vlan <vlan-id>",
+    "example": "interface vlan 1",
+    "title": "Management SVI on an L2 switch",
+    "purpose": {
+      "en": "Enters the switch virtual interface of a VLAN; with `ip address` and `no shutdown` it gives the switch its own management IP address."
+    },
+    "defaults": { "en": "Interface Vlan1 exists but is shut down and has no IP address." },
+    "gotchas": [
+      {
+        "en": "An L2 switch uses the SVI only for its own traffic (SSH, ping, SNMP); it does not route between VLANs."
+      },
+      {
+        "en": "The SVI is up/up only when it is not shut and its VLAN has at least one active port."
+      }
+    ],
+    "verifyWith": ["cli-basics.show-running-config"],
+    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+  },
+  {
+    "id": "switch-basics.default-gateway",
+    "topicId": "switch-basics",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip default-gateway <ipv4>",
+    "example": "ip default-gateway 192.168.1.1",
+    "title": "Default gateway for the switch itself",
+    "purpose": {
+      "en": "Tells an L2 switch where to send its own management traffic for other subnets."
+    },
+    "gotchas": [
+      {
+        "en": "It affects only traffic to or from the switch, not the frames it switches for hosts."
+      },
+      {
+        "en": "A switch with `ip routing` uses its routing table (a default route) instead."
+      }
+    ],
+    "verifyWith": ["cli-basics.show-running-config"],
+    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+  },
+  {
+    "id": "switch-basics.mac-learning",
+    "topicId": "switch-basics",
+    "kind": "fact",
+    "title": "Switches learn source MAC addresses",
+    "purpose": {
+      "en": "For every frame, the switch records the source MAC address with the VLAN and the port it arrived on."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+  },
+  {
+    "id": "switch-basics.frame-forwarding",
+    "topicId": "switch-basics",
+    "kind": "fact",
+    "title": "Forward, flood or filter",
+    "purpose": {
+      "en": "A known unicast destination is forwarded out its one port; unknown unicast, broadcast and multicast frames are flooded out every other port in the VLAN; a frame whose destination is on the incoming port is filtered (dropped)."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+  },
+  {
+    "id": "switch-basics.mac-aging",
+    "topicId": "switch-basics",
+    "kind": "fact",
+    "title": "Dynamic entries age out",
+    "purpose": {
+      "en": "A dynamic entry is removed after 300 seconds without frames from that MAC address; a host that moves is relearned on its new port."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+  }
+]

@@ -1,0 +1,240 @@
+[
+  {
+    "id": "switch-basics.management-svi.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.management-svi"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "mask"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      }
+    },
+    "stem": "Give SW1 the management address {ip}/24 on VLAN 1 and bring the interface up.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["interface {{1}} 1", "ip address {ip} {mask}", "no {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["vlan"],
+        "choices": ["vlan", "loopback", "range"]
+      },
+      "2": {
+        "accept": ["shutdown"],
+        "choices": ["shutdown", "switchport", "ip routing"]
+      }
+    },
+    "explanation": {
+      "en": "interface vlan 1 is the management SVI; it is shut by default, so no shutdown is needed. Verify with show ip interface brief."
+    },
+    "misconceptions": ["M-SVI-DOWN"],
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.default-gateway.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.default-gateway"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24
+      },
+      "gw": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "firstHost"
+      }
+    },
+    "stem": "Let SW1 (a 2960) reach other subnets through the router at {gw}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["ip {{1}} {gw}"],
+    "blanks": {
+      "1": {
+        "accept": ["default-gateway"],
+        "choices": ["default-gateway", "route", "gateway-address"]
+      }
+    },
+    "explanation": {
+      "en": "An L2 switch uses ip default-gateway for its own traffic; ip route needs routing, which a 2960 does not have. Verify with show running-config | include default-gateway."
+    },
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.mac-static.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.mac-static"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "mac": {
+        "kind": "choice",
+        "values": ["0011.2233.4455", "0050.7966.6801", "00d0.ba7e.5a02", "0060.2f84.11c3"]
+      },
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "intf": {
+        "kind": "choice",
+        "values": ["FastEthernet0/3", "FastEthernet0/7", "FastEthernet0/12", "FastEthernet0/20"]
+      }
+    },
+    "stem": "Pin MAC {mac} to {intf} in VLAN {vid} on SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["mac address-table {{1}} {mac} vlan {vid} {{2}} {intf}"],
+    "blanks": {
+      "1": {
+        "accept": ["static"],
+        "choices": ["static", "dynamic", "secure"]
+      },
+      "2": {
+        "accept": ["interface"],
+        "choices": ["interface", "port", "output"]
+      }
+    },
+    "explanation": {
+      "en": "A static entry names the MAC, the VLAN and the port, and never ages out. Verify with show mac address-table static."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "switch-basics.aging-time.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.aging-time", "switch-basics.clear-mac-address-table"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "sec": {
+        "kind": "choice",
+        "values": ["120", "600", "900", "1200"]
+      }
+    },
+    "stem": "On SW1, keep idle entries for {sec} seconds, then flush the learned entries so the table starts fresh.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["mac address-table {{1}} {sec}", "end", "clear mac address-table {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["aging-time"],
+        "choices": ["aging-time", "timeout", "max-age"]
+      },
+      "2": {
+        "accept": ["dynamic"],
+        "choices": ["dynamic", "static", "all"]
+      }
+    },
+    "explanation": {
+      "en": "aging-time is a global setting in seconds; clear mac address-table dynamic runs in privileged EXEC and keeps static entries. Check with show mac address-table."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "switch-basics.show-mac-address-table.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.show-mac-address-table"],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "Show only the MAC entries in VLAN {vid}.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "template": ["show mac address-table {{1}} {vid}"],
+    "blanks": {
+      "1": {
+        "accept": ["vlan"],
+        "choices": ["vlan", "interface", "address"]
+      }
+    },
+    "explanation": {
+      "en": "The vlan keyword limits the table to one VLAN; interface would limit it to one port."
+    },
+    "status": "review"
+  }
+]

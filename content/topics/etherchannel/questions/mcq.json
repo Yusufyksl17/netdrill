@@ -1,0 +1,379 @@
+[
+  {
+    "id": "etherchannel.channel-group-lacp.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.channel-group-lacp", "etherchannel.channel-protocol"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "These ports should form an EtherChannel with LACP and start the negotiation themselves. Which command do you use?",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if-range",
+      "prompt": "SW1(config-if-range)#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "channel-group 1 mode active"
+      },
+      {
+        "id": "b",
+        "text": "channel-group 1 mode passive"
+      },
+      {
+        "id": "c",
+        "text": "channel-group 1 mode desirable"
+      },
+      {
+        "id": "d",
+        "text": "channel-protocol lacp"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Passive is LACP but only answers; it does not start the negotiation."
+      },
+      "c": {
+        "en": "Desirable is a PAgP mode."
+      },
+      "d": {
+        "en": "channel-protocol only restricts the protocol; it does not bundle the ports."
+      }
+    },
+    "explanation": {
+      "en": "Active mode sends LACP packets; passive only answers. Verify with 'show etherchannel summary'."
+    },
+    "misconceptions": ["M-CHANNEL-PROTOCOL"],
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.mode-matrix.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.mode-matrix", "etherchannel.channel-group-lacp"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "SW1 and SW2 both use \"channel-group 1 mode passive\" on the ports between them. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No EtherChannel forms"
+      },
+      {
+        "id": "b",
+        "text": "An LACP EtherChannel forms"
+      },
+      {
+        "id": "c",
+        "text": "A static EtherChannel forms"
+      },
+      {
+        "id": "d",
+        "text": "The ports are err-disabled"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "At least one side must be active."
+      },
+      "c": {
+        "en": "Only mode on builds a static channel."
+      },
+      "d": {
+        "en": "The ports simply do not bundle; STP still blocks redundant links."
+      }
+    },
+    "explanation": {
+      "en": "Passive only answers LACP packets, so with no active side nobody starts the negotiation. The ports stay separate links (stand-alone)."
+    },
+    "misconceptions": ["M-LACP-PASSIVE-PASSIVE"],
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.channel-protocol.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.channel-protocol"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "An engineer types \"channel-protocol lacp\" on Gi0/1 and Gi0/2 and nothing else. What is the result?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The ports are not bundled"
+      },
+      {
+        "id": "b",
+        "text": "The ports form Port-channel 1 with LACP"
+      },
+      {
+        "id": "c",
+        "text": "The ports form a static EtherChannel"
+      },
+      {
+        "id": "d",
+        "text": "The ports are err-disabled"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "No channel-group number was given, so no Port-channel exists."
+      },
+      "c": {
+        "en": "Static bundling needs channel-group … mode on."
+      }
+    },
+    "explanation": {
+      "en": "channel-protocol only limits which protocol the ports may use. The ports are bundled only by channel-group."
+    },
+    "misconceptions": ["M-CHANNEL-PROTOCOL"],
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.interface-port-channel.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.interface-port-channel", "etherchannel.member-consistency"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "You will build an L2 trunk EtherChannel from Gi0/1 and Gi0/2. Which order avoids suspended members?",
+    "options": [
+      {
+        "id": "a",
+        "text": "channel-group on the members, then trunk settings on interface port-channel"
+      },
+      {
+        "id": "b",
+        "text": "Trunk settings on interface port-channel, then add only one member at a time with different settings"
+      },
+      {
+        "id": "c",
+        "text": "channel-protocol on the members, then trunk settings on the Port-channel"
+      },
+      {
+        "id": "d",
+        "text": "Trunk settings on Gi0/1 only, then channel-group on both ports"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Members that join with settings different from the Port-channel are suspended (s)."
+      },
+      "c": {
+        "en": "channel-protocol does not create the bundle."
+      },
+      "d": {
+        "en": "Gi0/1 and Gi0/2 would have different settings, so one is suspended."
+      }
+    },
+    "hint": {
+      "en": "Settings on the Port-channel are pushed to its members."
+    },
+    "explanation": {
+      "en": "Bundle the members first so they join with identical settings; then trunk settings on the Port-channel are copied to every member. Verify with 'show etherchannel summary'."
+    },
+    "misconceptions": ["M-EC-ORDER", "M-CHANNEL-PROTOCOL"],
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.load-balance.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.load-balance"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Traffic between two servers uses only one link of the EtherChannel. Which command makes the switch hash on source and destination IP?",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "port-channel load-balance src-dst-ip"
+      },
+      {
+        "id": "b",
+        "text": "channel-group 1 load-balance src-dst-ip"
+      },
+      {
+        "id": "c",
+        "text": "port-channel load-balance src-mac"
+      },
+      {
+        "id": "d",
+        "text": "etherchannel load-balance ip"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Load balancing is not set per channel group."
+      },
+      "c": {
+        "en": "src-mac uses only the source MAC; one server still maps to one link."
+      },
+      "d": {
+        "en": "Not an IOS command."
+      }
+    },
+    "explanation": {
+      "en": "The hash is a global setting. Verify with 'show etherchannel load-balance'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.no-switchport.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.no-switchport", "etherchannel.channel-group-lacp"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "On a Catalyst 3560 you build a Layer 3 EtherChannel. What do you configure on the member ports before channel-group?",
+    "options": [
+      {
+        "id": "a",
+        "text": "no switchport"
+      },
+      {
+        "id": "b",
+        "text": "switchport mode trunk"
+      },
+      {
+        "id": "c",
+        "text": "An IP address on each member"
+      },
+      {
+        "id": "d",
+        "text": "channel-protocol pagp"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "That builds an L2 trunk channel."
+      },
+      "c": {
+        "en": "The IP address belongs on interface Port-channel."
+      },
+      "d": {
+        "en": "channel-protocol does not make a port routed."
+      }
+    },
+    "hint": {
+      "en": "The members must stop being switch ports."
+    },
+    "explanation": {
+      "en": "Members of a routed EtherChannel must be routed ports, so they need 'no switchport'. The IP address then goes on the Port-channel, not on the members."
+    },
+    "misconceptions": ["M-CHANNEL-PROTOCOL"],
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.benefits.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.benefits"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Two 1 Gb/s links connect SW1 and SW2 without EtherChannel. Why bundle them?",
+    "options": [
+      {
+        "id": "a",
+        "text": "STP stops blocking one of the links"
+      },
+      {
+        "id": "b",
+        "text": "It doubles each frame's speed to 2 Gb/s"
+      },
+      {
+        "id": "c",
+        "text": "It disables STP on the links"
+      },
+      {
+        "id": "d",
+        "text": "It turns the links into a routed link"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "A single flow still uses one member link."
+      },
+      "c": {
+        "en": "STP still runs on the Port-channel."
+      },
+      "d": {
+        "en": "Only no switchport makes a routed EtherChannel."
+      }
+    },
+    "explanation": {
+      "en": "Without a bundle STP blocks one link. As an EtherChannel, STP sees one logical link, so both members forward."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,233 @@
+[
+  {
+    "id": "ospf.show-ip-ospf-neighbor.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-ospf-neighbor", "ospf.dr-bdr-election", "ospf.neighbor-states"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip ospf neighbor",
+        "lines": [
+          "Neighbor ID     Pri   State           Dead Time   Address         Interface",
+          "2.2.2.2           1   FULL/BDR        00:00:36    10.0.0.2        GigabitEthernet0/0",
+          "3.3.3.3           1   2WAY/DROTHER    00:00:33    10.0.0.3        GigabitEthernet0/0",
+          "4.4.4.4         255   FULL/DR         00:00:38    10.0.0.4        GigabitEthernet0/0",
+          "5.5.5.5           0   FULL/  -        00:00:31    10.0.15.5       GigabitEthernet0/1"
+        ],
+        "source": "authored"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which router is the DR on R1's G0/0 segment?",
+        "options": [
+          {
+            "id": "a",
+            "text": "4.4.4.4"
+          },
+          {
+            "id": "b",
+            "text": "2.2.2.2"
+          },
+          {
+            "id": "c",
+            "text": "3.3.3.3"
+          },
+          {
+            "id": "d",
+            "text": "R1 itself"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "What does 2WAY/DROTHER for 3.3.3.3 tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Normal: R1 and 3.3.3.3 are both DROTHERs"
+          },
+          {
+            "id": "b",
+            "text": "A fault: the timers do not match"
+          },
+          {
+            "id": "c",
+            "text": "A fault: the MTU does not match"
+          },
+          {
+            "id": "d",
+            "text": "3.3.3.3 has priority 0"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "What is R1's role on G0/0?",
+        "options": [
+          {
+            "id": "a",
+            "text": "DROTHER"
+          },
+          {
+            "id": "b",
+            "text": "DR"
+          },
+          {
+            "id": "c",
+            "text": "BDR"
+          },
+          {
+            "id": "d",
+            "text": "None: G0/0 is point-to-point"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "The State column shows the neighbor's role, not R1's."
+    },
+    "explanation": {
+      "en": "The State column gives each neighbor's role: 4.4.4.4 is DR and 2.2.2.2 BDR. R1 is FULL with them but only 2WAY with 3.3.3.3, so R1 is a DROTHER too; G0/1 is point-to-point, shown as FULL/  -."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.timers.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "ospf",
+    "atoms": ["ospf.timers", "ospf.neighbor-requirements", "ospf.show-ip-ospf-interface"],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1 and R2 share 10.0.12.0/30 but are not OSPF neighbors. Use the exhibits to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip ospf interface g0/0",
+        "lines": [
+          "GigabitEthernet0/0 is up, line protocol is up",
+          "  Internet Address 10.0.12.1/30, Area 0, Attached via Network Statement",
+          "  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1",
+          "  Transmit Delay is 1 sec, State DR, Priority 1",
+          "  Designated Router (ID) 1.1.1.1, Interface address 10.0.12.1",
+          "  No backup designated router on this network",
+          "  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5",
+          "  Neighbor Count is 0, Adjacent neighbor count is 0"
+        ],
+        "source": "authored"
+      },
+      {
+        "id": "e2",
+        "kind": "cli-output",
+        "device": "R2",
+        "command": "show ip ospf interface g0/0",
+        "lines": [
+          "GigabitEthernet0/0 is up, line protocol is up",
+          "  Internet Address 10.0.12.2/30, Area 0, Attached via Network Statement",
+          "  Process ID 10, Router ID 2.2.2.2, Network Type BROADCAST, Cost: 1",
+          "  Transmit Delay is 1 sec, State DR, Priority 1",
+          "  Designated Router (ID) 2.2.2.2, Interface address 10.0.12.2",
+          "  No backup designated router on this network",
+          "  Timer intervals configured, Hello 5, Dead 20, Wait 20, Retransmit 5",
+          "  Neighbor Count is 0, Adjacent neighbor count is 0"
+        ],
+        "source": "authored"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Why are R1 and R2 not neighbors?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The hello and dead intervals differ"
+          },
+          {
+            "id": "b",
+            "text": "The process IDs differ (1 and 10)"
+          },
+          {
+            "id": "c",
+            "text": "Both routers are DR"
+          },
+          {
+            "id": "d",
+            "text": "The areas differ"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Which change on R2's G0/0 fixes it without touching R1?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ip ospf hello-interval 10 and ip ospf dead-interval 40"
+          },
+          {
+            "id": "b",
+            "text": "router ospf 1"
+          },
+          {
+            "id": "c",
+            "text": "ip ospf priority 0"
+          },
+          {
+            "id": "d",
+            "text": "ip ospf network point-to-point"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "What is R2's OSPF router ID?",
+        "accept": ["2.2.2.2"]
+      }
+    ],
+    "hint": {
+      "en": "Compare the two outputs line by line; one difference does not matter."
+    },
+    "explanation": {
+      "en": "Hellos carry the hello and dead intervals, and a mismatch makes each router ignore the other, so each is alone and elects itself DR. The process IDs differ too, but they are local and never need to match."
+    },
+    "misconceptions": ["M-OSPF-TIMER-MISMATCH", "M-OSPF-PID-MATCH"],
+    "status": "review"
+  }
+]

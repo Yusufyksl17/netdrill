@@ -1,0 +1,136 @@
+[
+  {
+    "id": "device-hardening.password-types.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "device-hardening",
+    "atoms": ["device-hardening.password-types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "Match each password type with what it means in the configuration.",
+    "pairs": [
+      {
+        "left": "Type 0",
+        "right": "Plain text"
+      },
+      {
+        "left": "Type 5",
+        "right": "MD5 hash (classic enable secret)"
+      },
+      {
+        "left": "Type 7",
+        "right": "Weak, reversible encryption"
+      },
+      {
+        "left": "Type 9",
+        "right": "Strong scrypt hash on newer IOS"
+      }
+    ],
+    "extraRight": ["Encryption of the whole startup-config file"],
+    "explanation": {
+      "en": "Type 0 is clear text and type 7 is reversible, so neither is safe in a shared configuration. Types 5 and 9 are one-way hashes from the secret commands."
+    },
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.line-settings.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "device-hardening",
+    "atoms": [
+      "device-hardening.exec-timeout",
+      "device-hardening.logging-synchronous",
+      "device-hardening.login-local",
+      "device-hardening.transport-input"
+    ],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "Match each line command with its effect.",
+    "pairs": [
+      {
+        "left": "exec-timeout 5 0",
+        "right": "Idle sessions end after 5 minutes"
+      },
+      {
+        "left": "logging synchronous",
+        "right": "Log messages no longer break your typing"
+      },
+      {
+        "left": "login local",
+        "right": "Users log in with a local username and password"
+      },
+      {
+        "left": "transport input ssh",
+        "right": "Only SSH may use the line"
+      }
+    ],
+    "extraRight": ["Encrypts the line password"],
+    "explanation": {
+      "en": "These four are the usual hardening set for console and VTY lines. Check them with show running-config | section line."
+    },
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.global-hardening.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "device-hardening",
+    "atoms": [
+      "device-hardening.hostname",
+      "device-hardening.banner-motd",
+      "device-hardening.no-domain-lookup",
+      "device-hardening.enable-secret",
+      "device-hardening.min-length"
+    ],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "Match each global command with its effect.",
+    "pairs": [
+      {
+        "left": "hostname SW1",
+        "right": "The prompt changes to SW1(config)#"
+      },
+      {
+        "left": "banner motd #Keep out#",
+        "right": "A message is shown before login"
+      },
+      {
+        "left": "no ip domain-lookup",
+        "right": "Typos are not resolved as hostnames"
+      },
+      {
+        "left": "enable secret Str0ngPass",
+        "right": "Privileged EXEC asks for a hashed password"
+      },
+      {
+        "left": "security passwords min-length 8",
+        "right": "New passwords shorter than 8 characters are refused"
+      }
+    ],
+    "explanation": {
+      "en": "Each command hardens or tidies one part of a new device. All of them show up in show running-config."
+    },
+    "status": "review"
+  }
+]

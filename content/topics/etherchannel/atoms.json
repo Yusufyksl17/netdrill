@@ -1,0 +1,375 @@
+[
+  {
+    "id": "etherchannel.channel-group-lacp",
+    "topicId": "etherchannel",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "channel-group <number> mode {active|passive}",
+    "example": "channel-group 1 mode active",
+    "title": "Bundle ports with LACP",
+    "purpose": {
+      "en": "Puts the port into channel group N using LACP (802.3ad); IOS creates interface Port-channel N."
+    },
+    "anatomy": [
+      {
+        "token": "1",
+        "meaning": {
+          "en": "Channel group number = Port-channel number"
+        }
+      },
+      {
+        "token": "active",
+        "meaning": {
+          "en": "Sends LACP packets to start negotiation"
+        }
+      },
+      {
+        "token": "passive",
+        "meaning": {
+          "en": "Only answers LACP packets"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "passive + passive never forms a channel."
+      },
+      {
+        "en": "Usually typed in interface range mode so all members get the same command."
+      }
+    ],
+    "verifyWith": ["etherchannel.show-summary", "etherchannel.show-lacp-neighbor"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.channel-group-pagp",
+    "topicId": "etherchannel",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "channel-group <number> mode {desirable|auto}",
+    "example": "channel-group 2 mode desirable",
+    "title": "Bundle ports with PAgP",
+    "purpose": {
+      "en": "Puts the port into channel group N using Cisco's PAgP."
+    },
+    "anatomy": [
+      {
+        "token": "desirable",
+        "meaning": {
+          "en": "Sends PAgP packets to start negotiation"
+        }
+      },
+      {
+        "token": "auto",
+        "meaning": {
+          "en": "Only answers PAgP packets"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "auto + auto never forms a channel."
+      },
+      {
+        "en": "PAgP and LACP modes cannot be mixed on the two ends."
+      }
+    ],
+    "verifyWith": ["etherchannel.show-summary", "etherchannel.show-pagp-neighbor"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.channel-group-on",
+    "topicId": "etherchannel",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "channel-group <number> mode on",
+    "example": "channel-group 3 mode on",
+    "title": "Static EtherChannel (mode on)",
+    "purpose": {
+      "en": "Bundles the port without any negotiation protocol."
+    },
+    "gotchas": [
+      {
+        "en": "Both ends must be on; on + active/desirable does not form a channel."
+      },
+      {
+        "en": "No protocol checks the other end, so a miscabled or misconfigured side can cause a loop."
+      }
+    ],
+    "verifyWith": ["etherchannel.show-summary"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.channel-protocol",
+    "topicId": "etherchannel",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "channel-protocol {lacp|pagp}",
+    "example": "channel-protocol lacp",
+    "title": "Restrict the EtherChannel protocol",
+    "purpose": {
+      "en": "Limits the port to LACP or PAgP. It does not bundle the port."
+    },
+    "gotchas": [
+      {
+        "en": "Optional: the channel-group mode already implies the protocol."
+      },
+      {
+        "en": "A later channel-group mode of the other protocol is rejected."
+      }
+    ],
+    "verifyWith": ["etherchannel.show-port-channel"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.interface-port-channel",
+    "topicId": "etherchannel",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "interface port-channel <number>",
+    "example": "interface port-channel 1",
+    "title": "Configure the Port-channel interface",
+    "purpose": {
+      "en": "Enters the logical interface of the bundle; L2 settings (trunk, allowed VLANs) set here are copied to the members."
+    },
+    "gotchas": [
+      {
+        "en": "Create the bundle with channel-group on the members first, then configure the Port-channel."
+      }
+    ],
+    "verifyWith": ["etherchannel.show-summary", "etherchannel.show-port-channel"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.load-balance",
+    "topicId": "etherchannel",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "port-channel load-balance {src-mac|dst-mac|src-dst-mac|src-ip|dst-ip|src-dst-ip}",
+    "example": "port-channel load-balance src-dst-ip",
+    "title": "Choose the EtherChannel hash",
+    "purpose": {
+      "en": "Sets which addresses the switch hashes to pick a member link for each flow."
+    },
+    "defaults": {
+      "en": "src-mac on the Catalyst 2960 and 3560."
+    },
+    "gotchas": [
+      {
+        "en": "Global: one method for all EtherChannels of the switch."
+      },
+      {
+        "en": "One flow always uses one link; load balancing is per flow, not per frame."
+      }
+    ],
+    "verifyWith": ["etherchannel.show-load-balance"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.no-switchport",
+    "topicId": "etherchannel",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "no switchport",
+    "example": "no switchport",
+    "title": "Make a port a routed (L3) port",
+    "purpose": {
+      "en": "Turns a multilayer switch port into a routed port, as used for the members of a Layer 3 EtherChannel."
+    },
+    "gotchas": [
+      {
+        "en": "Only on multilayer switches (3560, 3650); the 2960 has no routed ports."
+      },
+      {
+        "en": "For a Layer 3 EtherChannel, configure it on the members before channel-group; the IP address goes on the Port-channel."
+      }
+    ],
+    "verifyWith": ["etherchannel.show-summary"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.show-summary",
+    "topicId": "etherchannel",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show etherchannel summary",
+    "example": "show etherchannel summary",
+    "title": "EtherChannel summary",
+    "purpose": {
+      "en": "One line per channel group: Port-channel, its flags, protocol and member ports with their flags."
+    },
+    "lookFor": {
+      "en": "Po1(SU): S = Layer 2, R = Layer 3, U = in use, D = down. Members: (P) bundled, (I) stand-alone, (s) suspended, (D) down. The Protocol column shows LACP, PAgP or \"-\" for mode on."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.show-port-channel",
+    "topicId": "etherchannel",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show etherchannel port-channel",
+    "example": "show etherchannel port-channel",
+    "title": "Port-channel details",
+    "purpose": {
+      "en": "Shows each Port-channel with its protocol, age and member ports."
+    },
+    "lookFor": {
+      "en": "\"Protocol = LACP\" (or PAgP), \"Number of ports\", and the member ports with their mode (Active, Passive, Desirable …)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.show-load-balance",
+    "topicId": "etherchannel",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show etherchannel load-balance",
+    "example": "show etherchannel load-balance",
+    "title": "EtherChannel load-balancing method",
+    "purpose": {
+      "en": "Shows the configured hash method."
+    },
+    "lookFor": {
+      "en": "The method under \"EtherChannel Load-Balancing Configuration\", e.g. src-dst-ip."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.show-lacp-neighbor",
+    "topicId": "etherchannel",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show lacp neighbor",
+    "example": "show lacp neighbor",
+    "title": "LACP neighbors",
+    "purpose": {
+      "en": "Shows the LACP partner of each member port."
+    },
+    "lookFor": {
+      "en": "One partner per member with its system ID and port; no partner means the other end does not speak LACP."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.show-pagp-neighbor",
+    "topicId": "etherchannel",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show pagp neighbor",
+    "example": "show pagp neighbor",
+    "title": "PAgP neighbors",
+    "purpose": {
+      "en": "Shows the PAgP partner of each member port."
+    },
+    "lookFor": {
+      "en": "Partner name (hostname) and partner port for each member."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.mode-matrix",
+    "topicId": "etherchannel",
+    "kind": "fact",
+    "title": "Which modes form a channel",
+    "purpose": {
+      "en": "Forms: active + active, active + passive, desirable + desirable, desirable + auto, on + on. Does not form: passive + passive, auto + auto, LACP + PAgP, on + any negotiating mode."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.member-consistency",
+    "topicId": "etherchannel",
+    "kind": "fact",
+    "title": "Member ports must match",
+    "purpose": {
+      "en": "All members need the same speed and duplex and the same switchport settings (access VLAN, or trunk mode, native and allowed VLANs). A mismatched member is suspended (s) or left stand-alone (I)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  },
+  {
+    "id": "etherchannel.benefits",
+    "topicId": "etherchannel",
+    "kind": "fact",
+    "title": "Why EtherChannel",
+    "purpose": {
+      "en": "STP sees the bundle as one link, so all members forward instead of blocking; bandwidth adds up and losing one member does not change the STP topology."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ]
+  }
+]

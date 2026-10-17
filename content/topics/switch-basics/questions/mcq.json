@@ -1,0 +1,380 @@
+[
+  {
+    "id": "switch-basics.mac-learning.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.mac-learning"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "stem": "Which address does a switch use to build its MAC address table?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The source MAC of incoming frames"
+      },
+      {
+        "id": "b",
+        "text": "The destination MAC of incoming frames"
+      },
+      {
+        "id": "c",
+        "text": "The source IP of incoming packets"
+      },
+      {
+        "id": "d",
+        "text": "The MAC of its default gateway"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "The destination is looked up in the table, not added to it."
+      },
+      "c": {
+        "en": "An L2 switch forwards on MAC addresses; it does not learn IPs into this table."
+      },
+      "d": {
+        "en": "The gateway is only used for the switch's own traffic."
+      }
+    },
+    "explanation": {
+      "en": "The switch records the source MAC of each frame with the port and VLAN it arrived on. Destination addresses are only looked up, never learned."
+    },
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.frame-forwarding.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.frame-forwarding"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "SW1 receives a unicast frame in VLAN {vid} for a MAC address that is not in its table. What does it do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Floods it out all other ports in VLAN {vid}"
+      },
+      {
+        "id": "b",
+        "text": "Drops it"
+      },
+      {
+        "id": "c",
+        "text": "Sends an ARP request for the MAC"
+      },
+      {
+        "id": "d",
+        "text": "Floods it out all ports in every VLAN"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Dropping would break the first frame of every conversation."
+      },
+      "c": {
+        "en": "ARP resolves IP to MAC and is a host job; the switch just floods."
+      },
+      "d": {
+        "en": "Flooding stays inside the frame's VLAN."
+      }
+    },
+    "explanation": {
+      "en": "An unknown unicast is flooded out every port in the same VLAN except the one it came in on. When the reply comes back, the switch learns where that MAC lives."
+    },
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.mac-aging.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.mac-aging", "switch-basics.aging-time"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "stem": "By default, how long does a dynamic MAC entry stay in the table without new frames from that address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "300 seconds"
+      },
+      {
+        "id": "b",
+        "text": "60 seconds"
+      },
+      {
+        "id": "c",
+        "text": "4 hours"
+      },
+      {
+        "id": "d",
+        "text": "Until the switch reloads"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "c": {
+        "en": "4 hours is the usual ARP cache timeout on routers, not MAC aging."
+      },
+      "d": {
+        "en": "Only static entries stay until they are removed."
+      }
+    },
+    "explanation": {
+      "en": "The default aging time is 300 seconds. An address that stays quiet longer is removed and learned again later."
+    },
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.default-gateway.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.default-gateway", "switch-basics.management-svi"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24
+      },
+      "gw": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "firstHost"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      }
+    },
+    "stem": "SW1 (a 2960) has {ip}/24 on interface Vlan1, which is up. Admins in the same subnet can ping it; admins in 10.20.0.0/16 cannot. What is missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ip default-gateway on SW1"
+      },
+      {
+        "id": "b",
+        "text": "ip routing on SW1"
+      },
+      {
+        "id": "c",
+        "text": "no shutdown on interface Vlan1"
+      },
+      {
+        "id": "d",
+        "text": "switchport mode trunk on the PC ports"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "A 2960 is L2 only, and routing is not needed to reach a gateway."
+      },
+      "c": {
+        "en": "Vlan1 is already up: hosts in the same subnet reach it."
+      },
+      "d": {
+        "en": "Port modes do not affect the switch's own replies."
+      }
+    },
+    "hint": {
+      "en": "Local pings work, so the SVI is fine. What about replies to other subnets?"
+    },
+    "explanation": {
+      "en": "Without a default gateway the switch can answer only hosts in its own subnet. Add ip default-gateway with the router address in that subnet, e.g. {gw}."
+    },
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.management-svi.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.management-svi"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "stem": "On a new 2960 you put an IP address on interface vlan 1, but show ip interface brief lists Vlan1 as administratively down. What fixes it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "no shutdown under interface vlan 1"
+      },
+      {
+        "id": "b",
+        "text": "ip default-gateway in global mode"
+      },
+      {
+        "id": "c",
+        "text": "ip routing in global mode"
+      },
+      {
+        "id": "d",
+        "text": "switchport access vlan 1 on every port"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "The gateway helps other subnets, but the SVI itself is still shut."
+      },
+      "c": {
+        "en": "Not available on a 2960, and not related to the shutdown state."
+      },
+      "d": {
+        "en": "Ports are already in VLAN 1 by default; the SVI is shut."
+      }
+    },
+    "explanation": {
+      "en": "Interface Vlan1 is shut down on a new switch, so it needs no shutdown. Check again with show ip interface brief."
+    },
+    "misconceptions": ["M-SVI-DOWN"],
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.clear-mac-address-table.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.clear-mac-address-table"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "stem": "What does clear mac address-table dynamic do on SW1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Removes learned entries; they are learned again from new frames"
+      },
+      {
+        "id": "b",
+        "text": "Removes static and dynamic entries"
+      },
+      {
+        "id": "c",
+        "text": "Stops MAC learning until reload"
+      },
+      {
+        "id": "d",
+        "text": "Resets the aging time to 300 seconds"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "The dynamic keyword leaves static entries alone."
+      },
+      "c": {
+        "en": "Learning continues straight away."
+      },
+      "d": {
+        "en": "The aging time setting is not changed."
+      }
+    },
+    "explanation": {
+      "en": "It flushes the learned entries; the switch floods for a moment and then learns them again. Static entries are kept."
+    },
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.mac-static.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.mac-static"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "stem": "How does an entry added with mac address-table static differ from a learned one?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It never ages out"
+      },
+      {
+        "id": "b",
+        "text": "It ages out after 300 seconds"
+      },
+      {
+        "id": "c",
+        "text": "It is valid in every VLAN"
+      },
+      {
+        "id": "d",
+        "text": "It disappears when the port goes down"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "That is how dynamic entries behave."
+      },
+      "c": {
+        "en": "The command names one VLAN."
+      }
+    },
+    "explanation": {
+      "en": "A static entry is configured, shows as STATIC and never ages out. It stays until you remove it with the no form."
+    },
+    "status": "review"
+  }
+]

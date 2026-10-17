@@ -1,0 +1,38 @@
+{
+  "id": "switch-basics",
+  "modes": {
+    "priv-exec": [
+      {
+        "pattern": "show mac address-table [{dynamic|static}] [{vlan <vlan-id>|interface <interface>|address <mac>}]",
+        "atom": "switch-basics.show-mac-address-table",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "clear mac address-table dynamic [{vlan <vlan-id>|interface <interface>|address <mac>}]",
+        "atom": "switch-basics.clear-mac-address-table",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ],
+    "global": [
+      {
+        "pattern": "mac address-table static <mac> vlan <vlan-id> interface <interface>",
+        "atom": "switch-basics.mac-static",
+        "negatable": true,
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "mac address-table aging-time <number:0-1000000>",
+        "atom": "switch-basics.aging-time",
+        "negatable": true,
+        "noPattern": "mac address-table aging-time [<number:0-1000000>]",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "ip default-gateway <ipv4>",
+        "atom": "switch-basics.default-gateway",
+        "negatable": true,
+        "noPattern": "ip default-gateway [<ipv4>]"
+      }
+    ]
+  }
+}

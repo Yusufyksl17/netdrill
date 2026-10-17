@@ -1,0 +1,118 @@
+[
+  {
+    "id": "static-routing.ip-route.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.ip-route"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "lan": { "kind": "ipv4Subnet", "prefix": 24 },
+      "net": { "kind": "derived", "of": "lan", "expr": "network" },
+      "link": { "kind": "ipv4Subnet", "prefix": 30, "pool": "10.0.0.0/8" },
+      "nh": { "kind": "derived", "of": "link", "expr": "lastHost" }
+    },
+    "stem": "Complete the static route to {net}/24 via {nh}.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "template": ["ip route {net} {{1}} {nh}"],
+    "blanks": {
+      "1": {
+        "accept": ["255.255.255.0"],
+        "choices": ["255.255.255.0", "0.0.0.255", "255.255.255.255", "255.255.0.0"]
+      }
+    },
+    "explanation": {
+      "en": "A /24 network uses mask 255.255.255.0. A wildcard is not accepted, and a different mask creates a route to a different prefix; check with 'show ip route static'."
+    },
+    "misconceptions": ["M-STATIC-WRONG-MASK"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.default-route.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.default-route"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "isp": { "kind": "choice", "values": ["203.0.113.1", "198.51.100.1", "192.0.2.1"] }
+    },
+    "stem": "Complete the default route toward the ISP at {isp}.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr4321" },
+    "template": ["ip route {{1}} {{2}} {isp}"],
+    "blanks": {
+      "1": {
+        "accept": ["0.0.0.0"],
+        "choices": ["0.0.0.0", "255.255.255.255", "{isp}"]
+      },
+      "2": {
+        "accept": ["0.0.0.0"],
+        "choices": ["0.0.0.0", "255.255.255.255", "255.0.0.0"]
+      }
+    },
+    "explanation": {
+      "en": "Network 0.0.0.0 with mask 0.0.0.0 matches every address. It shows as 'S*' and as the gateway of last resort in 'show ip route'."
+    },
+    "misconceptions": ["M-DEFAULT-ROUTE-MASK"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.ip-route-fully-specified.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.ip-route-fully-specified", "static-routing.ip-route-interface"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "intf": { "kind": "choice", "values": ["g0/0", "g0/1", "g0/2"] }
+    },
+    "stem": "R2 (10.0.12.2) is connected to R1's {intf}. Complete a fully specified route to 192.168.2.0/24.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "template": ["ip route 192.168.2.0 255.255.255.0 {{1}} {{2}}"],
+    "blanks": {
+      "1": { "accept": ["{intf}"] },
+      "2": { "accept": ["10.0.12.2"], "choices": ["10.0.12.2", "10.0.12.1", "192.168.2.1"] }
+    },
+    "explanation": {
+      "en": "A fully specified route names the exit interface first and then the next hop, so no proxy ARP or recursive lookup is needed. 'show ip route' shows it with both the next hop and the interface."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.host-route.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.host-route", "static-routing.show-ip-route-prefix"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "x": { "kind": "int", "min": 2, "max": 9 }
+    },
+    "stem": "Add a route to R{x}'s loopback 10.{x}.{x}.{x} only, via 10.0.12.2, then check that entry.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "template": ["ip route 10.{x}.{x}.{x} {{1}} 10.0.12.2", "do show ip route {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["255.255.255.255"],
+        "choices": ["255.255.255.255", "255.255.255.0", "0.0.0.0"]
+      },
+      "2": { "accept": ["10.{x}.{x}.{x}"] }
+    },
+    "explanation": {
+      "en": "Mask 255.255.255.255 (/32) matches exactly one address. 'show ip route <address>' then shows the entry that matches it."
+    },
+    "status": "review"
+  }
+]

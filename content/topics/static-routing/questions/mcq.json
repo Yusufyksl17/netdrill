@@ -1,0 +1,230 @@
+[
+  {
+    "id": "static-routing.ip-route.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.ip-route"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "lan": { "kind": "ipv4Subnet", "prefix": 24 },
+      "net": { "kind": "derived", "of": "lan", "expr": "network" },
+      "link": { "kind": "ipv4Subnet", "prefix": 30, "pool": "10.0.0.0/8" },
+      "nh": { "kind": "derived", "of": "link", "expr": "lastHost" }
+    },
+    "stem": "R1 must reach {net}/24 through its neighbour R2 at {nh}. Which command is correct?",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "options": [
+      { "id": "a", "text": "ip route {net} 255.255.255.0 {nh}" },
+      { "id": "b", "text": "ip route {net} 0.0.0.255 {nh}" },
+      { "id": "c", "text": "ip route {nh} 255.255.255.0 {net}" },
+      { "id": "d", "text": "ip route {net}/24 {nh}" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": { "en": "0.0.0.255 is a wildcard mask. Static routes take a subnet mask." },
+      "c": { "en": "The destination comes first and the next hop last." },
+      "d": { "en": "IOS does not accept prefix notation in 'ip route'; write the dotted mask." }
+    },
+    "explanation": {
+      "en": "The order is destination network, its subnet mask, then the next hop. Verify with 'show ip route static'."
+    },
+    "misconceptions": ["M-STATIC-WRONG-MASK"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.ip-route-interface.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.ip-route-interface", "static-routing.ip-route-fully-specified"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "stem": "Why should a static route out of an Ethernet interface include the next-hop address, not only the exit interface?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Without a next hop the router ARPs for every destination and depends on proxy ARP"
+      },
+      {
+        "id": "b",
+        "text": "IOS rejects an Ethernet interface as the only target of a static route"
+      },
+      { "id": "c", "text": "Exit-interface routes get an administrative distance of 255" },
+      { "id": "d", "text": "Exit-interface routes are only used for the default route" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": { "en": "The command is accepted; it just works badly on a multi-access link." },
+      "c": { "en": "Static routes have AD 1 whatever form they use." },
+      "d": { "en": "Any static route, default or not, may name an exit interface." }
+    },
+    "hint": { "en": "Think about how the router learns the MAC address to put in the frame." },
+    "explanation": {
+      "en": "An exit-interface route makes every destination look directly connected, so the router ARPs for each destination address and needs the neighbour to answer by proxy ARP. Adding the next hop (a fully specified route) avoids that; on point-to-point serial links the interface alone is fine."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.default-route.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.default-route"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "isp": { "kind": "choice", "values": ["203.0.113.1", "198.51.100.1", "192.0.2.1"] }
+    },
+    "stem": "Which command gives R1 a default route through the ISP router at {isp}?",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr4321" },
+    "options": [
+      { "id": "a", "text": "ip route 0.0.0.0 255.255.255.255 {isp}" },
+      { "id": "b", "text": "ip route 0.0.0.0 0.0.0.0 {isp}" },
+      { "id": "c", "text": "ip default-gateway {isp}" },
+      { "id": "d", "text": "ip route 255.255.255.255 0.0.0.0 {isp}" }
+    ],
+    "correct": ["b"],
+    "optionFeedback": {
+      "a": { "en": "A /32 mask makes this a host route to the single address 0.0.0.0." },
+      "c": {
+        "en": "'ip default-gateway' is for devices that do not route, such as a Layer 2 switch. A router uses a default route."
+      },
+      "d": { "en": "The network part must be 0.0.0.0; 255.255.255.255 is not a network." }
+    },
+    "explanation": {
+      "en": "A default route is 0.0.0.0 with mask 0.0.0.0, which matches every destination. It appears as 'S*' and sets the gateway of last resort; check with 'show ip route'."
+    },
+    "misconceptions": ["M-DEFAULT-ROUTE-MASK"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.floating-static.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.floating-static", "static-routing.admin-distance"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "stem": "R1 learns 192.168.50.0/24 from OSPF through R2. Which static route via R3 (10.0.13.2) is used only if the OSPF route is lost?",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "options": [
+      { "id": "a", "text": "ip route 192.168.50.0 255.255.255.0 10.0.13.2" },
+      { "id": "b", "text": "ip route 192.168.50.0 255.255.255.0 10.0.13.2 90" },
+      { "id": "c", "text": "ip route 192.168.50.0 255.255.255.0 10.0.13.2 110" },
+      { "id": "d", "text": "ip route 192.168.50.0 255.255.255.0 10.0.13.2 115" }
+    ],
+    "correct": ["d"],
+    "optionFeedback": {
+      "a": { "en": "Without a distance the route has AD 1 and replaces the OSPF route at once." },
+      "b": { "en": "AD 90 is lower than OSPF's 110, so the static route would win." },
+      "c": {
+        "en": "An equal AD does not make a clean backup; the static route must be strictly higher than 110."
+      }
+    },
+    "hint": { "en": "OSPF routes have an administrative distance of 110." },
+    "explanation": {
+      "en": "A floating static route needs an administrative distance higher than the primary route's. With AD 115 it stays hidden behind the OSPF route (110) and appears only when that route disappears; check with 'show ip route 192.168.50.0'."
+    },
+    "misconceptions": ["M-FLOATING-AD-LOW"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.longest-match.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.longest-match"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "host": { "kind": "int", "min": 2, "max": 254 }
+    },
+    "stem": "R1 has three static routes: 10.1.0.0/16 via 10.0.12.2, 10.1.1.0/24 via 10.0.13.2 and 0.0.0.0/0 via 203.0.113.1. Where does R1 send a packet for 10.1.1.{host}?",
+    "options": [
+      { "id": "a", "text": "10.0.12.2" },
+      { "id": "b", "text": "10.0.13.2" },
+      { "id": "c", "text": "203.0.113.1" },
+      { "id": "d", "text": "It load-balances between 10.0.12.2 and 10.0.13.2" }
+    ],
+    "correct": ["b"],
+    "optionFeedback": {
+      "a": { "en": "The /16 matches too, but the /24 is longer, so it is more specific." },
+      "c": { "en": "The default route is used only when nothing more specific matches." },
+      "d": { "en": "Load balancing needs equal routes to the same prefix; these prefixes differ." }
+    },
+    "hint": { "en": "All three routes match. Which one is the most specific?" },
+    "explanation": {
+      "en": "The router picks the matching route with the longest prefix: /24 beats /16, and both beat /0. Administrative distance only matters between routes to the same prefix."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.return-route.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.return-route", "static-routing.ip-route"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "stem": "PC1 (192.168.1.10) cannot ping PC2 (192.168.2.10). R1 has a static route to 192.168.2.0/24 via R2, and R2 has only its connected routes. What is missing?",
+    "options": [
+      { "id": "a", "text": "A static route on R2 to 192.168.1.0/24 via R1" },
+      { "id": "b", "text": "A second static route on R1 to 192.168.2.0/24" },
+      { "id": "c", "text": "PC2's default gateway set to R1's address" },
+      { "id": "d", "text": "Nothing; one static route is enough for a ping" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": { "en": "R1 already reaches 192.168.2.0/24; the reply cannot get back." },
+      "c": { "en": "A host's gateway must be on its own subnet; for PC2 that is R2." },
+      "d": { "en": "The echo reply needs a route back to 192.168.1.0/24 as well." }
+    },
+    "explanation": {
+      "en": "The echo request reaches PC2, but R2 has no route to 192.168.1.0/24 and drops the reply. Every router on the path needs routes in both directions."
+    },
+    "misconceptions": ["M-NO-RETURN-ROUTE"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.show-ip-route-prefix.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.show-ip-route-prefix", "static-routing.show-ip-route"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "stem": "Which command shows only the routing table entry R1 uses for 192.168.2.0, with its AD and metric?",
+    "options": [
+      { "id": "a", "text": "show ip route static" },
+      { "id": "b", "text": "show ip route 192.168.2.0" },
+      { "id": "c", "text": "show ip interface brief" },
+      { "id": "d", "text": "show running-config" }
+    ],
+    "correct": ["b"],
+    "optionFeedback": {
+      "a": { "en": "This lists every static route, not the entry for one destination." },
+      "c": { "en": "This shows interface addresses and status, not routes." },
+      "d": { "en": "The configuration shows what was typed, not whether the route is installed." }
+    },
+    "explanation": {
+      "en": "'show ip route <address>' shows the matching entry with 'Known via', the distance and the metric. A route in the configuration is not always in the table."
+    },
+    "status": "review"
+  }
+]

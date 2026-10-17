@@ -1,0 +1,47 @@
+{
+  "id": "topo.hub-router",
+  "devices": [
+    {
+      "id": "R1",
+      "type": "router",
+      "model": "isr2911",
+      "x": 45,
+      "y": 0
+    },
+    {
+      "id": "R2",
+      "type": "router",
+      "model": "isr2911",
+      "x": 0,
+      "y": 35
+    },
+    {
+      "id": "R3",
+      "type": "router",
+      "model": "isr2911",
+      "x": 45,
+      "y": 35
+    },
+    {
+      "id": "R4",
+      "type": "router",
+      "model": "isr2911",
+      "x": 90,
+      "y": 35
+    }
+  ],
+  "links": [
+    {
+      "a": ["R1", "GigabitEthernet0/0"],
+      "b": ["R2", "GigabitEthernet0/0"]
+    },
+    {
+      "a": ["R1", "GigabitEthernet0/1"],
+      "b": ["R3", "GigabitEthernet0/0"]
+    },
+    {
+      "a": ["R1", "GigabitEthernet0/2"],
+      "b": ["R4", "GigabitEthernet0/0"]
+    }
+  ]
+}

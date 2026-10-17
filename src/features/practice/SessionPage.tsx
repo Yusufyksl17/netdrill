@@ -26,7 +26,9 @@ import { practiceContent, type PracticeQuestion } from '@/data/practice';
 import { cn } from '@/lib/utils';
 import { Feedback } from './Feedback';
 import { ChoiceView } from './questions/ChoiceView';
+import { ExhibitView } from './questions/ExhibitView';
 import { FillBlankView } from './questions/FillBlankView';
+import { InvestigateView } from './questions/InvestigateView';
 import { MatchView } from './questions/MatchView';
 import { OrderLinesView } from './questions/OrderLinesView';
 import { TypeCommandView } from './questions/TypeCommandView';
@@ -42,6 +44,8 @@ const TYPE_LABEL: Record<PracticeQuestion['type'], string> = {
   'fill-blank': 'Fill the blank',
   'order-lines': 'Put the lines in order',
   'type-command': 'Type the command',
+  exhibit: 'Read the output',
+  investigate: 'Investigate',
 };
 
 function QuestionView(props: QuestionViewProps) {
@@ -58,6 +62,10 @@ function QuestionView(props: QuestionViewProps) {
       return <OrderLinesView {...props} question={q} />;
     case 'type-command':
       return <TypeCommandView {...props} question={q} />;
+    case 'exhibit':
+      return <ExhibitView {...props} question={q} />;
+    case 'investigate':
+      return <InvestigateView {...props} question={q} />;
   }
 }
 
@@ -342,7 +350,13 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
         <LearnCard atom={learnAtom} onDone={gotIt} />
       ) : (
         <>
-          <main className="mx-auto w-full max-w-2xl flex-1 space-y-5 px-4 pt-4 pb-8">
+          <main
+            className={cn(
+              'mx-auto w-full flex-1 space-y-5 px-4 pt-4 pb-8',
+              // Outputs and a topology need room: side by side with the questions on a PC.
+              q.type === 'exhibit' || q.type === 'investigate' ? 'max-w-6xl' : 'max-w-2xl',
+            )}
+          >
             <div className="space-y-2">
               <p className="text-sm font-semibold tracking-wide text-accent uppercase">
                 {item!.relearn

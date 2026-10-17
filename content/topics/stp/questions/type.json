@@ -1,0 +1,613 @@
+[
+  {
+    "id": "stp.mode.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.mode"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Switch SW1 to Rapid PVST+.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["spanning-tree mode rapid-pvst"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'spanning-tree mode rapid-pvst' runs 802.1w per VLAN. Verify with 'show spanning-tree summary'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.root-primary.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.root-primary"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Make SW1 the root bridge for VLAN {vid} using the macro.",
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["spanning-tree vlan {vid} root primary"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The root primary macro sets a priority that wins the election. Verify with 'show spanning-tree vlan {vid}'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.root-primary.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.root-primary"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Make SW2 the backup root bridge for VLAN {vid} using the macro.",
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "context": {
+      "device": "SW2",
+      "mode": "global",
+      "prompt": "SW2(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["spanning-tree vlan {vid} root secondary"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Root secondary sets priority 28672, so SW2 wins if the primary root fails while default switches (32768) lose. Verify with 'show spanning-tree vlan {vid}'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.priority.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.priority"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Set SW1's bridge priority for VLAN {vid} to {prio}.",
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "prio": {
+        "kind": "choice",
+        "values": ["0", "4096", "8192", "12288", "16384", "20480", "24576", "28672"]
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["spanning-tree vlan {vid} priority {prio}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The priority must be a multiple of 4096; {prio} is one. Verify with 'show spanning-tree vlan {vid}' (the Bridge ID adds {vid})."
+    },
+    "misconceptions": ["M-STP-PRIORITY-STEP"],
+    "status": "review"
+  },
+  {
+    "id": "stp.portfast.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.portfast", "stp.bpduguard"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "This access port connects a printer. Enable PortFast and BPDU Guard on it.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["spanning-tree portfast", "spanning-tree bpduguard enable"],
+      "order": "any"
+    },
+    "explanation": {
+      "en": "PortFast lets the printer's port forward at once; BPDU Guard err-disables it if a switch is ever plugged in. Verify with 'show spanning-tree interface <port> detail'."
+    },
+    "misconceptions": ["M-PORTFAST-ON-TRUNK"],
+    "status": "review"
+  },
+  {
+    "id": "stp.portfast.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.portfast"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Fa0/{p} on SW1 connects a PC. Enable PortFast on it.",
+    "params": {
+      "p": {
+        "kind": "int",
+        "min": 1,
+        "max": 24
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["interface FastEthernet0/{p}", "spanning-tree portfast"],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "Select the interface, then enable PortFast. Verify with 'show spanning-tree interface fa0/{p} detail'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.bpduguard-default.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.portfast-default", "stp.bpduguard-default"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Enable PortFast on all access ports of SW1 and BPDU Guard on all PortFast ports, with global commands.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["spanning-tree portfast default", "spanning-tree portfast bpduguard default"],
+      "order": "any"
+    },
+    "hint": {
+      "en": "Both commands start with \"spanning-tree portfast\"."
+    },
+    "explanation": {
+      "en": "The two global defaults cover every access port at once. Verify with 'show spanning-tree summary'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.errdisable-recovery.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.errdisable-recovery"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Make SW1 re-enable ports err-disabled by BPDU Guard after {sec} seconds.",
+    "params": {
+      "sec": {
+        "kind": "choice",
+        "values": ["60", "120", "180", "600"]
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["errdisable recovery cause bpduguard", "errdisable recovery interval {sec}"],
+      "order": "any"
+    },
+    "hint": {
+      "en": "Two global commands: one for the cause, one for the timer."
+    },
+    "explanation": {
+      "en": "Enable recovery for the bpduguard cause and set the timer (default 300 s). Verify with 'show errdisable recovery'."
+    },
+    "misconceptions": ["M-ERRDISABLE-RECOVERY"],
+    "status": "review"
+  },
+  {
+    "id": "stp.cost.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.cost"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Set the STP cost of this port to {cost} for VLAN {vid} only.",
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "cost": {
+        "kind": "int",
+        "min": 1,
+        "max": 100
+      }
+    },
+    "context": {
+      "device": "SW2",
+      "mode": "config-if",
+      "prompt": "SW2(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["spanning-tree vlan {vid} cost {cost}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The per-VLAN form changes the cost in one STP instance. Verify with 'show spanning-tree vlan {vid}'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.port-priority.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.port-priority"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Set the STP port priority of this port to {pp} in all VLANs.",
+    "params": {
+      "pp": {
+        "kind": "choice",
+        "values": ["0", "16", "32", "48", "64", "80", "96", "112"]
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["spanning-tree port-priority {pp}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Without a VLAN the setting applies to every instance; values go in steps of 16. Verify with 'show spanning-tree' (Prio.Nbr column)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.guard.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.guard"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Enable Root Guard on this port.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c3560"
+    },
+    "answer": {
+      "lines": ["spanning-tree guard root"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Root Guard blocks the port (root-inconsistent) when a superior BPDU arrives. Verify with 'show spanning-tree interface <port> detail'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.bpdufilter.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.bpdufilter"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Stop this port from sending or processing BPDUs.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["spanning-tree bpdufilter enable"],
+      "order": "strict"
+    },
+    "hint": {
+      "en": "Filter, not guard."
+    },
+    "explanation": {
+      "en": "The interface form of BPDU Filter turns STP off on that port, so use it with care. Verify with 'show spanning-tree interface <port> detail'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.show-spanning-tree.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.show-spanning-tree"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Show the spanning tree for VLAN {vid} only.",
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show spanning-tree vlan {vid}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The vlan keyword limits the output to one STP instance."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.show-spanning-tree-summary.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.show-spanning-tree-summary"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Show the STP mode and the global PortFast and BPDU Guard defaults.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show spanning-tree summary"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'show spanning-tree summary' starts with the mode and lists the global defaults."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.show-spanning-tree-interface.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.show-spanning-tree-interface"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Show the detailed STP information of Fa0/{p}, including PortFast and BPDU Guard.",
+    "params": {
+      "p": {
+        "kind": "int",
+        "min": 1,
+        "max": 24
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show spanning-tree interface FastEthernet0/{p} detail"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The detail keyword adds the per-port features and BPDU counters."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.show-err-disabled.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.show-err-disabled"],
+    "level": 3,
+    "skill": "troubleshoot",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "List only the ports that are err-disabled, with the reason.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show interfaces status err-disabled"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The err-disabled filter of 'show interfaces status' shows each err-disabled port and its cause."
+    },
+    "misconceptions": ["M-ERRDISABLE-RECOVERY"],
+    "status": "review"
+  },
+  {
+    "id": "stp.show-errdisable-recovery.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.show-errdisable-recovery"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Check which err-disable causes recover automatically and the timer.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show errdisable recovery"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'show errdisable recovery' lists each cause as Enabled or Disabled and the timer interval."
+    },
+    "status": "review"
+  }
+]

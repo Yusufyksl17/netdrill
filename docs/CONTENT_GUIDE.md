@@ -12,7 +12,7 @@ How NetDrill questions are written and reviewed. The full content model is in
 | `content/grammar/*.json`                  | Grammar packs for the command engine (§5.3) |
 | `content/topics/<topic>/atoms.json`       | Command atoms of one topic (§4.3)           |
 | `content/topics/<topic>/questions/*.json` | Questions, one file per type (`mcq.json` …) |
-| `content/topologies/*.json`               | Topologies (from Phase 5)                   |
+| `content/topologies/*.json`               | Topologies for exhibits and scenarios       |
 
 The schemas are in `src/core/content/schema.ts` (Zod). Objects are strict: a misspelt field
 name is an error.
@@ -46,6 +46,11 @@ Runs in CI. It checks:
 - **self-grading:** 50 variants of each parameterised question (one for the others); every
   variant's own answer must grade `correct` through the real graders, and command lines shown in
   `fill-blank` and `order-lines` questions must parse on the stated device model.
+
+- **Diagnose items:** exhibit commands must be show commands; every stored output in an
+  `investigate` scenario must be a plain show command the engine accepts on that model (no
+  two that normalise to the same), and every device must be in the topology; topology links
+  must name real devices and valid interface names.
 
 Warnings (e.g. a config atom without `verifyWith`) are printed but do not fail the check.
 
@@ -81,3 +86,11 @@ variant, its answer and its self-grade, and lets you type answers to `type-comma
 
 Stems, options, commands, outputs and UI are always English. Only explanations are localisable
 (English default; Turkish planned first).
+
+## Outputs (exhibits and scenarios)
+
+Keep IOS columns exactly; IPs, interface names and router IDs must agree across all outputs of
+one item. Hand-written outputs use `source: "authored"`, stay `review` and get a row in
+`docs/VERIFY.md` so they can be compared with Packet Tracer. In an `investigate` scenario a
+learner can only run the stored commands, so store every command the questions need on each
+device, plus one or two that help rule things out.

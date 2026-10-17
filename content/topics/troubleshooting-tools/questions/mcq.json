@@ -1,0 +1,152 @@
+[
+  {
+    "id": "troubleshooting-tools.admin-distance.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "troubleshooting-tools",
+    "atoms": ["troubleshooting-tools.admin-distance"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "Which administrative distance does OSPF use by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "90"
+      },
+      {
+        "id": "b",
+        "text": "110"
+      },
+      {
+        "id": "c",
+        "text": "120"
+      },
+      {
+        "id": "d",
+        "text": "1"
+      }
+    ],
+    "correct": ["b"],
+    "optionFeedback": {
+      "a": {
+        "en": "90 is internal EIGRP."
+      },
+      "c": {
+        "en": "120 is RIP."
+      },
+      "d": {
+        "en": "1 is a static route."
+      }
+    },
+    "explanation": {
+      "en": "OSPF's default AD is 110. Connected is 0, static 1, internal EIGRP 90, RIP 120."
+    },
+    "status": "review"
+  },
+  {
+    "id": "troubleshooting-tools.route-codes.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "troubleshooting-tools",
+    "atoms": ["troubleshooting-tools.route-codes"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "In 'show ip route', which code marks a route learned by EIGRP?",
+    "options": [
+      {
+        "id": "a",
+        "text": "E"
+      },
+      {
+        "id": "b",
+        "text": "D"
+      },
+      {
+        "id": "c",
+        "text": "O"
+      },
+      {
+        "id": "d",
+        "text": "R"
+      }
+    ],
+    "correct": ["b"],
+    "optionFeedback": {
+      "a": {
+        "en": "There is no plain E code for EIGRP; EX means external EIGRP."
+      },
+      "c": {
+        "en": "O is OSPF."
+      },
+      "d": {
+        "en": "R is RIP."
+      }
+    },
+    "explanation": {
+      "en": "EIGRP routes use D (from its older name, DUAL). E is not used for EIGRP; O is OSPF and R is RIP."
+    },
+    "status": "review"
+  },
+  {
+    "id": "troubleshooting-tools.admin-distance.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "troubleshooting-tools",
+    "atoms": ["troubleshooting-tools.admin-distance"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "A router learns 10.5.0.0/16 from RIP and from OSPF. Which route goes into the routing table?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The OSPF route"
+      },
+      {
+        "id": "b",
+        "text": "The RIP route"
+      },
+      {
+        "id": "c",
+        "text": "The one with the lower metric"
+      },
+      {
+        "id": "d",
+        "text": "Both, load balanced"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "c": {
+        "en": "Metrics of different protocols are not comparable; AD decides."
+      },
+      "d": {
+        "en": "Only one source wins for the same prefix."
+      }
+    },
+    "explanation": {
+      "en": "Both routes have the same prefix length, so administrative distance decides: OSPF (110) beats RIP (120). Metrics of different protocols are never compared."
+    },
+    "status": "review"
+  }
+]

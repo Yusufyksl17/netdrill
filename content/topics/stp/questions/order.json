@@ -1,0 +1,130 @@
+[
+  {
+    "id": "stp.root-primary.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "stp",
+    "atoms": ["stp.root-primary", "stp.show-spanning-tree"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Put the commands in order to make SW1 the root bridge for VLAN {vid}, then check it.",
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "lines": ["spanning-tree vlan {vid} root primary", "end", "show spanning-tree vlan {vid}"],
+    "distractors": ["spanning-tree vlan {vid} priority 30000", "show spanning-tree summary"],
+    "explanation": {
+      "en": "The macro is a global command; leave configuration mode, then check for \"This bridge is the root\" in 'show spanning-tree vlan {vid}'."
+    },
+    "misconceptions": ["M-STP-PRIORITY-STEP"],
+    "status": "review"
+  },
+  {
+    "id": "stp.bpduguard.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "stp",
+    "atoms": ["stp.bpduguard", "stp.show-err-disabled"],
+    "level": 2,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Fa0/{p} was err-disabled by BPDU Guard and the rogue switch is gone. Put the commands in order to find the port, bring it back and leave configuration mode.",
+    "params": {
+      "p": {
+        "kind": "int",
+        "min": 1,
+        "max": 24
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "lines": [
+      "show interfaces status err-disabled",
+      "configure terminal",
+      "interface FastEthernet0/{p}",
+      "shutdown",
+      "no shutdown",
+      "end"
+    ],
+    "distractors": ["spanning-tree portfast", "no spanning-tree bpduguard"],
+    "hint": {
+      "en": "Start in privileged EXEC; the port needs to be bounced."
+    },
+    "explanation": {
+      "en": "First find the port with 'show interfaces status err-disabled'. An err-disabled port only comes back after 'shutdown' and 'no shutdown' (or automatic recovery)."
+    },
+    "misconceptions": ["M-ERRDISABLE-RECOVERY"],
+    "status": "review"
+  },
+  {
+    "id": "stp.portfast-default.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "stp",
+    "atoms": [
+      "stp.mode",
+      "stp.portfast-default",
+      "stp.bpduguard-default",
+      "stp.show-spanning-tree-summary"
+    ],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Put the commands in order: from privileged EXEC, switch SW1 to Rapid PVST+ with PortFast on all access ports, then check the summary.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "lines": [
+      "configure terminal",
+      "spanning-tree mode rapid-pvst",
+      "spanning-tree portfast default",
+      "end",
+      "show spanning-tree summary"
+    ],
+    "blocks": [[1, 2]],
+    "distractors": ["spanning-tree portfast trunk", "show interfaces trunk"],
+    "hint": {
+      "en": "Enter global configuration first and check last."
+    },
+    "explanation": {
+      "en": "The mode and the PortFast default are global commands; 'show spanning-tree summary' then lists the mode and \"Portfast Default is enabled\"."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,237 @@
+[
+  {
+    "id": "switch-basics.show-mac-address-table.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "switch-basics",
+    "atoms": [
+      "switch-basics.show-mac-address-table",
+      "switch-basics.frame-forwarding",
+      "switch-basics.mac-static"
+    ],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show mac address-table",
+        "source": "authored",
+        "lines": [
+          "          Mac Address Table",
+          "-------------------------------------------",
+          "",
+          "Vlan    Mac Address       Type        Ports",
+          "----    -----------       --------    -----",
+          "",
+          "   1    000a.f3c1.2201    DYNAMIC     Gi0/1",
+          "  10    0001.6345.a8b1    DYNAMIC     Fa0/1",
+          "  10    0060.2f84.11c3    DYNAMIC     Gi0/1",
+          "  10    00d0.ba7e.5a02    STATIC      Fa0/5",
+          "  20    0002.17c9.3e44    DYNAMIC     Fa0/12",
+          "  20    0060.2f84.11c4    DYNAMIC     Gi0/1"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "Out of which port does SW1 send a VLAN 10 frame for 0001.6345.a8b1?",
+        "accept": ["Fa0/1", "FastEthernet0/1", "F0/1", "Fa 0/1"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Gi0/1 has addresses in VLANs 1, 10 and 20. What is Gi0/1 most likely?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A trunk to another switch"
+          },
+          {
+            "id": "b",
+            "text": "An access port in VLAN 1"
+          },
+          {
+            "id": "c",
+            "text": "A shut-down port"
+          },
+          {
+            "id": "d",
+            "text": "The management SVI"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "A frame in VLAN 20 arrives on Fa0/12 for 00d0.ba7e.5a02. What does SW1 do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Floods it out the other ports in VLAN 20"
+          },
+          {
+            "id": "b",
+            "text": "Forwards it out Fa0/5"
+          },
+          {
+            "id": "c",
+            "text": "Drops it"
+          },
+          {
+            "id": "d",
+            "text": "Forwards it out Gi0/1 only"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i4",
+        "type": "mcq",
+        "stem": "Which entry stays in the table even if its host sends nothing for an hour?",
+        "options": [
+          {
+            "id": "a",
+            "text": "00d0.ba7e.5a02"
+          },
+          {
+            "id": "b",
+            "text": "0001.6345.a8b1"
+          },
+          {
+            "id": "c",
+            "text": "0002.17c9.3e44"
+          },
+          {
+            "id": "d",
+            "text": "000a.f3c1.2201"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "Entries count only inside their own VLAN."
+    },
+    "explanation": {
+      "en": "Entries are per VLAN, so 00d0.ba7e.5a02 is known only in VLAN 10 and a frame for it in VLAN 20 is flooded. Gi0/1 holds addresses from several VLANs, the sign of a trunk; STATIC entries never age out."
+    },
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.management-svi.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.management-svi", "switch-basics.default-gateway"],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "stem": "An admin PC at 192.168.10.50/24 cannot ping SW1. Use the exhibits to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "config",
+        "device": "SW1",
+        "source": "authored",
+        "lines": [
+          "interface Vlan1",
+          " ip address 192.168.10.2 255.255.255.0",
+          " shutdown",
+          "!",
+          "ip default-gateway 192.168.1.1"
+        ]
+      },
+      {
+        "id": "e2",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show ip interface brief | include Vlan1",
+        "source": "authored",
+        "lines": ["Vlan1                  192.168.10.2    YES manual administratively down down"]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Why does SW1 not answer the admin PC?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Interface Vlan1 is shut down"
+          },
+          {
+            "id": "b",
+            "text": "The default gateway is wrong"
+          },
+          {
+            "id": "c",
+            "text": "The mask is wrong"
+          },
+          {
+            "id": "d",
+            "text": "VLAN 1 has no ports"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "short-answer",
+        "stem": "Which command, under interface Vlan1, fixes that?",
+        "accept": ["no shutdown", "no shut", "no sh"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "After the fix, hosts in other subnets still cannot reach SW1. Which line is the problem?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ip default-gateway 192.168.1.1"
+          },
+          {
+            "id": "b",
+            "text": "ip address 192.168.10.2 255.255.255.0"
+          },
+          {
+            "id": "c",
+            "text": "interface Vlan1"
+          },
+          {
+            "id": "d",
+            "text": "None: an L2 switch cannot be reached from other subnets"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "Read the Status column, then check whether the gateway is in SW1's subnet."
+    },
+    "explanation": {
+      "en": "Vlan1 is administratively down because of the shutdown line, so even local hosts get no reply. The gateway 192.168.1.1 is outside SW1's subnet 192.168.10.0/24, so traffic to other subnets would still fail after no shutdown."
+    },
+    "misconceptions": ["M-SVI-DOWN"],
+    "status": "review"
+  }
+]

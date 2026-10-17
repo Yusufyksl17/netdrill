@@ -1,0 +1,300 @@
+[
+  {
+    "id": "static-routing.show-ip-route.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "static-routing",
+    "atoms": [
+      "static-routing.show-ip-route",
+      "static-routing.default-route",
+      "static-routing.host-route",
+      "static-routing.longest-match",
+      "static-routing.admin-distance"
+    ],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
+    "stem": "Use R1's routing table to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip route",
+        "source": "authored",
+        "lines": [
+          "Gateway of last resort is 203.0.113.1 to network 0.0.0.0",
+          "",
+          "S*    0.0.0.0/0 [1/0] via 203.0.113.1",
+          "      10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks",
+          "C        10.0.12.0/30 is directly connected, GigabitEthernet0/1",
+          "L        10.0.12.1/32 is directly connected, GigabitEthernet0/1",
+          "S        10.2.2.2/32 [1/0] via 10.0.12.2",
+          "      192.168.1.0/24 is variably subnetted, 2 subnets, 2 masks",
+          "C        192.168.1.0/24 is directly connected, GigabitEthernet0/0",
+          "L        192.168.1.1/32 is directly connected, GigabitEthernet0/0",
+          "S     192.168.2.0/24 [1/0] via 10.0.12.2",
+          "      203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks",
+          "C        203.0.113.0/30 is directly connected, GigabitEthernet0/2",
+          "L        203.0.113.2/32 is directly connected, GigabitEthernet0/2"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "R1 receives a packet for 8.8.8.8. Where does it send it?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To 203.0.113.1"
+          },
+          {
+            "id": "b",
+            "text": "To 10.0.12.2"
+          },
+          {
+            "id": "c",
+            "text": "Nowhere; the packet is dropped"
+          },
+          {
+            "id": "d",
+            "text": "Out of GigabitEthernet0/0"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "No route via 10.0.12.2 matches 8.8.8.8."
+          },
+          "c": {
+            "en": "The S* default route matches every destination, so nothing is dropped for lack of a route."
+          },
+          "d": {
+            "en": "Gi0/0 is the LAN 192.168.1.0/24, which does not contain 8.8.8.8."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Which entry does R1 use for a packet to 192.168.2.77?",
+        "options": [
+          {
+            "id": "a",
+            "text": "S 192.168.2.0/24 via 10.0.12.2"
+          },
+          {
+            "id": "b",
+            "text": "S* 0.0.0.0/0 via 203.0.113.1"
+          },
+          {
+            "id": "c",
+            "text": "C 192.168.1.0/24 on GigabitEthernet0/0"
+          },
+          {
+            "id": "d",
+            "text": "S 10.2.2.2/32 via 10.0.12.2"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "The default route matches too, but /24 is longer than /0."
+          },
+          "c": {
+            "en": "192.168.2.77 is not inside 192.168.1.0/24."
+          },
+          "d": {
+            "en": "A /32 matches only 10.2.2.2 itself."
+          }
+        }
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "What is the administrative distance of R1's static routes?",
+        "accept": ["1"]
+      }
+    ],
+    "hint": {
+      "en": "The first number in brackets is the administrative distance."
+    },
+    "explanation": {
+      "en": "R1 picks the longest matching prefix: 192.168.2.77 matches the /24 static route, while 8.8.8.8 matches only the S* default route. In [1/0], 1 is the administrative distance of a static route and 0 its metric."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.floating-static.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "static-routing",
+    "atoms": [
+      "static-routing.floating-static",
+      "static-routing.admin-distance",
+      "static-routing.show-ip-route"
+    ],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 4,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
+    "stem": "R1 should reach 192.168.50.0/24 through R2 (OSPF) and use R3 only as a backup. Use the exhibits to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "config",
+        "device": "R1",
+        "source": "authored",
+        "lines": [
+          "interface GigabitEthernet0/0",
+          " description Link to R2 (primary)",
+          " ip address 10.0.12.1 255.255.255.252",
+          "!",
+          "interface GigabitEthernet0/1",
+          " description Link to R3 (backup)",
+          " ip address 10.0.13.1 255.255.255.252",
+          "!",
+          "ip route 192.168.50.0 255.255.255.0 10.0.13.2 100"
+        ]
+      },
+      {
+        "id": "e2",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip route",
+        "source": "authored",
+        "lines": [
+          "Gateway of last resort is not set",
+          "",
+          "      10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks",
+          "C        10.0.12.0/30 is directly connected, GigabitEthernet0/0",
+          "L        10.0.12.1/32 is directly connected, GigabitEthernet0/0",
+          "C        10.0.13.0/30 is directly connected, GigabitEthernet0/1",
+          "L        10.0.13.1/32 is directly connected, GigabitEthernet0/1",
+          "S     192.168.50.0/24 [100/0] via 10.0.13.2"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which next hop does R1 use for 192.168.50.0/24 right now?",
+        "options": [
+          {
+            "id": "a",
+            "text": "10.0.13.2 (R3, the backup)"
+          },
+          {
+            "id": "b",
+            "text": "10.0.12.2 (R2, the primary)"
+          },
+          {
+            "id": "c",
+            "text": "Both, with equal-cost load balancing"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "No route via 10.0.12.2 is in the table for this network."
+          },
+          "c": {
+            "en": "Only one entry exists, and routes with different ADs are never balanced."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Why is the OSPF route through R2 missing from the table?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The static route's AD of 100 is lower than OSPF's 110"
+          },
+          {
+            "id": "b",
+            "text": "Static routes always replace dynamic routes"
+          },
+          {
+            "id": "c",
+            "text": "The link to R2 is down"
+          },
+          {
+            "id": "d",
+            "text": "OSPF routes are never shown with static routes"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "Only when their AD is lower; a static route with AD above 110 would lose to OSPF."
+          },
+          "c": {
+            "en": "10.0.12.0/30 is still listed as connected, so Gi0/0 is up."
+          },
+          "d": {
+            "en": "A table normally mixes sources; each prefix keeps the source with the lowest AD."
+          }
+        }
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "Which distance turns the static route into a real backup?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1"
+          },
+          {
+            "id": "b",
+            "text": "90"
+          },
+          {
+            "id": "c",
+            "text": "110"
+          },
+          {
+            "id": "d",
+            "text": "115"
+          }
+        ],
+        "correct": ["d"],
+        "optionFeedback": {
+          "a": {
+            "en": "AD 1 is the default and beats OSPF even more clearly."
+          },
+          "b": {
+            "en": "90 is still lower than OSPF's 110."
+          },
+          "c": {
+            "en": "Equal to OSPF is not enough; the backup must be strictly higher."
+          }
+        }
+      }
+    ],
+    "hint": {
+      "en": "Compare [100/0] with OSPF's administrative distance of 110."
+    },
+    "explanation": {
+      "en": "For the same prefix, the source with the lower AD wins, so the static route with AD 100 pushes out the OSPF route (110). Re-enter the route with a distance above 110, such as 115, and check again with 'show ip route'."
+    },
+    "misconceptions": ["M-FLOATING-AD-LOW"],
+    "status": "review"
+  }
+]

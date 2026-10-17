@@ -27,6 +27,41 @@
         "atom": "etherchannel.show-pagp-neighbor",
         "models": ["c2960", "c3560", "c3650"]
       }
+    ],
+    "global": [
+      {
+        "pattern": "port-channel load-balance {src-mac|dst-mac|src-dst-mac|src-ip|dst-ip|src-dst-ip}",
+        "noPattern": "port-channel load-balance [{src-mac|dst-mac|src-dst-mac|src-ip|dst-ip|src-dst-ip}]",
+        "negatable": true,
+        "atom": "etherchannel.load-balance",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ],
+    "config-if": [
+      {
+        "pattern": "channel-group <number:1-48> mode {active|passive}",
+        "noPattern": "channel-group [<number:1-48>]",
+        "negatable": true,
+        "atom": "etherchannel.channel-group-lacp",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "channel-group <number:1-48> mode {desirable|auto}",
+        "atom": "etherchannel.channel-group-pagp",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "channel-group <number:1-48> mode on",
+        "atom": "etherchannel.channel-group-on",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "channel-protocol {lacp|pagp}",
+        "noPattern": "channel-protocol [{lacp|pagp}]",
+        "negatable": true,
+        "atom": "etherchannel.channel-protocol",
+        "models": ["c2960", "c3560", "c3650"]
+      }
     ]
   }
 }

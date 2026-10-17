@@ -1,0 +1,82 @@
+[
+  {
+    "id": "static-routing.floating-static.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.floating-static", "static-routing.admin-distance"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "selectCount": 2,
+    "stem": "R1 has 'ip route 172.16.0.0 255.255.0.0 10.0.13.2 130' and also learns 172.16.0.0/16 from OSPF. Which two statements are true? (Choose two.)",
+    "options": [
+      { "id": "a", "text": "The OSPF route is in the routing table while it exists" },
+      { "id": "b", "text": "The static route is installed if the OSPF route is lost" },
+      {
+        "id": "c",
+        "text": "The static route is used because static routes always beat dynamic ones"
+      },
+      { "id": "d", "text": "Both routes are installed and R1 load-balances" },
+      {
+        "id": "e",
+        "text": "The static route is deleted from the configuration when OSPF converges"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "Only the default AD of a static route (1) beats OSPF. Here the AD is 130, above OSPF's 110."
+      },
+      "d": { "en": "Routes with different ADs are never installed together for the same prefix." },
+      "e": {
+        "en": "The line stays in the configuration; it is just not installed while a better route exists."
+      }
+    },
+    "hint": { "en": "Compare 130 with OSPF's administrative distance." },
+    "explanation": {
+      "en": "AD 130 is higher than OSPF's 110, so the OSPF route wins and the static route floats as a backup. When the OSPF route disappears the static route is installed; watch it with 'show ip route 172.16.0.0'."
+    },
+    "misconceptions": ["M-FLOATING-AD-LOW"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.route-install.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.route-install", "static-routing.ip-route"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "selectCount": 2,
+    "stem": "A static route is in R1's running-config but not in 'show ip route'. Which two causes are possible? (Choose two.)",
+    "options": [
+      { "id": "a", "text": "The route's exit interface is down" },
+      { "id": "b", "text": "R1 has no route to the next-hop address" },
+      { "id": "c", "text": "The destination network is not reachable from the next hop" },
+      { "id": "d", "text": "The route uses the default administrative distance" },
+      {
+        "id": "e",
+        "text": "The configuration has not been saved with 'copy running-config startup-config'"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "R1 cannot know that; it installs the route as long as the next hop itself is reachable."
+      },
+      "d": { "en": "The default AD is 1, which beats every dynamic route." },
+      "e": {
+        "en": "The running configuration is active immediately; saving only matters after a reload."
+      }
+    },
+    "hint": { "en": "R1 can only check things it knows about locally." },
+    "explanation": {
+      "en": "IOS installs a static route only when its exit interface is up or its next hop is reachable through another route. Check the interface with 'show ip interface brief' and the next hop with 'show ip route <next hop>'."
+    },
+    "status": "review"
+  }
+]

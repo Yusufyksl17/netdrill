@@ -1,0 +1,356 @@
+[
+  {
+    "id": "device-hardening.hostname",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "hostname <word>",
+    "example": "hostname R1",
+    "title": "Name the device",
+    "purpose": { "en": "Sets the device name; the prompt changes at once, e.g. `R1(config)#`." },
+    "defaults": { "en": "A new device is called Router or Switch." },
+    "gotchas": [{ "en": "SSH keys cannot be generated while the default name is still set." }],
+    "verifyWith": ["cli-basics.show-running-config"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.enable-secret",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "enable secret <password>",
+    "example": "enable secret Cisc0Pass",
+    "title": "Protect privileged EXEC with a hashed password",
+    "purpose": {
+      "en": "Sets the password asked by `enable`, stored as a hash (type 5 on classic IOS; newer releases can use type 8 or 9)."
+    },
+    "anatomy": [
+      { "token": "enable", "meaning": { "en": "The password for entering privileged EXEC" } },
+      { "token": "secret", "meaning": { "en": "Store it as a one-way hash" } }
+    ],
+    "gotchas": [
+      {
+        "en": "When both `enable secret` and `enable password` exist, only the secret is accepted."
+      }
+    ],
+    "verifyWith": ["device-hardening.show-run-include"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.enable-password",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "enable password <password>",
+    "example": "enable password OldPass1",
+    "title": "Legacy enable password (plain text)",
+    "purpose": {
+      "en": "Sets an enable password stored in plain text (type 0), or as weak type 7 after `service password-encryption`."
+    },
+    "gotchas": [
+      { "en": "Ignored while an `enable secret` is configured." },
+      { "en": "Use `enable secret` instead; this form exists for old configurations." }
+    ],
+    "verifyWith": ["device-hardening.show-run-include"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.service-password-encryption",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "service password-encryption",
+    "example": "service password-encryption",
+    "title": "Hide plain-text passwords (type 7)",
+    "purpose": {
+      "en": "Encrypts every plain-text password in the configuration (line passwords, `enable password`, `username … password`) as type 7."
+    },
+    "gotchas": [
+      {
+        "en": "Type 7 is reversible: it only stops someone reading passwords over your shoulder."
+      },
+      {
+        "en": "`no service password-encryption` does not decrypt passwords that are already encrypted."
+      }
+    ],
+    "verifyWith": ["device-hardening.show-run-lines"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.username",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "username <word> [privilege <0-15>] secret <password>",
+    "example": "username admin secret Adm1nPass",
+    "title": "Create a local user account",
+    "purpose": {
+      "en": "Creates a local username with a hashed password, used by `login local` on the lines."
+    },
+    "anatomy": [
+      { "token": "username admin", "meaning": { "en": "The account name" } },
+      {
+        "token": "privilege 15",
+        "meaning": { "en": "Optional: the user lands directly in privileged EXEC" }
+      },
+      { "token": "secret", "meaning": { "en": "Store the password as a hash" } }
+    ],
+    "gotchas": [
+      {
+        "en": "`username … password …` stores the password in plain text (type 0, or 7 with service password-encryption); prefer `secret`."
+      }
+    ],
+    "verifyWith": ["device-hardening.show-run-include"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.line-console",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "line console 0",
+    "example": "line console 0",
+    "title": "Configure the console line",
+    "purpose": {
+      "en": "Enters line configuration mode, `(config-line)#`, for the console port."
+    },
+    "verifyWith": ["device-hardening.show-run-lines"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.line-vty",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "line vty <first> <last>",
+    "example": "line vty 0 15",
+    "title": "Configure the VTY (Telnet/SSH) lines",
+    "purpose": {
+      "en": "Enters line configuration mode for the virtual terminal lines used by Telnet and SSH."
+    },
+    "gotchas": [
+      {
+        "en": "Configure all the lines (0 15 on a 2960); a line you skip keeps its old settings and can let a session in."
+      }
+    ],
+    "platformNotes": [
+      {
+        "platform": "ios",
+        "note": "Catalyst switches have VTY 0–15; some routers show only 0–4 by default (V-104)."
+      }
+    ],
+    "verifyWith": ["device-hardening.show-run-lines"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.line-password",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "config-line",
+    "syntax": "password <password>",
+    "example": "password C0nsole1",
+    "title": "Set a line password",
+    "purpose": {
+      "en": "Sets the password of a console or VTY line. It is only asked for when `login` is also configured."
+    },
+    "gotchas": [{ "en": "Stored in plain text unless `service password-encryption` is on." }],
+    "verifyWith": ["device-hardening.show-run-lines"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.login",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "config-line",
+    "syntax": "login",
+    "example": "login",
+    "title": "Ask for the line password",
+    "purpose": { "en": "Makes the line ask for its `password` before giving a prompt." },
+    "gotchas": [
+      {
+        "en": "Without a `password` on the line, VTY sessions are refused and IOS warns that login is disabled until a password is set (V-101)."
+      }
+    ],
+    "verifyWith": ["device-hardening.show-run-lines"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.login-local",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "config-line",
+    "syntax": "login local",
+    "example": "login local",
+    "title": "Log in with local usernames",
+    "purpose": {
+      "en": "Makes the line ask for a username and password from the local `username` accounts instead of the line password."
+    },
+    "gotchas": [
+      { "en": "Create at least one `username … secret …` first, or nobody can log in." },
+      { "en": "The line `password` is ignored while `login local` is set." }
+    ],
+    "verifyWith": ["device-hardening.show-run-lines"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.exec-timeout",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "config-line",
+    "syntax": "exec-timeout <minutes> [<seconds>]",
+    "example": "exec-timeout 5 0",
+    "title": "Log out idle sessions",
+    "purpose": { "en": "Ends a session on the line after it has been idle for the given time." },
+    "anatomy": [
+      { "token": "5", "meaning": { "en": "Minutes" } },
+      { "token": "0", "meaning": { "en": "Seconds (optional)" } }
+    ],
+    "defaults": { "en": "10 minutes. `exec-timeout 0 0` means never time out." },
+    "verifyWith": ["device-hardening.show-run-lines"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.logging-synchronous",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "config-line",
+    "syntax": "logging synchronous",
+    "example": "logging synchronous",
+    "title": "Keep log messages from breaking your typing",
+    "purpose": {
+      "en": "Reprints the line you were typing after a log message appears, so the message does not split your command."
+    },
+    "verifyWith": ["device-hardening.show-run-lines"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.transport-input",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "config-line",
+    "syntax": "transport input {ssh|telnet|all|none}",
+    "example": "transport input ssh",
+    "title": "Choose which protocols may use the VTY lines",
+    "purpose": {
+      "en": "Limits the protocols accepted on the VTY lines; `ssh` allows SSH only and blocks Telnet."
+    },
+    "anatomy": [
+      { "token": "ssh", "meaning": { "en": "SSH only (encrypted)" } },
+      { "token": "telnet", "meaning": { "en": "Telnet only (clear text)" } },
+      { "token": "all", "meaning": { "en": "Any supported protocol" } },
+      { "token": "none", "meaning": { "en": "No remote access on these lines" } }
+    ],
+    "verifyWith": ["device-hardening.show-run-lines"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.banner-motd",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "banner motd <delimiter><text><delimiter>",
+    "example": "banner motd #Authorized access only#",
+    "title": "Set the message-of-the-day banner",
+    "purpose": {
+      "en": "Shows a message to everyone who connects, before the login prompt."
+    },
+    "anatomy": [
+      {
+        "token": "#",
+        "meaning": {
+          "en": "Delimiter: any character that is not in the text; the same character ends the banner"
+        }
+      }
+    ],
+    "verifyWith": ["cli-basics.show-running-config"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.no-domain-lookup",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "no ip domain-lookup",
+    "example": "no ip domain-lookup",
+    "title": "Stop typos being looked up as hostnames",
+    "purpose": {
+      "en": "Turns off DNS lookups, so a mistyped command at an EXEC prompt fails at once instead of waiting for a DNS reply."
+    },
+    "defaults": { "en": "Domain lookup is on by default." },
+    "verifyWith": ["cli-basics.show-running-config"],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.min-length",
+    "topicId": "device-hardening",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "security passwords min-length <length>",
+    "example": "security passwords min-length 8",
+    "title": "Require a minimum password length",
+    "purpose": {
+      "en": "Refuses new passwords and secrets shorter than the given length."
+    },
+    "gotchas": [{ "en": "Passwords that already exist are not checked again." }],
+    "verifyWith": ["cli-basics.show-running-config"],
+    "examRefs": [{ "version": "v1.1", "code": "5.4" }]
+  },
+  {
+    "id": "device-hardening.show-run-lines",
+    "topicId": "device-hardening",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show running-config | section line",
+    "example": "show running-config | section line",
+    "title": "Show the line configuration",
+    "purpose": {
+      "en": "Shows only the `line con` and `line vty` sections of the running configuration."
+    },
+    "lookFor": {
+      "en": "`password 7 …` (encrypted) or a plain password, `login` or `login local`, `exec-timeout` and `transport input`."
+    },
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Check that PT supports `| section` (V-004); `show running-config | begin line` works as a fallback."
+      }
+    ],
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.show-run-include",
+    "topicId": "device-hardening",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show running-config | include <text>",
+    "example": "show running-config | include enable|username",
+    "title": "Find password lines in the configuration",
+    "purpose": {
+      "en": "Shows only the configuration lines that contain the text, e.g. the enable and username lines."
+    },
+    "lookFor": {
+      "en": "`enable secret 5 …` (or 8/9) instead of `enable password`, and `username … secret …`."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.password-types",
+    "topicId": "device-hardening",
+    "kind": "fact",
+    "title": "Password types in the configuration",
+    "purpose": {
+      "en": "Type 0 is plain text, type 7 is the weak reversible encryption of service password-encryption, type 5 is an MD5 hash (enable secret on classic IOS), and types 8 and 9 are stronger hashes on newer IOS."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  },
+  {
+    "id": "device-hardening.secret-precedence",
+    "topicId": "device-hardening",
+    "kind": "fact",
+    "title": "enable secret wins over enable password",
+    "purpose": {
+      "en": "If both are configured, `enable` accepts only the secret; the enable password is then never used."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "5.3" }]
+  }
+]

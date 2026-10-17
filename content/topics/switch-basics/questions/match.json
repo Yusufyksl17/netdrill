@@ -1,0 +1,82 @@
+[
+  {
+    "id": "switch-basics.show-mac-address-table.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.show-mac-address-table"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "stem": "Match each command with what it lists.",
+    "pairs": [
+      {
+        "left": "show mac address-table",
+        "right": "Every entry in the table"
+      },
+      {
+        "left": "show mac address-table dynamic",
+        "right": "Only learned entries"
+      },
+      {
+        "left": "show mac address-table interface f0/3",
+        "right": "Entries learned on Fa0/3"
+      },
+      {
+        "left": "show mac address-table vlan 20",
+        "right": "Entries in VLAN 20"
+      }
+    ],
+    "extraRight": ["MAC addresses of every switch in the VLAN"],
+    "explanation": {
+      "en": "The keywords after show mac address-table narrow the output; without them you get every entry."
+    },
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.frame-forwarding.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.mac-learning", "switch-basics.frame-forwarding"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "stem": "Match each situation with what SW1 does.",
+    "pairs": [
+      {
+        "left": "A frame arrives from a new source MAC",
+        "right": "Adds the source MAC and port to the table"
+      },
+      {
+        "left": "The destination MAC is known on another port",
+        "right": "Forwards the frame out that port"
+      },
+      {
+        "left": "The destination is ffff.ffff.ffff",
+        "right": "Floods it out all other ports in the VLAN"
+      },
+      {
+        "left": "The destination MAC is known on the incoming port",
+        "right": "Filters (drops) the frame"
+      }
+    ],
+    "extraRight": ["Sends the frame to the default gateway"],
+    "explanation": {
+      "en": "Learn the source, then forward, flood or filter on the destination. Every decision stays inside the frame's VLAN."
+    },
+    "status": "review"
+  }
+]

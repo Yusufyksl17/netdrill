@@ -1,0 +1,86 @@
+[
+  {
+    "id": "rip.router-rip.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "rip",
+    "atoms": ["rip.router-rip", "rip.version", "rip.auto-summary"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "Complete a RIPv2 configuration that advertises subnets, not classful summaries.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "template": ["router {{1}}", "version {{2}}", "no {{3}}", "network 10.0.0.0"],
+    "blanks": {
+      "1": { "accept": ["rip"], "choices": ["rip", "ospf 1", "rip 1"] },
+      "2": { "accept": ["2"], "choices": ["2", "1", "3"] },
+      "3": {
+        "accept": ["auto-summary"],
+        "choices": ["auto-summary", "summary", "passive-interface"]
+      }
+    },
+    "explanation": {
+      "en": "'router rip' takes no number, 'version 2' makes RIP classless, and 'no auto-summary' stops summarising at classful boundaries. Verify with 'show ip protocols'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.network.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "rip",
+    "atoms": ["rip.network"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "params": {
+      "o2": { "kind": "int", "min": 16, "max": 31 },
+      "o3": { "kind": "int", "min": 1, "max": 254 }
+    },
+    "stem": "Enable RIP on Gi0/1 (172.{o2}.{o3}.1/24). Enter the classful network that IOS keeps in the configuration.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "template": ["network {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["172.{o2}.0.0"],
+        "choices": ["172.{o2}.0.0", "172.{o2}.{o3}.0", "172.0.0.0"]
+      }
+    },
+    "hint": { "en": "Addresses from 128 to 191 in the first octet are class B." },
+    "explanation": {
+      "en": "172.{o2}.x.x is a class B address, so the classful network is 172.{o2}.0.0. IOS also accepts 172.{o2}.{o3}.0 but rewrites it to the classful form, as 'show ip protocols' shows."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.default-information.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "rip",
+    "atoms": ["rip.default-information"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "R1 is the edge router. Give it a default route to the ISP and share that route with the other RIP routers.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr4321" },
+    "template": ["ip route 0.0.0.0 0.0.0.0 203.0.113.1", "router rip", "{{1}} originate"],
+    "blanks": {
+      "1": {
+        "accept": ["default-information"],
+        "choices": ["default-information", "default-route", "redistribute"]
+      }
+    },
+    "explanation": {
+      "en": "'default-information originate' advertises a default route to the RIP neighbours. On those routers it appears as 'R*' in 'show ip route rip'."
+    },
+    "status": "review"
+  }
+]

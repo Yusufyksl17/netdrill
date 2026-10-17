@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ospf.neighbor-requirements.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "ospf",
+    "atoms": ["ospf.neighbor-requirements"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "R1 and R2 are connected on G0/0 but do not become OSPF neighbors. Which two mismatches can cause this? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Different OSPF process IDs"
+      },
+      {
+        "id": "b",
+        "text": "Different hello/dead intervals"
+      },
+      {
+        "id": "c",
+        "text": "Different area IDs on the link"
+      },
+      {
+        "id": "d",
+        "text": "Different router hostnames"
+      },
+      {
+        "id": "e",
+        "text": "Different interface descriptions"
+      }
+    ],
+    "correct": ["b", "c"],
+    "optionFeedback": {
+      "a": {
+        "en": "The process ID is locally significant; neighbors may use different process IDs."
+      }
+    },
+    "hint": {
+      "en": "Think about what an OSPF hello packet carries."
+    },
+    "explanation": {
+      "en": "Hello packets carry the area ID and the hello/dead intervals; both must match for the routers to become neighbors. Process ID, hostname and description are local only."
+    },
+    "misconceptions": ["M-OSPF-PID-MATCH"],
+    "status": "review"
+  }
+]

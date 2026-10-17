@@ -1,0 +1,103 @@
+[
+  {
+    "id": "ospf.router-id.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "ospf",
+    "atoms": ["ospf.router-ospf", "ospf.router-id", "ospf.clear-process", "ospf.show-ip-ospf"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "OSPF process 1 already runs on R1. Put the commands in order to change its router ID to 1.1.1.1 and confirm it.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": ["router ospf 1", "router-id 1.1.1.1", "end", "clear ip ospf process", "show ip ospf"],
+    "distractors": ["ospf router-id 1.1.1.1", "reload in 1"],
+    "hint": {
+      "en": "The new ID is not used until the process restarts."
+    },
+    "explanation": {
+      "en": "The router ID is set in router mode; the running process uses it only after clear ip ospf process. show ip ospf then shows the new ID."
+    },
+    "misconceptions": ["M-OSPF-RID-NO-CLEAR"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.passive-default.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "ospf",
+    "atoms": ["ospf.passive-default", "ospf.show-ip-protocols"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Make all of R1's OSPF interfaces passive except G0/0, which faces R2, then check the result.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": [
+      "router ospf 1",
+      "passive-interface default",
+      "no passive-interface g0/0",
+      "end",
+      "show ip protocols"
+    ],
+    "distractors": ["passive-interface g0/0"],
+    "hint": {
+      "en": "The exception must come after the default."
+    },
+    "explanation": {
+      "en": "passive-interface default first, then the exception toward the neighbor. show ip protocols lists the passive interfaces."
+    },
+    "misconceptions": ["M-PASSIVE-TOWARD-NEIGHBOR"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.ip-ospf-area.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "ospf",
+    "atoms": ["ospf.ip-ospf-area", "ospf.show-ip-ospf-interface"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Enable OSPF process 1, area 0, directly on R1's G0/1, then check it.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": ["interface g0/1", "ip ospf 1 area 0", "end", "show ip ospf interface brief"],
+    "distractors": ["network g0/1 area 0"],
+    "explanation": {
+      "en": "ip ospf <pid> area <area> is an interface command, so the interface comes first. The brief output shows G0/1 with its area."
+    },
+    "status": "review"
+  }
+]

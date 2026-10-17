@@ -1,0 +1,236 @@
+[
+  {
+    "id": "etherchannel.channel-group-lacp.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.channel-group-lacp"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Bundle these ports into Port-channel {grp} with LACP, starting the negotiation.",
+    "params": {
+      "grp": {
+        "kind": "int",
+        "min": 1,
+        "max": 6
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "config-if-range",
+      "prompt": "SW1(config-if-range)#",
+      "model": "c2960"
+    },
+    "template": ["channel-group {grp} mode {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["active"],
+        "choices": ["active", "passive", "desirable", "on"]
+      }
+    },
+    "explanation": {
+      "en": "active sends LACP packets. Verify with 'show etherchannel summary'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.channel-group-pagp.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.channel-group-pagp"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "The neighbor uses PAgP desirable. Bundle these ports into Port-channel {grp} so they only answer PAgP.",
+    "params": {
+      "grp": {
+        "kind": "int",
+        "min": 1,
+        "max": 6
+      }
+    },
+    "context": {
+      "device": "SW2",
+      "mode": "config-if-range",
+      "prompt": "SW2(config-if-range)#",
+      "model": "c2960"
+    },
+    "template": ["channel-group {grp} mode {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["auto"],
+        "choices": ["auto", "passive", "desirable", "on"]
+      }
+    },
+    "explanation": {
+      "en": "auto is the PAgP mode that only answers; it works with a desirable neighbor. Verify with 'show pagp neighbor'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.channel-group-on.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.channel-group-on"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Bundle these ports into Port-channel {grp} without any negotiation protocol.",
+    "params": {
+      "grp": {
+        "kind": "int",
+        "min": 1,
+        "max": 6
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "config-if-range",
+      "prompt": "SW1(config-if-range)#",
+      "model": "c2960"
+    },
+    "template": ["channel-group {grp} mode {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["on"],
+        "choices": ["on", "static", "active", "auto"]
+      }
+    },
+    "explanation": {
+      "en": "Mode on bundles statically; the other end must also be on. Verify with 'show etherchannel summary' (Protocol \"-\")."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.load-balance.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.load-balance"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Make SW1 hash EtherChannel traffic on source and destination IP.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["port-channel {{1}} {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["load-balance"],
+        "choices": ["load-balance", "hash", "balance"]
+      },
+      "2": {
+        "accept": ["src-dst-ip"],
+        "choices": ["src-dst-ip", "src-ip", "src-dst-mac"]
+      }
+    },
+    "explanation": {
+      "en": "The global command starts with port-channel. Verify with 'show etherchannel load-balance'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.channel-protocol.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.channel-protocol"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Allow only PAgP on this port.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "template": ["channel-protocol {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["pagp"],
+        "choices": ["pagp", "lacp", "desirable"]
+      }
+    },
+    "explanation": {
+      "en": "channel-protocol restricts the protocol; channel-group still has to bundle the port. Verify with 'show etherchannel port-channel'."
+    },
+    "misconceptions": ["M-CHANNEL-PROTOCOL"],
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.show-summary.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.show-summary", "etherchannel.show-lacp-neighbor"],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Check the bundle flags, then the LACP partners.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "template": ["show etherchannel {{1}}", "show {{2}} neighbor"],
+    "blanks": {
+      "1": {
+        "accept": ["summary"],
+        "choices": ["summary", "brief", "status"]
+      },
+      "2": {
+        "accept": ["lacp"],
+        "choices": ["lacp", "pagp", "cdp"]
+      }
+    },
+    "explanation": {
+      "en": "The summary shows flags per Port-channel and member; 'show lacp neighbor' lists the partner of each member."
+    },
+    "status": "review"
+  }
+]

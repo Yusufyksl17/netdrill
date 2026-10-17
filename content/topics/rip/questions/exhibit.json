@@ -1,0 +1,231 @@
+[
+  {
+    "id": "rip.show-ip-route-rip.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "rip",
+    "atoms": ["rip.show-ip-route-rip", "rip.metric", "rip.admin-distance"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ],
+    "stem": "Use R1's routing table to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip route",
+        "source": "authored",
+        "lines": [
+          "Gateway of last resort is not set",
+          "",
+          "      10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks",
+          "C        10.0.12.0/30 is directly connected, GigabitEthernet0/1",
+          "L        10.0.12.1/32 is directly connected, GigabitEthernet0/1",
+          "R        10.0.23.0/30 [120/1] via 10.0.12.2, 00:00:12, GigabitEthernet0/1",
+          "      172.16.0.0/16 is variably subnetted, 2 subnets, 2 masks",
+          "C        172.16.1.0/24 is directly connected, GigabitEthernet0/0",
+          "L        172.16.1.1/32 is directly connected, GigabitEthernet0/0",
+          "R     192.168.3.0/24 [120/2] via 10.0.12.2, 00:00:12, GigabitEthernet0/1"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "How did R1 learn 192.168.3.0/24?",
+        "options": [
+          {
+            "id": "a",
+            "text": "RIP"
+          },
+          {
+            "id": "b",
+            "text": "A static route"
+          },
+          {
+            "id": "c",
+            "text": "OSPF"
+          },
+          {
+            "id": "d",
+            "text": "EIGRP"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "Static routes use code S and AD 1."
+          },
+          "c": {
+            "en": "OSPF routes use code O and AD 110."
+          },
+          "d": {
+            "en": "EIGRP routes use code D and AD 90."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "short-answer",
+        "stem": "How many routers does a packet from R1 cross to reach 192.168.3.0/24, not counting R1? (Enter a number.)",
+        "accept": ["2"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "What is the administrative distance of the RIP routes?",
+        "accept": ["120"]
+      }
+    ],
+    "hint": {
+      "en": "In [x/y], x is the administrative distance and y the metric."
+    },
+    "explanation": {
+      "en": "Code R marks RIP routes. In [120/2], 120 is RIP's administrative distance and 2 the hop count, so the network is two routers beyond R1."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.network.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "rip",
+    "atoms": [
+      "ospf.show-ip-protocols",
+      "rip.network",
+      "rip.passive-interface",
+      "rip.version",
+      "rip.timers"
+    ],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 4,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "R1's LAN is 192.168.10.0/24 on Gi0/0, and its link to R2 is 10.0.12.0/30 on Gi0/1. R2 has no route to R1's LAN. Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip protocols",
+        "source": "authored",
+        "lines": [
+          "Routing Protocol is \"rip\"",
+          "  Outgoing update filter list for all interfaces is not set",
+          "  Incoming update filter list for all interfaces is not set",
+          "  Sending updates every 30 seconds, next due in 21 seconds",
+          "  Invalid after 180 seconds, hold down 180, flushed after 240",
+          "  Redistributing: rip",
+          "  Default version control: send version 2, receive version 2",
+          "    Interface             Send  Recv  Triggered RIP  Key-chain",
+          "    GigabitEthernet0/1    2     2",
+          "  Automatic network summarization is not in effect",
+          "  Maximum path: 4",
+          "  Routing for Networks:",
+          "    10.0.0.0",
+          "  Passive Interface(s):",
+          "    GigabitEthernet0/0",
+          "  Routing Information Sources:",
+          "    Gateway         Distance      Last Update",
+          "    10.0.12.2            120      00:00:08",
+          "  Distance: (default is 120)"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Why does R2 not learn 192.168.10.0/24?",
+        "options": [
+          {
+            "id": "a",
+            "text": "R1 has no 'network 192.168.10.0' statement"
+          },
+          {
+            "id": "b",
+            "text": "Gi0/0 is a passive interface"
+          },
+          {
+            "id": "c",
+            "text": "R1 and R2 run different RIP versions"
+          },
+          {
+            "id": "d",
+            "text": "Automatic summarisation is turned off"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "Passive stops updates out of Gi0/0 only; the LAN would still be advertised to R2 if a network line included it."
+          },
+          "c": {
+            "en": "R1 receives updates from 10.0.12.2, so the versions work together."
+          },
+          "d": {
+            "en": "Summarisation changes how a route is advertised, not whether a network is included."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "How often does R1 send RIP updates?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Every 30 seconds"
+          },
+          {
+            "id": "b",
+            "text": "Every 180 seconds"
+          },
+          {
+            "id": "c",
+            "text": "Only when a route changes"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "180 seconds is the invalid timer and the hold-down time."
+          },
+          "c": {
+            "en": "RIP sends its full table periodically; triggered updates come on top of that."
+          }
+        }
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "Which neighbour IP address is sending RIP updates to R1?",
+        "accept": ["10.0.12.2"]
+      }
+    ],
+    "hint": {
+      "en": "Look at 'Routing for Networks'."
+    },
+    "explanation": {
+      "en": "Only 10.0.0.0 is listed under 'Routing for Networks', so 192.168.10.0/24 is never advertised. Adding 'network 192.168.10.0' fixes it, and Gi0/0 can stay passive."
+    },
+    "status": "review"
+  }
+]

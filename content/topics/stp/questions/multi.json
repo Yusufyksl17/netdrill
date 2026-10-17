@@ -1,0 +1,177 @@
+[
+  {
+    "id": "stp.errdisable-recovery.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "stp",
+    "atoms": ["stp.errdisable-recovery", "stp.bpduguard"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Fa0/3 was err-disabled by BPDU Guard. The rogue switch has been removed. Which two actions bring Fa0/3 back? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "On Fa0/3: shutdown, then no shutdown"
+      },
+      {
+        "id": "b",
+        "text": "Globally: errdisable recovery cause bpduguard"
+      },
+      {
+        "id": "c",
+        "text": "On Fa0/3: spanning-tree portfast"
+      },
+      {
+        "id": "d",
+        "text": "Nothing: the port recovers when BPDUs stop"
+      },
+      {
+        "id": "e",
+        "text": "On Fa0/3: spanning-tree guard root"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "PortFast does not clear the err-disabled state."
+      },
+      "d": {
+        "en": "Without errdisable recovery configured, the port stays err-disabled."
+      },
+      "e": {
+        "en": "Root Guard is a different feature and does not re-enable the port."
+      }
+    },
+    "hint": {
+      "en": "Removing the cause alone is not enough."
+    },
+    "explanation": {
+      "en": "An err-disabled port stays down after the cause is gone. Bounce it with 'shutdown' then 'no shutdown', or let errdisable recovery for bpduguard re-enable it after the timer."
+    },
+    "misconceptions": ["M-ERRDISABLE-RECOVERY"],
+    "status": "review"
+  },
+  {
+    "id": "stp.timers-states.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "stp",
+    "atoms": ["stp.timers-states"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two are default classic STP (802.1D) timers? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hello time 2 seconds"
+      },
+      {
+        "id": "b",
+        "text": "Forward delay 15 seconds"
+      },
+      {
+        "id": "c",
+        "text": "Max age 10 seconds"
+      },
+      {
+        "id": "d",
+        "text": "Hello time 10 seconds"
+      },
+      {
+        "id": "e",
+        "text": "Forward delay 30 seconds"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "Max age is 20 seconds."
+      },
+      "d": {
+        "en": "10 seconds is the OSPF hello on Ethernet, not STP."
+      },
+      "e": {
+        "en": "30 seconds is listening + learning together (two forward delays)."
+      }
+    },
+    "explanation": {
+      "en": "Hello is 2 seconds, forward delay 15 seconds and max age 20 seconds. A port spends one forward delay in listening and one in learning."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.mode.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "stp",
+    "atoms": ["stp.mode", "stp.rstp-roles"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two statements are true for \"spanning-tree mode rapid-pvst\"? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Each VLAN has its own RSTP instance"
+      },
+      {
+        "id": "b",
+        "text": "An alternate port is a ready backup for the root port"
+      },
+      {
+        "id": "c",
+        "text": "All VLANs share one spanning tree"
+      },
+      {
+        "id": "d",
+        "text": "Ports still pass through 15 s listening and 15 s learning"
+      },
+      {
+        "id": "e",
+        "text": "BPDUs are no longer sent"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "That describes 802.1w alone (or MST mapping); rapid-pvst keeps one tree per VLAN."
+      },
+      "d": {
+        "en": "RSTP converges with proposal/agreement instead of the timers on point-to-point links."
+      },
+      "e": {
+        "en": "RSTP still sends BPDUs every hello time."
+      }
+    },
+    "hint": {
+      "en": "Think of 802.1w, one instance per VLAN."
+    },
+    "explanation": {
+      "en": "Rapid PVST+ runs one 802.1w instance per VLAN. RSTP has alternate and backup roles and a discarding state instead of blocking and listening."
+    },
+    "status": "review"
+  }
+]

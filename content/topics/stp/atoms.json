@@ -1,0 +1,567 @@
+[
+  {
+    "id": "stp.mode",
+    "topicId": "stp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "spanning-tree mode {pvst|rapid-pvst|mst}",
+    "example": "spanning-tree mode rapid-pvst",
+    "title": "Choose the STP mode",
+    "purpose": {
+      "en": "Selects the spanning-tree version the switch runs: classic PVST+ or Rapid PVST+ (RSTP per VLAN)."
+    },
+    "anatomy": [
+      {
+        "token": "pvst",
+        "meaning": {
+          "en": "Classic 802.1D STP, one instance per VLAN"
+        }
+      },
+      {
+        "token": "rapid-pvst",
+        "meaning": {
+          "en": "802.1w RSTP, one instance per VLAN"
+        }
+      },
+      {
+        "token": "mst",
+        "meaning": {
+          "en": "Multiple Spanning Tree (802.1s), VLANs mapped to instances"
+        }
+      }
+    ],
+    "defaults": {
+      "en": "pvst on the Catalyst 2960 and 3560."
+    },
+    "gotchas": [
+      {
+        "en": "RSTP converges in about a second on point-to-point links; classic STP needs 30 seconds (listening + learning)."
+      }
+    ],
+    "verifyWith": ["stp.show-spanning-tree-summary", "stp.show-spanning-tree"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.root-primary",
+    "topicId": "stp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "spanning-tree vlan <vlan-list> root {primary|secondary}",
+    "example": "spanning-tree vlan 10 root primary",
+    "title": "Make a switch the root bridge (macro)",
+    "purpose": {
+      "en": "Lets IOS pick a bridge priority so this switch becomes the root (primary) or the backup root (secondary) for the VLANs."
+    },
+    "anatomy": [
+      {
+        "token": "vlan 10",
+        "meaning": {
+          "en": "The VLAN(s) of the STP instance"
+        }
+      },
+      {
+        "token": "primary",
+        "meaning": {
+          "en": "Priority 24576, or 4096 below the current root if that is not low enough"
+        }
+      },
+      {
+        "token": "secondary",
+        "meaning": {
+          "en": "Priority 28672"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "It is a one-time macro: the running-config stores the resulting `priority` value, not the word primary."
+      },
+      {
+        "en": "A switch added later with a lower priority still takes over the root role."
+      }
+    ],
+    "verifyWith": ["stp.show-spanning-tree"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.priority",
+    "topicId": "stp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "spanning-tree vlan <vlan-list> priority <0-61440>",
+    "example": "spanning-tree vlan 10 priority 4096",
+    "title": "Set the bridge priority for a VLAN",
+    "purpose": {
+      "en": "Sets the priority part of the bridge ID; the lowest bridge ID becomes the root bridge."
+    },
+    "defaults": {
+      "en": "32768. The bridge ID adds the VLAN number (extended system ID), so VLAN 10 shows 32778."
+    },
+    "gotchas": [
+      {
+        "en": "Only multiples of 4096 are accepted: 0, 4096, 8192 … 61440."
+      }
+    ],
+    "verifyWith": ["stp.show-spanning-tree"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.portfast",
+    "topicId": "stp",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "spanning-tree portfast",
+    "example": "spanning-tree portfast",
+    "title": "Enable PortFast on an access port",
+    "purpose": {
+      "en": "Makes an edge port skip listening and learning, so a host gets connectivity at once."
+    },
+    "gotchas": [
+      {
+        "en": "Only for ports to end hosts. On a link to another switch it can cause a temporary loop."
+      },
+      {
+        "en": "On a trunk port the plain command has no effect; `spanning-tree portfast trunk` is needed (for example toward a server)."
+      }
+    ],
+    "verifyWith": ["stp.show-spanning-tree-interface", "stp.show-spanning-tree"],
+    "platformNotes": [
+      {
+        "platform": "ios-xe",
+        "note": "Newer IOS uses `spanning-tree portfast edge`; the older form is still accepted."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.portfast-default",
+    "topicId": "stp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "spanning-tree portfast default",
+    "example": "spanning-tree portfast default",
+    "title": "Enable PortFast on all access ports",
+    "purpose": {
+      "en": "Turns on PortFast for every port that operates in access mode; trunks are not affected."
+    },
+    "verifyWith": ["stp.show-spanning-tree-summary"],
+    "platformNotes": [
+      {
+        "platform": "ios-xe",
+        "note": "Newer IOS uses `spanning-tree portfast edge default`."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.bpduguard",
+    "topicId": "stp",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "spanning-tree bpduguard enable",
+    "example": "spanning-tree bpduguard enable",
+    "title": "Enable BPDU Guard on a port",
+    "purpose": {
+      "en": "Err-disables the port as soon as a BPDU arrives, so nobody can plug a switch into an edge port."
+    },
+    "gotchas": [
+      {
+        "en": "Works whether or not PortFast is on."
+      },
+      {
+        "en": "Recovery: remove the cause, then `shutdown` and `no shutdown` (or errdisable recovery)."
+      }
+    ],
+    "verifyWith": ["stp.show-err-disabled", "stp.show-spanning-tree-interface"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.bpduguard-default",
+    "topicId": "stp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "spanning-tree portfast bpduguard default",
+    "example": "spanning-tree portfast bpduguard default",
+    "title": "Enable BPDU Guard on all PortFast ports",
+    "purpose": {
+      "en": "Turns on BPDU Guard for every port where PortFast is active."
+    },
+    "gotchas": [
+      {
+        "en": "It affects only PortFast ports; a port without PortFast is not protected by it."
+      }
+    ],
+    "verifyWith": ["stp.show-spanning-tree-summary"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.bpdufilter",
+    "topicId": "stp",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "spanning-tree bpdufilter enable",
+    "example": "spanning-tree bpdufilter enable",
+    "title": "Filter BPDUs",
+    "purpose": {
+      "en": "Stops BPDUs on a port. On the interface it neither sends nor processes BPDUs; the global default form stops sending on PortFast ports and turns PortFast off if a BPDU arrives."
+    },
+    "gotchas": [
+      {
+        "en": "The interface form effectively disables STP on that port: a loop through it is not detected."
+      }
+    ],
+    "verifyWith": ["stp.show-spanning-tree-interface"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.guard",
+    "topicId": "stp",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "spanning-tree guard {root|loop|none}",
+    "example": "spanning-tree guard root",
+    "title": "Root Guard and Loop Guard",
+    "purpose": {
+      "en": "Root Guard blocks a port that receives a superior BPDU (root-inconsistent); Loop Guard blocks a non-designated port that stops receiving BPDUs (loop-inconsistent)."
+    },
+    "anatomy": [
+      {
+        "token": "root",
+        "meaning": {
+          "en": "Never let a better root appear through this port"
+        }
+      },
+      {
+        "token": "loop",
+        "meaning": {
+          "en": "Do not move to forwarding just because BPDUs stopped"
+        }
+      },
+      {
+        "token": "none",
+        "meaning": {
+          "en": "Turn both off on this port"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "Root Guard goes on designated ports toward switches that must never become root; the port recovers by itself when the superior BPDUs stop."
+      },
+      {
+        "en": "`spanning-tree loopguard default` turns Loop Guard on globally."
+      }
+    ],
+    "verifyWith": ["stp.show-spanning-tree-interface"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.cost",
+    "topicId": "stp",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "spanning-tree [vlan <vlan-list>] cost <1-200000000>",
+    "example": "spanning-tree vlan 10 cost 10",
+    "title": "Set the STP port cost",
+    "purpose": {
+      "en": "Changes the cost this port adds to the root path cost, to influence which port becomes the root port."
+    },
+    "defaults": {
+      "en": "Based on speed (short method): 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2."
+    },
+    "gotchas": [
+      {
+        "en": "Cost counts on the port that RECEIVES the BPDU from the root, so change it on the non-root switch."
+      }
+    ],
+    "verifyWith": ["stp.show-spanning-tree"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.port-priority",
+    "topicId": "stp",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "spanning-tree [vlan <vlan-list>] port-priority <0-240>",
+    "example": "spanning-tree vlan 10 port-priority 64",
+    "title": "Set the STP port priority",
+    "purpose": {
+      "en": "Changes the port priority, the tie-breaker when a switch has two equal paths to the same neighbor."
+    },
+    "defaults": {
+      "en": "128."
+    },
+    "gotchas": [
+      {
+        "en": "Steps of 16 (0, 16, 32 … 240)."
+      },
+      {
+        "en": "The neighbor's (sender's) port priority is what breaks the tie on the receiving switch."
+      }
+    ],
+    "verifyWith": ["stp.show-spanning-tree"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.errdisable-recovery",
+    "topicId": "stp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "errdisable recovery cause <cause> / errdisable recovery interval <30-86400>",
+    "example": "errdisable recovery cause bpduguard",
+    "title": "Recover err-disabled ports automatically",
+    "purpose": {
+      "en": "Lets the switch re-enable ports that were err-disabled for the given cause after a timer."
+    },
+    "defaults": {
+      "en": "Off for every cause; the interval is 300 seconds."
+    },
+    "gotchas": [
+      {
+        "en": "If the cause is still there (a switch is still plugged in), the port goes err-disabled again."
+      }
+    ],
+    "verifyWith": ["stp.show-errdisable-recovery", "stp.show-err-disabled"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.show-spanning-tree",
+    "topicId": "stp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show spanning-tree [vlan <vlan-id>]",
+    "example": "show spanning-tree vlan 10",
+    "title": "Show the spanning tree",
+    "purpose": {
+      "en": "Shows each VLAN's STP instance: root bridge, this bridge, and the role and state of every port."
+    },
+    "lookFor": {
+      "en": "Root ID (priority, address, cost, root port) and \"This bridge is the root\"; Bridge ID; per port the Role (Root/Desg/Altn/Back), Sts (FWD/BLK/LRN/LIS), Cost, Prio.Nbr and Type (P2p, Edge)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.show-spanning-tree-summary",
+    "topicId": "stp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show spanning-tree summary",
+    "example": "show spanning-tree summary",
+    "title": "Show the STP summary",
+    "purpose": {
+      "en": "Shows the STP mode, the global PortFast/BPDU Guard/Loop Guard defaults and how many ports are in each state per VLAN."
+    },
+    "lookFor": {
+      "en": "\"Switch is in rapid-pvst mode\", \"Root bridge for:\", the Portfast Default and BPDU Guard Default lines, and the Blocking / Forwarding counts."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.show-spanning-tree-interface",
+    "topicId": "stp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show spanning-tree interface <interface> [detail]",
+    "example": "show spanning-tree interface fa0/5 detail",
+    "title": "Show STP on one interface",
+    "purpose": {
+      "en": "Shows the role, state, cost and type of one port in every VLAN, or all per-port features with `detail`."
+    },
+    "lookFor": {
+      "en": "Role and state per VLAN; with detail: \"The port is in the portfast mode\", \"Bpdu guard is enabled\", \"Root guard is enabled\", BPDUs sent/received."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.show-err-disabled",
+    "topicId": "stp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show interfaces status err-disabled",
+    "example": "show interfaces status err-disabled",
+    "title": "List err-disabled ports",
+    "purpose": {
+      "en": "Lists the ports that are err-disabled and the reason."
+    },
+    "lookFor": {
+      "en": "Status \"err-disabled\" and the Reason column (bpduguard, psecure-violation …)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.show-errdisable-recovery",
+    "topicId": "stp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show errdisable recovery",
+    "example": "show errdisable recovery",
+    "title": "Show errdisable recovery",
+    "purpose": {
+      "en": "Shows which causes recover automatically, the timer, and the ports waiting to be re-enabled."
+    },
+    "lookFor": {
+      "en": "\"Enabled\" next to the cause, \"Timer interval: 300 seconds\", and the list of interfaces with the time left."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.bridge-id",
+    "topicId": "stp",
+    "kind": "fact",
+    "title": "Bridge ID and extended system ID",
+    "purpose": {
+      "en": "The bridge ID is priority + VLAN ID (extended system ID) + MAC address. The default priority 32768 in VLAN 10 is shown as 32778; with equal priorities the lowest MAC wins."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.root-election",
+    "topicId": "stp",
+    "kind": "fact",
+    "title": "Root bridge, root port, designated port",
+    "purpose": {
+      "en": "Lowest bridge ID = root bridge, whose ports are all designated. Each other switch picks one root port: lowest root path cost, then lowest neighbor bridge ID, then lowest neighbor port ID. Each segment gets one designated port; the rest are blocked (alternate)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.port-costs",
+    "topicId": "stp",
+    "kind": "fact",
+    "title": "Default STP port costs",
+    "purpose": {
+      "en": "Short (default) path costs: 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2. Root path cost = sum of the costs of the ports that receive the root's BPDUs."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.timers-states",
+    "topicId": "stp",
+    "kind": "fact",
+    "title": "STP timers and port states",
+    "purpose": {
+      "en": "Hello 2 s, forward delay 15 s, max age 20 s. Classic STP: blocking → listening (15 s) → learning (15 s) → forwarding. RSTP states: discarding, learning, forwarding."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  },
+  {
+    "id": "stp.rstp-roles",
+    "topicId": "stp",
+    "kind": "fact",
+    "title": "RSTP port roles and link types",
+    "purpose": {
+      "en": "RSTP roles: root, designated, alternate (backup root port), backup (backup designated port on a shared segment). Edge ports (PortFast) forward immediately; point-to-point links sync fast with proposal/agreement."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ]
+  }
+]

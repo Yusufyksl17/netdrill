@@ -1,0 +1,324 @@
+[
+  {
+    "id": "device-hardening.hostname.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "device-hardening",
+    "atoms": ["device-hardening.hostname", "device-hardening.enable-password"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "params": {
+      "name": {
+        "kind": "choice",
+        "values": ["R1", "EDGE-R1", "HQ-R2"]
+      },
+      "pw": {
+        "kind": "choice",
+        "values": ["Str0ngPass", "N3tDrill9", "Bl4ckHole7", "Ccna2026x", "Gr33nLight"]
+      }
+    },
+    "stem": "A lab guide asks you to name the router {name} and set the legacy, non-hashed enable password {pw}.",
+    "context": {
+      "device": "Router",
+      "mode": "global",
+      "prompt": "Router(config)#",
+      "model": "isr2911"
+    },
+    "template": ["{{1}} {name}", "enable {{2}} {pw}"],
+    "blanks": {
+      "1": {
+        "accept": ["hostname"],
+        "choices": ["hostname", "name", "prompt"]
+      },
+      "2": {
+        "accept": ["password"],
+        "choices": ["password", "secret", "login"]
+      }
+    },
+    "explanation": {
+      "en": "hostname renames the device; enable password stores readable text, which is why real devices use enable secret. Verify with show running-config."
+    },
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.enable-secret.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "device-hardening",
+    "atoms": ["device-hardening.enable-secret"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "params": {
+      "pw": {
+        "kind": "choice",
+        "values": ["Str0ngPass", "N3tDrill9", "Bl4ckHole7", "Ccna2026x", "Gr33nLight"]
+      }
+    },
+    "stem": "Protect privileged EXEC on R1 with the hashed password {pw}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["enable {{1}} {pw}"],
+    "blanks": {
+      "1": {
+        "accept": ["secret"],
+        "choices": ["secret", "password", "encryption"]
+      }
+    },
+    "explanation": {
+      "en": "`enable secret` stores a hash; `enable password` would keep it readable. Verify with show running-config | include enable."
+    },
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.line-console.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "device-hardening",
+    "atoms": [
+      "device-hardening.line-console",
+      "device-hardening.line-password",
+      "device-hardening.login"
+    ],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "params": {
+      "pw": {
+        "kind": "choice",
+        "values": ["C0nsole1", "L1neP4ss", "Acc3ssMe", "Cons0leX"]
+      }
+    },
+    "stem": "Make the console of R1 ask for the line password {pw}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["line {{1}} 0", "password {pw}", "{{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["console"],
+        "choices": ["console", "vty", "aux"]
+      },
+      "2": {
+        "accept": ["login"],
+        "choices": ["login", "login local", "enable"]
+      }
+    },
+    "explanation": {
+      "en": "The console is line console 0; password sets the password and login makes the line ask for it. Verify with show running-config | section line."
+    },
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.transport-input.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "device-hardening",
+    "atoms": [
+      "device-hardening.line-vty",
+      "device-hardening.login-local",
+      "device-hardening.transport-input"
+    ],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "SW1 already has a local user. Make the VTY lines use local accounts and accept SSH only.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["line vty 0 15", "login {{1}}", "transport input {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["local"],
+        "choices": ["local", "secret", "password"]
+      },
+      "2": {
+        "accept": ["ssh"],
+        "choices": ["ssh", "telnet", "all"]
+      }
+    },
+    "explanation": {
+      "en": "login local checks the username list and transport input ssh blocks Telnet. Verify with show running-config | section line."
+    },
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.banner-motd.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "device-hardening",
+    "atoms": ["device-hardening.banner-motd", "device-hardening.no-domain-lookup"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "params": {
+      "text": {
+        "kind": "choice",
+        "values": ["Authorized access only", "Keep out", "Lab switch - no changes"]
+      }
+    },
+    "stem": "On SW1, set a message-of-the-day banner and stop mistyped commands from being looked up in DNS.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["banner {{1}} #{text}#", "{{2}} ip domain-lookup"],
+    "blanks": {
+      "1": {
+        "accept": ["motd"],
+        "choices": ["motd", "message", "text"]
+      },
+      "2": {
+        "accept": ["no"],
+        "choices": ["no", "default", "disable"]
+      }
+    },
+    "explanation": {
+      "en": "banner motd shows the text before login, and the no form of ip domain-lookup turns DNS lookups off. Check both in show running-config."
+    },
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.exec-timeout.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "device-hardening",
+    "atoms": ["device-hardening.exec-timeout", "device-hardening.logging-synchronous"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "params": {
+      "min": {
+        "kind": "int",
+        "min": 2,
+        "max": 15
+      }
+    },
+    "stem": "On the console of R1, log out idle sessions after {min} minutes and keep log messages from breaking your typing.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["line console 0", "exec-timeout {{1}} 0", "logging {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["{min}"]
+      },
+      "2": {
+        "accept": ["synchronous"],
+        "choices": ["synchronous", "console", "buffered"]
+      }
+    },
+    "explanation": {
+      "en": "exec-timeout takes minutes then seconds; logging synchronous reprints your line after a message. Verify with show running-config | section line."
+    },
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.username.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "device-hardening",
+    "atoms": ["device-hardening.min-length", "device-hardening.username"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "params": {
+      "len": {
+        "kind": "int",
+        "min": 8,
+        "max": 10
+      },
+      "user": {
+        "kind": "choice",
+        "values": ["admin", "netops", "joseph", "support"]
+      },
+      "pw": {
+        "kind": "choice",
+        "values": ["Str0ngPass", "N3tDrill9", "Bl4ckHole7", "Ccna2026x", "Gr33nLight"]
+      }
+    },
+    "stem": "On R1, require passwords of at least {len} characters, then create user {user} with a hashed password.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["security passwords {{1}} {len}", "username {user} {{2}} {pw}"],
+    "blanks": {
+      "1": {
+        "accept": ["min-length"],
+        "choices": ["min-length", "length", "minimum"]
+      },
+      "2": {
+        "accept": ["secret"],
+        "choices": ["secret", "password", "key"]
+      }
+    },
+    "hint": {
+      "en": "One keyword stores a hash, the other plain text."
+    },
+    "explanation": {
+      "en": "security passwords min-length sets the rule for new passwords; username … secret stores a hash. Verify with show running-config | include username."
+    },
+    "status": "draft"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "id": "rip",
+  "modes": {
+    "priv-exec": [
+      {
+        "pattern": "show ip route rip",
+        "atom": "rip.show-ip-route-rip"
+      }
+    ],
+    "global": [
+      {
+        "pattern": "router rip",
+        "enters": "config-router",
+        "negatable": true,
+        "atom": "rip.router-rip",
+        "models": ["c3560", "c3650", "isr2911", "isr4321"]
+      }
+    ],
+    "config-router": [
+      {
+        "pattern": "version {1|2}",
+        "noPattern": "version [{1|2}]",
+        "negatable": true,
+        "atom": "rip.version"
+      },
+      {
+        "pattern": "auto-summary",
+        "negatable": true,
+        "atom": "rip.auto-summary"
+      },
+      {
+        "pattern": "network <ipv4>",
+        "negatable": true,
+        "atom": "rip.network"
+      }
+    ]
+  },
+  "siblings": {
+    "config-router": [
+      "distribute-list",
+      "neighbor",
+      "offset-list",
+      "timers",
+      "validate-update-source"
+    ]
+  }
+}

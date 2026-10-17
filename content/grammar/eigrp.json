@@ -1,0 +1,54 @@
+{
+  "id": "eigrp",
+  "modes": {
+    "priv-exec": [
+      {
+        "pattern": "show ip eigrp neighbors",
+        "atom": "eigrp.show-ip-eigrp-neighbors"
+      },
+      {
+        "pattern": "show ip eigrp topology",
+        "atom": "eigrp.show-ip-eigrp-topology"
+      },
+      {
+        "pattern": "show ip eigrp interfaces",
+        "atom": "eigrp.show-ip-eigrp-interfaces"
+      },
+      {
+        "pattern": "show ip route eigrp",
+        "atom": "eigrp.show-ip-route-eigrp"
+      }
+    ],
+    "global": [
+      {
+        "pattern": "router eigrp <as-number>",
+        "enters": "config-router",
+        "negatable": true,
+        "atom": "eigrp.router-eigrp",
+        "models": ["c3560", "c3650", "isr2911", "isr4321"]
+      }
+    ],
+    "config-router": [
+      {
+        "pattern": "network <ipv4> <wildcard>",
+        "negatable": true,
+        "atom": "eigrp.network"
+      },
+      {
+        "pattern": "eigrp router-id <ipv4>",
+        "noPattern": "eigrp router-id [<ipv4>]",
+        "negatable": true,
+        "atom": "eigrp.router-id"
+      },
+      {
+        "pattern": "variance <number:1-128>",
+        "noPattern": "variance [<number:1-128>]",
+        "negatable": true,
+        "atom": "eigrp.variance"
+      }
+    ]
+  },
+  "siblings": {
+    "config-router": ["auto-summary", "eigrp", "metric", "neighbor", "offset-list", "variance"]
+  }
+}

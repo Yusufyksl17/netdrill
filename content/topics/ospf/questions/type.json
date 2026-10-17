@@ -1,0 +1,753 @@
+[
+  {
+    "id": "ospf.router-ospf.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.router-ospf", "ospf.network"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "pid": {
+        "kind": "int",
+        "min": 1,
+        "max": 100
+      },
+      "sub": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "network"
+      },
+      "wc": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "wildcard"
+      }
+    },
+    "stem": "Start OSPF process {pid} on R1 and enable it in area 0 on the link {net}/30.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["router ospf {pid}", "network {net} {wc} area 0"],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "The process ID is local; the neighbor may use another. Check the adjacency with show ip ospf neighbor."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD", "M-OSPF-PID-MATCH"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.network.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.network"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "sub": {
+        "kind": "ipv4Subnet",
+        "prefix": 24
+      },
+      "net": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "network"
+      },
+      "wc": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "wildcard"
+      }
+    },
+    "stem": "Enable OSPF area 0 on R1's LAN interface in {net}/24.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["network {net} {wc} area 0"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "A /24 has wildcard 0.0.0.255. Check with show ip ospf interface brief."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.network.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.network"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "sub": {
+        "kind": "ipv4Subnet",
+        "prefix": 24
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "firstHost"
+      }
+    },
+    "stem": "Enable OSPF area 0 only on the interface with address {ip}, using a network statement that matches that one address.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["network {ip} 0.0.0.0 area 0"],
+      "order": "strict"
+    },
+    "hint": {
+      "en": "A wildcard with no 1 bits matches exactly one address."
+    },
+    "explanation": {
+      "en": "Wildcard 0.0.0.0 means every bit must match, so only the interface with exactly {ip} is enabled."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.router-id.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.router-id"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "rid": {
+        "kind": "choice",
+        "values": ["1.1.1.1", "4.4.4.4", "10.255.255.1", "192.0.2.1"]
+      }
+    },
+    "stem": "Set R1's OSPF router ID to {rid}.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["router-id {rid}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "router-id sets the ID by hand. If OSPF already runs, restart it with clear ip ospf process; check with show ip ospf."
+    },
+    "misconceptions": ["M-OSPF-RID-NO-CLEAR"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.clear-process.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.clear-process", "ospf.show-ip-ospf"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "You changed R1's router ID while OSPF was running. Restart OSPF, then display the router ID.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["clear ip ospf process", "show ip ospf"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "clear ip ospf process restarts the process so the new ID is used; the first line of show ip ospf shows it."
+    },
+    "misconceptions": ["M-OSPF-RID-NO-CLEAR"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.passive-interface.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.passive-interface"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "intf": {
+        "kind": "choice",
+        "values": ["GigabitEthernet0/1", "GigabitEthernet0/2"]
+      }
+    },
+    "stem": "Stop OSPF hellos on {intf}, a LAN with only PCs.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["passive-interface {intf}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The LAN subnet is still advertised, but no hellos go to the PCs. Check Passive Interface(s) in show ip protocols."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.passive-default.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.passive-default"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "intf": {
+        "kind": "choice",
+        "values": ["GigabitEthernet0/0", "GigabitEthernet0/1"]
+      }
+    },
+    "stem": "Make every OSPF interface on R1 passive except {intf}, which faces R2.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["passive-interface default", "no passive-interface {intf}"],
+      "order": "strict"
+    },
+    "hint": {
+      "en": "Two commands: one for all interfaces, one for the exception."
+    },
+    "explanation": {
+      "en": "passive-interface default silences every interface; no passive-interface re-enables hellos toward the neighbor. Check with show ip protocols."
+    },
+    "misconceptions": ["M-PASSIVE-TOWARD-NEIGHBOR"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.reference-bandwidth.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.reference-bandwidth"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "ref": {
+        "kind": "choice",
+        "values": ["1000", "10000", "100000"]
+      }
+    },
+    "stem": "Set R1's OSPF reference bandwidth to {ref} Mbps.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["auto-cost reference-bandwidth {ref}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The value is in Mbps. Set the same on every OSPF router; show ip ospf shows it."
+    },
+    "misconceptions": ["M-REFBW-INCONSISTENT"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.default-information.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.default-information"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1 has a default route to the ISP. Advertise it to the other OSPF routers.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["default-information originate"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "R1 becomes an ASBR; other routers see O*E2 0.0.0.0/0 in show ip route ospf."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.maximum-paths.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.maximum-paths"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "int",
+        "min": 2,
+        "max": 8,
+        "exclude": [4]
+      }
+    },
+    "stem": "Allow OSPF to install up to {n} equal-cost paths per destination.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["maximum-paths {n}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The default is 4. The extra next hops appear in show ip route ospf."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.ip-ospf-area.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.ip-ospf-area"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "pid": {
+        "kind": "int",
+        "min": 1,
+        "max": 100
+      },
+      "intf": {
+        "kind": "choice",
+        "values": ["GigabitEthernet0/0", "GigabitEthernet0/1", "GigabitEthernet0/2"]
+      }
+    },
+    "stem": "Enable OSPF process {pid} in area 0 directly on {intf}, without a network statement.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["interface {intf}", "ip ospf {pid} area 0"],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "The interface command names both the process and the area. Check with show ip ospf interface brief."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.ip-ospf-cost.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.ip-ospf-cost"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "cost": {
+        "kind": "int",
+        "min": 2,
+        "max": 500
+      }
+    },
+    "stem": "Set the OSPF cost of this interface to {cost}.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip ospf cost {cost}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "A manual cost overrides the bandwidth-based value. Check the Cost column of show ip ospf interface brief."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.ip-ospf-priority.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.ip-ospf-priority"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "intf": {
+        "kind": "choice",
+        "values": ["GigabitEthernet0/0", "GigabitEthernet0/1"]
+      }
+    },
+    "stem": "Make sure R1 never becomes DR or BDR on {intf}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["interface {intf}", "ip ospf priority 0"],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "Priority 0 removes the interface from the election. The neighbors then show R1 as DROTHER in show ip ospf neighbor."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.network-type.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.network-type"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "This Ethernet link has only two routers. Change its OSPF network type so no DR/BDR is elected.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip ospf network point-to-point"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Do the same on the other end. show ip ospf interface then shows Network Type POINT_TO_POINT."
+    },
+    "misconceptions": ["M-OSPF-NETTYPE-MISMATCH"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.timers.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.timers"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Match R2's timers on this interface: hello 5 seconds, dead 20 seconds.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip ospf hello-interval 5", "ip ospf dead-interval 20"],
+      "order": "any"
+    },
+    "hint": {
+      "en": "Two interface commands, one per timer."
+    },
+    "explanation": {
+      "en": "Both timers must match the neighbor. Check the Timer intervals line of show ip ospf interface."
+    },
+    "misconceptions": ["M-OSPF-TIMER-MISMATCH"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-ospf-neighbor.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-ospf-neighbor", "ospf.show-ip-route-ospf"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Check R1's OSPF neighbors, then list only the OSPF routes.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip ospf neighbor", "show ip route ospf"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Neighbors must be up before O routes can appear in the routing table."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-ospf-interface.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-ospf-interface"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Show one line per OSPF interface with its area, cost and DR/BDR state.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip ospf interface brief"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The brief form fits each interface on one line: PID, Area, IP, Cost, State, Nbrs F/C."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-ospf-interface.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-ospf-interface"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "intf": {
+        "kind": "choice",
+        "values": ["GigabitEthernet0/0", "GigabitEthernet0/1"]
+      }
+    },
+    "stem": "Show the OSPF timers, network type and priority of {intf}.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip ospf interface {intf}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The detailed form for one interface shows network type, cost, priority, DR/BDR and the hello/dead timers."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-ospf-database.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-ospf-database"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Show R1's OSPF link-state database.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip ospf database"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Expect one Router Link State per router in the area and one Net Link State per DR."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-protocols.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-protocols"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "With one command, check R1's OSPF networks and passive interfaces.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip protocols"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ip protocols lists Routing for Networks, Passive Interface(s), the router ID and the distance (110)."
+    },
+    "status": "review"
+  }
+]

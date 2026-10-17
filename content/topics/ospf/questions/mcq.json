@@ -1,0 +1,558 @@
+[
+  {
+    "id": "ospf.router-ospf.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ospf",
+    "atoms": ["ospf.router-ospf", "ospf.neighbor-requirements"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1 runs router ospf 1 and R2 runs router ospf 20. All other OSPF settings on their shared link match. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They become fully adjacent"
+      },
+      {
+        "id": "b",
+        "text": "They do not become neighbors"
+      },
+      {
+        "id": "c",
+        "text": "R2 changes its process ID to 1"
+      },
+      {
+        "id": "d",
+        "text": "They stay in 2WAY"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "The process ID is never sent in hellos, so a mismatch does not matter."
+      },
+      "c": {
+        "en": "IOS never changes a process ID by itself."
+      },
+      "d": {
+        "en": "2WAY is normal only between two DROTHERs, not caused by process IDs."
+      }
+    },
+    "explanation": {
+      "en": "The OSPF process ID only identifies the process inside one router. Unlike the EIGRP AS number, it need not match between neighbors."
+    },
+    "misconceptions": ["M-OSPF-PID-MATCH"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.router-id.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ospf",
+    "atoms": ["ospf.router-id", "ospf.clear-process"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "OSPF is running on R1 with router ID 10.0.12.1. You enter router-id 1.1.1.1, but show ip ospf still shows 10.0.12.1. What should you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run clear ip ospf process"
+      },
+      {
+        "id": "b",
+        "text": "Enter the router-id command again in global mode"
+      },
+      {
+        "id": "c",
+        "text": "Shut down every interface"
+      },
+      {
+        "id": "d",
+        "text": "Nothing: the change is rejected"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "router-id is a router-mode command; typing it again does not apply it."
+      },
+      "c": {
+        "en": "Shutting interfaces is disruptive and not needed."
+      },
+      "d": {
+        "en": "The command was accepted; it waits for the process to restart."
+      }
+    },
+    "explanation": {
+      "en": "A new router ID is used only after the OSPF process restarts: clear ip ospf process (or a reload). Then check it with show ip ospf."
+    },
+    "misconceptions": ["M-OSPF-RID-NO-CLEAR"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.rid-selection.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ospf",
+    "atoms": ["ospf.rid-selection"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1 has no router-id command. It has Loopback0 at 2.2.2.2 and G0/0 at 10.1.1.1, both up. Which router ID does OSPF choose?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2.2.2.2"
+      },
+      {
+        "id": "b",
+        "text": "10.1.1.1"
+      },
+      {
+        "id": "c",
+        "text": "0.0.0.0"
+      },
+      {
+        "id": "d",
+        "text": "1.1.1.1"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "10.1.1.1 is numerically higher, but loopbacks are preferred over physical interfaces."
+      },
+      "c": {
+        "en": "OSPF needs a real ID; it takes one from an interface."
+      },
+      "d": {
+        "en": "No interface has 1.1.1.1."
+      }
+    },
+    "hint": {
+      "en": "Loopbacks are checked before physical interfaces."
+    },
+    "explanation": {
+      "en": "Order: the router-id command, then the highest loopback address, then the highest up interface address. Loopback0 wins here."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.network.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ospf",
+    "atoms": ["ospf.network"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "sub": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "network"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "firstHost"
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "mask"
+      },
+      "wc": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "wildcard"
+      }
+    },
+    "stem": "R1's G0/0 is {ip}/30. Which command enables OSPF area 0 on it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "network {net} {wc} area 0"
+      },
+      {
+        "id": "b",
+        "text": "network {net} {mask} area 0"
+      },
+      {
+        "id": "c",
+        "text": "network {net} {wc}"
+      },
+      {
+        "id": "d",
+        "text": "network {net} area 0"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "This is the subnet mask; OSPF expects a wildcard (inverted mask)."
+      },
+      "c": {
+        "en": "The OSPF network command needs an area."
+      },
+      "d": {
+        "en": "The wildcard is missing."
+      }
+    },
+    "explanation": {
+      "en": "OSPF network statements take a wildcard and an area: /30 → 0.0.0.3. Check with show ip ospf interface brief."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.passive-interface.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ospf",
+    "atoms": ["ospf.passive-interface"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1 and R2 were FULL neighbors over R1's G0/0. After a change on R1 the neighbor is gone, but R1 still advertises G0/0's subnet. Which command was most likely added?",
+    "options": [
+      {
+        "id": "a",
+        "text": "passive-interface g0/0"
+      },
+      {
+        "id": "b",
+        "text": "ip ospf cost 100"
+      },
+      {
+        "id": "c",
+        "text": "auto-cost reference-bandwidth 1000"
+      },
+      {
+        "id": "d",
+        "text": "maximum-paths 1"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Cost changes path choice, not adjacency."
+      },
+      "c": {
+        "en": "Reference bandwidth changes costs, not adjacency."
+      },
+      "d": {
+        "en": "maximum-paths limits equal-cost routes only."
+      }
+    },
+    "explanation": {
+      "en": "A passive interface sends no hellos, so the adjacency drops, yet its subnet is still advertised. Check Passive Interface(s) in show ip protocols."
+    },
+    "misconceptions": ["M-PASSIVE-TOWARD-NEIGHBOR"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.cost-formula.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ospf",
+    "atoms": ["ospf.cost-formula", "ospf.reference-bandwidth"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Every router has auto-cost reference-bandwidth 10000. What OSPF cost does a 1 Gbps interface get?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10"
+      },
+      {
+        "id": "b",
+        "text": "1"
+      },
+      {
+        "id": "c",
+        "text": "100"
+      },
+      {
+        "id": "d",
+        "text": "10000"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "That is the cost with the default reference bandwidth of 100 Mbps."
+      },
+      "c": {
+        "en": "100 is the cost of a 100 Mbps (FastEthernet) interface with this reference."
+      },
+      "d": {
+        "en": "The reference is divided by the interface bandwidth."
+      }
+    },
+    "hint": {
+      "en": "Cost = reference bandwidth / interface bandwidth, both in Mbps."
+    },
+    "explanation": {
+      "en": "10000 Mbps / 1000 Mbps = 10. Set the same reference bandwidth on every router so all costs use one scale."
+    },
+    "misconceptions": ["M-REFBW-INCONSISTENT"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.dr-bdr-election.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ospf",
+    "atoms": ["ospf.dr-bdr-election", "ospf.ip-ospf-priority"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Three routers start OSPF on one Ethernet segment at the same time: R1 (priority 1, RID 1.1.1.1), R2 (priority 0, RID 9.9.9.9), R3 (priority 1, RID 3.3.3.3). Which becomes the DR?",
+    "options": [
+      {
+        "id": "a",
+        "text": "R3"
+      },
+      {
+        "id": "b",
+        "text": "R2"
+      },
+      {
+        "id": "c",
+        "text": "R1"
+      },
+      {
+        "id": "d",
+        "text": "None: a DR needs priority 255"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Priority 0 means the router never becomes DR or BDR, whatever its RID."
+      },
+      "c": {
+        "en": "R1 ties with R3 on priority and loses on router ID; it becomes BDR."
+      },
+      "d": {
+        "en": "Any priority from 1 to 255 can win."
+      }
+    },
+    "hint": {
+      "en": "Priority first, router ID as a tie-breaker; one priority value means \"never\"."
+    },
+    "explanation": {
+      "en": "R1 and R3 tie on priority 1, so the higher router ID (3.3.3.3) wins: R3 is DR and R1 BDR. R2 is DROTHER. Check with show ip ospf neighbor."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.ad.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ospf",
+    "atoms": ["ospf.ad"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ],
+    "stem": "R1 learns 10.5.5.0/24 from both OSPF and EIGRP (internal). Which route goes into the routing table?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The EIGRP route"
+      },
+      {
+        "id": "b",
+        "text": "The OSPF route"
+      },
+      {
+        "id": "c",
+        "text": "Both, for load balancing"
+      },
+      {
+        "id": "d",
+        "text": "The one with the lower metric"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "OSPF's AD of 110 is higher than EIGRP's 90."
+      },
+      "c": {
+        "en": "Routes from different protocols are not load-balanced; the AD picks one."
+      },
+      "d": {
+        "en": "OSPF cost and EIGRP metric are on different scales and are not compared."
+      }
+    },
+    "explanation": {
+      "en": "Between protocols the lower administrative distance wins: EIGRP internal 90 beats OSPF 110."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.network-type.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ospf",
+    "atoms": ["ospf.network-type"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1 and R2 are the only routers on an Ethernet link. You want no DR/BDR election there. What should you configure?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ip ospf network point-to-point on both ends"
+      },
+      {
+        "id": "b",
+        "text": "ip ospf network point-to-point on R1 only"
+      },
+      {
+        "id": "c",
+        "text": "ip ospf priority 255 on both ends"
+      },
+      {
+        "id": "d",
+        "text": "passive-interface on both ends"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "With broadcast on one end and point-to-point on the other, the adjacency may form but routing misbehaves."
+      },
+      "c": {
+        "en": "Priority only influences who wins the election; the election still happens."
+      },
+      "d": {
+        "en": "Passive interfaces send no hellos, so no adjacency forms."
+      }
+    },
+    "hint": {
+      "en": "The setting is per interface and both sides must agree."
+    },
+    "explanation": {
+      "en": "The point-to-point network type has no DR/BDR election, and both ends must use the same type. Check with show ip ospf interface."
+    },
+    "misconceptions": ["M-OSPF-NETTYPE-MISMATCH"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.timers.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ospf",
+    "atoms": ["ospf.timers", "ospf.neighbor-requirements"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "On R1 G0/0 an admin sets ip ospf hello-interval 5. R2, its neighbor, keeps the defaults. What happens to the adjacency?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It goes down: the timers no longer match"
+      },
+      {
+        "id": "b",
+        "text": "Nothing: hello timers are local"
+      },
+      {
+        "id": "c",
+        "text": "R2 copies R1's timers"
+      },
+      {
+        "id": "d",
+        "text": "It stays up with a slower dead timer"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Hello and dead intervals are carried in hellos and must match."
+      },
+      "c": {
+        "en": "OSPF never adjusts a neighbor's timers."
+      },
+      "d": {
+        "en": "Mismatched hellos are ignored, so the neighbor times out."
+      }
+    },
+    "explanation": {
+      "en": "Hello and dead intervals must match on both ends. Set the same values on R2 or remove them from R1, then check with show ip ospf interface."
+    },
+    "misconceptions": ["M-OSPF-TIMER-MISMATCH"],
+    "status": "review"
+  }
+]

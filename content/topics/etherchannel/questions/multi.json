@@ -1,0 +1,122 @@
+[
+  {
+    "id": "etherchannel.mode-matrix.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.mode-matrix"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two mode combinations form an EtherChannel? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "active + passive"
+      },
+      {
+        "id": "b",
+        "text": "desirable + auto"
+      },
+      {
+        "id": "c",
+        "text": "auto + auto"
+      },
+      {
+        "id": "d",
+        "text": "on + active"
+      },
+      {
+        "id": "e",
+        "text": "active + desirable"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "Auto only answers; neither side starts PAgP."
+      },
+      "d": {
+        "en": "Mode on sends no protocol packets, so the active side never gets an answer."
+      },
+      "e": {
+        "en": "LACP and PAgP do not talk to each other."
+      }
+    },
+    "hint": {
+      "en": "Each side must speak the same protocol, and at least one must start."
+    },
+    "explanation": {
+      "en": "One side must actively negotiate with the same protocol: active with active/passive, desirable with desirable/auto. Mode on only works with on."
+    },
+    "misconceptions": ["M-LACP-PASSIVE-PASSIVE"],
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.member-consistency.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.member-consistency"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two settings must match on all member ports of an L2 EtherChannel? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Speed and duplex"
+      },
+      {
+        "id": "b",
+        "text": "Switchport mode and allowed VLANs"
+      },
+      {
+        "id": "c",
+        "text": "Interface description"
+      },
+      {
+        "id": "d",
+        "text": "Consecutive port numbers"
+      },
+      {
+        "id": "e",
+        "text": "CDP enabled or disabled"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "A description has no effect on bundling."
+      },
+      "d": {
+        "en": "Any ports can be bundled, e.g. Fa0/1 and Fa0/9."
+      },
+      "e": {
+        "en": "CDP does not take part in the consistency check."
+      }
+    },
+    "hint": {
+      "en": "Think of what the bundle needs to treat the links as one."
+    },
+    "explanation": {
+      "en": "Members need the same speed/duplex and switchport settings; otherwise they are suspended. Descriptions and port numbering do not matter."
+    },
+    "misconceptions": ["M-EC-ORDER"],
+    "status": "review"
+  }
+]

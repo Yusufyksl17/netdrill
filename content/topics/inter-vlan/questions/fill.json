@@ -1,0 +1,130 @@
+[
+  {
+    "id": "inter-vlan.roas-encapsulation.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "inter-vlan",
+    "atoms": ["inter-vlan.roas-subif", "inter-vlan.roas-encapsulation"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "params": { "vid": { "kind": "vlanId", "min": 2, "max": 254 } },
+    "stem": "Make R1 the gateway 192.168.{vid}.1/24 for VLAN {vid} on G0/0.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "template": [
+      "interface g0/0.{vid}",
+      "encapsulation {{1}} {vid}",
+      "ip address 192.168.{vid}.1 255.255.255.0"
+    ],
+    "blanks": {
+      "1": { "accept": ["dot1q"], "choices": ["dot1q", "isl", "trunk", "vlan"] }
+    },
+    "explanation": {
+      "en": "'encapsulation dot1q {vid}' ties the subinterface to VLAN {vid}'s 802.1Q tag and must come before the IP address. Verify with 'show vlans'."
+    },
+    "misconceptions": ["M-SUBIF-IP-BEFORE-ENCAP"],
+    "status": "review"
+  },
+  {
+    "id": "inter-vlan.ip-routing.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "inter-vlan",
+    "atoms": ["inter-vlan.ip-routing", "inter-vlan.svi"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "params": { "vid": { "kind": "vlanId", "min": 2, "max": 254 } },
+    "stem": "On multilayer switch SW1, turn on routing and make 192.168.{vid}.1/24 the gateway for VLAN {vid}.",
+    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c3560" },
+    "template": [
+      "ip {{1}}",
+      "interface {{2}} {vid}",
+      "ip address 192.168.{vid}.1 255.255.255.0",
+      "no shutdown"
+    ],
+    "blanks": {
+      "1": { "accept": ["routing"], "choices": ["routing", "forward", "route", "enable"] },
+      "2": { "accept": ["vlan"], "choices": ["vlan", "svi", "routed", "loopback"] }
+    },
+    "explanation": {
+      "en": "'ip routing' enables routing on the switch, and 'interface vlan {vid}' creates the SVI that acts as the VLAN's gateway. Verify with 'show ip route'."
+    },
+    "misconceptions": ["M-IP-ROUTING-MISSING"],
+    "status": "review"
+  },
+  {
+    "id": "inter-vlan.routed-port.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "inter-vlan",
+    "atoms": ["inter-vlan.routed-port"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "stem": "Make G0/2 on SW1 (a 3560) a routed uplink with address 10.0.0.1/30.",
+    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c3560" },
+    "template": ["interface g0/2", "no {{1}}", "ip address 10.0.0.1 255.255.255.252"],
+    "blanks": {
+      "1": { "accept": ["switchport"], "choices": ["switchport", "shutdown", "trunk", "vlan"] }
+    },
+    "explanation": {
+      "en": "'no switchport' makes the port layer 3 so it can take an IP address. Check with 'show ip interface brief'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "inter-vlan.roas-native.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "inter-vlan",
+    "atoms": ["inter-vlan.roas-native"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "params": { "nat": { "kind": "choice", "values": ["99", "999", "100", "500"] } },
+    "stem": "The switch trunk's native VLAN is {nat}. Make this subinterface handle that untagged VLAN.",
+    "context": {
+      "device": "R1",
+      "mode": "config-subif",
+      "prompt": "R1(config-subif)#",
+      "model": "isr2911"
+    },
+    "template": ["encapsulation dot1q {nat} {{1}}"],
+    "blanks": {
+      "1": { "accept": ["native"], "choices": ["native", "untagged", "default", "access"] }
+    },
+    "hint": { "en": "The keyword matches the switch's 'switchport trunk … vlan' command." },
+    "explanation": {
+      "en": "'native' makes the subinterface send and receive the native VLAN's frames untagged, as the switch does. Check with 'show vlans'."
+    },
+    "misconceptions": ["M-NATIVE-MISMATCH"],
+    "status": "draft"
+  },
+  {
+    "id": "inter-vlan.show-vlans.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "inter-vlan",
+    "atoms": ["inter-vlan.show-vlans", "inter-vlan.show-ip-route"],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "stem": "On router R1, check which VLAN each subinterface serves, then check the connected routes.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "template": ["show {{1}}", "show ip {{2}}"],
+    "blanks": {
+      "1": { "accept": ["vlans"], "choices": ["vlans", "vlan brief", "trunk", "subinterfaces"] },
+      "2": { "accept": ["route"], "choices": ["route", "routing", "protocols", "vlan"] }
+    },
+    "explanation": {
+      "en": "Routers use 'show vlans' (switches use 'show vlan brief'); 'show ip route' should list a C and an L route per VLAN subnet."
+    },
+    "status": "review"
+  }
+]

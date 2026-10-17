@@ -1,0 +1,86 @@
+[
+  {
+    "id": "static-routing.ip-route.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "static-routing",
+    "atoms": [
+      "static-routing.ip-route",
+      "static-routing.ip-route-interface",
+      "static-routing.ip-route-fully-specified",
+      "static-routing.default-route",
+      "static-routing.host-route",
+      "static-routing.floating-static"
+    ],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "stem": "Match each command with the kind of static route it creates.",
+    "pairs": [
+      { "left": "ip route 192.168.2.0 255.255.255.0 10.0.12.2", "right": "Next-hop route" },
+      { "left": "ip route 192.168.2.0 255.255.255.0 s0/0/0", "right": "Exit-interface route" },
+      {
+        "left": "ip route 192.168.2.0 255.255.255.0 g0/1 10.0.12.2",
+        "right": "Fully specified route"
+      },
+      { "left": "ip route 0.0.0.0 0.0.0.0 10.0.12.2", "right": "Default route" },
+      { "left": "ip route 10.2.2.2 255.255.255.255 10.0.12.2", "right": "Host route" },
+      {
+        "left": "ip route 192.168.2.0 255.255.255.0 10.0.13.2 200",
+        "right": "Floating static route"
+      }
+    ],
+    "explanation": {
+      "en": "The target decides the form: a next hop, an exit interface, or both. The prefix decides default (/0) or host (/32), and a distance above the primary route's makes the route float."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.admin-distance.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.admin-distance"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "stem": "Match each route source with its default administrative distance.",
+    "pairs": [
+      { "left": "Connected interface", "right": "0" },
+      { "left": "Static route", "right": "1" },
+      { "left": "EIGRP (internal)", "right": "90" },
+      { "left": "OSPF", "right": "110" },
+      { "left": "RIP", "right": "120" }
+    ],
+    "extraRight": ["100"],
+    "explanation": {
+      "en": "Lower AD means more trusted. These defaults decide which source wins when two offer the same prefix, and they are why a floating static route needs a raised AD."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.show-ip-route.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.show-ip-route", "static-routing.default-route"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "stem": "Match each routing table code with its meaning.",
+    "pairs": [
+      { "left": "S", "right": "Static route" },
+      { "left": "S*", "right": "Static default route (candidate default)" },
+      { "left": "C", "right": "Network on a local interface" },
+      { "left": "L", "right": "The interface's own address (/32)" }
+    ],
+    "extraRight": ["Route learned from a neighbour by a routing protocol"],
+    "explanation": {
+      "en": "'show ip route' marks each entry with its source. The '*' marks the candidate default, which also appears in the 'Gateway of last resort' line."
+    },
+    "status": "review"
+  }
+]

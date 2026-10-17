@@ -1,0 +1,214 @@
+[
+  {
+    "id": "rip.router-rip.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "rip",
+    "atoms": ["rip.router-rip", "rip.version"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "Start RIP on R1 and make it use version 2.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "answer": {
+      "lines": ["router rip", "version 2"],
+      "order": "mode-aware"
+    },
+    "explanation": {
+      "en": "'router rip' needs no number and enters router configuration mode, where 'version 2' is set. 'show ip protocols' then shows send and receive version 2."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.router-rip.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "rip",
+    "atoms": ["rip.router-rip", "rip.version", "rip.auto-summary", "rip.network"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "params": {
+      "o2": { "kind": "int", "min": 1, "max": 254 },
+      "o3": { "kind": "int", "min": 1, "max": 254 }
+    },
+    "stem": "SW1 (a Catalyst 3650 with ip routing) has addresses 10.{o2}.1.1/24 and 192.168.{o3}.1/24. Configure RIPv2 without automatic summarisation on both networks.",
+    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c3650" },
+    "answer": {
+      "lines": [
+        "router rip",
+        "version 2",
+        "no auto-summary",
+        "network 10.0.0.0",
+        "network 192.168.{o3}.0"
+      ],
+      "order": "mode-aware"
+    },
+    "hint": {
+      "en": "Each network line takes the classful network: class A for 10.x, class C for 192.168.x."
+    },
+    "explanation": {
+      "en": "10.{o2}.1.1 is in class A network 10.0.0.0 and 192.168.{o3}.1 in class C network 192.168.{o3}.0. Check 'Routing for Networks' in 'show ip protocols'."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "rip.auto-summary.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "rip",
+    "atoms": ["rip.auto-summary"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "R1's RIP advertises 10.0.0.0/8 instead of its 10.1.1.0/24 subnet. Turn off automatic summarisation.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["no auto-summary"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "With auto-summary on, RIP advertises the classful network at major network boundaries. 'show ip protocols' should then say automatic summarisation is not in effect."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.network.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "rip",
+    "atoms": ["rip.network"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "params": {
+      "o3": { "kind": "int", "min": 1, "max": 254 }
+    },
+    "stem": "Enable RIP on R1's LAN interface 192.168.{o3}.1/24.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr4321"
+    },
+    "answer": {
+      "lines": ["network 192.168.{o3}.0"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "192.168.{o3}.1 is a class C address, so the classful network is 192.168.{o3}.0. Verify with 'show ip protocols'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.passive-interface.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "rip",
+    "atoms": ["rip.passive-interface"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "params": {
+      "intf": { "kind": "choice", "values": ["g0/0", "g0/1", "g0/2"] }
+    },
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "{intf} on R1 connects only to PCs. Stop RIP from sending updates out of it.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["passive-interface {intf}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "A passive interface sends no updates, but its subnet is still advertised to RIP neighbours. 'show ip protocols' lists it under 'Passive Interface(s)'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.default-information.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "rip",
+    "atoms": ["rip.default-information"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "R1 has a static default route to the ISP. Make RIP advertise a default route to the other routers.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr4321"
+    },
+    "answer": {
+      "lines": ["default-information originate"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The neighbours then learn 0.0.0.0/0 from R1 and show it as 'R*' in 'show ip route rip'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.show-ip-route-rip.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "rip",
+    "atoms": ["rip.show-ip-route-rip"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "List only the routes R1 learned through RIP.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "answer": {
+      "lines": ["show ip route rip"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Each R entry shows [120/hops]: AD 120 and the hop count, then the next hop."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.show-ip-route-rip.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "rip",
+    "atoms": ["rip.show-ip-route-rip"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "You just finished the RIP configuration. Without leaving router configuration mode, list the RIP routes.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["do show ip route rip"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'do' runs an EXEC command from any configuration mode. Look for R entries with [120/hops]."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": "inter-vlan",
+  "modes": {
+    "config-if": [
+      {
+        "pattern": "switchport",
+        "negatable": true,
+        "atom": "inter-vlan.routed-port",
+        "models": ["c3560", "c3650"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,232 @@
+[
+  {
+    "id": "device-hardening.show-run-lines.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "device-hardening",
+    "atoms": [
+      "device-hardening.show-run-lines",
+      "device-hardening.transport-input",
+      "device-hardening.login-local",
+      "device-hardening.service-password-encryption"
+    ],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show running-config | begin line con",
+        "source": "authored",
+        "lines": [
+          "line con 0",
+          " exec-timeout 5 0",
+          " password 7 0822455D0A16",
+          " logging synchronous",
+          " login",
+          "line vty 0 4",
+          " password 7 13061E010803",
+          " login",
+          " transport input telnet",
+          "line vty 5 15",
+          " login local",
+          " transport input ssh",
+          "!",
+          "!",
+          "end"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which lines accept Telnet sessions?",
+        "options": [
+          {
+            "id": "a",
+            "text": "VTY 0–4"
+          },
+          {
+            "id": "b",
+            "text": "VTY 5–15"
+          },
+          {
+            "id": "c",
+            "text": "All VTY lines"
+          },
+          {
+            "id": "d",
+            "text": "None of them"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "What must exist on SW1 before anyone can log in on VTY 5–15?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A local username"
+          },
+          {
+            "id": "b",
+            "text": "A password under line vty 5 15"
+          },
+          {
+            "id": "c",
+            "text": "An enable password"
+          },
+          {
+            "id": "d",
+            "text": "A banner"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "Why do the passwords appear as \"password 7 …\"?",
+        "options": [
+          {
+            "id": "a",
+            "text": "service password-encryption is on; type 7 is easy to reverse"
+          },
+          {
+            "id": "b",
+            "text": "They are MD5 hashes that cannot be reversed"
+          },
+          {
+            "id": "c",
+            "text": "The passwords are 7 characters long"
+          },
+          {
+            "id": "d",
+            "text": "They were set with enable secret"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "Read each line block separately: what does it log in with, and which protocol does it allow?"
+    },
+    "explanation": {
+      "en": "VTY 0–4 allow Telnet with the line password, while VTY 5–15 need a local account and SSH. The \"password 7\" lines show that service password-encryption is on, which only obscures the passwords."
+    },
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.show-run-include.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "device-hardening",
+    "atoms": [
+      "device-hardening.show-run-include",
+      "device-hardening.secret-precedence",
+      "device-hardening.password-types",
+      "device-hardening.username"
+    ],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show running-config | include enable|username",
+        "source": "authored",
+        "lines": [
+          "enable secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0",
+          "enable password 7 0822455D0A16",
+          "username admin privilege 15 secret 5 $1$mERr$9cTjUIEIgDSf1ZmHqBkhW.",
+          "username guest password 7 1511021F0725"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which password does the enable command accept?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The one behind \"enable secret 5\""
+          },
+          {
+            "id": "b",
+            "text": "The one behind \"enable password 7\""
+          },
+          {
+            "id": "c",
+            "text": "Either of them"
+          },
+          {
+            "id": "d",
+            "text": "The guest password"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Which user's password could someone recover easily from this output?",
+        "options": [
+          {
+            "id": "a",
+            "text": "guest"
+          },
+          {
+            "id": "b",
+            "text": "admin"
+          },
+          {
+            "id": "c",
+            "text": "Both users"
+          },
+          {
+            "id": "d",
+            "text": "Neither user"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "Which privilege level does admin get right after logging in? (number)",
+        "accept": ["15"]
+      }
+    ],
+    "hint": {
+      "en": "Type 5 is a hash; type 7 is reversible."
+    },
+    "explanation": {
+      "en": "The enable secret (type 5) overrides the enable password, and type 7 strings such as the guest password can be decoded with free tools. privilege 15 puts admin straight into privileged EXEC."
+    },
+    "misconceptions": ["M-ENABLE-PASSWORD-VS-SECRET"],
+    "status": "review"
+  }
+]

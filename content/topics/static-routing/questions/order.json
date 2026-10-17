@@ -1,0 +1,77 @@
+[
+  {
+    "id": "static-routing.default-route.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.default-route", "static-routing.show-ip-route"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "stem": "Put the commands in order to give R1 a default route via 203.0.113.1 and then view the routing table.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr4321" },
+    "lines": ["configure terminal", "ip route 0.0.0.0 0.0.0.0 203.0.113.1", "end", "show ip route"],
+    "distractors": [
+      "ip route 0.0.0.0 255.255.255.255 203.0.113.1",
+      "ip default-gateway 203.0.113.1"
+    ],
+    "explanation": {
+      "en": "Enter global configuration, add the 0.0.0.0/0 route, return to privileged EXEC and look for 'S*' and the gateway of last resort. 'ip default-gateway' is for devices that do not route."
+    },
+    "misconceptions": ["M-DEFAULT-ROUTE-MASK"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.ip-route.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.ip-route", "static-routing.show-ip-route"],
+    "level": 2,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "stem": "R1 has 'ip route 192.168.2.0 255.255.0.0 10.0.12.2', but the LAN is 192.168.2.0/24. Put the commands in order to replace the route and list the static routes.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "lines": [
+      "configure terminal",
+      "no ip route 192.168.2.0 255.255.0.0 10.0.12.2",
+      "ip route 192.168.2.0 255.255.255.0 10.0.12.2",
+      "end",
+      "show ip route static"
+    ],
+    "distractors": ["ip route 192.168.2.0 0.0.0.255 10.0.12.2"],
+    "hint": { "en": "Remove a static route by repeating it with 'no' in front." },
+    "explanation": {
+      "en": "Remove the wrong route with 'no' plus the same line, add the route with the /24 mask, then check that only the correct 'S' entry remains with 'show ip route static'."
+    },
+    "misconceptions": ["M-STATIC-WRONG-MASK"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.floating-static.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.floating-static", "static-routing.show-ip-route-prefix"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "stem": "Add a backup route to 192.168.50.0/24 via 10.0.13.2 with AD 115, then check which route R1 uses for that network.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "lines": [
+      "configure terminal",
+      "ip route 192.168.50.0 255.255.255.0 10.0.13.2 115",
+      "end",
+      "show ip route 192.168.50.0"
+    ],
+    "distractors": ["ip route 192.168.50.0 255.255.255.0 10.0.13.2", "show ip interface brief"],
+    "explanation": {
+      "en": "The distance goes at the end of the line. While OSPF (110) provides the route, 'show ip route 192.168.50.0' still shows the OSPF entry; the static route appears only if that route is lost."
+    },
+    "misconceptions": ["M-FLOATING-AD-LOW"],
+    "status": "review"
+  }
+]

@@ -1,0 +1,253 @@
+[
+  {
+    "id": "interfaces-ipv4.ip-address.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.ip-address"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": {
+      "net": { "kind": "ipv4Subnet", "prefix": 30, "pool": "10.0.0.0/8" },
+      "ip": { "kind": "derived", "of": "net", "expr": "firstHost" },
+      "mask": { "kind": "derived", "of": "net", "expr": "mask" },
+      "wild": { "kind": "derived", "of": "net", "expr": "wildcard" }
+    },
+    "stem": "Which command gives G0/0 on R1 the address {ip} with a /30 mask?",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "options": [
+      { "id": "a", "text": "ip address {ip} {mask}" },
+      { "id": "b", "text": "ip address {ip}/30" },
+      { "id": "c", "text": "ip address {ip} {wild}" },
+      { "id": "d", "text": "ipv4 address {ip} {mask}" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": { "en": "IOS interfaces take a dotted-decimal mask, not a prefix length." },
+      "c": { "en": "That is the wildcard mask (used in ACLs and OSPF), not the subnet mask." },
+      "d": { "en": "The command is 'ip address'; there is no 'ipv4 address' on IOS." }
+    },
+    "explanation": {
+      "en": "'ip address' takes the address followed by a dotted-decimal subnet mask; /30 is {mask}. Verify with 'show ip interface brief'."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.default-state.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.default-state", "interfaces-ipv4.shutdown"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "You gave G0/1 on a new router an IP address. 'show ip interface brief' shows it as 'administratively down down'. What is missing?",
+    "options": [
+      { "id": "a", "text": "no shutdown on G0/1" },
+      { "id": "b", "text": "A cable in G0/1" },
+      { "id": "c", "text": "The ip routing command" },
+      { "id": "d", "text": "A description on G0/1" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "A missing cable gives 'down down'. 'administratively down' means the interface is shut."
+      },
+      "c": {
+        "en": "Routers route by default, and 'ip routing' does not change an interface's status."
+      },
+      "d": { "en": "A description is only a label; it never changes the interface status." }
+    },
+    "explanation": {
+      "en": "Router interfaces are shut down by default, which shows as 'administratively down'. 'no shutdown' enables the interface."
+    },
+    "misconceptions": ["M-NOSHUT"],
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.status-codes.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.status-codes", "interfaces-ipv4.show-ip-interface-brief"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "stem": "In 'show ip interface brief', an interface shows Status 'up' and Protocol 'down'. Where is the problem most likely?",
+    "options": [
+      { "id": "a", "text": "Layer 2, for example an encapsulation mismatch" },
+      { "id": "b", "text": "Layer 1, for example an unplugged cable" },
+      { "id": "c", "text": "The interface is shut down" },
+      { "id": "d", "text": "A wrong IP address" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": { "en": "A physical problem takes the Status column down too: 'down down'." },
+      "c": { "en": "A shut interface shows 'administratively down' in the Status column." },
+      "d": {
+        "en": "A wrong address does not change Status or Protocol; the interface can be up/up with a bad IP."
+      }
+    },
+    "explanation": {
+      "en": "Status is layer 1 and Protocol is layer 2. With layer 1 up but the line protocol down, look at layer 2 settings such as encapsulation or keepalives."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.error-counters.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.error-counters", "interfaces-ipv4.duplex"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "stem": "'show interfaces f0/5' on SW1 shows the late collision counter rising. What is the most likely cause?",
+    "options": [
+      { "id": "a", "text": "A duplex mismatch with the connected device" },
+      { "id": "b", "text": "The wrong VLAN on the port" },
+      { "id": "c", "text": "A wrong IP address on the PC" },
+      { "id": "d", "text": "The port is shut down" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": { "en": "A wrong VLAN breaks reachability but does not cause collisions." },
+      "c": { "en": "IP settings are layer 3; collisions are a layer 1/2 symptom." },
+      "d": { "en": "A shut port sends nothing, so its counters do not rise." }
+    },
+    "hint": { "en": "Collisions only happen on a half-duplex end." },
+    "explanation": {
+      "en": "Late collisions on a link that should be full duplex mean one end runs half duplex while the other sends at will. Match speed and duplex (or set both ends to auto) and check 'show interfaces' again."
+    },
+    "misconceptions": ["M-DUPLEX-MISMATCH"],
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.loopback.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.loopback", "interfaces-ipv4.default-state"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "R1 runs 'interface loopback0' and 'ip address 1.1.1.1 255.255.255.255', and nothing else. What does 'show ip interface brief' show for Loopback0?",
+    "options": [
+      { "id": "a", "text": "up up" },
+      { "id": "b", "text": "administratively down down" },
+      { "id": "c", "text": "down down" },
+      { "id": "d", "text": "up down" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Unlike physical router interfaces, a new loopback is not shut down."
+      },
+      "c": { "en": "A loopback has no cable, so it cannot have a layer 1 failure." },
+      "d": { "en": "A loopback has no layer 2 peer to disagree with." }
+    },
+    "explanation": {
+      "en": "A loopback is virtual and created enabled, so it is up/up unless you shut it down. That makes it a stable address for the router."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.clock-rate.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.clock-rate", "interfaces-ipv4.show-controllers"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "R1 and R2 are joined by a back-to-back serial cable. Where must 'clock rate 64000' be configured?",
+    "options": [
+      { "id": "a", "text": "On the router with the DCE end of the cable" },
+      { "id": "b", "text": "On the router with the DTE end of the cable" },
+      { "id": "c", "text": "On both routers, with the same value" },
+      { "id": "d", "text": "On neither: serial links clock themselves" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": { "en": "The DTE end receives the clock; it does not provide it." },
+      "c": { "en": "Only the DCE end provides the clock." },
+      "d": { "en": "In a lab without a CSU/DSU, the DCE end of the cable must provide the clock." }
+    },
+    "explanation": {
+      "en": "The DCE end supplies the clock for the link. 'show controllers serial0/0/0' tells you whether that router has the DCE or DTE end."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.mdix.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.mdix"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "stem": "What does 'mdix auto' do on a switch port?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Detects the cable type and swaps transmit and receive pairs when needed"
+      },
+      { "id": "b", "text": "Negotiates speed and duplex with the other end" },
+      { "id": "c", "text": "Makes the port a trunk when the other end asks" },
+      { "id": "d", "text": "Turns the port off when it sees errors" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": { "en": "That is autonegotiation ('speed auto' and 'duplex auto')." },
+      "c": { "en": "That is DTP ('switchport mode dynamic …')." },
+      "d": { "en": "That describes err-disable, not MDI-X." }
+    },
+    "explanation": {
+      "en": "Auto MDI-X lets a straight-through or a crossover cable work between any two devices, because the port swaps its pairs when needed."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "interfaces-ipv4.show-interfaces-status.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.show-interfaces-status"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "stem": "On SW1 you want one line per port showing connected or notconnect, the VLAN, duplex and speed. Which command?",
+    "options": [
+      { "id": "a", "text": "show interfaces status" },
+      { "id": "b", "text": "show ip interface brief" },
+      { "id": "c", "text": "show interfaces" },
+      { "id": "d", "text": "show vlan brief" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": { "en": "It shows IP address, Status and Protocol, but no VLAN, duplex or speed." },
+      "c": { "en": "It shows every detail of every interface, many lines each." },
+      "d": { "en": "It lists VLANs and their ports, without status, duplex or speed." }
+    },
+    "explanation": {
+      "en": "'show interfaces status' is the switch's one-line-per-port summary, with the VLAN, duplex and speed of each port."
+    },
+    "status": "review"
+  }
+]

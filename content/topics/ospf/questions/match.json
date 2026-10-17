@@ -1,0 +1,201 @@
+[
+  {
+    "id": "ospf.neighbor-states.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "ospf",
+    "atoms": ["ospf.neighbor-states", "ospf.show-ip-ospf-neighbor"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Match each state in show ip ospf neighbor with its meaning.",
+    "pairs": [
+      {
+        "left": "FULL/DR",
+        "right": "Fully adjacent; the neighbor is the DR"
+      },
+      {
+        "left": "2WAY/DROTHER",
+        "right": "Normal between two DROTHERs on a shared segment"
+      },
+      {
+        "left": "FULL/  -",
+        "right": "Fully adjacent on a point-to-point link"
+      },
+      {
+        "left": "EXSTART (stuck)",
+        "right": "Often an MTU mismatch"
+      },
+      {
+        "left": "INIT",
+        "right": "Hellos received, but the neighbor does not list this router yet"
+      }
+    ],
+    "hint": {
+      "en": "Point-to-point links have no DR, so the role part is a dash."
+    },
+    "explanation": {
+      "en": "FULL is the goal; on broadcast segments DROTHERs only go FULL with the DR and BDR. A stuck EXSTART or INIT points to a fault."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-commands.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "ospf",
+    "atoms": [
+      "ospf.show-ip-ospf-neighbor",
+      "ospf.show-ip-ospf-interface",
+      "ospf.show-ip-ospf",
+      "ospf.show-ip-ospf-database",
+      "ospf.show-ip-route-ospf",
+      "ospf.show-ip-protocols"
+    ],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Match each command with what it shows.",
+    "pairs": [
+      {
+        "left": "show ip ospf neighbor",
+        "right": "Neighbor IDs, adjacency states and dead timers"
+      },
+      {
+        "left": "show ip ospf interface brief",
+        "right": "Area, cost and DR/BDR state of each OSPF interface"
+      },
+      {
+        "left": "show ip ospf",
+        "right": "Router ID and reference bandwidth of the process"
+      },
+      {
+        "left": "show ip ospf database",
+        "right": "The LSAs in the link-state database"
+      },
+      {
+        "left": "show ip route ospf",
+        "right": "Routes learned through OSPF with [110/cost]"
+      },
+      {
+        "left": "show ip protocols",
+        "right": "Networks, passive interfaces and distance of each protocol"
+      }
+    ],
+    "explanation": {
+      "en": "Pair each OSPF change with the command that proves it: neighbors for adjacency, interface for cost and timers, the route table for results."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.interface-commands.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "ospf",
+    "atoms": [
+      "ospf.ip-ospf-cost",
+      "ospf.ip-ospf-priority",
+      "ospf.network-type",
+      "ospf.timers",
+      "ospf.ip-ospf-area"
+    ],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Match each interface command with its effect.",
+    "pairs": [
+      {
+        "left": "ip ospf cost 10",
+        "right": "Overrides the cost calculated from bandwidth"
+      },
+      {
+        "left": "ip ospf priority 0",
+        "right": "The router never becomes DR or BDR on this link"
+      },
+      {
+        "left": "ip ospf network point-to-point",
+        "right": "No DR/BDR election on this link"
+      },
+      {
+        "left": "ip ospf hello-interval 5",
+        "right": "Hellos every 5 seconds; must match the neighbor"
+      },
+      {
+        "left": "ip ospf 1 area 0",
+        "right": "Enables OSPF on the interface without a network statement"
+      }
+    ],
+    "extraRight": ["Makes the router an ASBR"],
+    "explanation": {
+      "en": "These are all interface-mode commands; check their effect with show ip ospf interface."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.router-commands.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "ospf",
+    "atoms": [
+      "ospf.passive-default",
+      "ospf.reference-bandwidth",
+      "ospf.default-information",
+      "ospf.maximum-paths",
+      "ospf.router-id"
+    ],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Match each router-mode command with its effect.",
+    "pairs": [
+      {
+        "left": "passive-interface default",
+        "right": "Every interface stops sending hellos"
+      },
+      {
+        "left": "auto-cost reference-bandwidth 10000",
+        "right": "Costs are calculated from 10 Gbps"
+      },
+      {
+        "left": "default-information originate",
+        "right": "Other routers learn a default route (O*E2)"
+      },
+      {
+        "left": "maximum-paths 2",
+        "right": "At most two equal-cost paths per destination"
+      },
+      {
+        "left": "router-id 1.1.1.1",
+        "right": "Sets the 32-bit OSPF router ID"
+      }
+    ],
+    "explanation": {
+      "en": "These commands are entered after router ospf. The reference bandwidth is in Mbps and must be the same on all routers."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "id": "device-hardening",
+  "modes": {
+    "global": [
+      {
+        "pattern": "enable secret <password>",
+        "atom": "device-hardening.enable-secret",
+        "negatable": true,
+        "noPattern": "enable secret [<password>]"
+      },
+      {
+        "pattern": "enable password <password>",
+        "atom": "device-hardening.enable-password",
+        "negatable": true,
+        "noPattern": "enable password [<password>]"
+      },
+      {
+        "pattern": "service password-encryption",
+        "atom": "device-hardening.service-password-encryption",
+        "negatable": true
+      },
+      {
+        "pattern": "username <word> [privilege <number:0-15>] {secret|password} <password>",
+        "atom": "device-hardening.username",
+        "negatable": true,
+        "noPattern": "username <word>"
+      },
+      {
+        "pattern": "line console 0",
+        "enters": "config-line",
+        "atom": "device-hardening.line-console"
+      },
+      {
+        "pattern": "line vty <number:0-15> [<number:0-15>]",
+        "enters": "config-line",
+        "atom": "device-hardening.line-vty"
+      },
+      {
+        "pattern": "banner motd <line>",
+        "atom": "device-hardening.banner-motd"
+      },
+      {
+        "pattern": "ip domain-lookup",
+        "atom": "device-hardening.no-domain-lookup",
+        "negatable": true
+      },
+      {
+        "pattern": "security passwords min-length <number:0-16>",
+        "atom": "device-hardening.min-length",
+        "negatable": true,
+        "noPattern": "security passwords min-length [<number:0-16>]"
+      }
+    ],
+    "config-line": [
+      {
+        "pattern": "password <password>",
+        "atom": "device-hardening.line-password",
+        "negatable": true,
+        "noPattern": "password [<password>]"
+      },
+      {
+        "pattern": "login",
+        "atom": "device-hardening.login",
+        "negatable": true
+      },
+      {
+        "pattern": "login local",
+        "atom": "device-hardening.login-local",
+        "negatable": true
+      },
+      {
+        "pattern": "exec-timeout <number:0-35791> [<number:0-2147483>]",
+        "atom": "device-hardening.exec-timeout",
+        "negatable": true,
+        "noPattern": "exec-timeout [<number:0-35791> [<number:0-2147483>]]"
+      },
+      {
+        "pattern": "logging synchronous",
+        "atom": "device-hardening.logging-synchronous",
+        "negatable": true
+      },
+      {
+        "pattern": "transport input {ssh|telnet|all|none|telnet ssh|ssh telnet}",
+        "atom": "device-hardening.transport-input",
+        "negatable": true,
+        "noPattern": "transport input [{ssh|telnet|all|none|telnet ssh|ssh telnet}]"
+      }
+    ]
+  },
+  "siblings": {
+    "config-line": [
+      "access-class",
+      "exec",
+      "exec-timeout",
+      "history",
+      "length",
+      "logging",
+      "login",
+      "password",
+      "privilege",
+      "session-timeout",
+      "transport"
+    ]
+  }
+}

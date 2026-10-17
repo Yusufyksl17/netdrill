@@ -1,0 +1,422 @@
+[
+  {
+    "id": "stp.priority.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "stp",
+    "atoms": ["stp.priority"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Which command is accepted by IOS to lower SW1's bridge priority in VLAN 10?",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "options": [
+      {
+        "id": "a",
+        "text": "spanning-tree vlan 10 priority 8192"
+      },
+      {
+        "id": "b",
+        "text": "spanning-tree vlan 10 priority 10000"
+      },
+      {
+        "id": "c",
+        "text": "spanning-tree vlan 10 priority 100"
+      },
+      {
+        "id": "d",
+        "text": "spanning-tree priority 8192 vlan 10"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "10000 is not a multiple of 4096; IOS lists the allowed values instead."
+      },
+      "c": {
+        "en": "Not a multiple of 4096. Priorities go 0, 4096, 8192 … 61440."
+      },
+      "d": {
+        "en": "Wrong order: the VLAN comes right after spanning-tree."
+      }
+    },
+    "explanation": {
+      "en": "The priority is set in steps of 4096 because the low 12 bits of the field carry the VLAN ID. 8192 is a valid step; IOS rejects the others. Verify with 'show spanning-tree vlan 10'."
+    },
+    "misconceptions": ["M-STP-PRIORITY-STEP"],
+    "status": "review"
+  },
+  {
+    "id": "stp.root-primary.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "stp",
+    "atoms": ["stp.root-primary", "stp.priority"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "The current root for VLAN 20 has priority 32768. You enter \"spanning-tree vlan 20 root primary\" on SW1. Which priority does SW1 get?",
+    "options": [
+      {
+        "id": "a",
+        "text": "24576"
+      },
+      {
+        "id": "b",
+        "text": "28672"
+      },
+      {
+        "id": "c",
+        "text": "0"
+      },
+      {
+        "id": "d",
+        "text": "32767"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "28672 is what \"root secondary\" sets."
+      },
+      "c": {
+        "en": "The macro does not jump to 0; 24576 already beats 32768."
+      },
+      "d": {
+        "en": "Not a multiple of 4096, so it is not a valid priority."
+      }
+    },
+    "explanation": {
+      "en": "The root primary macro sets 24576 when that beats the current root; otherwise it goes 4096 below the root's priority. Verify with 'show spanning-tree vlan 20' (SW1 then shows 24596, as the VLAN number is added)."
+    },
+    "misconceptions": ["M-STP-PRIORITY-STEP"],
+    "status": "review"
+  },
+  {
+    "id": "stp.portfast.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "stp",
+    "atoms": ["stp.portfast"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "On which SW1 port should you enable PortFast?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fa0/5, connected to a PC"
+      },
+      {
+        "id": "b",
+        "text": "Gi0/1, a trunk to SW2"
+      },
+      {
+        "id": "c",
+        "text": "Gi0/2, an EtherChannel member to SW3"
+      },
+      {
+        "id": "d",
+        "text": "Every port, to speed up convergence"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "A switch-to-switch link must go through STP; PortFast there can create a temporary loop."
+      },
+      "c": {
+        "en": "EtherChannel members to another switch are switch-to-switch links too."
+      },
+      "d": {
+        "en": "PortFast on links to switches defeats loop prevention."
+      }
+    },
+    "explanation": {
+      "en": "PortFast is for edge ports to end hosts: they skip listening and learning. On a link to a switch it could forward before STP has checked for a loop."
+    },
+    "misconceptions": ["M-PORTFAST-ON-TRUNK"],
+    "status": "review"
+  },
+  {
+    "id": "stp.bpduguard.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "stp",
+    "atoms": ["stp.bpduguard"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Fa0/8 on SW1 has BPDU Guard enabled. A user plugs a small switch into it and that switch sends BPDUs. What happens to Fa0/8?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It goes into the err-disabled state"
+      },
+      {
+        "id": "b",
+        "text": "It becomes an alternate (blocking) port"
+      },
+      {
+        "id": "c",
+        "text": "It keeps forwarding but drops the BPDUs"
+      },
+      {
+        "id": "d",
+        "text": "It becomes the root port"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Blocking is normal STP behaviour; BPDU Guard shuts the port down instead."
+      },
+      "c": {
+        "en": "Dropping BPDUs silently is what BPDU Filter does."
+      }
+    },
+    "explanation": {
+      "en": "BPDU Guard err-disables the port as soon as a BPDU arrives, which shuts it down. Check with 'show interfaces status err-disabled'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.root-election.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "stp",
+    "atoms": ["stp.root-election"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Which statement about the root port is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every non-root switch has exactly one root port, its best path to the root bridge"
+      },
+      {
+        "id": "b",
+        "text": "The root bridge has one root port per VLAN"
+      },
+      {
+        "id": "c",
+        "text": "The root port is the port with the highest port priority"
+      },
+      {
+        "id": "d",
+        "text": "Every switch segment has one root port"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "The root bridge has no root port; all its ports are designated."
+      },
+      "c": {
+        "en": "The lowest root path cost decides first; port priority is only a late tie-breaker (and lower wins)."
+      },
+      "d": {
+        "en": "Each segment has one designated port, not a root port."
+      }
+    },
+    "explanation": {
+      "en": "The root bridge is a whole switch; its ports are all designated. Every other switch chooses exactly one root port: its best path toward the root bridge."
+    },
+    "misconceptions": ["M-ROOT-PORT-VS-ROOT-BRIDGE"],
+    "status": "review"
+  },
+  {
+    "id": "stp.bridge-id.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "stp",
+    "atoms": ["stp.bridge-id"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "SW3 has the default bridge priority. What priority does \"show spanning-tree vlan 30\" show for SW3's Bridge ID?",
+    "options": [
+      {
+        "id": "a",
+        "text": "32798"
+      },
+      {
+        "id": "b",
+        "text": "32768"
+      },
+      {
+        "id": "c",
+        "text": "30"
+      },
+      {
+        "id": "d",
+        "text": "32769"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "32768 is the configured part; the VLAN ID is added to it in the output."
+      },
+      "c": {
+        "en": "30 is only the VLAN ID part."
+      },
+      "d": {
+        "en": "32769 is what VLAN 1 shows."
+      }
+    },
+    "explanation": {
+      "en": "The extended system ID adds the VLAN number to the configured priority: 32768 + 30 = 32798."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.cost.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "stp",
+    "atoms": ["stp.cost", "stp.root-election"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "SW2 reaches the root through Fa0/1 and Fa0/2, both with cost 19. You want Fa0/2 to become the root port in VLAN 10. What do you configure on SW2?",
+    "options": [
+      {
+        "id": "a",
+        "text": "On Fa0/2: spanning-tree vlan 10 cost 10"
+      },
+      {
+        "id": "b",
+        "text": "On Fa0/2: spanning-tree vlan 10 cost 100"
+      },
+      {
+        "id": "c",
+        "text": "On Fa0/2: spanning-tree vlan 10 port-priority 64"
+      },
+      {
+        "id": "d",
+        "text": "Globally: spanning-tree vlan 10 priority 4096"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "A higher cost makes Fa0/2 worse, not better."
+      },
+      "c": {
+        "en": "On SW2 its own port priority does not decide; the sender's (root side) port priority breaks ties."
+      },
+      "d": {
+        "en": "This changes the bridge priority, possibly making SW2 the root; it does not pick a port."
+      }
+    },
+    "hint": {
+      "en": "Cost is compared before anything else when a switch picks its root port."
+    },
+    "explanation": {
+      "en": "The lowest root path cost wins first, so lowering the cost on Fa0/2 makes it the best path. Verify with 'show spanning-tree vlan 10' on SW2."
+    },
+    "misconceptions": ["M-ROOT-PORT-VS-ROOT-BRIDGE"],
+    "status": "review"
+  },
+  {
+    "id": "stp.port-priority.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "stp",
+    "atoms": ["stp.port-priority"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Which value can you set with \"spanning-tree port-priority\" on a Catalyst switch?",
+    "options": [
+      {
+        "id": "a",
+        "text": "96"
+      },
+      {
+        "id": "b",
+        "text": "100"
+      },
+      {
+        "id": "c",
+        "text": "4096"
+      },
+      {
+        "id": "d",
+        "text": "256"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Not a multiple of 16."
+      },
+      "c": {
+        "en": "4096 is the step of the bridge priority, not of the port priority."
+      },
+      "d": {
+        "en": "The highest port priority is 240."
+      }
+    },
+    "explanation": {
+      "en": "Port priority goes in steps of 16 from 0 to 240; the default is 128. Lower is preferred."
+    },
+    "misconceptions": ["M-STP-PRIORITY-STEP"],
+    "status": "review"
+  }
+]

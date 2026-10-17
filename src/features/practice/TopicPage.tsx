@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, ListChecks, Terminal } from 'lucide-react';
+import { ArrowLeft, BookOpen, ListChecks, Search, Terminal } from 'lucide-react';
 import { Link, useParams } from 'react-router';
 import { ACTIVITIES, type Activity } from '@/core/srs/config';
 import { solvedQuestions } from '@/core/stats/stats';
@@ -11,6 +11,7 @@ import { Ring } from './ui';
 const ACTIVITY_INFO: Record<Activity, { title: string; text: string; icon: typeof Terminal }> = {
   commands: { title: 'Commands', text: 'Type IOS commands', icon: Terminal },
   quiz: { title: 'Quiz', text: 'Choose, match, fill in, put in order', icon: ListChecks },
+  diagnose: { title: 'Diagnose', text: 'Read show outputs, find the answer', icon: Search },
 };
 
 /** A topic: pick an activity and start (spec §3.6, D-P3-09). */

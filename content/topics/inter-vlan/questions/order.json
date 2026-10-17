@@ -1,0 +1,87 @@
+[
+  {
+    "id": "inter-vlan.roas.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "inter-vlan",
+    "atoms": ["inter-vlan.roas-subif", "inter-vlan.roas-encapsulation"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "stem": "Arrange the commands to configure router-on-a-stick for VLAN 10 on R1. G0/0 connects to a trunk port on SW1.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "lines": [
+      "interface g0/0",
+      "no shutdown",
+      "interface g0/0.10",
+      "encapsulation dot1q 10",
+      "ip address 192.168.10.1 255.255.255.0"
+    ],
+    "blocks": [
+      [0, 1],
+      [2, 3, 4]
+    ],
+    "blockOrder": "any",
+    "distractors": ["switchport mode trunk", "switchport trunk encapsulation dot1q"],
+    "explanation": {
+      "en": "The physical interface only needs 'no shutdown'. On the subinterface, 'encapsulation dot1q 10' must come before the IP address. Switchport commands do not exist on a router interface."
+    },
+    "misconceptions": ["M-SUBIF-IP-BEFORE-ENCAP", "M-NOSHUT"],
+    "status": "review"
+  },
+  {
+    "id": "inter-vlan.svi.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "inter-vlan",
+    "atoms": ["inter-vlan.ip-routing", "inter-vlan.svi", "inter-vlan.show-ip-route"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "params": { "vid": { "kind": "vlanId", "min": 2, "max": 254 } },
+    "stem": "On SW1 (a 3650), enable routing, create the gateway 192.168.{vid}.1/24 for VLAN {vid}, then check the routing table.",
+    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c3650" },
+    "lines": [
+      "ip routing",
+      "interface vlan {vid}",
+      "ip address 192.168.{vid}.1 255.255.255.0",
+      "no shutdown",
+      "end",
+      "show ip route"
+    ],
+    "blocks": [[0], [1, 2, 3], [4, 5]],
+    "blockOrder": "strict",
+    "distractors": ["encapsulation dot1q {vid}", "switchport access vlan {vid}"],
+    "explanation": {
+      "en": "'ip routing' and the SVI are both needed, and a new SVI must be enabled with 'no shutdown'. 'show ip route' then shows C and L routes for 192.168.{vid}.0/24 once the SVI is up."
+    },
+    "misconceptions": ["M-IP-ROUTING-MISSING", "M-SVI-DOWN"],
+    "status": "review"
+  },
+  {
+    "id": "inter-vlan.routed-port.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "inter-vlan",
+    "atoms": ["inter-vlan.routed-port", "interfaces-ipv4.show-ip-interface-brief"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "stem": "On SW1 (a 3650), make G1/0/24 a routed port with 10.0.0.2/30, then check it without leaving the interface.",
+    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c3650" },
+    "lines": [
+      "interface g1/0/24",
+      "no switchport",
+      "ip address 10.0.0.2 255.255.255.252",
+      "do show ip interface brief"
+    ],
+    "distractors": ["switchport mode trunk", "encapsulation dot1q 24"],
+    "explanation": {
+      "en": "The port must leave layer 2 with 'no switchport' before it can be given an IP address. 'show ip interface brief' then lists G1/0/24 with 10.0.0.2."
+    },
+    "status": "review"
+  }
+]

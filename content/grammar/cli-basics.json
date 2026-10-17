@@ -89,6 +89,15 @@
         "pattern": "show interfaces status",
         "atom": "interfaces-ipv4.show-interfaces-status",
         "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show interfaces description",
+        "atom": "interfaces-ipv4.show-interfaces-description"
+      },
+      {
+        "pattern": "show controllers [<interface>]",
+        "atom": "interfaces-ipv4.show-controllers",
+        "models": ["isr2911", "isr4321"]
       }
     ],
     "global": [
@@ -126,6 +135,31 @@
         "negatable": true,
         "atom": "interfaces-ipv4.ip-address",
         "noPattern": "ip address [<ipv4> <mask>]"
+      },
+      {
+        "pattern": "speed {10|100|1000|auto}",
+        "negatable": true,
+        "noPattern": "speed [{10|100|1000|auto}]",
+        "atom": "interfaces-ipv4.speed"
+      },
+      {
+        "pattern": "duplex {auto|full|half}",
+        "negatable": true,
+        "noPattern": "duplex [{auto|full|half}]",
+        "atom": "interfaces-ipv4.duplex"
+      },
+      {
+        "pattern": "clock rate <number>",
+        "negatable": true,
+        "noPattern": "clock rate [<number>]",
+        "atom": "interfaces-ipv4.clock-rate",
+        "models": ["isr2911"]
+      },
+      {
+        "pattern": "mdix auto",
+        "negatable": true,
+        "atom": "interfaces-ipv4.mdix",
+        "models": ["c2960", "c3560", "c3650"]
       }
     ]
   },

@@ -1,0 +1,327 @@
+[
+  {
+    "id": "eigrp.router-eigrp",
+    "topicId": "eigrp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "router eigrp <as-number>",
+    "example": "router eigrp 100",
+    "title": "Start EIGRP",
+    "purpose": {
+      "en": "Starts an EIGRP process with an autonomous system (AS) number and enters router configuration mode."
+    },
+    "anatomy": [
+      {
+        "token": "router eigrp",
+        "meaning": {
+          "en": "Start or select the EIGRP process"
+        }
+      },
+      {
+        "token": "100",
+        "meaning": {
+          "en": "AS number (1-65535); neighbors must use the same one"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "The AS number must match on both neighbors. This is the opposite of the OSPF process ID, which is local."
+      },
+      {
+        "en": "Only on routers and multilayer switches; the 2960 has no routing protocols."
+      }
+    ],
+    "verifyWith": ["eigrp.show-ip-protocols", "eigrp.show-ip-eigrp-neighbors"]
+  },
+  {
+    "id": "eigrp.network",
+    "topicId": "eigrp",
+    "kind": "config",
+    "mode": "config-router",
+    "syntax": "network <ipv4> [<wildcard>]",
+    "example": "network 10.0.12.0 0.0.0.3",
+    "title": "Enable EIGRP on interfaces",
+    "purpose": {
+      "en": "Enables EIGRP on every interface whose address matches the network and wildcard, and advertises those interfaces' subnets."
+    },
+    "anatomy": [
+      {
+        "token": "10.0.12.0",
+        "meaning": {
+          "en": "Address to compare with interface addresses"
+        }
+      },
+      {
+        "token": "0.0.0.3",
+        "meaning": {
+          "en": "Wildcard mask: 0 bits must match, 1 bits are ignored"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "Without a wildcard the statement is classful: network 10.0.12.0 enables EIGRP on every interface in 10.0.0.0/8."
+      },
+      {
+        "en": "The second value is a wildcard (0.0.0.3 for a /30), not a subnet mask."
+      }
+    ],
+    "verifyWith": ["eigrp.show-ip-eigrp-interfaces", "eigrp.show-ip-protocols"]
+  },
+  {
+    "id": "eigrp.no-auto-summary",
+    "topicId": "eigrp",
+    "kind": "config",
+    "mode": "config-router",
+    "syntax": "no auto-summary",
+    "example": "no auto-summary",
+    "title": "Turn off automatic summarisation",
+    "purpose": {
+      "en": "Stops EIGRP from summarising subnets to their classful network at major network boundaries."
+    },
+    "defaults": {
+      "en": "Off in IOS 15 and later; on in older IOS versions."
+    },
+    "gotchas": [
+      {
+        "en": "With auto-summary on, discontiguous subnets of the same classful network can become unreachable."
+      }
+    ],
+    "verifyWith": ["eigrp.show-ip-protocols"]
+  },
+  {
+    "id": "eigrp.router-id",
+    "topicId": "eigrp",
+    "kind": "config",
+    "mode": "config-router",
+    "syntax": "eigrp router-id <ipv4>",
+    "example": "eigrp router-id 1.1.1.1",
+    "title": "Set the EIGRP router ID",
+    "purpose": {
+      "en": "Sets the EIGRP router ID by hand. Without it, EIGRP picks the highest loopback address, then the highest active interface address."
+    },
+    "gotchas": [
+      {
+        "en": "The command starts with the keyword eigrp; OSPF uses plain router-id."
+      }
+    ],
+    "verifyWith": ["eigrp.show-ip-protocols"]
+  },
+  {
+    "id": "eigrp.passive-interface",
+    "topicId": "eigrp",
+    "kind": "config",
+    "mode": "config-router",
+    "syntax": "passive-interface <interface>",
+    "example": "passive-interface g0/1",
+    "title": "Make an EIGRP interface passive",
+    "purpose": {
+      "en": "Stops EIGRP hellos on an interface, so no neighbor forms there, while the interface's subnet is still advertised."
+    },
+    "gotchas": [
+      {
+        "en": "Never make the interface toward an EIGRP neighbor passive: the neighbor relationship goes down."
+      }
+    ],
+    "verifyWith": ["eigrp.show-ip-protocols"]
+  },
+  {
+    "id": "eigrp.variance",
+    "topicId": "eigrp",
+    "kind": "config",
+    "mode": "config-router",
+    "syntax": "variance <multiplier>",
+    "example": "variance 2",
+    "title": "Unequal-cost load balancing",
+    "purpose": {
+      "en": "Lets EIGRP also install feasible successors whose metric is less than the multiplier times the best metric."
+    },
+    "defaults": {
+      "en": "1: only equal-cost paths are used."
+    },
+    "gotchas": [
+      {
+        "en": "Only feasible successors qualify; a path that fails the feasibility condition is never used, whatever the variance."
+      }
+    ],
+    "verifyWith": ["eigrp.show-ip-route-eigrp"]
+  },
+  {
+    "id": "eigrp.show-ip-eigrp-neighbors",
+    "topicId": "eigrp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip eigrp neighbors",
+    "example": "show ip eigrp neighbors",
+    "title": "Show EIGRP neighbors",
+    "purpose": {
+      "en": "Lists the EIGRP neighbors of the router."
+    },
+    "lookFor": {
+      "en": "One line per neighbor: address, interface, Hold time (counts down and resets with each hello), uptime."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ]
+  },
+  {
+    "id": "eigrp.show-ip-eigrp-topology",
+    "topicId": "eigrp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip eigrp topology",
+    "example": "show ip eigrp topology",
+    "title": "Show the EIGRP topology table",
+    "purpose": {
+      "en": "Shows the EIGRP topology table: each destination with its successors and feasible successors."
+    },
+    "lookFor": {
+      "en": "P (passive) means the route is stable; \"FD is\" gives the feasible distance; each via line shows (FD/RD) through that neighbor."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ]
+  },
+  {
+    "id": "eigrp.show-ip-eigrp-interfaces",
+    "topicId": "eigrp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip eigrp interfaces",
+    "example": "show ip eigrp interfaces",
+    "title": "Show EIGRP interfaces",
+    "purpose": {
+      "en": "Lists the interfaces EIGRP is running on."
+    },
+    "lookFor": {
+      "en": "Each interface EIGRP is enabled on and its number of peers (neighbors)."
+    }
+  },
+  {
+    "id": "eigrp.show-ip-route-eigrp",
+    "topicId": "eigrp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip route eigrp",
+    "example": "show ip route eigrp",
+    "title": "Show EIGRP routes",
+    "purpose": {
+      "en": "Shows only the routes learned through EIGRP."
+    },
+    "lookFor": {
+      "en": "D routes [90/metric] and D EX routes [170/metric], with next hop, age and exit interface."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ]
+  },
+  {
+    "id": "eigrp.show-ip-protocols",
+    "topicId": "eigrp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip protocols",
+    "example": "show ip protocols",
+    "title": "Check EIGRP with show ip protocols",
+    "purpose": {
+      "en": "Summarises every routing protocol running on the router; for EIGRP it shows the AS, K values, router ID, networks and passive interfaces."
+    },
+    "lookFor": {
+      "en": "Routing Protocol is \"eigrp 100\", K1=1 K2=0 K3=1 K4=0 K5=0, the router ID, Routing for Networks, Passive Interface(s), and Distance: internal 90 external 170."
+    }
+  },
+  {
+    "id": "eigrp.ad",
+    "topicId": "eigrp",
+    "kind": "fact",
+    "title": "EIGRP administrative distance",
+    "purpose": {
+      "en": "EIGRP routes have administrative distance 90 (internal) and 170 (external, redistributed into EIGRP). A lower AD wins when two protocols offer the same prefix."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ]
+  },
+  {
+    "id": "eigrp.route-codes",
+    "topicId": "eigrp",
+    "kind": "fact",
+    "title": "EIGRP route codes",
+    "purpose": {
+      "en": "In the routing table, D marks an internal EIGRP route and D EX an external EIGRP route. D comes from DUAL, EIGRP's algorithm."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ]
+  },
+  {
+    "id": "eigrp.metric",
+    "topicId": "eigrp",
+    "kind": "fact",
+    "title": "EIGRP metric",
+    "purpose": {
+      "en": "With the default K values, the metric uses only bandwidth and delay: 256 x (10,000,000 / slowest bandwidth on the path in kbps + sum of the delays in tens of microseconds)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ]
+  },
+  {
+    "id": "eigrp.successor",
+    "topicId": "eigrp",
+    "kind": "fact",
+    "title": "Successor and feasible successor",
+    "purpose": {
+      "en": "Feasible distance (FD) is this router's metric to a destination; reported distance (RD) is the neighbor's own metric. The successor is the lowest-FD path. A feasible successor is a backup whose RD is lower than the successor's FD, which proves it is loop-free."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ]
+  },
+  {
+    "id": "eigrp.neighbor-requirements",
+    "topicId": "eigrp",
+    "kind": "fact",
+    "title": "EIGRP neighbor requirements",
+    "purpose": {
+      "en": "EIGRP neighbors need the same AS number, the same K values, addresses in the same subnet and a non-passive interface. Hello and hold timers do not have to match."
+    }
+  },
+  {
+    "id": "eigrp.basics",
+    "topicId": "eigrp",
+    "kind": "fact",
+    "title": "EIGRP basics",
+    "purpose": {
+      "en": "EIGRP is an advanced distance vector protocol that uses DUAL. It sends hellos to multicast 224.0.0.10 and runs directly over IP (protocol 88)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ]
+  }
+]

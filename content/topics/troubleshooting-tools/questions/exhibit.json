@@ -1,0 +1,164 @@
+[
+  {
+    "id": "troubleshooting-tools.route-detective.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "troubleshooting-tools",
+    "atoms": ["troubleshooting-tools.route-codes"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip route",
+        "source": "authored",
+        "lines": [
+          "Gateway of last resort is not set",
+          "",
+          "      10.0.0.0/8 is variably subnetted, 3 subnets, 2 masks",
+          "C        10.0.12.0/30 is directly connected, GigabitEthernet0/0",
+          "L        10.0.12.1/32 is directly connected, GigabitEthernet0/0",
+          "D        10.0.23.0/30 [90/3072] via 10.0.12.2, 00:04:11, GigabitEthernet0/0",
+          "D     192.168.3.0/24 [90/3328] via 10.0.12.2, 00:04:11, GigabitEthernet0/0"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which routing protocol taught R1 the route to 192.168.3.0/24?",
+        "options": [
+          {
+            "id": "a",
+            "text": "OSPF"
+          },
+          {
+            "id": "b",
+            "text": "EIGRP"
+          },
+          {
+            "id": "c",
+            "text": "RIP"
+          },
+          {
+            "id": "d",
+            "text": "Static"
+          }
+        ],
+        "correct": ["b"]
+      },
+      {
+        "id": "i2",
+        "type": "short-answer",
+        "stem": "What is the administrative distance of that route?",
+        "accept": ["90"]
+      }
+    ],
+    "explanation": {
+      "en": "Code 'D' marks EIGRP routes, and the first number in brackets [90/3328] is the administrative distance (90 = internal EIGRP); the second is the metric."
+    },
+    "status": "review"
+  },
+  {
+    "id": "troubleshooting-tools.admin-distance.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "troubleshooting-tools",
+    "atoms": ["troubleshooting-tools.admin-distance", "troubleshooting-tools.route-codes"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "R1 runs OSPF and EIGRP. Both offer a route to 172.16.5.0/24. Use the exhibit.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip route 172.16.5.0",
+        "source": "authored",
+        "lines": [
+          "Routing entry for 172.16.5.0/24",
+          "  Known via \"eigrp 100\", distance 90, metric 3072, type internal",
+          "  Redistributing via eigrp 100",
+          "  Last update from 10.0.13.3 on GigabitEthernet0/1, 00:02:17 ago",
+          "  Routing Descriptor Blocks:",
+          "  * 10.0.13.3, from 10.0.13.3, 00:02:17 ago, via GigabitEthernet0/1",
+          "      Route metric is 3072, traffic share count is 1",
+          "      Total delay is 20 microseconds, minimum bandwidth is 1000000 Kbit",
+          "      Reliability 255/255, minimum MTU 1500 bytes",
+          "      Loading 1/255, Hops 1"
+        ]
+      }
+    ],
+    "hint": {
+      "en": "Lower administrative distance means more trusted."
+    },
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which protocol's route is in the routing table?",
+        "options": [
+          {
+            "id": "a",
+            "text": "EIGRP"
+          },
+          {
+            "id": "b",
+            "text": "OSPF"
+          },
+          {
+            "id": "c",
+            "text": "Both, load balanced"
+          },
+          {
+            "id": "d",
+            "text": "Neither"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "OSPF's AD is 110, higher than EIGRP's 90."
+          },
+          "c": {
+            "en": "Routes from different protocols are never load balanced; the lower AD wins."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "short-answer",
+        "stem": "What administrative distance does the installed route have?",
+        "accept": ["90"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "Which next hop does R1 use for 172.16.5.0/24?",
+        "accept": ["10.0.13.3"]
+      }
+    ],
+    "explanation": {
+      "en": "When two protocols offer the same prefix, the lower administrative distance wins: EIGRP (90) beats OSPF (110), so only the D route is installed. The OSPF route stays in the OSPF database as a backup."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,276 @@
+[
+  {
+    "id": "etherchannel.show-summary.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "etherchannel",
+    "atoms": [
+      "etherchannel.show-summary",
+      "etherchannel.mode-matrix",
+      "etherchannel.channel-group-pagp"
+    ],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Use the output from SW1 to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show etherchannel summary",
+        "lines": [
+          "Flags:  D - down        P - bundled in port-channel",
+          "        I - stand-alone s - suspended",
+          "        H - Hot-standby (LACP only)",
+          "        R - Layer3      S - Layer2",
+          "        U - in use      f - failed to allocate aggregator",
+          "",
+          "        M - not in use, minimum links not met",
+          "        u - unsuitable for bundling",
+          "        w - waiting to be aggregated",
+          "        d - default port",
+          "",
+          "",
+          "Number of channel-groups in use: 2",
+          "Number of aggregators:           2",
+          "",
+          "Group  Port-channel  Protocol    Ports",
+          "------+-------------+-----------+-----------------------------------------------",
+          "1      Po1(SU)         LACP      Gi0/1(P)    Gi0/2(P)",
+          "2      Po2(SD)         PAgP      Fa0/23(I)   Fa0/24(I)"
+        ],
+        "source": "authored"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which statement about Po1 is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is a Layer 2 LACP channel in use with both members bundled"
+          },
+          {
+            "id": "b",
+            "text": "It is a Layer 3 channel"
+          },
+          {
+            "id": "c",
+            "text": "Only Gi0/1 carries traffic"
+          },
+          {
+            "id": "d",
+            "text": "It is a static channel (mode on)"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "S means Layer 2; Layer 3 would show R."
+          },
+          "c": {
+            "en": "Both members show (P), bundled."
+          },
+          "d": {
+            "en": "The Protocol column says LACP; mode on shows \"-\"."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "SW1 uses \"channel-group 2 mode auto\" on Fa0/23-24, and so does the neighbor. Which neighbor change makes Po2 form?",
+        "options": [
+          {
+            "id": "a",
+            "text": "channel-group 2 mode desirable"
+          },
+          {
+            "id": "b",
+            "text": "channel-group 2 mode passive"
+          },
+          {
+            "id": "c",
+            "text": "channel-group 2 mode on"
+          },
+          {
+            "id": "d",
+            "text": "channel-protocol pagp"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "passive is LACP; it cannot talk to PAgP auto."
+          },
+          "c": {
+            "en": "Mode on sends no PAgP, so auto never gets anything to answer."
+          },
+          "d": {
+            "en": "channel-protocol does not change the mode; both ends would still only answer."
+          }
+        }
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "Which letter flag marks a member that is bundled in its Port-channel?",
+        "accept": ["P", "(P)"]
+      }
+    ],
+    "hint": {
+      "en": "Read the letters in brackets with the flag legend."
+    },
+    "explanation": {
+      "en": "Po1 is a Layer 2 channel in use (SU) with both LACP members bundled (P). Po2 is down and its members are stand-alone (I): with auto on both ends nobody starts PAgP, so one side must be desirable."
+    },
+    "misconceptions": ["M-LACP-PASSIVE-PASSIVE"],
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.show-load-balance.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "etherchannel",
+    "atoms": [
+      "etherchannel.show-summary",
+      "etherchannel.show-load-balance",
+      "etherchannel.no-switchport",
+      "etherchannel.load-balance"
+    ],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Use the outputs from DSW1, a Catalyst 3560, to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "DSW1",
+        "command": "show etherchannel summary",
+        "lines": [
+          "Flags:  D - down        P - bundled in port-channel",
+          "        I - stand-alone s - suspended",
+          "        H - Hot-standby (LACP only)",
+          "        R - Layer3      S - Layer2",
+          "        U - in use      f - failed to allocate aggregator",
+          "",
+          "        M - not in use, minimum links not met",
+          "        u - unsuitable for bundling",
+          "        w - waiting to be aggregated",
+          "        d - default port",
+          "",
+          "",
+          "Number of channel-groups in use: 1",
+          "Number of aggregators:           1",
+          "",
+          "Group  Port-channel  Protocol    Ports",
+          "------+-------------+-----------+-----------------------------------------------",
+          "1      Po1(RU)         LACP      Gi0/1(P)    Gi0/2(P)"
+        ],
+        "source": "authored"
+      },
+      {
+        "id": "e2",
+        "kind": "cli-output",
+        "device": "DSW1",
+        "command": "show etherchannel load-balance",
+        "lines": [
+          "EtherChannel Load-Balancing Configuration:",
+          "        src-dst-ip",
+          "",
+          "EtherChannel Load-Balancing Addresses Used Per-Protocol:",
+          "Non-IP: Source XOR Destination MAC address",
+          "  IPv4: Source XOR Destination IP address",
+          "  IPv6: Source XOR Destination IP address"
+        ],
+        "source": "authored"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "What kind of EtherChannel is Po1?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A Layer 3 (routed) EtherChannel, in use"
+          },
+          {
+            "id": "b",
+            "text": "A Layer 2 trunk EtherChannel"
+          },
+          {
+            "id": "c",
+            "text": "A Layer 3 EtherChannel that is down"
+          },
+          {
+            "id": "d",
+            "text": "A PAgP EtherChannel"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "Layer 2 would show S, not R."
+          },
+          "c": {
+            "en": "U means in use; down would be D."
+          },
+          "d": {
+            "en": "The Protocol column shows LACP."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "short-answer",
+        "stem": "Which interface command was needed on Gi0/1 and Gi0/2 before channel-group to get this result?",
+        "accept": ["no switchport", "no sw", "no switch"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "Which command set the hash method shown?",
+        "options": [
+          {
+            "id": "a",
+            "text": "port-channel load-balance src-dst-ip"
+          },
+          {
+            "id": "b",
+            "text": "port-channel load-balance src-mac"
+          },
+          {
+            "id": "c",
+            "text": "channel-group 1 load-balance src-dst-ip"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "Check the flag letters next to Po1, then the load-balancing configuration."
+    },
+    "explanation": {
+      "en": "R in Po1(RU) means a Layer 3 (routed) EtherChannel, built by configuring no switchport on the members before channel-group. The hash is src-dst-ip, set with port-channel load-balance."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "interfaces-ipv4.ip-address.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "interfaces-ipv4",
+    "atoms": [
+      "interfaces-ipv4.ip-address",
+      "interfaces-ipv4.shutdown",
+      "interfaces-ipv4.show-ip-interface-brief"
+    ],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": {
+      "net": { "kind": "ipv4Subnet", "prefix": 30, "pool": "10.0.0.0/8" },
+      "ip": { "kind": "derived", "of": "net", "expr": "firstHost" },
+      "mask": { "kind": "derived", "of": "net", "expr": "mask" }
+    },
+    "stem": "On R1, address G0/0 as {ip}/30, enable it, then leave configuration mode and check it.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "lines": [
+      "interface g0/0",
+      "ip address {ip} {mask}",
+      "no shutdown",
+      "end",
+      "show ip interface brief"
+    ],
+    "distractors": ["ip address {ip}/30", "show interfaces status"],
+    "explanation": {
+      "en": "Select the interface, address it, and enable it: router interfaces are shut by default. 'show ip interface brief' should then show G0/0 up/up with {ip}."
+    },
+    "misconceptions": ["M-NOSHUT"],
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.range.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.range", "interfaces-ipv4.description", "interfaces-ipv4.shutdown"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": { "first": { "kind": "int", "min": 13, "max": 22 } },
+    "stem": "On SW1, label ports F0/{first} to F0/24 'UNUSED', then disable them.",
+    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c2960" },
+    "lines": ["interface range f0/{first} - 24", "description UNUSED", "shutdown"],
+    "distractors": ["interface f0/{first} - 24", "no shutdown"],
+    "explanation": {
+      "en": "Without the 'range' keyword IOS expects a single interface. In range mode each command applies to every port; 'show interfaces status' then lists them as disabled."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.speed.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.speed", "interfaces-ipv4.duplex", "interfaces-ipv4.show-interfaces"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "stem": "R1 G0/2 connects to a device fixed at 100 Mbit/s full duplex. Set G0/2 to match (speed first), then verify from the same prompt.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "lines": ["interface g0/2", "speed 100", "duplex full", "do show interfaces g0/2"],
+    "distractors": ["duplex 100", "show interfaces g0/2"],
+    "explanation": {
+      "en": "When one end is fixed, fix the other end to the same speed and duplex to avoid a duplex mismatch. 'do' runs the show command without leaving configuration mode."
+    },
+    "misconceptions": ["M-DUPLEX-MISMATCH", "M-SHOW-IN-CONFIG"],
+    "status": "review"
+  }
+]

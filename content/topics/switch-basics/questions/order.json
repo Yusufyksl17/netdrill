@@ -1,0 +1,59 @@
+[
+  {
+    "id": "switch-basics.management-svi.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.default-gateway", "switch-basics.management-svi"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "mask"
+      },
+      "gw": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "firstHost"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      }
+    },
+    "stem": "Put the commands in order: give SW1 the management address {ip}/24 on VLAN 1 and let it reach other subnets through {gw}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "lines": [
+      "ip default-gateway {gw}",
+      "interface vlan 1",
+      "ip address {ip} {mask}",
+      "no shutdown"
+    ],
+    "blocks": [[0], [1, 2, 3]],
+    "blockOrder": "any",
+    "distractors": ["ip routing", "switchport access vlan 1"],
+    "explanation": {
+      "en": "ip default-gateway is a global command; the address and no shutdown belong under interface vlan 1. Verify with show ip interface brief."
+    },
+    "status": "review"
+  }
+]

@@ -2,6 +2,57 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-17 — Phase 5 topology + diagnose
+
+**D-P5-01 · Own SVG topology, no pan/zoom library.**
+Topologies are small (2–8 devices), so the drawing is plain SVG scaled to the screen. On a
+phone a wide topology keeps a readable size and scrolls sideways instead of using
+`react-zoom-pan-pinch` (spec §7.6). Devices are tappable in investigate scenarios, and a text
+description is generated from the JSON for screen readers.
+
+**D-P5-02 · How show commands run in a scenario.**
+A typed line goes through the engine in privileged EXEC on the device's model, so abbreviations
+and IOS errors (with `^`) work, and is matched to a stored output by its normalised form. The
+four output filters run on the stored lines; a pattern that is not a valid JavaScript regex is
+matched as plain text. Other commands answer "Only show commands work in this scenario"; a
+valid show command without stored output lists the ones that exist (spec §4.4).
+
+**D-P5-03 · Exploring is free.**
+Tab, `?`, the up arrow and the command list do not mark an exhibit or investigate answer
+assisted: finding the right show command is part of the task, and the grade is on the
+questions. Answers count with the `choice` weight (0.4) toward mastery.
+
+**D-P5-04 · One page instead of tabs on the phone.**
+Spec §7.2 has `Topology · Terminal · Questions` tabs on the phone. The screen is one column
+instead: drawing, device chips, terminal, command list (open by default on touch screens),
+questions. On a PC the drawing and terminal sit left of the questions.
+
+**D-P5-05 · Diagnose activity; level 5 opens with the ladder.**
+Topic pages offer a third activity, **Diagnose** (`exhibit`, `investigate`), next to Commands
+and Quiz. In Daily Review the per-atom ladder gate (D-P4-05) opens level 5 items after the
+level below; the spec's topic rule (60% of atoms past L2) is not added.
+
+**D-P5-06 · Authored outputs are `review`, not `draft`.**
+Every Wave 1 output is written by hand (`source: "authored"`). They are `review` with a
+`VERIFY.md` row, like the Phase 2 seed facts (D-P2-04), so the Diagnose activity has content;
+`draft` is kept for items whose command syntax is uncertain (24 items).
+
+**D-P5-07 · More templates than the target.**
+Wave 1 has 448 templates (target ~350) because every command atom got its own L1, L2 and L3
+items, and 30 exhibit/investigate items (target 10). Content was written per topic pair in
+parallel and reviewed together; each pair has its own `VERIFY.md` id range (V-100 … V-204).
+
+**D-P5-08 · One `config-router` mode for RIP, EIGRP and OSPF.**
+The engine has no per-process sub-mode, so `network <ipv4>` (RIP), `network <ipv4> <wildcard>`
+(EIGRP) and `network … area …` (OSPF) all parse in `config-router`. Grading compares with the
+expected answer, so a RIP-style line under OSPF is still wrong, but with "different command"
+feedback instead of `% Incomplete command`.
+
+**D-P5-09 · Grammar test limits number ranges.**
+`tests/engine/grammar.test.ts` samples every number argument as 10, so ranges that exclude 10
+(`clock rate`, `errdisable recovery interval`) are written without a range and `line console 0`
+uses a literal `0`. `channel-group` accepts 1–48 on every switch (V-151). To fix with the test.
+
 ## 2026-10-17 — Learning quality check 1
 
 Joseph asked for regular checks that the app is built around the learner actually learning

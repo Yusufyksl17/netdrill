@@ -1,0 +1,68 @@
+[
+  {
+    "id": "troubleshooting-tools.route-codes",
+    "topicId": "troubleshooting-tools",
+    "kind": "fact",
+    "title": "Routing table codes",
+    "purpose": {
+      "en": "The letter in front of each route in `show ip route` says where the route came from: C connected, L local, S static, R RIP, D EIGRP, O OSPF. An asterisk (`S*`) marks the candidate default route."
+    },
+    "gotchas": [
+      {
+        "en": "`D` is EIGRP, not \"default\". `D EX` is an external EIGRP route (AD 170)."
+      },
+      {
+        "en": "`L` routes are /32 host routes for the router's own interface addresses."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ]
+  },
+  {
+    "id": "troubleshooting-tools.admin-distance",
+    "topicId": "troubleshooting-tools",
+    "kind": "fact",
+    "title": "Administrative distance",
+    "purpose": {
+      "en": "How much a router trusts a source of routes; lower wins when two sources offer the same prefix. Connected 0, static 1, internal EIGRP 90, OSPF 110, RIP 120, external EIGRP 170."
+    },
+    "gotchas": [
+      {
+        "en": "In `[110/2]` the first number is the AD and the second is the metric."
+      },
+      {
+        "en": "AD only compares different sources for the same prefix length; a longer prefix always wins first."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ]
+  },
+  {
+    "id": "troubleshooting-tools.protocol-detective",
+    "topicId": "troubleshooting-tools",
+    "kind": "fact",
+    "title": "Which routing protocol is this?",
+    "purpose": {
+      "en": "Three places name the protocol: the code letter in `show ip route`, the first line of `show ip protocols` (\"ospf 1\", \"eigrp 10\", \"rip\"), and which neighbor table has entries (`show ip ospf neighbor`, `show ip eigrp neighbors`)."
+    },
+    "gotchas": [
+      {
+        "en": "RIP has no neighbor table; `show ip protocols` lists its update sources instead."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ]
+  }
+]

@@ -1,0 +1,1008 @@
+[
+  {
+    "id": "troubleshooting-tools.protocol-detective.investigate.001",
+    "rev": 1,
+    "type": "investigate",
+    "topicId": "troubleshooting-tools",
+    "atoms": [
+      "troubleshooting-tools.protocol-detective",
+      "ospf.show-ip-protocols",
+      "ospf.show-ip-ospf-neighbor"
+    ],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "R1 and R2 exchange routes dynamically. Investigate and answer the questions.",
+    "topologyId": "topo.two-routers",
+    "startDevice": "R1",
+    "devices": {
+      "R1": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip protocols",
+            "lines": [
+              "Routing Protocol is \"ospf 1\"",
+              "  Outgoing update filter list for all interfaces is not set",
+              "  Incoming update filter list for all interfaces is not set",
+              "  Router ID 1.1.1.1",
+              "  Number of areas in this router is 1. 1 normal 0 stub 0 nssa",
+              "  Maximum path: 4",
+              "  Routing for Networks:",
+              "    10.0.12.0 0.0.0.3 area 0",
+              "    192.168.1.0 0.0.0.255 area 0",
+              "  Routing Information Sources:",
+              "    Gateway         Distance      Last Update",
+              "    2.2.2.2              110      00:03:41",
+              "  Distance: (default is 110)"
+            ]
+          },
+          {
+            "command": "show ip ospf neighbor",
+            "lines": [
+              "Neighbor ID     Pri   State           Dead Time   Address         Interface",
+              "2.2.2.2           1   FULL/DR         00:00:36    10.0.12.2       GigabitEthernet0/0"
+            ]
+          }
+        ]
+      },
+      "R2": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip ospf neighbor",
+            "lines": [
+              "Neighbor ID     Pri   State           Dead Time   Address         Interface",
+              "1.1.1.1           1   FULL/BDR        00:00:31    10.0.12.1       GigabitEthernet0/0"
+            ]
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which routing protocol do R1 and R2 use?",
+        "options": [
+          {
+            "id": "a",
+            "text": "RIPv2"
+          },
+          {
+            "id": "b",
+            "text": "EIGRP AS 1"
+          },
+          {
+            "id": "c",
+            "text": "OSPF process 1"
+          },
+          {
+            "id": "d",
+            "text": "Static routing only"
+          }
+        ],
+        "correct": ["c"]
+      },
+      {
+        "id": "i2",
+        "type": "short-answer",
+        "stem": "What is R2's router ID?",
+        "accept": ["2.2.2.2"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "Which router is the DR on the R1\u2013R2 link?",
+        "options": [
+          {
+            "id": "a",
+            "text": "R1"
+          },
+          {
+            "id": "b",
+            "text": "R2"
+          },
+          {
+            "id": "c",
+            "text": "Neither; the link is point-to-point"
+          }
+        ],
+        "correct": ["b"]
+      }
+    ],
+    "explanation": {
+      "en": "'show ip protocols' names the protocol and process ('ospf 1'). In 'show ip ospf neighbor' the State column shows the neighbor's role: on R1, 2.2.2.2 is FULL/DR, so R2 is the DR."
+    },
+    "status": "review"
+  },
+  {
+    "id": "troubleshooting-tools.protocol-detective.investigate.002",
+    "rev": 1,
+    "type": "investigate",
+    "topicId": "troubleshooting-tools",
+    "atoms": [
+      "troubleshooting-tools.protocol-detective",
+      "troubleshooting-tools.route-codes",
+      "ospf.show-ip-protocols"
+    ],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "R1 learns the 192.168.2.0/24 LAN from R2. Investigate and answer the questions.",
+    "topologyId": "topo.two-routers",
+    "startDevice": "R1",
+    "devices": {
+      "R1": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip route",
+            "lines": [
+              "Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP",
+              "       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area",
+              "       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2",
+              "       E1 - OSPF external type 1, E2 - OSPF external type 2",
+              "       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2",
+              "       ia - IS-IS inter area, * - candidate default, U - per-user static route",
+              "       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP",
+              "       + - replicated route, % - next hop override",
+              "",
+              "Gateway of last resort is not set",
+              "",
+              "      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks",
+              "C        10.0.12.0/30 is directly connected, GigabitEthernet0/0",
+              "L        10.0.12.1/32 is directly connected, GigabitEthernet0/0",
+              "      192.168.1.0/24 is variably subnetted, 2 subnets, 2 masks",
+              "C        192.168.1.0/24 is directly connected, GigabitEthernet0/1",
+              "L        192.168.1.1/32 is directly connected, GigabitEthernet0/1",
+              "R     192.168.2.0/24 [120/1] via 10.0.12.2, 00:00:21, GigabitEthernet0/0"
+            ]
+          },
+          {
+            "command": "show ip protocols",
+            "lines": [
+              "Routing Protocol is \"rip\"",
+              "  Outgoing update filter list for all interfaces is not set",
+              "  Incoming update filter list for all interfaces is not set",
+              "  Sending updates every 30 seconds, next due in 12 seconds",
+              "  Invalid after 180 seconds, hold down 180, flushed after 240",
+              "  Redistributing: rip",
+              "  Default version control: send version 2, receive version 2",
+              "    Interface             Send  Recv  Triggered RIP  Key-chain",
+              "    GigabitEthernet0/0    2     2",
+              "    GigabitEthernet0/1    2     2",
+              "  Automatic network summarization is not in effect",
+              "  Maximum path: 4",
+              "  Routing for Networks:",
+              "    10.0.0.0",
+              "    192.168.1.0",
+              "  Routing Information Sources:",
+              "    Gateway         Distance      Last Update",
+              "    10.0.12.2            120      00:00:21",
+              "  Distance: (default is 120)"
+            ]
+          },
+          {
+            "command": "show ip interface brief",
+            "lines": [
+              "Interface              IP-Address      OK? Method Status                Protocol",
+              "GigabitEthernet0/0     10.0.12.1       YES manual up                    up",
+              "GigabitEthernet0/1     192.168.1.1     YES manual up                    up",
+              "GigabitEthernet0/2     unassigned      YES unset  administratively down down"
+            ]
+          }
+        ]
+      },
+      "R2": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip interface brief",
+            "lines": [
+              "Interface              IP-Address      OK? Method Status                Protocol",
+              "GigabitEthernet0/0     10.0.12.2       YES manual up                    up",
+              "GigabitEthernet0/1     192.168.2.1     YES manual up                    up",
+              "GigabitEthernet0/2     unassigned      YES unset  administratively down down"
+            ]
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which routing protocol do R1 and R2 use?",
+        "options": [
+          {
+            "id": "a",
+            "text": "RIPv2"
+          },
+          {
+            "id": "b",
+            "text": "EIGRP"
+          },
+          {
+            "id": "c",
+            "text": "OSPF"
+          },
+          {
+            "id": "d",
+            "text": "Static routes only"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "EIGRP routes have code D and AD 90."
+          },
+          "c": {
+            "en": "OSPF routes have code O and AD 110."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "short-answer",
+        "stem": "What is the administrative distance of the route to 192.168.2.0/24?",
+        "accept": ["120"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "How many hops away is 192.168.2.0/24 from R1?",
+        "accept": ["1"]
+      }
+    ],
+    "explanation": {
+      "en": "Code R and the first line 'Routing Protocol is \"rip\"' mark RIP; 'send version 2' makes it RIPv2. In [120/1] the 120 is RIP's administrative distance and the 1 is the metric: one hop."
+    },
+    "status": "review"
+  },
+  {
+    "id": "troubleshooting-tools.protocol-detective.investigate.003",
+    "rev": 1,
+    "type": "investigate",
+    "topicId": "troubleshooting-tools",
+    "atoms": [
+      "troubleshooting-tools.protocol-detective",
+      "troubleshooting-tools.route-codes",
+      "ospf.show-ip-protocols"
+    ],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "R1, R2 and R3 share routes dynamically. Start on R2, the router in the middle.",
+    "topologyId": "topo.three-routers",
+    "startDevice": "R2",
+    "devices": {
+      "R2": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip route",
+            "lines": [
+              "Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP",
+              "       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area",
+              "       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2",
+              "       E1 - OSPF external type 1, E2 - OSPF external type 2",
+              "       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2",
+              "       ia - IS-IS inter area, * - candidate default, U - per-user static route",
+              "       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP",
+              "       + - replicated route, % - next hop override",
+              "",
+              "Gateway of last resort is not set",
+              "",
+              "      10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks",
+              "C        10.0.12.0/30 is directly connected, GigabitEthernet0/0",
+              "L        10.0.12.2/32 is directly connected, GigabitEthernet0/0",
+              "C        10.0.23.0/30 is directly connected, GigabitEthernet0/1",
+              "L        10.0.23.2/32 is directly connected, GigabitEthernet0/1",
+              "D     192.168.1.0/24 [90/3072] via 10.0.12.1, 00:12:31, GigabitEthernet0/0",
+              "D     192.168.3.0/24 [90/3072] via 10.0.23.3, 00:12:29, GigabitEthernet0/1"
+            ]
+          },
+          {
+            "command": "show ip protocols",
+            "lines": [
+              "Routing Protocol is \"eigrp 10\"",
+              "  Outgoing update filter list for all interfaces is not set",
+              "  Incoming update filter list for all interfaces is not set",
+              "  Default networks flagged in outgoing updates",
+              "  Default networks accepted from incoming updates",
+              "  EIGRP-IPv4 Protocol for AS(10)",
+              "    Metric weight K1=1, K2=0, K3=1, K4=0, K5=0",
+              "    NSF-aware route hold timer is 240",
+              "    Router-ID: 2.2.2.2",
+              "    Topology : 0 (base)",
+              "      Active Timer: 3 min",
+              "      Distance: internal 90 external 170",
+              "      Maximum path: 4",
+              "      Maximum hopcount 100",
+              "      Maximum metric variance 1",
+              "",
+              "  Automatic Summarization: disabled",
+              "  Maximum path: 4",
+              "  Routing for Networks:",
+              "    10.0.12.0/30",
+              "    10.0.23.0/30",
+              "  Routing Information Sources:",
+              "    Gateway         Distance      Last Update",
+              "    10.0.12.1             90      00:12:31",
+              "    10.0.23.3             90      00:12:29",
+              "  Distance: internal 90 external 170"
+            ]
+          },
+          {
+            "command": "show ip eigrp neighbors",
+            "lines": [
+              "EIGRP-IPv4 Neighbors for AS(10)",
+              "H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq",
+              "                                                   (sec)         (ms)       Cnt Num",
+              "1   10.0.23.3               Gi0/1                    13 00:12:29    1   100  0  8",
+              "0   10.0.12.1               Gi0/0                    12 00:12:31    1   100  0  9"
+            ]
+          }
+        ]
+      },
+      "R1": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip eigrp neighbors",
+            "lines": [
+              "EIGRP-IPv4 Neighbors for AS(10)",
+              "H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq",
+              "                                                   (sec)         (ms)       Cnt Num",
+              "0   10.0.12.2               Gi0/0                    11 00:12:31    1   100  0  12"
+            ]
+          }
+        ]
+      },
+      "R3": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip eigrp neighbors",
+            "lines": [
+              "EIGRP-IPv4 Neighbors for AS(10)",
+              "H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq",
+              "                                                   (sec)         (ms)       Cnt Num",
+              "0   10.0.23.2               Gi0/0                    14 00:12:29    1   100  0  11"
+            ]
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which routing protocol do the routers use?",
+        "options": [
+          {
+            "id": "a",
+            "text": "RIPv2"
+          },
+          {
+            "id": "b",
+            "text": "EIGRP"
+          },
+          {
+            "id": "c",
+            "text": "OSPF"
+          },
+          {
+            "id": "d",
+            "text": "Static routes only"
+          }
+        ],
+        "correct": ["b"],
+        "optionFeedback": {
+          "a": {
+            "en": "RIP routes have code R and AD 120."
+          },
+          "c": {
+            "en": "OSPF routes have code O and AD 110."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "short-answer",
+        "stem": "What is the EIGRP autonomous system number?",
+        "accept": ["10"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "How many EIGRP neighbors does R2 have?",
+        "accept": ["2", "two"]
+      },
+      {
+        "id": "i4",
+        "type": "short-answer",
+        "stem": "What is R2's router ID?",
+        "accept": ["2.2.2.2"]
+      }
+    ],
+    "explanation": {
+      "en": "'Routing Protocol is \"eigrp 10\"' gives the protocol and the AS number, and the routes have code D with AD 90. R2's neighbor table lists two neighbors, one on each link."
+    },
+    "status": "review"
+  },
+  {
+    "id": "troubleshooting-tools.route-detective.investigate.001",
+    "rev": 1,
+    "type": "investigate",
+    "topicId": "troubleshooting-tools",
+    "atoms": [
+      "troubleshooting-tools.route-codes",
+      "troubleshooting-tools.admin-distance",
+      "static-routing.show-ip-route"
+    ],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "R1 connects the site to the ISP. Find out where each route came from.",
+    "topologyId": "topo.edge-router",
+    "startDevice": "R1",
+    "devices": {
+      "R1": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip route",
+            "lines": [
+              "Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP",
+              "       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area",
+              "       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2",
+              "       E1 - OSPF external type 1, E2 - OSPF external type 2",
+              "       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2",
+              "       ia - IS-IS inter area, * - candidate default, U - per-user static route",
+              "       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP",
+              "       + - replicated route, % - next hop override",
+              "",
+              "Gateway of last resort is 203.0.113.1 to network 0.0.0.0",
+              "",
+              "S*    0.0.0.0/0 [1/0] via 203.0.113.1",
+              "      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks",
+              "C        10.0.12.0/30 is directly connected, GigabitEthernet0/0",
+              "L        10.0.12.1/32 is directly connected, GigabitEthernet0/0",
+              "      172.16.0.0/24 is subnetted, 1 subnets",
+              "O        172.16.2.0 [110/2] via 10.0.12.2, 00:08:44, GigabitEthernet0/0",
+              "      203.0.113.0/24 is variably subnetted, 2 subnets, 2 masks",
+              "C        203.0.113.0/30 is directly connected, GigabitEthernet0/1",
+              "L        203.0.113.2/32 is directly connected, GigabitEthernet0/1"
+            ]
+          }
+        ]
+      },
+      "R2": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip route",
+            "lines": [
+              "Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP",
+              "       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area",
+              "       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2",
+              "       E1 - OSPF external type 1, E2 - OSPF external type 2",
+              "       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2",
+              "       ia - IS-IS inter area, * - candidate default, U - per-user static route",
+              "       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP",
+              "       + - replicated route, % - next hop override",
+              "",
+              "Gateway of last resort is 10.0.12.1 to network 0.0.0.0",
+              "",
+              "O*E2  0.0.0.0/0 [110/1] via 10.0.12.1, 00:08:40, GigabitEthernet0/0",
+              "      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks",
+              "C        10.0.12.0/30 is directly connected, GigabitEthernet0/0",
+              "L        10.0.12.2/32 is directly connected, GigabitEthernet0/0",
+              "      172.16.0.0/16 is variably subnetted, 2 subnets, 2 masks",
+              "C        172.16.2.0/24 is directly connected, GigabitEthernet0/1",
+              "L        172.16.2.1/32 is directly connected, GigabitEthernet0/1"
+            ]
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "How did R1 learn its default route?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Static route"
+          },
+          {
+            "id": "b",
+            "text": "OSPF"
+          },
+          {
+            "id": "c",
+            "text": "Directly connected"
+          },
+          {
+            "id": "d",
+            "text": "From the ISP by EIGRP"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "OSPF routes start with O. R1's default starts with S*."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "How did R1 learn 172.16.2.0/24?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Static route"
+          },
+          {
+            "id": "b",
+            "text": "OSPF"
+          },
+          {
+            "id": "c",
+            "text": "RIP"
+          },
+          {
+            "id": "d",
+            "text": "Directly connected"
+          }
+        ],
+        "correct": ["b"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "How did R2 learn its default route?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Static route"
+          },
+          {
+            "id": "b",
+            "text": "OSPF"
+          },
+          {
+            "id": "c",
+            "text": "Directly connected"
+          },
+          {
+            "id": "d",
+            "text": "It has no default route"
+          }
+        ],
+        "correct": ["b"],
+        "optionFeedback": {
+          "a": {
+            "en": "Code O*E2 means OSPF (external), not static."
+          }
+        }
+      },
+      {
+        "id": "i4",
+        "type": "short-answer",
+        "stem": "What is the administrative distance of R1's default route?",
+        "accept": ["1"]
+      }
+    ],
+    "explanation": {
+      "en": "On R1 the default route has code S*: it is static (AD 1), and the * makes it the gateway of last resort. 172.16.2.0 has code O: OSPF learned it from R2. R2 got its default route from OSPF too (O*E2), because R1 advertises it into OSPF."
+    },
+    "status": "review"
+  },
+  {
+    "id": "troubleshooting-tools.protocol-detective.investigate.004",
+    "rev": 1,
+    "type": "investigate",
+    "topicId": "troubleshooting-tools",
+    "atoms": [
+      "troubleshooting-tools.protocol-detective",
+      "troubleshooting-tools.route-codes",
+      "troubleshooting-tools.admin-distance"
+    ],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "R1 runs a different routing protocol toward each neighbor. Find out which.",
+    "topologyId": "topo.hub-router",
+    "startDevice": "R1",
+    "devices": {
+      "R1": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip route",
+            "lines": [
+              "Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP",
+              "       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area",
+              "       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2",
+              "       E1 - OSPF external type 1, E2 - OSPF external type 2",
+              "       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2",
+              "       ia - IS-IS inter area, * - candidate default, U - per-user static route",
+              "       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP",
+              "       + - replicated route, % - next hop override",
+              "",
+              "Gateway of last resort is not set",
+              "",
+              "      10.0.0.0/8 is variably subnetted, 6 subnets, 2 masks",
+              "C        10.1.2.0/30 is directly connected, GigabitEthernet0/0",
+              "L        10.1.2.1/32 is directly connected, GigabitEthernet0/0",
+              "C        10.1.3.0/30 is directly connected, GigabitEthernet0/1",
+              "L        10.1.3.1/32 is directly connected, GigabitEthernet0/1",
+              "C        10.1.4.0/30 is directly connected, GigabitEthernet0/2",
+              "L        10.1.4.1/32 is directly connected, GigabitEthernet0/2",
+              "R     192.168.2.0/24 [120/1] via 10.1.2.2, 00:00:17, GigabitEthernet0/0",
+              "D     192.168.3.0/24 [90/3072] via 10.1.3.2, 00:31:05, GigabitEthernet0/1",
+              "O     192.168.4.0/24 [110/2] via 10.1.4.2, 00:29:51, GigabitEthernet0/2"
+            ]
+          },
+          {
+            "command": "show ip interface brief",
+            "lines": [
+              "Interface              IP-Address      OK? Method Status                Protocol",
+              "GigabitEthernet0/0     10.1.2.1        YES manual up                    up",
+              "GigabitEthernet0/1     10.1.3.1        YES manual up                    up",
+              "GigabitEthernet0/2     10.1.4.1        YES manual up                    up"
+            ]
+          }
+        ]
+      },
+      "R2": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip interface brief",
+            "lines": [
+              "Interface              IP-Address      OK? Method Status                Protocol",
+              "GigabitEthernet0/0     10.1.2.2        YES manual up                    up",
+              "GigabitEthernet0/1     192.168.2.1     YES manual up                    up"
+            ]
+          }
+        ]
+      },
+      "R3": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip interface brief",
+            "lines": [
+              "Interface              IP-Address      OK? Method Status                Protocol",
+              "GigabitEthernet0/0     10.1.3.2        YES manual up                    up",
+              "GigabitEthernet0/1     192.168.3.1     YES manual up                    up"
+            ]
+          }
+        ]
+      },
+      "R4": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip interface brief",
+            "lines": [
+              "Interface              IP-Address      OK? Method Status                Protocol",
+              "GigabitEthernet0/0     10.1.4.2        YES manual up                    up",
+              "GigabitEthernet0/1     192.168.4.1     YES manual up                    up"
+            ]
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which protocol runs between R1 and R2?",
+        "options": [
+          {
+            "id": "a",
+            "text": "RIPv2"
+          },
+          {
+            "id": "b",
+            "text": "EIGRP"
+          },
+          {
+            "id": "c",
+            "text": "OSPF"
+          },
+          {
+            "id": "d",
+            "text": "Static routes only"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Which protocol runs between R1 and R3?",
+        "options": [
+          {
+            "id": "a",
+            "text": "RIPv2"
+          },
+          {
+            "id": "b",
+            "text": "EIGRP"
+          },
+          {
+            "id": "c",
+            "text": "OSPF"
+          },
+          {
+            "id": "d",
+            "text": "Static routes only"
+          }
+        ],
+        "correct": ["b"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "Which protocol runs between R1 and R4?",
+        "options": [
+          {
+            "id": "a",
+            "text": "RIPv2"
+          },
+          {
+            "id": "b",
+            "text": "EIGRP"
+          },
+          {
+            "id": "c",
+            "text": "OSPF"
+          },
+          {
+            "id": "d",
+            "text": "Static routes only"
+          }
+        ],
+        "correct": ["c"]
+      },
+      {
+        "id": "i4",
+        "type": "mcq",
+        "stem": "Which of these routes does R1 trust the most?",
+        "options": [
+          {
+            "id": "a",
+            "text": "192.168.2.0/24"
+          },
+          {
+            "id": "b",
+            "text": "192.168.3.0/24"
+          },
+          {
+            "id": "c",
+            "text": "192.168.4.0/24"
+          }
+        ],
+        "correct": ["b"],
+        "optionFeedback": {
+          "a": {
+            "en": "RIP has AD 120, the highest of the three."
+          },
+          "c": {
+            "en": "OSPF has AD 110; EIGRP's 90 is lower, so more trusted."
+          }
+        }
+      }
+    ],
+    "explanation": {
+      "en": "Read the code letter of each route: R is RIP (AD 120), D is EIGRP (AD 90), O is OSPF (AD 110). The 'via' address and the interface tell you which neighbor sent it."
+    },
+    "status": "review"
+  },
+  {
+    "id": "troubleshooting-tools.ospf-detective.investigate.001",
+    "rev": 1,
+    "type": "investigate",
+    "topicId": "troubleshooting-tools",
+    "atoms": [
+      "troubleshooting-tools.protocol-detective",
+      "ospf.show-ip-protocols",
+      "ospf.show-ip-ospf-neighbor"
+    ],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 4,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "R1 and R2 are OSPF neighbors, but R2 has no neighbor toward R3. Find the cause.",
+    "topologyId": "topo.three-routers",
+    "startDevice": "R2",
+    "hint": {
+      "en": "Compare the neighbor tables, then look at R3's `show ip protocols`."
+    },
+    "misconceptions": ["M-PASSIVE-TOWARD-NEIGHBOR"],
+    "devices": {
+      "R2": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip ospf neighbor",
+            "lines": [
+              "Neighbor ID     Pri   State           Dead Time   Address         Interface",
+              "1.1.1.1           1   FULL/DR         00:00:33    10.0.12.1       GigabitEthernet0/0"
+            ]
+          },
+          {
+            "command": "show ip interface brief",
+            "lines": [
+              "Interface              IP-Address      OK? Method Status                Protocol",
+              "GigabitEthernet0/0     10.0.12.2       YES manual up                    up",
+              "GigabitEthernet0/1     10.0.23.2       YES manual up                    up"
+            ]
+          }
+        ]
+      },
+      "R3": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip protocols",
+            "lines": [
+              "Routing Protocol is \"ospf 1\"",
+              "  Outgoing update filter list for all interfaces is not set",
+              "  Incoming update filter list for all interfaces is not set",
+              "  Router ID 3.3.3.3",
+              "  Number of areas in this router is 1. 1 normal 0 stub 0 nssa",
+              "  Maximum path: 4",
+              "  Routing for Networks:",
+              "    10.0.23.0 0.0.0.3 area 0",
+              "    192.168.3.0 0.0.0.255 area 0",
+              "  Passive Interface(s):",
+              "    GigabitEthernet0/0",
+              "  Routing Information Sources:",
+              "    Gateway         Distance      Last Update",
+              "  Distance: (default is 110)"
+            ]
+          },
+          {
+            "command": "show ip ospf neighbor",
+            "lines": []
+          },
+          {
+            "command": "show ip interface brief",
+            "lines": [
+              "Interface              IP-Address      OK? Method Status                Protocol",
+              "GigabitEthernet0/0     10.0.23.3       YES manual up                    up",
+              "GigabitEthernet0/1     192.168.3.1     YES manual up                    up"
+            ]
+          }
+        ]
+      },
+      "R1": {
+        "model": "isr2911",
+        "outputs": [
+          {
+            "command": "show ip ospf neighbor",
+            "lines": [
+              "Neighbor ID     Pri   State           Dead Time   Address         Interface",
+              "2.2.2.2           1   FULL/BDR        00:00:38    10.0.12.2       GigabitEthernet0/0"
+            ]
+          }
+        ]
+      }
+    },
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which interface on R3 stops the neighbor from forming?",
+        "options": [
+          {
+            "id": "a",
+            "text": "R3 GigabitEthernet0/0"
+          },
+          {
+            "id": "b",
+            "text": "R3 GigabitEthernet0/1"
+          },
+          {
+            "id": "c",
+            "text": "R2 GigabitEthernet0/1"
+          },
+          {
+            "id": "d",
+            "text": "R2 GigabitEthernet0/0"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Why does no neighbor form on that link?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The interface is passive, so it sends no hellos"
+          },
+          {
+            "id": "b",
+            "text": "The two routers use different process IDs"
+          },
+          {
+            "id": "c",
+            "text": "The link is administratively down"
+          },
+          {
+            "id": "d",
+            "text": "R3's router ID is too high"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "Process IDs are local; they do not have to match."
+          },
+          "c": {
+            "en": "show ip interface brief shows the link up/up."
+          },
+          "d": {
+            "en": "The router ID only has to be unique."
+          }
+        }
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "What is R3's router ID?",
+        "accept": ["3.3.3.3"]
+      }
+    ],
+    "explanation": {
+      "en": "R3 lists GigabitEthernet0/0, its link to R2, as a passive interface. A passive interface sends no hellos, so no neighbor can form on it. Only the LAN interface toward hosts should be passive."
+    },
+    "status": "review"
+  }
+]

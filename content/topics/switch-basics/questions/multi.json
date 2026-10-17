@@ -1,0 +1,115 @@
+[
+  {
+    "id": "switch-basics.frame-forwarding.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.frame-forwarding"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two frames does SW1 flood out the other ports of the VLAN? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "A frame to ffff.ffff.ffff"
+      },
+      {
+        "id": "b",
+        "text": "A unicast to a MAC that is not in the table"
+      },
+      {
+        "id": "c",
+        "text": "A unicast to a MAC learned on another port"
+      },
+      {
+        "id": "d",
+        "text": "A unicast to a MAC learned on the incoming port"
+      },
+      {
+        "id": "e",
+        "text": "A frame from a new source MAC to a known destination"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "A known destination is forwarded out its one port."
+      },
+      "d": {
+        "en": "This frame is filtered (dropped)."
+      },
+      "e": {
+        "en": "The source is learned, but the frame is forwarded normally."
+      }
+    },
+    "explanation": {
+      "en": "Broadcasts and unknown unicasts are flooded within the VLAN. A known unicast goes out one port, and a frame whose destination is on the incoming port is filtered."
+    },
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.management-svi.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.management-svi", "switch-basics.default-gateway"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two commands are entered under interface vlan 1 to give SW1 a working management address? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "ip address 192.168.1.2 255.255.255.0"
+      },
+      {
+        "id": "b",
+        "text": "no shutdown"
+      },
+      {
+        "id": "c",
+        "text": "ip default-gateway 192.168.1.1"
+      },
+      {
+        "id": "d",
+        "text": "switchport mode access"
+      },
+      {
+        "id": "e",
+        "text": "ip routing"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "This is a global command, not an interface command."
+      },
+      "d": {
+        "en": "switchport commands belong to physical ports, not an SVI."
+      },
+      "e": {
+        "en": "A 2960 has no ip routing, and management does not need it."
+      }
+    },
+    "explanation": {
+      "en": "The SVI needs an address and must be enabled; the default gateway is a separate global command. Verify with show ip interface brief."
+    },
+    "misconceptions": ["M-SVI-DOWN"],
+    "status": "review"
+  }
+]

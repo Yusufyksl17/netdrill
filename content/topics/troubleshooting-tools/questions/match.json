@@ -1,0 +1,85 @@
+[
+  {
+    "id": "troubleshooting-tools.show-commands.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "troubleshooting-tools",
+    "atoms": [
+      "trunking.show-interfaces-trunk",
+      "vlans.show-vlan-brief",
+      "etherchannel.show-summary",
+      "stp.show-spanning-tree"
+    ],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "stem": "Match each command with what it shows.",
+    "pairs": [
+      {
+        "left": "show interfaces trunk",
+        "right": "Native VLAN and allowed/active VLANs per trunk"
+      },
+      {
+        "left": "show vlan brief",
+        "right": "Access ports in each VLAN"
+      },
+      {
+        "left": "show etherchannel summary",
+        "right": "Port-channel flags and bundled member ports"
+      },
+      {
+        "left": "show spanning-tree vlan 10",
+        "right": "Root bridge, port roles and states for VLAN 10"
+      }
+    ],
+    "extraRight": ["DHCP leases handed out by the router"],
+    "explanation": {
+      "en": "Pair every configuration with the command that proves it worked; that habit is what simulation questions reward."
+    },
+    "status": "review"
+  },
+  {
+    "id": "troubleshooting-tools.route-codes.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "troubleshooting-tools",
+    "atoms": ["troubleshooting-tools.route-codes", "troubleshooting-tools.admin-distance"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "Match each route code with its source and default AD.",
+    "pairs": [
+      {
+        "left": "C",
+        "right": "Connected (AD 0)"
+      },
+      {
+        "left": "S",
+        "right": "Static (AD 1)"
+      },
+      {
+        "left": "D",
+        "right": "EIGRP (AD 90)"
+      },
+      {
+        "left": "O",
+        "right": "OSPF (AD 110)"
+      },
+      {
+        "left": "R",
+        "right": "RIP (AD 120)"
+      }
+    ],
+    "extraRight": ["Default route (AD 0)"],
+    "explanation": {
+      "en": "The code letter tells you the source; each source has its default administrative distance."
+    },
+    "status": "review"
+  }
+]

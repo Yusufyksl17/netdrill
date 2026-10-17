@@ -1,0 +1,183 @@
+[
+  {
+    "id": "eigrp.show-ip-eigrp-topology.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.show-ip-eigrp-topology", "eigrp.successor"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip eigrp topology",
+        "lines": [
+          "EIGRP-IPv4 Topology Table for AS(100)/ID(1.1.1.1)",
+          "Codes: P - Passive, A - Active, U - Update, Q - Query, R - Reply,",
+          "       r - reply Status, s - sia Status",
+          "",
+          "P 10.0.12.0/30, 1 successors, FD is 2816",
+          "        via Connected, GigabitEthernet0/0",
+          "P 10.0.13.0/30, 1 successors, FD is 28160",
+          "        via Connected, FastEthernet0/1",
+          "P 10.0.24.0/30, 1 successors, FD is 3072",
+          "        via 10.0.12.2 (3072/2816), GigabitEthernet0/0",
+          "P 10.0.34.0/30, 1 successors, FD is 3328",
+          "        via 10.0.12.2 (3328/3072), GigabitEthernet0/0",
+          "        via 10.0.13.3 (28416/2816), FastEthernet0/1",
+          "P 192.168.4.0/24, 1 successors, FD is 3328",
+          "        via 10.0.12.2 (3328/3072), GigabitEthernet0/0",
+          "        via 10.0.13.3 (28672/3072), FastEthernet0/1"
+        ],
+        "source": "authored"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which next hop is the successor for 192.168.4.0/24?",
+        "options": [
+          {
+            "id": "a",
+            "text": "10.0.12.2"
+          },
+          {
+            "id": "b",
+            "text": "10.0.13.3"
+          },
+          {
+            "id": "c",
+            "text": "Both, they share the load"
+          },
+          {
+            "id": "d",
+            "text": "Neither, the route is active"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Is the path via 10.0.13.3 a feasible successor?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes: its RD 3072 is lower than the FD 3328"
+          },
+          {
+            "id": "b",
+            "text": "No: its FD 28672 is higher than 3328"
+          },
+          {
+            "id": "c",
+            "text": "No: feasible successors must have the same metric"
+          },
+          {
+            "id": "d",
+            "text": "Yes: every path in the table is a feasible successor"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "What is the feasible distance of the route to 192.168.4.0/24?",
+        "accept": ["3328"]
+      }
+    ],
+    "hint": {
+      "en": "In each via line the numbers are (FD through that neighbor / RD of that neighbor)."
+    },
+    "explanation": {
+      "en": "The successor is the lowest-FD path (via 10.0.12.2, 3328). The other path's RD 3072 is below 3328, so it meets the feasibility condition and is a loop-free backup even though its own FD is much higher."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.show-ip-route-eigrp.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.show-ip-route-eigrp", "eigrp.route-codes", "eigrp.ad"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip route eigrp",
+        "lines": [
+          "      10.0.0.0/8 is variably subnetted, 5 subnets, 2 masks",
+          "D        10.0.24.0/30 [90/3072] via 10.0.12.2, 00:12:44, GigabitEthernet0/0",
+          "D     192.168.4.0/24 [90/3328] via 10.0.12.2, 00:12:40, GigabitEthernet0/0",
+          "D EX  203.0.113.0/24 [170/3328] via 10.0.12.2, 00:05:02, GigabitEthernet0/0"
+        ],
+        "source": "authored"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "What is the administrative distance of the route to 203.0.113.0/24?",
+        "accept": ["170"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "What does EX mean on that route?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It was redistributed into EIGRP from another source"
+          },
+          {
+            "id": "b",
+            "text": "It crosses more than one router"
+          },
+          {
+            "id": "c",
+            "text": "It is a backup (feasible successor) route"
+          },
+          {
+            "id": "d",
+            "text": "It is a summary route"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "What is the EIGRP metric of the route to 192.168.4.0/24?",
+        "accept": ["3328"]
+      }
+    ],
+    "explanation": {
+      "en": "In [AD/metric] the first number is the administrative distance: 90 for internal EIGRP (D) and 170 for external EIGRP (D EX). External routes entered EIGRP by redistribution."
+    },
+    "status": "review"
+  }
+]

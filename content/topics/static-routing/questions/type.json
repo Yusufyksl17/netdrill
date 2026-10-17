@@ -1,0 +1,327 @@
+[
+  {
+    "id": "static-routing.ip-route.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.ip-route"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "lan": { "kind": "ipv4Subnet", "prefix": 24 },
+      "net": { "kind": "derived", "of": "lan", "expr": "network" },
+      "link": { "kind": "ipv4Subnet", "prefix": 30, "pool": "10.0.0.0/8" },
+      "nh": { "kind": "derived", "of": "link", "expr": "lastHost" }
+    },
+    "stem": "Add a static route on R1 to {net}/24 via the next hop {nh}.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "answer": {
+      "lines": ["ip route {net} 255.255.255.0 {nh}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Destination, subnet mask, next hop. Verify with 'show ip route static': the entry shows as 'S' with [1/0]."
+    },
+    "misconceptions": ["M-STATIC-WRONG-MASK"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.ip-route.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.ip-route", "static-routing.return-route"],
+    "level": 3,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "lan": { "kind": "ipv4Subnet", "prefix": 24, "pool": "172.16.0.0/12" },
+      "net": { "kind": "derived", "of": "lan", "expr": "network" }
+    },
+    "stem": "R1 routes to R2's LAN, but replies to R1's LAN {net}/24 are lost. Add the missing route on R2; R1 is at 10.0.12.1.",
+    "context": { "device": "R2", "mode": "global", "prompt": "R2(config)#", "model": "isr4321" },
+    "answer": {
+      "lines": ["ip route {net} 255.255.255.0 10.0.12.1"],
+      "order": "strict"
+    },
+    "hint": { "en": "The reply travels from R2 back toward R1's LAN." },
+    "explanation": {
+      "en": "R2 needs a route back to R1's LAN, or every reply is dropped. Verify on R2 with 'show ip route static', then ping again."
+    },
+    "misconceptions": ["M-NO-RETURN-ROUTE"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.ip-route.type.003",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.ip-route"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "third": { "kind": "int", "min": 2, "max": 254 }
+    },
+    "stem": "Remove R1's route 'ip route 192.168.{third}.0 255.255.255.0 10.0.12.2'.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "answer": {
+      "lines": ["no ip route 192.168.{third}.0 255.255.255.0 10.0.12.2"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Repeat the route with 'no' in front to delete it. 'show ip route static' should no longer list it."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.ip-route-interface.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.ip-route-interface"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "lan": { "kind": "ipv4Subnet", "prefix": 24 },
+      "net": { "kind": "derived", "of": "lan", "expr": "network" },
+      "serial": { "kind": "choice", "values": ["s0/0/0", "s0/0/1", "s0/1/0"] }
+    },
+    "stem": "Add a static route on R1 to {net}/24 out of the point-to-point serial link {serial}. Use the interface only.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "answer": {
+      "lines": ["ip route {net} 255.255.255.0 {serial}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "On a point-to-point link there is only one possible neighbour, so the exit interface alone is enough. 'show ip route' lists it as directly connected via that interface."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.ip-route-fully-specified.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.ip-route-fully-specified"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "intf": { "kind": "choice", "values": ["g0/0/0", "g0/0/1"] },
+      "third": { "kind": "int", "min": 2, "max": 254 }
+    },
+    "stem": "Add a fully specified route on R1 to 192.168.{third}.0/24: exit interface {intf}, next hop 10.0.12.2.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr4321" },
+    "answer": {
+      "lines": ["ip route 192.168.{third}.0 255.255.255.0 {intf} 10.0.12.2"],
+      "order": "strict"
+    },
+    "hint": { "en": "The interface comes before the next-hop address." },
+    "explanation": {
+      "en": "Naming both the interface and the next hop avoids proxy ARP on Ethernet. Verify with 'show ip route static'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.default-route.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.default-route"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "isp": { "kind": "choice", "values": ["203.0.113.1", "198.51.100.1", "192.0.2.1"] }
+    },
+    "stem": "Give R1 a default route through the ISP router at {isp}.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr4321" },
+    "answer": {
+      "lines": ["ip route 0.0.0.0 0.0.0.0 {isp}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "0.0.0.0 0.0.0.0 matches any destination without a more specific route. 'show ip route' then shows 'Gateway of last resort is {isp}'."
+    },
+    "misconceptions": ["M-DEFAULT-ROUTE-MASK"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.default-route.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.default-route"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "last": { "kind": "int", "min": 1, "max": 254 }
+    },
+    "stem": "SW1 is a Catalyst 3650 with 'ip routing' enabled. Send all unknown traffic to the router at 10.10.0.{last}.",
+    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c3650" },
+    "answer": {
+      "lines": ["ip route 0.0.0.0 0.0.0.0 10.10.0.{last}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "A routing switch uses a default route like a router does; 'ip default-gateway' only applies while IP routing is off. Verify with 'show ip route'."
+    },
+    "misconceptions": ["M-DEFAULT-ROUTE-MASK"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.host-route.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.host-route"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "srv": { "kind": "int", "min": 2, "max": 254 }
+    },
+    "stem": "Send traffic for the single server 172.16.5.{srv} via 10.0.13.2. Do not include the rest of its subnet.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "answer": {
+      "lines": ["ip route 172.16.5.{srv} 255.255.255.255 10.0.13.2"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Mask 255.255.255.255 makes a /32 host route, which wins over any shorter route by longest match. Check it with 'show ip route 172.16.5.{srv}'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.floating-static.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.floating-static", "static-routing.admin-distance"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "lan": { "kind": "ipv4Subnet", "prefix": 24 },
+      "net": { "kind": "derived", "of": "lan", "expr": "network" }
+    },
+    "stem": "R1 learns {net}/24 from OSPF. Add a backup route via 10.0.13.2 whose administrative distance is 5 higher than OSPF's.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "answer": {
+      "lines": ["ip route {net} 255.255.255.0 10.0.13.2 115"],
+      "order": "strict"
+    },
+    "hint": { "en": "OSPF's administrative distance is 110." },
+    "explanation": {
+      "en": "AD 115 keeps the static route out of the table while the OSPF route (110) exists. Check with 'show ip route {net}': it shows OSPF until that route is lost."
+    },
+    "misconceptions": ["M-FLOATING-AD-LOW"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.floating-static.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.floating-static", "static-routing.default-route"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "ad": { "kind": "int", "min": 5, "max": 250 }
+    },
+    "stem": "R1's primary default route goes to ISP1 (203.0.113.1). Add a backup default route via ISP2 at 198.51.100.1 with AD {ad}.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr4321" },
+    "answer": {
+      "lines": ["ip route 0.0.0.0 0.0.0.0 198.51.100.1 {ad}"],
+      "order": "strict"
+    },
+    "hint": { "en": "The distance goes after the next hop." },
+    "explanation": {
+      "en": "The primary default route has AD 1, so any higher AD makes this one a backup. 'show ip route' keeps showing ISP1 as the gateway of last resort until that route is removed."
+    },
+    "misconceptions": ["M-FLOATING-AD-LOW"],
+    "status": "review"
+  },
+  {
+    "id": "static-routing.show-ip-route.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.show-ip-route"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "stem": "List only the static routes in R1's routing table.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "answer": {
+      "lines": ["show ip route static"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The 'static' keyword filters the table to 'S' and 'S*' entries."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.show-ip-route.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.show-ip-route"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "stem": "You just added a default route. Without leaving global configuration, view the full routing table.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr4321" },
+    "answer": {
+      "lines": ["do show ip route"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'do' runs an EXEC command from configuration mode. Look for the 'S*' entry and the 'Gateway of last resort' line."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.show-ip-route-prefix.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.show-ip-route-prefix"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "params": {
+      "lan": { "kind": "ipv4Subnet", "prefix": 24 },
+      "net": { "kind": "derived", "of": "lan", "expr": "network" }
+    },
+    "stem": "Show only the routing table entry R1 uses for {net}.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "answer": {
+      "lines": ["show ip route {net}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The output names the route source ('Known via'), the distance and metric, and the next hop for that one destination."
+    },
+    "status": "review"
+  }
+]

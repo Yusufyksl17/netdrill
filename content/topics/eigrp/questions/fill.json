@@ -1,0 +1,184 @@
+[
+  {
+    "id": "eigrp.network.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.network"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "params": {
+      "sub": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "network"
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "mask"
+      },
+      "wc": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "wildcard"
+      }
+    },
+    "stem": "Enable EIGRP on the interface in {net}/30 only.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "template": ["network {net} {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["{wc}"],
+        "choices": ["{wc}", "{mask}", "0.0.0.255"]
+      }
+    },
+    "explanation": {
+      "en": "The wildcard is the inverted mask: /30 gives 0.0.0.3. Check with show ip eigrp interfaces."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "eigrp.router-id.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.router-id", "eigrp.no-auto-summary", "eigrp.router-eigrp"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "params": {
+      "asn": {
+        "kind": "int",
+        "min": 1,
+        "max": 65535
+      },
+      "rid": {
+        "kind": "choice",
+        "values": ["1.1.1.1", "2.2.2.2", "10.0.0.1", "192.0.2.11"]
+      }
+    },
+    "stem": "In EIGRP AS {asn}, set router ID {rid} and turn off automatic summarisation.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["router eigrp {asn}", "{{1}} router-id {rid}", "{{2}} auto-summary"],
+    "blanks": {
+      "1": {
+        "accept": ["eigrp"],
+        "choices": ["eigrp", "ip", "set"]
+      },
+      "2": {
+        "accept": ["no"],
+        "choices": ["no", "disable", "stop"]
+      }
+    },
+    "explanation": {
+      "en": "EIGRP's router ID command starts with eigrp; the router ID is shown by show ip protocols, which also says whether automatic summarisation is disabled."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.variance.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.variance"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "stem": "Let EIGRP also use feasible successors whose metric is up to twice the best metric.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "template": ["variance {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["2"],
+        "choices": ["2", "1", "200"]
+      }
+    },
+    "explanation": {
+      "en": "variance 2 installs feasible successors whose metric is less than 2 x the best metric. The default, 1, allows only equal-cost paths."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.show-ip-eigrp-topology.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.show-ip-eigrp-topology"],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 2,
+    "stem": "Show R1's successors and feasible successors.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "template": ["show ip eigrp {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["topology"],
+        "choices": ["topology", "neighbors", "interfaces"]
+      }
+    },
+    "explanation": {
+      "en": "Only the topology table lists feasible successors; the routing table shows the successors alone."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.show-ip-eigrp-neighbors.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.show-ip-eigrp-neighbors", "eigrp.show-ip-route-eigrp"],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 2,
+    "stem": "Check R1's EIGRP neighbors, then list only the EIGRP routes.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "template": ["show ip eigrp {{1}}", "show ip route {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["neighbors"],
+        "choices": ["neighbors", "topology", "interfaces"]
+      },
+      "2": {
+        "accept": ["eigrp"],
+        "choices": ["eigrp", "static", "ospf"]
+      }
+    },
+    "explanation": {
+      "en": "Neighbors come first: without them no D routes can appear. show ip route eigrp then filters the routing table to EIGRP routes."
+    },
+    "status": "review"
+  }
+]

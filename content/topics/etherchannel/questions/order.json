@@ -1,0 +1,113 @@
+[
+  {
+    "id": "etherchannel.interface-port-channel.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.channel-group-lacp", "etherchannel.interface-port-channel"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Put the commands in order to bundle Gi0/1 and Gi0/2 into LACP Port-channel {grp} and make it a trunk.",
+    "params": {
+      "grp": {
+        "kind": "int",
+        "min": 1,
+        "max": 6
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "lines": [
+      "interface range GigabitEthernet0/1 - 2",
+      "channel-group {grp} mode active",
+      "exit",
+      "interface port-channel {grp}",
+      "switchport mode trunk"
+    ],
+    "distractors": ["channel-group {grp} mode desirable", "channel-protocol pagp"],
+    "hint": {
+      "en": "Members first, then the logical interface."
+    },
+    "explanation": {
+      "en": "Members join the channel first; then the trunk setting on the Port-channel is copied to both members. Verify with 'show etherchannel summary' and 'show interfaces trunk'."
+    },
+    "misconceptions": ["M-EC-ORDER"],
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.no-switchport.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "etherchannel",
+    "atoms": [
+      "etherchannel.no-switchport",
+      "etherchannel.channel-group-lacp",
+      "etherchannel.interface-port-channel"
+    ],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 4,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Put the commands in order to build a Layer 3 LACP EtherChannel on SW1 (a 3560) with address {ip}/{prefix}.",
+    "params": {
+      "net": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "firstHost"
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "mask"
+      },
+      "prefix": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "prefix"
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c3560"
+    },
+    "lines": [
+      "interface range GigabitEthernet0/1 - 2",
+      "no switchport",
+      "channel-group 1 mode active",
+      "exit",
+      "interface port-channel 1",
+      "ip address {ip} {mask}"
+    ],
+    "distractors": ["switchport mode trunk", "switchport trunk encapsulation dot1q"],
+    "hint": {
+      "en": "Routed members, then the bundle, then the address."
+    },
+    "explanation": {
+      "en": "Members become routed ports first, then join the channel; the IP address goes on the Port-channel. Verify with 'show etherchannel summary' (Po1(RU))."
+    },
+    "status": "review"
+  }
+]

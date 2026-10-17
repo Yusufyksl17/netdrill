@@ -33,6 +33,8 @@ export const SESSION_LENGTHS = { quick: 5, activity: 10, standard: 15, long: 30 
 export const ACTIVITIES = {
   commands: ['type-command'],
   quiz: ['mcq', 'multi-select', 'match', 'fill-blank', 'order-lines'],
+  /** Level 5 (Phase 5): read show outputs, investigate devices. */
+  diagnose: ['exhibit', 'investigate'],
 } as const;
 
 export type Activity = keyof typeof ACTIVITIES;

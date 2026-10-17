@@ -1,0 +1,267 @@
+[
+  {
+    "id": "stp.show-spanning-tree.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "stp",
+    "atoms": ["stp.show-spanning-tree", "stp.root-election", "stp.bridge-id", "stp.rstp-roles"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Use the output from SW2 to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW2",
+        "command": "show spanning-tree vlan 10",
+        "lines": [
+          "VLAN0010",
+          "  Spanning tree enabled protocol rstp",
+          "  Root ID    Priority    24586",
+          "             Address     0019.e8a1.3c00",
+          "             Cost        4",
+          "             Port        25 (GigabitEthernet0/1)",
+          "             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec",
+          "",
+          "  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)",
+          "             Address     0019.e8b7.5a80",
+          "             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec",
+          "             Aging Time  300 sec",
+          "",
+          "Interface           Role Sts Cost      Prio.Nbr Type",
+          "------------------- ---- --- --------- -------- --------------------------------",
+          "Fa0/4               Desg FWD 19        128.4    P2p Edge",
+          "Fa0/5               Desg FWD 19        128.5    P2p Edge",
+          "Gi0/1               Root FWD 4         128.25   P2p",
+          "Gi0/2               Altn BLK 4         128.26   P2p"
+        ],
+        "source": "authored"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which statement about SW2 in VLAN 10 is true?",
+        "options": [
+          {
+            "id": "a",
+            "text": "SW2 is not the root bridge; it reaches the root through Gi0/1"
+          },
+          {
+            "id": "b",
+            "text": "SW2 is the root bridge"
+          },
+          {
+            "id": "c",
+            "text": "SW2 is the root bridge and Gi0/1 is its root port"
+          },
+          {
+            "id": "d",
+            "text": "SW2 has two root ports, Gi0/1 and Gi0/2"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "The Root ID address and priority differ from SW2's Bridge ID, and a root port is listed."
+          },
+          "c": {
+            "en": "A root bridge has no root port; all its ports are designated."
+          },
+          "d": {
+            "en": "A switch has only one root port per VLAN; Gi0/2 is alternate."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Which port is blocking in VLAN 10?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Gi0/2"
+          },
+          {
+            "id": "b",
+            "text": "Gi0/1"
+          },
+          {
+            "id": "c",
+            "text": "Fa0/4"
+          },
+          {
+            "id": "d",
+            "text": "None"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "Which bridge priority was configured on the root bridge for VLAN 10?",
+        "accept": ["24576"]
+      }
+    ],
+    "hint": {
+      "en": "Compare the Root ID with the Bridge ID, then read the Role and Sts columns."
+    },
+    "explanation": {
+      "en": "SW2 is not the root: the Root ID differs from its Bridge ID and lists a root port (Gi0/1, cost 4). Gi0/2 is an alternate port in the discarding (BLK) state. The root's priority 24586 is 24576 + VLAN 10, the value set by \"root primary\"."
+    },
+    "misconceptions": ["M-ROOT-PORT-VS-ROOT-BRIDGE"],
+    "status": "review"
+  },
+  {
+    "id": "stp.bpduguard.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "stp",
+    "atoms": ["stp.bpduguard-default", "stp.show-spanning-tree-summary", "stp.show-err-disabled"],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "A user plugged a small switch into the \"Lab-desk\" port of SW1. Use the outputs to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show spanning-tree summary",
+        "lines": [
+          "Switch is in rapid-pvst mode",
+          "Root bridge for: VLAN0010, VLAN0020",
+          "Extended system ID                      is enabled",
+          "Portfast Default                        is enabled",
+          "PortFast BPDU Guard Default             is enabled",
+          "Portfast BPDU Filter Default            is disabled",
+          "Loopguard Default                       is disabled",
+          "EtherChannel misconfig guard            is enabled",
+          "UplinkFast                              is disabled",
+          "BackboneFast                            is disabled",
+          "Configured Pathcost method used is short",
+          "",
+          "Name                   Blocking Listening Learning Forwarding STP Active",
+          "---------------------- -------- --------- -------- ---------- ----------",
+          "VLAN0010                     0         0        0          4          4",
+          "VLAN0020                     0         0        0          3          3",
+          "---------------------- -------- --------- -------- ---------- ----------",
+          "2 vlans                      0         0        0          7          7"
+        ],
+        "source": "authored"
+      },
+      {
+        "id": "e2",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show interfaces status err-disabled",
+        "lines": [
+          "Port      Name               Status       Reason               Err-disabled Vlans",
+          "Fa0/9     Lab-desk           err-disabled bpduguard"
+        ],
+        "source": "authored"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Why is Fa0/9 err-disabled?",
+        "options": [
+          {
+            "id": "a",
+            "text": "BPDU Guard, enabled by default on PortFast ports, received a BPDU"
+          },
+          {
+            "id": "b",
+            "text": "Root Guard heard a superior BPDU"
+          },
+          {
+            "id": "c",
+            "text": "Port security saw a second MAC address"
+          },
+          {
+            "id": "d",
+            "text": "Loop Guard stopped receiving BPDUs"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "Root Guard blocks the port (root-inconsistent); it does not err-disable it."
+          },
+          "c": {
+            "en": "That reason would read psecure-violation."
+          },
+          "d": {
+            "en": "Loop Guard puts a port in loop-inconsistent state, not err-disabled."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "The small switch is removed. What must the administrator still do to restore Fa0/9?",
+        "options": [
+          {
+            "id": "a",
+            "text": "shutdown, then no shutdown on Fa0/9"
+          },
+          {
+            "id": "b",
+            "text": "Nothing; the port recovers after 300 seconds"
+          },
+          {
+            "id": "c",
+            "text": "no spanning-tree portfast default"
+          },
+          {
+            "id": "d",
+            "text": "spanning-tree mode pvst"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "Automatic recovery works only after \"errdisable recovery cause bpduguard\" is configured."
+          },
+          "c": {
+            "en": "That weakens the protection of all access ports and does not re-enable Fa0/9."
+          },
+          "d": {
+            "en": "The STP mode has nothing to do with the err-disabled state."
+          }
+        }
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "Which STP mode does SW1 run? (Type the keyword used in the spanning-tree mode command.)",
+        "accept": ["rapid-pvst"]
+      }
+    ],
+    "hint": {
+      "en": "Read the Reason column, then the global defaults in the summary."
+    },
+    "explanation": {
+      "en": "With PortFast and BPDU Guard on by default, the BPDU from the small switch err-disabled Fa0/9. After removing the switch, bounce the port with shutdown / no shutdown (no errdisable recovery is configured). SW1 is the root for VLANs 10 and 20 and runs rapid-pvst."
+    },
+    "misconceptions": ["M-ERRDISABLE-RECOVERY"],
+    "status": "review"
+  }
+]

@@ -1,0 +1,289 @@
+[
+  {
+    "id": "stp.root-primary.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "stp",
+    "atoms": ["stp.root-primary"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Make SW1 the root bridge for VLAN {vid} with the macro.",
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["spanning-tree vlan {vid} root {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["primary"],
+        "choices": ["primary", "secondary", "bridge", "master"]
+      }
+    },
+    "explanation": {
+      "en": "The root primary macro picks a priority low enough to win the election (24576 or lower). Verify with 'show spanning-tree vlan {vid}': \"This bridge is the root\"."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.mode.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "stp",
+    "atoms": ["stp.mode"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Run Rapid PVST+ on SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["spanning-tree mode {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["rapid-pvst"],
+        "choices": ["rapid-pvst", "pvst", "rstp", "rapid"]
+      }
+    },
+    "explanation": {
+      "en": "The keyword is rapid-pvst: RSTP with one instance per VLAN. Verify with 'show spanning-tree summary' (\"Switch is in rapid-pvst mode\")."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.portfast.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "stp",
+    "atoms": ["stp.portfast", "stp.bpduguard"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "This port connects a PC. Make it forward at once and shut it down if a BPDU ever arrives.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "template": ["spanning-tree {{1}}", "spanning-tree bpduguard {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["portfast"],
+        "choices": ["portfast", "edgeport", "fast"]
+      },
+      "2": {
+        "accept": ["enable"],
+        "choices": ["enable", "default", "on"]
+      }
+    },
+    "explanation": {
+      "en": "PortFast makes the edge port forward immediately; BPDU Guard err-disables it if a switch appears. Verify with 'show spanning-tree interface <port> detail'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.bpduguard-default.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "stp",
+    "atoms": ["stp.bpduguard-default", "stp.portfast-default"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Turn on PortFast for all access ports and BPDU Guard for all PortFast ports, globally.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["spanning-tree portfast {{1}}", "spanning-tree portfast {{2}} default"],
+    "blanks": {
+      "1": {
+        "accept": ["default"],
+        "choices": ["default", "enable", "all"]
+      },
+      "2": {
+        "accept": ["bpduguard"],
+        "choices": ["bpduguard", "bpdufilter", "guard"]
+      }
+    },
+    "explanation": {
+      "en": "Both global defaults hang off the portfast keyword. Verify with 'show spanning-tree summary'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.errdisable-recovery.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "stp",
+    "atoms": ["stp.errdisable-recovery"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Re-enable ports err-disabled by BPDU Guard automatically after {sec} seconds.",
+    "params": {
+      "sec": {
+        "kind": "choice",
+        "values": ["60", "120", "300", "600"]
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["errdisable recovery cause {{1}}", "errdisable recovery {{2}} {sec}"],
+    "blanks": {
+      "1": {
+        "accept": ["bpduguard"],
+        "choices": ["bpduguard", "portfast", "stp"]
+      },
+      "2": {
+        "accept": ["interval"],
+        "choices": ["interval", "timer", "time"]
+      }
+    },
+    "explanation": {
+      "en": "The cause and the interval are two separate global commands. Verify with 'show errdisable recovery'."
+    },
+    "misconceptions": ["M-ERRDISABLE-RECOVERY"],
+    "status": "review"
+  },
+  {
+    "id": "stp.port-priority.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "stp",
+    "atoms": ["stp.port-priority", "stp.cost"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "On this port, lower the port priority to the next valid value below the default, and set the cost to {cost}, both for VLAN {vid}.",
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "cost": {
+        "kind": "int",
+        "min": 1,
+        "max": 18
+      }
+    },
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "template": [
+      "spanning-tree vlan {vid} port-priority {{1}}",
+      "spanning-tree vlan {vid} {{2}} {cost}"
+    ],
+    "blanks": {
+      "1": {
+        "accept": ["112"],
+        "choices": ["112", "127", "64", "96"]
+      },
+      "2": {
+        "accept": ["cost"],
+        "choices": ["cost", "path-cost", "weight"]
+      }
+    },
+    "hint": {
+      "en": "The default port priority is 128."
+    },
+    "explanation": {
+      "en": "Port priority goes in steps of 16, so the value below the default 128 is 112. The cost command uses the same per-VLAN form. Verify with 'show spanning-tree vlan {vid}' (Prio.Nbr and Cost columns)."
+    },
+    "misconceptions": ["M-STP-PRIORITY-STEP"],
+    "status": "review"
+  },
+  {
+    "id": "stp.guard.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "stp",
+    "atoms": ["stp.guard"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "This port faces an access switch that must never become the root. Protect it.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "template": ["spanning-tree guard {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["root"],
+        "choices": ["root", "loop", "bpdu", "none"]
+      }
+    },
+    "explanation": {
+      "en": "Root Guard puts the port in root-inconsistent (blocked) state if a superior BPDU arrives. Verify with 'show spanning-tree interface <port> detail'."
+    },
+    "status": "review"
+  }
+]

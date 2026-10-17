@@ -26,6 +26,139 @@
         "pattern": "show interfaces status err-disabled",
         "atom": "stp.show-err-disabled",
         "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show errdisable recovery",
+        "atom": "stp.show-errdisable-recovery",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ],
+    "global": [
+      {
+        "pattern": "spanning-tree mode {pvst|rapid-pvst|mst}",
+        "noPattern": "spanning-tree mode [{pvst|rapid-pvst|mst}]",
+        "negatable": true,
+        "atom": "stp.mode",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree vlan <vlan-list> root {primary|secondary}",
+        "noPattern": "spanning-tree vlan <vlan-list> root [{primary|secondary}]",
+        "negatable": true,
+        "atom": "stp.root-primary",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree vlan <vlan-list> priority <number:0-61440>",
+        "noPattern": "spanning-tree vlan <vlan-list> priority [<number:0-61440>]",
+        "negatable": true,
+        "atom": "stp.priority",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree portfast default",
+        "negatable": true,
+        "atom": "stp.portfast-default",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree portfast bpduguard default",
+        "negatable": true,
+        "atom": "stp.bpduguard-default",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree portfast bpdufilter default",
+        "negatable": true,
+        "atom": "stp.bpdufilter",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree loopguard default",
+        "negatable": true,
+        "atom": "stp.guard",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "errdisable recovery cause {all|arp-inspection|bpduguard|dhcp-rate-limit|link-flap|loopback|psecure-violation|udld}",
+        "negatable": true,
+        "atom": "stp.errdisable-recovery",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "errdisable recovery interval <number>",
+        "noPattern": "errdisable recovery interval [<number>]",
+        "negatable": true,
+        "atom": "stp.errdisable-recovery",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ],
+    "config-if": [
+      {
+        "pattern": "spanning-tree portfast [trunk]",
+        "negatable": true,
+        "atom": "stp.portfast",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree portfast disable",
+        "atom": "stp.portfast",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree portfast edge [trunk]",
+        "negatable": true,
+        "atom": "stp.portfast",
+        "models": ["c3650"]
+      },
+      {
+        "pattern": "spanning-tree bpduguard {enable|disable}",
+        "noPattern": "spanning-tree bpduguard [{enable|disable}]",
+        "negatable": true,
+        "atom": "stp.bpduguard",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree bpdufilter {enable|disable}",
+        "noPattern": "spanning-tree bpdufilter [{enable|disable}]",
+        "negatable": true,
+        "atom": "stp.bpdufilter",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree guard {root|loop|none}",
+        "noPattern": "spanning-tree guard [{root|loop|none}]",
+        "negatable": true,
+        "atom": "stp.guard",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree cost <number:1-200000000>",
+        "noPattern": "spanning-tree cost [<number:1-200000000>]",
+        "negatable": true,
+        "atom": "stp.cost",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree vlan <vlan-list> cost <number:1-200000000>",
+        "noPattern": "spanning-tree vlan <vlan-list> cost [<number:1-200000000>]",
+        "negatable": true,
+        "atom": "stp.cost",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree port-priority <number:0-240>",
+        "noPattern": "spanning-tree port-priority [<number:0-240>]",
+        "negatable": true,
+        "atom": "stp.port-priority",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "spanning-tree vlan <vlan-list> port-priority <number:0-240>",
+        "noPattern": "spanning-tree vlan <vlan-list> port-priority [<number:0-240>]",
+        "negatable": true,
+        "atom": "stp.port-priority",
+        "models": ["c2960", "c3560", "c3650"]
       }
     ]
   }

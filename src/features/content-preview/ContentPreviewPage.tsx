@@ -105,6 +105,42 @@ function AnswerView({ q }: { q: Question }) {
           </p>
         </div>
       );
+    case 'exhibit':
+    case 'investigate':
+      return (
+        <div className="space-y-2 text-sm">
+          {q.type === 'exhibit' ? (
+            q.exhibits.map((e) => (
+              <Mono
+                key={e.id}
+                lines={
+                  e.kind === 'topology'
+                    ? [`[topology ${e.topologyId}]`]
+                    : [e.kind === 'cli-output' ? `${e.device}# ${e.command}` : e.device, ...e.lines]
+                }
+              />
+            ))
+          ) : (
+            <p className="text-muted">
+              {Object.entries(q.devices)
+                .map(([d, v]) => `${d}: ${v.outputs.map((o) => o.command).join(', ')}`)
+                .join(' · ')}
+            </p>
+          )}
+          <ul className="space-y-1">
+            {q.items.map((i) => (
+              <li key={i.id}>
+                {i.stem} →{' '}
+                <span className="font-mono">
+                  {i.type === 'short-answer'
+                    ? i.accept.join(' / ')
+                    : i.correct.map((c) => i.options.find((o) => o.id === c)?.text).join(', ')}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
     default:
       return <p className="text-sm text-muted">Preview for {q.type} comes in a later phase.</p>;
   }

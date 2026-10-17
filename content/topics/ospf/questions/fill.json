@@ -1,0 +1,402 @@
+[
+  {
+    "id": "ospf.passive-default.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ospf",
+    "atoms": ["ospf.passive-default"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Make every OSPF interface on R1 passive by default, then allow hellos on G0/0 (toward R2).",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#"
+    },
+    "template": ["passive-interface {{1}}", "{{2}} passive-interface g0/0"],
+    "blanks": {
+      "1": {
+        "accept": ["default"],
+        "choices": ["default", "all", "enable"]
+      },
+      "2": {
+        "accept": ["no"],
+        "choices": ["no", "ip", "set"]
+      }
+    },
+    "explanation": {
+      "en": "'passive-interface default' stops hellos on all OSPF interfaces; 'no passive-interface <int>' re-enables them only where a neighbor exists. Passive networks are still advertised."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.network.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ospf",
+    "atoms": ["ospf.network"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "sub": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "network"
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "mask"
+      },
+      "wc": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "wildcard"
+      }
+    },
+    "stem": "Enable OSPF in area 0 on the interface in {net}/30.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "template": ["network {net} {{1}} area {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["{wc}"],
+        "choices": ["{wc}", "{mask}", "0.0.0.255"]
+      },
+      "2": {
+        "accept": ["0"],
+        "choices": ["0", "1"]
+      }
+    },
+    "explanation": {
+      "en": "The wildcard is the inverted mask (/30 → 0.0.0.3), and single-area OSPF uses area 0. Check with show ip ospf interface brief."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.reference-bandwidth.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ospf",
+    "atoms": ["ospf.reference-bandwidth"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Make OSPF calculate costs from a 10 Gbps reference.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "template": ["auto-cost {{1}} {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["reference-bandwidth"],
+        "choices": ["reference-bandwidth", "bandwidth", "cost"]
+      },
+      "2": {
+        "accept": ["10000"],
+        "choices": ["10000", "10", "10000000"]
+      }
+    },
+    "explanation": {
+      "en": "The value is in Mbps, so 10 Gbps is 10000. Use the same value on every router; show ip ospf shows it."
+    },
+    "misconceptions": ["M-REFBW-INCONSISTENT"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.ip-ospf-cost.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ospf",
+    "atoms": ["ospf.ip-ospf-cost", "ospf.ip-ospf-priority"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "params": {
+      "cost": {
+        "kind": "int",
+        "min": 2,
+        "max": 200
+      }
+    },
+    "stem": "On this interface, set the OSPF cost to {cost} and make sure R1 never becomes DR here.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "template": ["ip ospf {{1}} {cost}", "ip ospf {{2}} 0"],
+    "blanks": {
+      "1": {
+        "accept": ["cost"],
+        "choices": ["cost", "priority", "metric"]
+      },
+      "2": {
+        "accept": ["priority"],
+        "choices": ["priority", "cost", "dr"]
+      }
+    },
+    "explanation": {
+      "en": "ip ospf cost overrides the bandwidth-based cost; priority 0 keeps the router out of the DR/BDR election. Both show in show ip ospf interface."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.timers.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ospf",
+    "atoms": ["ospf.timers"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Set this interface to send hellos every 5 seconds and declare a neighbor down after 20 seconds.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "template": ["ip ospf {{1}} 5", "ip ospf {{2}} 20"],
+    "blanks": {
+      "1": {
+        "accept": ["hello-interval"],
+        "choices": ["hello-interval", "dead-interval", "hello-timer"]
+      },
+      "2": {
+        "accept": ["dead-interval"],
+        "choices": ["dead-interval", "hello-interval", "hold-time"]
+      }
+    },
+    "explanation": {
+      "en": "The neighbor must use the same hello and dead intervals or the adjacency drops. Check the Timer intervals line in show ip ospf interface."
+    },
+    "misconceptions": ["M-OSPF-TIMER-MISMATCH"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.network-type.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ospf",
+    "atoms": ["ospf.network-type"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "This Ethernet link connects only R1 and R2. Remove the DR/BDR election on it.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "template": ["ip ospf network {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["point-to-point"],
+        "choices": ["point-to-point", "broadcast", "non-broadcast"]
+      }
+    },
+    "explanation": {
+      "en": "point-to-point has no DR/BDR. Configure the same type on R2, then check Network Type in show ip ospf interface."
+    },
+    "misconceptions": ["M-OSPF-NETTYPE-MISMATCH"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.default-information.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ospf",
+    "atoms": ["ospf.default-information"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Advertise a default route into OSPF even when R1 has no default route of its own.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "template": ["default-information {{1}} {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["originate"],
+        "choices": ["originate", "advertise", "send"]
+      },
+      "2": {
+        "accept": ["always"],
+        "choices": ["always", "default", "force"]
+      }
+    },
+    "explanation": {
+      "en": "always advertises the default regardless of R1's own table. Other routers show it as O*E2 in show ip route ospf."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.maximum-paths.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ospf",
+    "atoms": ["ospf.maximum-paths"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Limit OSPF to two equal-cost paths per destination.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "template": ["{{1}} 2"],
+    "blanks": {
+      "1": {
+        "accept": ["maximum-paths"],
+        "choices": ["maximum-paths", "variance", "load-balance"]
+      }
+    },
+    "explanation": {
+      "en": "maximum-paths sets the number of equal-cost paths (default 4). variance is EIGRP's unequal-cost feature."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-ospf-neighbor.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-ospf-neighbor", "ospf.show-ip-route-ospf"],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Check R1's OSPF adjacencies, then list only the OSPF routes.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "template": ["show ip ospf {{1}}", "show ip route {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["neighbor"],
+        "choices": ["neighbor", "database", "interface"]
+      },
+      "2": {
+        "accept": ["ospf"],
+        "choices": ["ospf", "eigrp", "static"]
+      }
+    },
+    "explanation": {
+      "en": "Adjacencies must be FULL (or 2WAY between DROTHERs) before routes appear; show ip route ospf then lists the O routes."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-ospf-database.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-ospf-database"],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Show the LSAs R1 has collected.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "template": ["show ip ospf {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["database"],
+        "choices": ["database", "neighbor", "topology"]
+      }
+    },
+    "explanation": {
+      "en": "The link-state database holds the LSAs; all routers in an area have the same one. topology is an EIGRP keyword."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,213 @@
+[
+  {
+    "id": "static-routing.ip-route",
+    "topicId": "static-routing",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip route <network> <mask> <next-hop-ip> [<distance>]",
+    "example": "ip route 192.168.2.0 255.255.255.0 10.0.12.2",
+    "title": "Static route via a next hop",
+    "purpose": {
+      "en": "Tells the router to send packets for a remote network to a neighbouring router's IP address."
+    },
+    "anatomy": [
+      { "token": "192.168.2.0", "meaning": { "en": "Destination network address" } },
+      {
+        "token": "255.255.255.0",
+        "meaning": { "en": "Mask of the destination network (not a wildcard)" }
+      },
+      {
+        "token": "10.0.12.2",
+        "meaning": { "en": "Next hop: the neighbour's IP on a shared subnet" }
+      }
+    ],
+    "defaults": { "en": "Administrative distance 1 when no distance is given." },
+    "gotchas": [
+      {
+        "en": "Use the destination network's own mask; a wrong mask creates a route to a different prefix."
+      },
+      { "en": "The other router needs a route back, or replies are dropped." },
+      { "en": "Remove a route with the same line prefixed by 'no'." }
+    ],
+    "verifyWith": ["static-routing.show-ip-route", "static-routing.show-ip-route-prefix"],
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }]
+  },
+  {
+    "id": "static-routing.ip-route-interface",
+    "topicId": "static-routing",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip route <network> <mask> <exit-interface> [<distance>]",
+    "example": "ip route 192.168.3.0 255.255.255.0 s0/0/0",
+    "title": "Static route via an exit interface",
+    "purpose": {
+      "en": "Sends packets for a remote network out of a local interface; the route is shown as directly connected."
+    },
+    "gotchas": [
+      {
+        "en": "Fine on point-to-point serial links. On Ethernet the router must ARP for every destination and relies on proxy ARP, so add the next hop as well."
+      }
+    ],
+    "verifyWith": ["static-routing.show-ip-route"],
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }]
+  },
+  {
+    "id": "static-routing.ip-route-fully-specified",
+    "topicId": "static-routing",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip route <network> <mask> <exit-interface> <next-hop-ip> [<distance>]",
+    "example": "ip route 192.168.2.0 255.255.255.0 g0/1 10.0.12.2",
+    "title": "Fully specified static route",
+    "purpose": {
+      "en": "Names both the exit interface and the next hop, so the router needs no recursive lookup and no proxy ARP."
+    },
+    "anatomy": [
+      { "token": "g0/1", "meaning": { "en": "Exit interface" } },
+      { "token": "10.0.12.2", "meaning": { "en": "Next hop reached through that interface" } }
+    ],
+    "gotchas": [{ "en": "The interface comes before the next-hop address." }],
+    "verifyWith": ["static-routing.show-ip-route"],
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }]
+  },
+  {
+    "id": "static-routing.default-route",
+    "topicId": "static-routing",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip route 0.0.0.0 0.0.0.0 {<next-hop-ip>|<exit-interface>}",
+    "example": "ip route 0.0.0.0 0.0.0.0 203.0.113.1",
+    "title": "Static default route",
+    "purpose": {
+      "en": "Matches every destination that has no more specific route, usually to reach the internet. It becomes the gateway of last resort."
+    },
+    "anatomy": [
+      { "token": "0.0.0.0", "meaning": { "en": "Any network" } },
+      { "token": "0.0.0.0", "meaning": { "en": "Mask /0: no bits need to match" } }
+    ],
+    "gotchas": [
+      { "en": "The mask is 0.0.0.0, not 255.255.255.255 (that would be a host route to 0.0.0.0)." },
+      { "en": "Shown as 'S*' in the routing table." }
+    ],
+    "verifyWith": ["static-routing.show-ip-route"],
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }]
+  },
+  {
+    "id": "static-routing.host-route",
+    "topicId": "static-routing",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip route <host-ip> 255.255.255.255 <next-hop-ip>",
+    "example": "ip route 10.2.2.2 255.255.255.255 10.0.12.2",
+    "title": "Static host route (/32)",
+    "purpose": {
+      "en": "A route to one single address, such as a server or another router's loopback."
+    },
+    "gotchas": [
+      {
+        "en": "A /32 is the longest possible match, so it wins over any route to the subnet around it."
+      }
+    ],
+    "verifyWith": ["static-routing.show-ip-route-prefix"],
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }]
+  },
+  {
+    "id": "static-routing.floating-static",
+    "topicId": "static-routing",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip route <network> <mask> <next-hop-ip> <distance>",
+    "example": "ip route 192.168.2.0 255.255.255.0 10.0.13.2 115",
+    "title": "Floating static route (backup)",
+    "purpose": {
+      "en": "A static route with a raised administrative distance. It stays out of the routing table while a better route exists and appears when that route is lost."
+    },
+    "anatomy": [
+      {
+        "token": "115",
+        "meaning": {
+          "en": "Administrative distance: must be higher than the primary route's (OSPF 110)"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "An AD equal to or lower than the primary route's makes the backup the active route."
+      }
+    ],
+    "verifyWith": ["static-routing.show-ip-route", "static-routing.show-ip-route-prefix"],
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }]
+  },
+  {
+    "id": "static-routing.show-ip-route",
+    "topicId": "static-routing",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip route [static]",
+    "example": "show ip route static",
+    "title": "Show the routing table",
+    "purpose": {
+      "en": "Lists the routes the router uses. The 'static' keyword lists only static routes."
+    },
+    "lookFor": {
+      "en": "'S' and 'S*' entries, [AD/metric] such as [1/0], the next hop after 'via', and the 'Gateway of last resort' line."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }]
+  },
+  {
+    "id": "static-routing.show-ip-route-prefix",
+    "topicId": "static-routing",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip route <address>",
+    "example": "show ip route 192.168.2.0",
+    "title": "Show the route for one address",
+    "purpose": {
+      "en": "Shows the routing table entry that matches one address or network, with its source, AD and metric."
+    },
+    "lookFor": {
+      "en": "'Known via' (the route source), the distance and metric, and the next hop. '% Network not in table' means no route matches."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }]
+  },
+  {
+    "id": "static-routing.admin-distance",
+    "topicId": "static-routing",
+    "kind": "fact",
+    "title": "Administrative distance",
+    "purpose": {
+      "en": "When two sources offer the same prefix, the lower AD wins: connected 0, static 1, EIGRP 90, OSPF 110, RIP 120. AD 255 means the route is never used."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }]
+  },
+  {
+    "id": "static-routing.longest-match",
+    "topicId": "static-routing",
+    "kind": "fact",
+    "title": "Longest prefix match",
+    "purpose": {
+      "en": "A router forwards a packet using the matching route with the longest prefix. AD and metric only decide between routes to the same prefix."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }]
+  },
+  {
+    "id": "static-routing.return-route",
+    "topicId": "static-routing",
+    "kind": "fact",
+    "title": "Routes are needed in both directions",
+    "purpose": {
+      "en": "A ping needs a route to the destination on every router along the way and a route back to the source as well."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }]
+  },
+  {
+    "id": "static-routing.route-install",
+    "topicId": "static-routing",
+    "kind": "fact",
+    "title": "When a static route is installed",
+    "purpose": {
+      "en": "A static route enters the routing table only if its exit interface is up, or its next hop is reachable through another route. Otherwise it stays in the configuration but is not used."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "3.3" }]
+  }
+]

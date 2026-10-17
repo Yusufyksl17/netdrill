@@ -1,0 +1,245 @@
+[
+  {
+    "id": "interfaces-ipv4.status-codes.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "interfaces-ipv4",
+    "atoms": [
+      "interfaces-ipv4.status-codes",
+      "interfaces-ipv4.show-ip-interface-brief",
+      "interfaces-ipv4.shutdown"
+    ],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
+    "stem": "Use R1's output to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip interface brief",
+        "source": "authored",
+        "lines": [
+          "Interface              IP-Address      OK? Method Status                Protocol",
+          "GigabitEthernet0/0     10.0.12.1       YES manual up                    up",
+          "GigabitEthernet0/1     192.168.1.1     YES manual administratively down down",
+          "GigabitEthernet0/2     192.168.2.1     YES manual down                  down",
+          "Serial0/0/0            10.0.13.1       YES manual up                    down",
+          "Serial0/0/1            unassigned      YES unset  administratively down down",
+          "Loopback0              1.1.1.1         YES manual up                    up"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which addressed interface was never enabled with 'no shutdown'?",
+        "options": [
+          {
+            "id": "a",
+            "text": "GigabitEthernet0/1"
+          },
+          {
+            "id": "b",
+            "text": "GigabitEthernet0/2"
+          },
+          {
+            "id": "c",
+            "text": "Serial0/0/0"
+          },
+          {
+            "id": "d",
+            "text": "Loopback0"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "down/down is a physical problem: the interface is enabled but sees no link."
+          },
+          "c": {
+            "en": "Status up means it is enabled; the problem is at layer 2."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "What is the most likely problem on GigabitEthernet0/2?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No cable, or the far end is off"
+          },
+          {
+            "id": "b",
+            "text": "It is shut down"
+          },
+          {
+            "id": "c",
+            "text": "An encapsulation mismatch"
+          },
+          {
+            "id": "d",
+            "text": "A wrong subnet mask"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "Which interface has a layer 2 problem? (Type its name as shown.)",
+        "accept": ["Serial0/0/0", "s0/0/0", "se0/0/0", "serial 0/0/0"]
+      }
+    ],
+    "hint": {
+      "en": "Status is layer 1 and Protocol is layer 2."
+    },
+    "explanation": {
+      "en": "'administratively down' means shut (G0/1 has an address but was never enabled); down/down is layer 1 (G0/2); up/down is layer 2 (S0/0/0, for example mismatched encapsulation or a missing clock)."
+    },
+    "misconceptions": ["M-NOSHUT"],
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.show-interfaces.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "interfaces-ipv4",
+    "atoms": [
+      "interfaces-ipv4.show-interfaces",
+      "interfaces-ipv4.error-counters",
+      "interfaces-ipv4.duplex"
+    ],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 4,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
+    "stem": "Users on SW1 F0/1 complain that the link is slow. Use the output to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show interfaces f0/1",
+        "source": "authored",
+        "lines": [
+          "FastEthernet0/1 is up, line protocol is up (connected)",
+          "  Hardware is Fast Ethernet, address is 0019.e86a.1c01 (bia 0019.e86a.1c01)",
+          "  MTU 1500 bytes, BW 100000 Kbit/sec, DLY 100 usec,",
+          "     reliability 255/255, txload 1/255, rxload 1/255",
+          "  Encapsulation ARPA, loopback not set",
+          "  Keepalive set (10 sec)",
+          "  Half-duplex, 100Mb/s, media type is 10/100BaseTX",
+          "  input flow-control is off, output flow-control is unsupported",
+          "  ARP type: ARPA, ARP Timeout 04:00:00",
+          "  Last input 00:00:01, output 00:00:00, output hang never",
+          "  Last clearing of \"show interface\" counters never",
+          "  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0",
+          "  Queueing strategy: fifo",
+          "  Output queue: 0/40 (size/max)",
+          "  5 minute input rate 41000 bits/sec, 52 packets/sec",
+          "  5 minute output rate 38000 bits/sec, 47 packets/sec",
+          "     183412 packets input, 21894530 bytes, 0 no buffer",
+          "     Received 1204 broadcasts (980 multicasts)",
+          "     0 runts, 0 giants, 0 throttles",
+          "     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored",
+          "     0 watchdog, 980 multicast, 0 pause input",
+          "     0 input packets with dribble condition detected",
+          "     176005 packets output, 20311744 bytes, 0 underruns",
+          "     0 output errors, 2417 collisions, 1 interface resets",
+          "     0 unknown protocol drops",
+          "     0 babbles, 862 late collision, 0 deferred",
+          "     0 lost carrier, 0 no carrier, 0 pause output",
+          "     0 output buffer failures, 0 output buffers swapped out"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "Which duplex mode is F0/1 running? (One word.)",
+        "accept": ["half", "half-duplex", "half duplex"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "What does the late collision counter point to?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A duplex mismatch: the other end runs full duplex"
+          },
+          {
+            "id": "b",
+            "text": "A damaged cable dropping the link"
+          },
+          {
+            "id": "c",
+            "text": "An MTU mismatch"
+          },
+          {
+            "id": "d",
+            "text": "Too much broadcast traffic"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "The link is up/up with a single interface reset; a bad cable usually shows CRC errors on this end."
+          },
+          "c": {
+            "en": "An MTU problem shows as giants, and giants are 0."
+          }
+        }
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "What is the best fix?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Set both ends to the same speed and duplex (or both to auto)"
+          },
+          {
+            "id": "b",
+            "text": "shutdown, then no shutdown on F0/1"
+          },
+          {
+            "id": "c",
+            "text": "Replace 'speed 100' with 'speed 1000'"
+          },
+          {
+            "id": "d",
+            "text": "Clear the counters"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "Find the line that names the duplex, then the collision counters near the bottom."
+    },
+    "explanation": {
+      "en": "A half-duplex port that counts late collisions is talking to a full-duplex peer. Make the settings match on both ends, then watch the counters in 'show interfaces'."
+    },
+    "misconceptions": ["M-DUPLEX-MISMATCH"],
+    "status": "review"
+  }
+]

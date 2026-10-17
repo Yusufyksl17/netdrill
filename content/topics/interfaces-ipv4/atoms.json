@@ -1,0 +1,315 @@
+[
+  {
+    "id": "interfaces-ipv4.ip-address",
+    "topicId": "interfaces-ipv4",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "ip address <ipv4> <mask>",
+    "example": "ip address 10.0.12.1 255.255.255.252",
+    "title": "Set an interface's IPv4 address",
+    "purpose": {
+      "en": "Gives the interface an IPv4 address and subnet mask, which also puts a connected route for that subnet in the routing table once the interface is up/up."
+    },
+    "anatomy": [
+      { "token": "ip address", "meaning": { "en": "Set the primary IPv4 address" } },
+      { "token": "10.0.12.1", "meaning": { "en": "The interface's own address" } },
+      {
+        "token": "255.255.255.252",
+        "meaning": { "en": "Dotted-decimal subnet mask (a /30 here), not a prefix length" }
+      }
+    ],
+    "gotchas": [
+      { "en": "IOS wants a dotted-decimal mask; '/24' is not accepted here." },
+      {
+        "en": "A second 'ip address' replaces the first one; it does not add another address."
+      }
+    ],
+    "verifyWith": ["interfaces-ipv4.show-ip-interface-brief", "interfaces-ipv4.show-ip-interface"],
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+  },
+  {
+    "id": "interfaces-ipv4.shutdown",
+    "topicId": "interfaces-ipv4",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "[no] shutdown",
+    "example": "no shutdown",
+    "title": "Enable or disable an interface",
+    "purpose": {
+      "en": "'shutdown' turns an interface off administratively; 'no shutdown' turns it on."
+    },
+    "defaults": {
+      "en": "Router interfaces are shut down by default. Switch ports are enabled by default."
+    },
+    "gotchas": [
+      {
+        "en": "A shut interface shows 'administratively down' in 'show ip interface brief'."
+      }
+    ],
+    "verifyWith": ["interfaces-ipv4.show-ip-interface-brief"],
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+  },
+  {
+    "id": "interfaces-ipv4.description",
+    "topicId": "interfaces-ipv4",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "description <text>",
+    "example": "description TO-R2",
+    "title": "Label an interface",
+    "purpose": {
+      "en": "Adds a free-text label to the interface, such as where the cable goes. It has no effect on traffic."
+    },
+    "gotchas": [{ "en": "Everything after 'description' becomes the label, spaces included." }],
+    "verifyWith": [
+      "interfaces-ipv4.show-interfaces-description",
+      "interfaces-ipv4.show-interfaces"
+    ],
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+  },
+  {
+    "id": "interfaces-ipv4.speed",
+    "topicId": "interfaces-ipv4",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "speed {10|100|1000|auto}",
+    "example": "speed 100",
+    "title": "Set the interface speed",
+    "purpose": {
+      "en": "Fixes an Ethernet interface's speed in Mbit/s, or returns it to autonegotiation."
+    },
+    "defaults": { "en": "auto" },
+    "gotchas": [
+      { "en": "Only speeds the port supports are offered: a FastEthernet port has no 1000." }
+    ],
+    "verifyWith": ["interfaces-ipv4.show-interfaces", "interfaces-ipv4.show-interfaces-status"],
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }]
+  },
+  {
+    "id": "interfaces-ipv4.duplex",
+    "topicId": "interfaces-ipv4",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "duplex {auto|full|half}",
+    "example": "duplex full",
+    "title": "Set the duplex mode",
+    "purpose": {
+      "en": "Fixes an Ethernet interface to full or half duplex, or returns it to autonegotiation."
+    },
+    "defaults": { "en": "auto" },
+    "gotchas": [
+      {
+        "en": "If one end is fixed and the other autonegotiates, the auto end may pick half duplex: a duplex mismatch."
+      }
+    ],
+    "verifyWith": ["interfaces-ipv4.show-interfaces", "interfaces-ipv4.show-interfaces-status"],
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }]
+  },
+  {
+    "id": "interfaces-ipv4.range",
+    "topicId": "interfaces-ipv4",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "interface range <type> <slot/first> - <last>",
+    "example": "interface range f0/1 - 24",
+    "title": "Configure many interfaces at once",
+    "purpose": {
+      "en": "Enters interface range mode, where every command applies to all the listed ports."
+    },
+    "anatomy": [
+      { "token": "range", "meaning": { "en": "Select several interfaces" } },
+      { "token": "f0/1 - 24", "meaning": { "en": "FastEthernet0/1 up to FastEthernet0/24" } }
+    ],
+    "gotchas": [
+      { "en": "Groups can be combined with commas: 'interface range f0/1 - 4 , f0/10'." }
+    ],
+    "verifyWith": ["interfaces-ipv4.show-interfaces-status"],
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+  },
+  {
+    "id": "interfaces-ipv4.loopback",
+    "topicId": "interfaces-ipv4",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "interface loopback <number>",
+    "example": "interface loopback0",
+    "title": "Create a loopback interface",
+    "purpose": {
+      "en": "Creates a virtual interface that is always up/up unless it is shut down, often used for a stable router address."
+    },
+    "gotchas": [
+      {
+        "en": "Loopbacks are created enabled, so no 'no shutdown' is needed. A /32 mask (255.255.255.255) is common."
+      }
+    ],
+    "verifyWith": ["interfaces-ipv4.show-ip-interface-brief"],
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+  },
+  {
+    "id": "interfaces-ipv4.clock-rate",
+    "topicId": "interfaces-ipv4",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "clock rate <bps>",
+    "example": "clock rate 64000",
+    "title": "Clock a serial link (DCE end)",
+    "purpose": {
+      "en": "On the DCE end of a back-to-back serial cable, sets the clock that both ends use."
+    },
+    "gotchas": [
+      { "en": "Only the DCE end needs it; 'show controllers' tells you which end is DCE." }
+    ],
+    "verifyWith": ["interfaces-ipv4.show-controllers"],
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+  },
+  {
+    "id": "interfaces-ipv4.mdix",
+    "topicId": "interfaces-ipv4",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "mdix auto",
+    "example": "mdix auto",
+    "title": "Auto MDI-X",
+    "purpose": {
+      "en": "Lets a switch port detect the cable type and swap its transmit and receive pairs, so a straight-through or crossover cable both work."
+    },
+    "gotchas": [{ "en": "Auto MDI-X needs the speed and duplex set to auto on that port." }],
+    "verifyWith": ["interfaces-ipv4.show-interfaces"],
+    "platformNotes": [
+      { "platform": "packet-tracer", "note": "Check that 'mdix auto' is accepted (VERIFY V-122)." }
+    ],
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }]
+  },
+  {
+    "id": "interfaces-ipv4.show-ip-interface-brief",
+    "topicId": "interfaces-ipv4",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip interface brief",
+    "example": "sh ip int br",
+    "title": "Interface summary",
+    "purpose": {
+      "en": "One line per interface: IPv4 address, status (layer 1) and protocol (layer 2)."
+    },
+    "lookFor": {
+      "en": "up/up = working; administratively down/down = shut down; down/down = layer 1 problem (cable, far end); up/down = layer 2 problem (for example an encapsulation mismatch)."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+  },
+  {
+    "id": "interfaces-ipv4.show-ip-interface",
+    "topicId": "interfaces-ipv4",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip interface [<interface>]",
+    "example": "show ip interface g0/0",
+    "title": "IPv4 details of an interface",
+    "purpose": {
+      "en": "Shows the IPv4 settings of an interface: address and mask, ACLs applied, helper address and more."
+    },
+    "lookFor": {
+      "en": "'Internet address is a.b.c.d/nn', and the inbound and outgoing access lists."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+  },
+  {
+    "id": "interfaces-ipv4.show-interfaces",
+    "topicId": "interfaces-ipv4",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show interfaces [<interface>]",
+    "example": "show interfaces g0/0",
+    "title": "Interface details and counters",
+    "purpose": {
+      "en": "Shows the full state of an interface: status, MAC address, MTU, bandwidth, duplex, speed and error counters."
+    },
+    "lookFor": {
+      "en": "The duplex and speed line, and the counters: input errors, CRC, runts, giants, collisions and late collisions."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }]
+  },
+  {
+    "id": "interfaces-ipv4.show-interfaces-status",
+    "topicId": "interfaces-ipv4",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show interfaces status",
+    "example": "show interfaces status",
+    "title": "Switch port summary",
+    "purpose": {
+      "en": "On a switch, one line per port: description, status, VLAN, duplex, speed and type."
+    },
+    "lookFor": {
+      "en": "Status connected, notconnect, disabled or err-disabled; 'a-full' / 'a-100' mean the value was autonegotiated."
+    },
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "May be missing in some Packet Tracer versions (VERIFY V-008)."
+      }
+    ],
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }]
+  },
+  {
+    "id": "interfaces-ipv4.show-interfaces-description",
+    "topicId": "interfaces-ipv4",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show interfaces description",
+    "example": "show interfaces description",
+    "title": "Interface descriptions",
+    "purpose": {
+      "en": "One line per interface with its status, protocol and description."
+    },
+    "lookFor": { "en": "The Description column, next to Status and Protocol." },
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Joseph found it missing in his Packet Tracer version (VERIFY V-121)."
+      }
+    ],
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+  },
+  {
+    "id": "interfaces-ipv4.show-controllers",
+    "topicId": "interfaces-ipv4",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show controllers <interface>",
+    "example": "show controllers serial0/0/0",
+    "title": "Serial cable and clock",
+    "purpose": {
+      "en": "For a serial interface, shows which cable end (DCE or DTE) is attached and the clock rate."
+    },
+    "lookFor": { "en": "'DCE V.35' or 'DTE V.35', and 'clockrate 64000' on the DCE end." },
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+  },
+  {
+    "id": "interfaces-ipv4.default-state",
+    "topicId": "interfaces-ipv4",
+    "kind": "fact",
+    "title": "Interface default state",
+    "purpose": {
+      "en": "Router interfaces start administratively down and need 'no shutdown'. Switch ports start enabled. Loopbacks are up as soon as they are created."
+    }
+  },
+  {
+    "id": "interfaces-ipv4.status-codes",
+    "topicId": "interfaces-ipv4",
+    "kind": "fact",
+    "title": "Status and Protocol columns",
+    "purpose": {
+      "en": "Status is layer 1, Protocol is layer 2. up/up works; administratively down/down was shut down; down/down is a physical problem; up/down is a layer 2 problem such as mismatched encapsulation or keepalives."
+    }
+  },
+  {
+    "id": "interfaces-ipv4.error-counters",
+    "topicId": "interfaces-ipv4",
+    "kind": "fact",
+    "title": "Interface error counters",
+    "purpose": {
+      "en": "Runts are frames under 64 bytes, giants are over the maximum size, CRC errors fail the checksum. Late collisions on the half-duplex end, with CRC errors and runts on the full-duplex end, point to a duplex mismatch."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }]
+  }
+]

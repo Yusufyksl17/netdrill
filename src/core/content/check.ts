@@ -1,7 +1,10 @@
+import { checkOutputs, type InvestigateDevice } from '../diagnose/investigate';
+import { checkTopology } from '../diagnose/topology';
 import { compileGrammar, type CompiledGrammar } from '../engine/grammar';
 import { DETECTED_MISCONCEPTIONS } from '../engine/misconceptions';
 import { prompt } from '../engine/modes';
 import { runSession } from '../engine/normalize';
+import { resolveLine } from '../engine/resolve';
 import type { DeviceModel } from '../engine/types';
 import {
   canonicalResponse,
@@ -13,7 +16,7 @@ import {
 } from './grade';
 import type { ContentBundle, ContentIssue } from './loader';
 import { makeVariant, placeholders } from './params';
-import { ID_KIND, type Question, type QuestionOf, type SubItem } from './schema';
+import { ID_KIND, type Question, type QuestionOf, type SubItem, type Topology } from './schema';
 
 /**
  * Cross-file checks and self-grading behind `npm run content:check` (spec §4.9, §8.10).
@@ -123,6 +126,12 @@ export function checkContent(bundle: ContentBundle, opts: CheckOptions = {}): Ch
       error('content/misconceptions.json', `missing entry for engine detector ${id}`);
   }
 
+  // ---------- Topologies ----------
+  for (const { item: topo, path } of bundle.topologies) {
+    for (const p of checkTopology(topo)) error(`${path} [${topo.id}]`, p);
+  }
+  const topologies = new Map(bundle.topologies.map((t) => [t.item.id, t.item]));
+
   // ---------- Atoms ----------
   for (const { item: atom, path } of bundle.atoms) {
     const where = `${path} [${atom.id}]`;
@@ -170,6 +179,7 @@ export function checkContent(bundle: ContentBundle, opts: CheckOptions = {}): Ch
         : []),
     ];
     for (const t of topoRefs) if (t && !topologyIds.has(t)) error(where, `unknown topology "${t}"`);
+    if (grammar) checkDiagnose(q, where, grammar, topologies, error);
 
     // Placeholders must name params, and params should be used.
     const params = Object.keys(q.params ?? {});
@@ -329,6 +339,39 @@ function checkQuestionShape(q: Question, where: string, error: Report, warn: Rep
     case 'config-lab':
     case 'troubleshoot-lab':
       break;
+  }
+}
+
+/**
+ * Show outputs must belong to real show commands (spec §4.7), and the devices of an investigate
+ * scenario must be in its topology so they can be tapped.
+ */
+function checkDiagnose(
+  q: Question,
+  where: string,
+  grammar: CompiledGrammar,
+  topologies: Map<string, Topology>,
+  error: Report,
+) {
+  if (q.type === 'exhibit') {
+    for (const e of q.exhibits) {
+      if (e.kind !== 'cli-output') continue;
+      const r = resolveLine(e.command, { grammar, mode: 'priv-exec' });
+      if (!r.ok) error(where, `exhibit ${e.id}: "${e.command}" does not parse: ${r.message}`);
+      else if (r.parts[0]?.text !== 'show')
+        error(where, `exhibit ${e.id}: "${e.command}" is not a show command`);
+    }
+  }
+  if (q.type === 'investigate') {
+    const topo = topologies.get(q.topologyId);
+    for (const [name, device] of Object.entries(q.devices)) {
+      for (const p of checkOutputs(device as InvestigateDevice, { grammar }))
+        error(where, `${name}: ${p}`);
+      if (device.outputs.length === 0) error(where, `${name} has no outputs`);
+      if (topo && !topo.devices.some((d) => d.id === name)) {
+        error(where, `device "${name}" is not in topology "${topo.id}"`);
+      }
+    }
   }
 }
 

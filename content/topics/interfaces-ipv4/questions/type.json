@@ -1,0 +1,484 @@
+[
+  {
+    "id": "interfaces-ipv4.ip-address.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.ip-address"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": {
+      "net": { "kind": "ipv4Subnet", "prefix": 30, "pool": "10.0.0.0/8" },
+      "ip": { "kind": "derived", "of": "net", "expr": "firstHost" },
+      "mask": { "kind": "derived", "of": "net", "expr": "mask" }
+    },
+    "stem": "Give this interface the address {ip}/30.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "answer": { "lines": ["ip address {ip} {mask}"], "order": "strict" },
+    "explanation": {
+      "en": "/30 is {mask} in dotted decimal. Verify with 'show ip interface brief'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.ip-address.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.ip-address", "interfaces-ipv4.shutdown"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": {
+      "intf": { "kind": "choice", "values": ["g0/0", "g0/1", "g0/2"] },
+      "net": { "kind": "ipv4Subnet", "prefix": 24 },
+      "ip": { "kind": "derived", "of": "net", "expr": "firstHost" },
+      "mask": { "kind": "derived", "of": "net", "expr": "mask" }
+    },
+    "stem": "R1 is a new router. Give {intf} the address {ip}/24 and make it usable.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "answer": {
+      "lines": ["interface {intf}", "ip address {ip} {mask}", "no shutdown"],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "Router interfaces are shut down by default, so the address alone is not enough. Verify with 'show ip interface brief': {intf} should be up/up."
+    },
+    "misconceptions": ["M-NOSHUT"],
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.ip-address.type.003",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": [
+      "interfaces-ipv4.ip-address",
+      "interfaces-ipv4.shutdown",
+      "interfaces-ipv4.description"
+    ],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": {
+      "net": { "kind": "ipv4Subnet", "prefix": 30, "pool": "10.0.0.0/8" },
+      "ip": { "kind": "derived", "of": "net", "expr": "lastHost" },
+      "mask": { "kind": "derived", "of": "net", "expr": "mask" }
+    },
+    "stem": "On R2 (an ISR 4321), configure G0/0/1: description TO-R1, address {ip}/30, enabled.",
+    "context": { "device": "R2", "mode": "global", "prompt": "R2(config)#", "model": "isr4321" },
+    "answer": {
+      "lines": ["interface g0/0/1", "description TO-R1", "ip address {ip} {mask}", "no shutdown"],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "hint": { "en": "ISR 4321 interfaces have three numbers: slot/subslot/port." },
+    "explanation": {
+      "en": "All three commands go under the interface, in any order. 'show ip interface brief' shows the address and status; 'show interfaces g0/0/1' shows the description."
+    },
+    "misconceptions": ["M-NOSHUT"],
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.shutdown.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.shutdown"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "This router interface shows 'administratively down'. Enable it.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "answer": { "lines": ["no shutdown"], "order": "strict" },
+    "explanation": {
+      "en": "'administratively down' means the interface is shut; 'no shutdown' enables it. Check with 'show ip interface brief'."
+    },
+    "misconceptions": ["M-NOSHUT"],
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.shutdown.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.shutdown"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": { "port": { "kind": "int", "min": 1, "max": 24 } },
+    "stem": "Nothing should be plugged into F0/{port} on SW1. Disable the port.",
+    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c2960" },
+    "answer": {
+      "lines": ["interface f0/{port}", "shutdown"],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "Switch ports are enabled by default, so an unused port must be shut down by hand. 'show interfaces status' then shows it as disabled."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.description.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.description"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": {
+      "peer": { "kind": "choice", "values": ["TO-R2", "TO-SW1", "TO-ISP", "LINK-TO-CORE"] }
+    },
+    "stem": "Label this interface {peer}.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "answer": { "lines": ["description {peer}"], "order": "strict", "nameCase": "insensitive" },
+    "explanation": {
+      "en": "'description' adds a label that shows up in 'show interfaces' and 'show running-config'; it does not change how the interface works."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.speed.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.speed", "interfaces-ipv4.duplex"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "params": {
+      "spd": { "kind": "choice", "values": ["10", "100"] },
+      "dpx": { "kind": "choice", "values": ["full", "half"] }
+    },
+    "stem": "Fix this switch port at {spd} Mbit/s, {dpx} duplex.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": { "lines": ["speed {spd}", "duplex {dpx}"], "order": "any" },
+    "explanation": {
+      "en": "'speed' and 'duplex' turn off autonegotiation for that setting; the other end must match. Verify with 'show interfaces status'."
+    },
+    "misconceptions": ["M-DUPLEX-MISMATCH"],
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.duplex.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.duplex", "interfaces-ipv4.speed"],
+    "level": 3,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "stem": "G0/1 on R1 was fixed at 100/half and now counts late collisions. The switch on the other end uses auto. Put G0/1 back to autonegotiation for both settings.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["speed auto", "duplex auto"],
+      "order": "any",
+      "alternatives": [
+        ["no speed", "no duplex"],
+        ["speed auto", "no duplex"],
+        ["no speed", "duplex auto"]
+      ]
+    },
+    "hint": { "en": "Both commands take the same keyword to negotiate." },
+    "explanation": {
+      "en": "With both ends on auto they negotiate the best common speed and full duplex, which ends the late collisions. Check the duplex line in 'show interfaces g0/1'."
+    },
+    "misconceptions": ["M-DUPLEX-MISMATCH"],
+    "status": "draft"
+  },
+  {
+    "id": "interfaces-ipv4.range.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.range", "interfaces-ipv4.shutdown"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": {
+      "a": { "kind": "int", "min": 2, "max": 10 },
+      "b": { "kind": "int", "min": 12, "max": 24 }
+    },
+    "stem": "Disable ports F0/{a} to F0/{b} on SW1 with one interface command.",
+    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c2960" },
+    "answer": {
+      "lines": ["interface range f0/{a} - {b}", "shutdown"],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "'interface range' enters SW1(config-if-range)#, where 'shutdown' applies to every port in the range. Verify with 'show interfaces status'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.range.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.range", "interfaces-ipv4.description"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "On SW2 (a Catalyst 3650), label ports G1/0/1 to G1/0/12 as USERS in one go.",
+    "context": { "device": "SW2", "mode": "global", "prompt": "SW2(config)#", "model": "c3650" },
+    "answer": {
+      "lines": ["interface range g1/0/1 - 12", "description USERS"],
+      "order": "mode-aware",
+      "allowExtra": "navigation",
+      "nameCase": "insensitive"
+    },
+    "hint": { "en": "3650 ports have three numbers; the range repeats only the last one." },
+    "explanation": {
+      "en": "The range names the first port in full and then only the last number. 'show interfaces status' (or 'show interfaces description') shows the labels."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.loopback.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.loopback", "interfaces-ipv4.ip-address"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "params": {
+      "n": { "kind": "int", "min": 0, "max": 9 },
+      "h": { "kind": "int", "min": 1, "max": 9 }
+    },
+    "stem": "Create Loopback{n} on R1 with the address {h}.{h}.{h}.{h}/32.",
+    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "answer": {
+      "lines": ["interface loopback{n}", "ip address {h}.{h}.{h}.{h} 255.255.255.255"],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "A loopback is created up, so it needs no 'no shutdown'. /32 is 255.255.255.255. Check with 'show ip interface brief'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.clock-rate.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.clock-rate"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "'show controllers' says this serial interface has the DCE cable end. Provide a 64000 bit/s clock.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "answer": { "lines": ["clock rate 64000"], "order": "strict" },
+    "explanation": {
+      "en": "The DCE end supplies the clock with 'clock rate'. Verify with 'show controllers serial0/0/0'."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "interfaces-ipv4.mdix.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.mdix"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "stem": "Turn on Auto MDI-X on this switch port.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": { "lines": ["mdix auto"], "order": "strict" },
+    "explanation": {
+      "en": "'mdix auto' lets the port swap its pairs to suit the cable; it only works while speed and duplex are auto."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "interfaces-ipv4.show-ip-interface-brief.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.show-ip-interface-brief"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "Show every interface on R1 with its IP address, Status and Protocol, one line each.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "answer": { "lines": ["show ip interface brief"], "order": "strict" },
+    "explanation": {
+      "en": "'show ip interface brief' ('sh ip int br') is the quickest health check: up/up is good."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.show-ip-interface-brief.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.show-ip-interface-brief", "interfaces-ipv4.shutdown"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "You just typed 'no shutdown' on G0/1. Check the status of all interfaces without leaving this prompt.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911"
+    },
+    "answer": { "lines": ["do show ip interface brief"], "order": "strict" },
+    "explanation": {
+      "en": "'do' runs an EXEC command from any configuration mode. G0/1 should now be up/up if the cable is in."
+    },
+    "misconceptions": ["M-SHOW-IN-CONFIG"],
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.show-interfaces.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.show-interfaces"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "params": { "intf": { "kind": "choice", "values": ["g0/0", "g0/1", "g0/2"] } },
+    "stem": "Users on {intf} report a slow link. Show R1's duplex, speed and error counters for that interface only.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "answer": { "lines": ["show interfaces {intf}"], "order": "strict" },
+    "explanation": {
+      "en": "'show interfaces {intf}' shows the duplex and speed line and counters such as CRC, runts and late collisions."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.show-ip-interface.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.show-ip-interface"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "Show the IPv4 details of G0/0 on R1, including its mask and any ACLs applied to it.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "answer": { "lines": ["show ip interface g0/0"], "order": "strict" },
+    "explanation": {
+      "en": "'show ip interface' (without 'brief') gives the layer 3 detail of an interface: address/prefix and the inbound and outbound access lists."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.show-interfaces-status.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.show-interfaces-status"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "stem": "List SW1's ports with their status, VLAN, duplex and speed, one line each.",
+    "context": { "device": "SW1", "mode": "priv-exec", "prompt": "SW1#", "model": "c2960" },
+    "answer": { "lines": ["show interfaces status"], "order": "strict" },
+    "explanation": {
+      "en": "'show interfaces status' is the switch's port summary; 'a-full' and 'a-100' mean autonegotiated values."
+    },
+    "status": "review"
+  },
+  {
+    "id": "interfaces-ipv4.show-controllers.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.show-controllers"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "Find out whether R1 has the DCE or the DTE end of the cable on Serial0/0/0.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "answer": { "lines": ["show controllers serial0/0/0"], "order": "strict" },
+    "hint": {
+      "en": "The cable type is a property of the interface hardware, not of its configuration."
+    },
+    "explanation": {
+      "en": "'show controllers' reports the cable end (DCE or DTE) and, on the DCE end, the clock rate."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "interfaces-ipv4.show-interfaces-description.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "interfaces-ipv4",
+    "atoms": ["interfaces-ipv4.show-interfaces-description"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "stem": "List R1's interfaces with their status and descriptions in a short table.",
+    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "answer": { "lines": ["show interfaces description"], "order": "strict" },
+    "explanation": {
+      "en": "'show interfaces description' prints one line per interface with Status, Protocol and Description."
+    },
+    "status": "draft"
+  }
+]

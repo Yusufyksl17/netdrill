@@ -38,6 +38,32 @@ describe('seed content', () => {
   });
 });
 
+describe('Wave 1 content (Phase 5)', () => {
+  const { bundle } = loadContent(sourceFromFiles(files));
+  const wave1 = bundle.topics.filter((t) => t.wave === 1 && t.id !== 'troubleshooting-tools');
+
+  it('reaches about 350 templates and 10 diagnose scenarios (spec §4.10)', () => {
+    expect(bundle.questions.length).toBeGreaterThanOrEqual(350);
+    const diagnose = bundle.questions.filter(
+      (q) => q.item.type === 'exhibit' || q.item.type === 'investigate',
+    );
+    expect(diagnose.length).toBeGreaterThanOrEqual(10);
+    expect(bundle.questions.some((q) => q.item.type === 'investigate')).toBe(true);
+  });
+
+  it('covers the 13 Wave 1 topics with every L1–L3 type', () => {
+    expect(wave1).toHaveLength(13);
+    for (const topic of wave1) {
+      const types = new Set(
+        bundle.questions.filter((q) => q.item.topicId === topic.id).map((q) => q.item.type),
+      );
+      for (const type of ['mcq', 'match', 'fill-blank', 'order-lines', 'type-command']) {
+        expect([topic.id, types.has(type as never)]).toEqual([topic.id, true]);
+      }
+    }
+  });
+});
+
 describe('spec appendix B', () => {
   it('every sample question fits the schema', () => {
     const appendix = spec.slice(spec.indexOf('## Appendix B'), spec.indexOf('## Appendix C'));

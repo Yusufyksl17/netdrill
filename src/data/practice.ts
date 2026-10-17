@@ -6,12 +6,13 @@ import {
   type Misconception,
   type QuestionOf,
   type Topic,
+  type Topology,
 } from '@/core/content';
 import { loadBundledContent } from './content';
 
 /**
- * The content the practice screens use: questions a learner can answer now (Phase 3 types,
- * not drafts), grouped by topic, plus atoms and misconceptions for feedback and the Library.
+ * The content the practice screens use: questions a learner can answer now (every type except
+ * the Phase 7 labs, not drafts), grouped by topic, plus atoms and misconceptions for feedback and the Library.
  */
 
 export const PRACTICE_TYPES = [
@@ -21,6 +22,8 @@ export const PRACTICE_TYPES = [
   'fill-blank',
   'order-lines',
   'type-command',
+  'exhibit',
+  'investigate',
 ] as const;
 
 export type PracticeQuestion = QuestionOf<(typeof PRACTICE_TYPES)[number]>;
@@ -34,6 +37,8 @@ export interface PracticeContent {
   misconceptions: Map<string, Misconception>;
   /** Words from the typed answers of each topic, for token-builder distractors. */
   tokenPool: Map<string, string[]>;
+  /** Topologies by id (exhibits and investigate scenarios). */
+  topologies: Map<string, Topology>;
 }
 
 function isPracticeQuestion(q: QuestionOf<GradableType>): q is PracticeQuestion {
@@ -75,6 +80,7 @@ export function practiceContent(): PracticeContent {
     atomsByTopic,
     misconceptions: new Map(bundle.misconceptions.map((m) => [m.id, m])),
     tokenPool,
+    topologies: new Map(bundle.topologies.map(({ item }) => [item.id, item])),
   };
   return cached;
 }

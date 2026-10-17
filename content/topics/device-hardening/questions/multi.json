@@ -1,0 +1,186 @@
+[
+  {
+    "id": "device-hardening.line-console.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "device-hardening",
+    "atoms": [
+      "device-hardening.line-console",
+      "device-hardening.line-password",
+      "device-hardening.login"
+    ],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two commands, under line console 0, make the console ask for its own line password? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "password C0nsole1"
+      },
+      {
+        "id": "b",
+        "text": "login"
+      },
+      {
+        "id": "c",
+        "text": "login local"
+      },
+      {
+        "id": "d",
+        "text": "enable secret C0nsole1"
+      },
+      {
+        "id": "e",
+        "text": "exec-timeout 5 0"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "login local asks for a username and password from the local accounts, not the line password."
+      },
+      "d": {
+        "en": "This is a global command that protects privileged EXEC."
+      },
+      "e": {
+        "en": "This only logs out idle sessions."
+      }
+    },
+    "explanation": {
+      "en": "`password` sets the line password and `login` makes the line ask for it; one without the other does not protect the console."
+    },
+    "misconceptions": ["M-LOGIN-NO-PASSWORD"],
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.service-password-encryption.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "device-hardening",
+    "atoms": [
+      "device-hardening.service-password-encryption",
+      "device-hardening.password-types",
+      "device-hardening.enable-secret"
+    ],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two statements about service password-encryption are true? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Line passwords appear as \"password 7 …\" in the configuration"
+      },
+      {
+        "id": "b",
+        "text": "Type 7 passwords can be decoded easily"
+      },
+      {
+        "id": "c",
+        "text": "It is needed for enable secret to be hashed"
+      },
+      {
+        "id": "d",
+        "text": "no service password-encryption turns the passwords back into plain text"
+      },
+      {
+        "id": "e",
+        "text": "It turns enable password into a type 5 hash"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "enable secret is always stored as a hash."
+      },
+      "d": {
+        "en": "Passwords already encrypted stay type 7 until you set them again."
+      },
+      "e": {
+        "en": "enable password becomes type 7, not 5."
+      }
+    },
+    "hint": {
+      "en": "Think about which commands store a hash on their own."
+    },
+    "explanation": {
+      "en": "The service rewrites plain-text passwords as type 7, which hides them from a glance but is easy to reverse. enable secret is hashed with or without it."
+    },
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.line-vty.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "device-hardening",
+    "atoms": [
+      "device-hardening.line-vty",
+      "device-hardening.login-local",
+      "device-hardening.transport-input"
+    ],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "SW1 has a username admin secret. Which two commands under line vty 0 15 allow only SSH logins with that account? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "login local"
+      },
+      {
+        "id": "b",
+        "text": "transport input ssh"
+      },
+      {
+        "id": "c",
+        "text": "login"
+      },
+      {
+        "id": "d",
+        "text": "transport input all"
+      },
+      {
+        "id": "e",
+        "text": "password admin"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "login uses the line password, not the username."
+      },
+      "d": {
+        "en": "all lets Telnet in too."
+      },
+      "e": {
+        "en": "A line password is not the user account."
+      }
+    },
+    "explanation": {
+      "en": "`login local` checks the local accounts and `transport input ssh` refuses Telnet. Verify with show running-config | section line."
+    },
+    "status": "review"
+  }
+]

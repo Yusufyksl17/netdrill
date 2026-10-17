@@ -1,0 +1,88 @@
+[
+  {
+    "id": "eigrp.router-eigrp.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "eigrp",
+    "atoms": [
+      "eigrp.router-eigrp",
+      "eigrp.network",
+      "eigrp.no-auto-summary",
+      "eigrp.show-ip-protocols"
+    ],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "params": {
+      "asn": {
+        "kind": "int",
+        "min": 1,
+        "max": 65535
+      },
+      "sub": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "network"
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "mask"
+      },
+      "wc": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "wildcard"
+      }
+    },
+    "stem": "Put the commands in order to run EIGRP AS {asn} on {net}/30 without automatic summarisation, then check the configuration.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": [
+      "router eigrp {asn}",
+      "network {net} {wc}",
+      "no auto-summary",
+      "end",
+      "show ip protocols"
+    ],
+    "blocks": [[1, 2]],
+    "distractors": ["network {net} {mask}", "router-id 1.1.1.1"],
+    "explanation": {
+      "en": "router eigrp enters router mode, where network and no auto-summary belong. show ip protocols then shows the AS, the networks and that summarisation is off."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "eigrp.passive-interface.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.passive-interface", "eigrp.show-ip-eigrp-interfaces"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "stem": "Stop EIGRP hellos on R1's LAN interface G0/2 (EIGRP AS 10), then check where EIGRP runs.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": ["router eigrp 10", "passive-interface g0/2", "end", "show ip eigrp interfaces"],
+    "distractors": ["shutdown", "no network g0/2"],
+    "explanation": {
+      "en": "passive-interface is a router-mode command. The LAN subnet is still advertised; shutting the interface would remove it."
+    },
+    "status": "review"
+  }
+]

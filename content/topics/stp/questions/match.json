@@ -1,0 +1,137 @@
+[
+  {
+    "id": "stp.show-spanning-tree.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "stp",
+    "atoms": [
+      "stp.show-spanning-tree",
+      "stp.show-spanning-tree-summary",
+      "stp.show-spanning-tree-interface",
+      "stp.show-err-disabled",
+      "stp.show-errdisable-recovery"
+    ],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Match each command with what you check in its output.",
+    "pairs": [
+      {
+        "left": "show spanning-tree vlan 10",
+        "right": "Root bridge and each port's role and state in VLAN 10"
+      },
+      {
+        "left": "show spanning-tree summary",
+        "right": "STP mode and the global PortFast / BPDU Guard defaults"
+      },
+      {
+        "left": "show spanning-tree interface fa0/5 detail",
+        "right": "Whether PortFast and BPDU Guard are on for one port"
+      },
+      {
+        "left": "show interfaces status err-disabled",
+        "right": "Ports shut down by a protection feature, with the reason"
+      },
+      {
+        "left": "show errdisable recovery",
+        "right": "Which causes recover by themselves, and the timer"
+      }
+    ],
+    "explanation": {
+      "en": "Use 'show spanning-tree' for roles and the root, the summary for mode and global defaults, and the err-disabled views when a port shut itself down."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.port-costs.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "stp",
+    "atoms": ["stp.port-costs"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Match each link speed with its default STP port cost (short method).",
+    "pairs": [
+      {
+        "left": "10 Mb/s",
+        "right": "100"
+      },
+      {
+        "left": "100 Mb/s",
+        "right": "19"
+      },
+      {
+        "left": "1 Gb/s",
+        "right": "4"
+      },
+      {
+        "left": "10 Gb/s",
+        "right": "2"
+      }
+    ],
+    "extraRight": ["10", "1"],
+    "explanation": {
+      "en": "Faster links get lower costs: 100 for 10 Mb/s, 19 for 100 Mb/s, 4 for 1 Gb/s and 2 for 10 Gb/s."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.guard.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "stp",
+    "atoms": ["stp.guard", "stp.bpduguard", "stp.bpdufilter", "stp.portfast"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Match each interface command with what it does.",
+    "pairs": [
+      {
+        "left": "spanning-tree portfast",
+        "right": "Forward at once on an edge port"
+      },
+      {
+        "left": "spanning-tree bpduguard enable",
+        "right": "Err-disable the port when any BPDU arrives"
+      },
+      {
+        "left": "spanning-tree bpdufilter enable",
+        "right": "Neither send nor process BPDUs"
+      },
+      {
+        "left": "spanning-tree guard root",
+        "right": "Block the port if a better root is heard on it"
+      },
+      {
+        "left": "spanning-tree guard loop",
+        "right": "Block the port if BPDUs stop arriving on it"
+      }
+    ],
+    "hint": {
+      "en": "Two of these shut the port or block it; one only stops BPDUs."
+    },
+    "explanation": {
+      "en": "PortFast speeds up edge ports; BPDU Guard and BPDU Filter react to BPDUs on them; Root Guard and Loop Guard put ports into an inconsistent (blocked) state instead of err-disabling them."
+    },
+    "status": "review"
+  }
+]

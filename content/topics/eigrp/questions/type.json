@@ -1,0 +1,337 @@
+[
+  {
+    "id": "eigrp.router-eigrp.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.router-eigrp", "eigrp.network"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "params": {
+      "asn": {
+        "kind": "int",
+        "min": 1,
+        "max": 65535
+      },
+      "sub": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "network"
+      },
+      "wc": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "wildcard"
+      }
+    },
+    "stem": "Start EIGRP AS {asn} on R1 and enable it on the link {net}/30.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["router eigrp {asn}", "network {net} {wc}"],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "router eigrp {asn} enters router mode; the /30 wildcard is {wc}. The neighbor must use AS {asn} too; check with show ip eigrp neighbors."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "eigrp.network.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.network"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "params": {
+      "sub": {
+        "kind": "ipv4Subnet",
+        "prefix": 24
+      },
+      "net": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "network"
+      },
+      "wc": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "wildcard"
+      }
+    },
+    "stem": "Enable EIGRP on R1's LAN interface in {net}/24 only.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["network {net} {wc}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "A /24 has wildcard 0.0.0.255. Check with show ip eigrp interfaces."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "eigrp.router-id.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.router-id"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "params": {
+      "rid": {
+        "kind": "choice",
+        "values": ["1.1.1.1", "3.3.3.3", "10.255.0.1", "192.0.2.1"]
+      }
+    },
+    "stem": "Set R1's EIGRP router ID to {rid}.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["eigrp router-id {rid}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "EIGRP uses eigrp router-id; plain router-id is the OSPF form. Check with show ip protocols."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.no-auto-summary.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.no-auto-summary"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "stem": "Make sure EIGRP does not summarise subnets at classful boundaries.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["no auto-summary"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "no auto-summary turns automatic summarisation off. show ip protocols then says it is disabled."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.passive-interface.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.passive-interface"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "params": {
+      "intf": {
+        "kind": "choice",
+        "values": ["GigabitEthernet0/1", "GigabitEthernet0/2"]
+      }
+    },
+    "stem": "Stop EIGRP hellos on {intf}, a LAN with only PCs.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["passive-interface {intf}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "No router listens on that LAN, so hellos there are wasted. The subnet is still advertised; check with show ip protocols."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.variance.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.variance"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "params": {
+      "v": {
+        "kind": "int",
+        "min": 2,
+        "max": 5
+      }
+    },
+    "stem": "Allow unequal-cost load balancing over feasible successors with a metric up to {v} times the best one.",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["variance {v}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "variance {v} adds feasible successors whose metric is below {v} x the best metric. The extra routes appear in show ip route eigrp."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.show-ip-eigrp-neighbors.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.show-ip-eigrp-neighbors"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "stem": "List R1's EIGRP neighbors.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip eigrp neighbors"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Each neighbor appears with its address, interface, hold time and uptime."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.show-ip-eigrp-topology.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.show-ip-eigrp-topology"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "stem": "Show R1's EIGRP topology table.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip eigrp topology"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The topology table lists successors and feasible successors with their FD and RD."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.show-ip-eigrp-interfaces.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.show-ip-eigrp-interfaces"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "stem": "List the interfaces EIGRP is running on.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip eigrp interfaces"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Use it to check that the network statements matched the intended interfaces."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.show-ip-route-eigrp.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.show-ip-route-eigrp"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "stem": "Show only the EIGRP routes in R1's routing table.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip route eigrp"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The eigrp keyword filters the routing table to D and D EX routes."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.show-ip-protocols.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.show-ip-protocols"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "stem": "Check R1's EIGRP AS number, K values and passive interfaces with one command.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip protocols"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ip protocols summarises every routing protocol: AS, K values, router ID, networks, passive interfaces and distances."
+    },
+    "status": "review"
+  }
+]

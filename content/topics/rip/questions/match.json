@@ -1,0 +1,59 @@
+[
+  {
+    "id": "rip.router-rip.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "rip",
+    "atoms": [
+      "rip.router-rip",
+      "rip.version",
+      "rip.auto-summary",
+      "rip.network",
+      "rip.default-information"
+    ],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "Match each RIP command with its effect.",
+    "pairs": [
+      { "left": "router rip", "right": "Starts RIP and enters router configuration mode" },
+      { "left": "version 2", "right": "Sends classless updates to 224.0.0.9" },
+      { "left": "no auto-summary", "right": "Advertises subnets instead of classful summaries" },
+      { "left": "network 10.0.0.0", "right": "Runs RIP on interfaces in 10.0.0.0/8" },
+      {
+        "left": "default-information originate",
+        "right": "Advertises a default route to RIP neighbours"
+      }
+    ],
+    "extraRight": ["Sets the RIP process ID"],
+    "explanation": {
+      "en": "A basic RIPv2 setup is 'router rip', 'version 2', 'no auto-summary' and one 'network' line per classful network. Confirm the result in 'show ip protocols'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.show-ip-route-rip.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "rip",
+    "atoms": ["rip.show-ip-route-rip", "rip.admin-distance"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "Match each routing table code with the source of the route.",
+    "pairs": [
+      { "left": "R", "right": "RIP" },
+      { "left": "S", "right": "Static route" },
+      { "left": "O", "right": "OSPF" },
+      { "left": "D", "right": "EIGRP" },
+      { "left": "C", "right": "Connected network" }
+    ],
+    "extraRight": ["Default route learned from DHCP"],
+    "explanation": {
+      "en": "The first column of 'show ip route' names the source. EIGRP uses D (from DUAL), not E; 'show ip route rip' lists only the R entries."
+    },
+    "status": "review"
+  }
+]

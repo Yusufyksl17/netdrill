@@ -1,0 +1,381 @@
+[
+  {
+    "id": "switch-basics.show-mac-address-table.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.show-mac-address-table"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "stem": "Display the MAC address table of SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show mac address-table"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show mac address-table lists each MAC with its VLAN, type and port."
+    },
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.show-mac-address-table.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.show-mac-address-table"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "stem": "Show only the MAC entries SW1 has in VLAN {vid}.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show mac address-table vlan {vid}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Add vlan <id> to narrow the table to one VLAN."
+    },
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.show-mac-address-table.type.003",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.show-mac-address-table"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "intf": {
+        "kind": "choice",
+        "values": ["FastEthernet0/3", "FastEthernet0/7", "FastEthernet0/12", "FastEthernet0/20"]
+      }
+    },
+    "stem": "Which MAC addresses has SW1 learned on {intf}? Show only that port's entries.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show mac address-table interface {intf}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Add interface <name> to see the addresses behind one port, for example to find what is plugged in there."
+    },
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.clear-mac-address-table.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.clear-mac-address-table"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "stem": "Remove every dynamically learned MAC entry from SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["clear mac address-table dynamic"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "clear mac address-table dynamic flushes the learned entries; they come back as frames arrive. Check with show mac address-table."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "switch-basics.mac-static.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.mac-static"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "mac": {
+        "kind": "choice",
+        "values": ["0011.2233.4455", "0050.7966.6801", "00d0.ba7e.5a02", "0060.2f84.11c3"]
+      },
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "intf": {
+        "kind": "choice",
+        "values": ["FastEthernet0/3", "FastEthernet0/7", "FastEthernet0/12", "FastEthernet0/20"]
+      }
+    },
+    "stem": "Add a static MAC entry on SW1: {mac} in VLAN {vid} on {intf}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["mac address-table static {mac} vlan {vid} interface {intf}"],
+      "order": "strict"
+    },
+    "hint": {
+      "en": "Three parts after static: the MAC, then vlan <id>, then interface <port>."
+    },
+    "explanation": {
+      "en": "The static entry needs the MAC, the VLAN and the port. Verify with show mac address-table static."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "switch-basics.aging-time.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.aging-time"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "sec": {
+        "kind": "choice",
+        "values": ["120", "600", "900", "1200"]
+      }
+    },
+    "stem": "Make SW1 keep idle dynamic MAC entries for {sec} seconds instead of the default.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["mac address-table aging-time {sec}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "mac address-table aging-time sets the timer in seconds; the default is 300. Verify in show running-config."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "switch-basics.management-svi.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.management-svi"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "mask"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      }
+    },
+    "stem": "Give SW1 the management address {ip}/24 on VLAN 1 and make sure the interface is up.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["interface vlan 1", "ip address {ip} {mask}", "no shutdown"],
+      "order": "mode-aware",
+      "allowExtra": "navigation"
+    },
+    "explanation": {
+      "en": "The VLAN 1 SVI holds the address and is shut by default, so finish with no shutdown. Verify with show ip interface brief."
+    },
+    "misconceptions": ["M-SVI-DOWN"],
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.default-gateway.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.default-gateway"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24
+      },
+      "gw": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "firstHost"
+      }
+    },
+    "stem": "SW1 is a 2960. Let it reach other subnets through the router at {gw}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["ip default-gateway {gw}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ip default-gateway is used by an L2 switch for its own traffic. Verify with show running-config | include default-gateway."
+    },
+    "status": "review"
+  },
+  {
+    "id": "switch-basics.management-svi.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "switch-basics",
+    "atoms": ["switch-basics.management-svi", "switch-basics.default-gateway"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "mask"
+      },
+      "gw": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "firstHost"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      }
+    },
+    "stem": "Set up management on SW1: address {ip}/24 on VLAN 1, interface up, and gateway {gw} for other subnets.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": [
+        "interface vlan 1",
+        "ip address {ip} {mask}",
+        "no shutdown",
+        "exit",
+        "ip default-gateway {gw}"
+      ],
+      "order": "mode-aware",
+      "allowExtra": "navigation",
+      "alternatives": [
+        ["ip default-gateway {gw}", "interface vlan 1", "ip address {ip} {mask}", "no shutdown"]
+      ]
+    },
+    "hint": {
+      "en": "One command is global; two belong to the SVI."
+    },
+    "explanation": {
+      "en": "The address and no shutdown go under interface vlan 1; ip default-gateway is global, so leave interface mode first (or type it first). Verify with show ip interface brief."
+    },
+    "status": "review"
+  }
+]

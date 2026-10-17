@@ -1,0 +1,174 @@
+[
+  {
+    "id": "rip.router-rip",
+    "topicId": "rip",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "router rip",
+    "example": "router rip",
+    "title": "Start RIP",
+    "purpose": {
+      "en": "Starts the RIP process and enters router configuration mode, R1(config-router)#."
+    },
+    "gotchas": [
+      { "en": "RIP has no process ID or AS number, unlike 'router ospf 1' or 'router eigrp 100'." },
+      { "en": "Exists only on routers and Layer 3 switches." }
+    ],
+    "verifyWith": ["ospf.show-ip-protocols"],
+    "examRefs": [
+      { "version": "v1.1", "code": "3.1" },
+      { "version": "v1.1", "code": "3.2" }
+    ]
+  },
+  {
+    "id": "rip.version",
+    "topicId": "rip",
+    "kind": "config",
+    "mode": "config-router",
+    "syntax": "version {1|2}",
+    "example": "version 2",
+    "title": "Use RIP version 2",
+    "purpose": {
+      "en": "Makes RIP send and receive version 2 updates: classless (with masks) and sent to multicast 224.0.0.9."
+    },
+    "defaults": {
+      "en": "Without the command RIP sends version 1 and accepts version 1 and 2."
+    },
+    "verifyWith": ["ospf.show-ip-protocols"],
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+  },
+  {
+    "id": "rip.auto-summary",
+    "topicId": "rip",
+    "kind": "config",
+    "mode": "config-router",
+    "syntax": "[no] auto-summary",
+    "example": "no auto-summary",
+    "title": "Turn off automatic summarisation",
+    "purpose": {
+      "en": "'no auto-summary' stops RIP from summarising subnets to their classful network at major network boundaries, so discontiguous subnets work."
+    },
+    "verifyWith": ["ospf.show-ip-protocols"],
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+  },
+  {
+    "id": "rip.network",
+    "topicId": "rip",
+    "kind": "config",
+    "mode": "config-router",
+    "syntax": "network <classful-network>",
+    "example": "network 10.0.0.0",
+    "title": "Enable RIP on interfaces",
+    "purpose": {
+      "en": "Enables RIP on every interface inside the classful network and advertises those interfaces' subnets."
+    },
+    "anatomy": [
+      {
+        "token": "10.0.0.0",
+        "meaning": { "en": "Classful network (class A here); no mask or wildcard" }
+      }
+    ],
+    "gotchas": [
+      { "en": "There is no wildcard: 'network 172.16.1.0' is stored as 'network 172.16.0.0'." }
+    ],
+    "verifyWith": ["ospf.show-ip-protocols", "rip.show-ip-route-rip"],
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+  },
+  {
+    "id": "rip.passive-interface",
+    "topicId": "rip",
+    "kind": "config",
+    "mode": "config-router",
+    "syntax": "passive-interface <interface>",
+    "example": "passive-interface g0/0",
+    "title": "Stop RIP updates on an interface",
+    "purpose": {
+      "en": "Stops RIP from sending updates out of an interface, such as a LAN with only hosts. The interface's subnet is still advertised to neighbours."
+    },
+    "gotchas": [
+      {
+        "en": "On a link to another RIP router it stops that router from learning routes from you."
+      }
+    ],
+    "verifyWith": ["ospf.show-ip-protocols"],
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+  },
+  {
+    "id": "rip.default-information",
+    "topicId": "rip",
+    "kind": "config",
+    "mode": "config-router",
+    "syntax": "default-information originate",
+    "example": "default-information originate",
+    "title": "Advertise a default route in RIP",
+    "purpose": {
+      "en": "Advertises a default route to the other RIP routers, typically from the edge router that has a static default route to the ISP."
+    },
+    "verifyWith": ["rip.show-ip-route-rip"],
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+  },
+  {
+    "id": "rip.show-ip-route-rip",
+    "topicId": "rip",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip route rip",
+    "example": "show ip route rip",
+    "title": "Show RIP routes",
+    "purpose": { "en": "Lists only the routes learned through RIP." },
+    "lookFor": {
+      "en": "Code 'R', [120/hops] (AD 120, metric = hop count), the next hop after 'via' and the time since the last update."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+  },
+  {
+    "id": "rip.metric",
+    "topicId": "rip",
+    "kind": "fact",
+    "title": "RIP metric: hop count",
+    "purpose": {
+      "en": "RIP's metric is the number of routers to cross (hop count), ignoring bandwidth. The maximum is 15 hops; 16 means unreachable."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "3.2" }]
+  },
+  {
+    "id": "rip.admin-distance",
+    "topicId": "rip",
+    "kind": "fact",
+    "title": "RIP administrative distance",
+    "purpose": {
+      "en": "RIP routes have AD 120, so OSPF (110), EIGRP (90) and static routes (1) win over RIP for the same prefix."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "3.2" }]
+  },
+  {
+    "id": "rip.timers",
+    "topicId": "rip",
+    "kind": "fact",
+    "title": "RIP timers and transport",
+    "purpose": {
+      "en": "RIP sends its full table every 30 seconds over UDP port 520. A route is invalid after 180 seconds, held down for 180 and flushed after 240."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+  },
+  {
+    "id": "rip.versions",
+    "topicId": "rip",
+    "kind": "fact",
+    "title": "RIPv1 and RIPv2",
+    "purpose": {
+      "en": "RIPv1 is classful and broadcasts its updates. RIPv2 is classless (it carries the mask), sends to multicast 224.0.0.9 and supports authentication."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+  },
+  {
+    "id": "rip.loop-prevention",
+    "topicId": "rip",
+    "kind": "fact",
+    "title": "RIP loop prevention",
+    "purpose": {
+      "en": "As a distance-vector protocol, RIP prevents loops with split horizon, route poisoning (metric 16), poison reverse, hold-down timers and triggered updates."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+  }
+]

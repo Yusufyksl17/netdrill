@@ -1,0 +1,197 @@
+[
+  {
+    "id": "inter-vlan.roas-subif",
+    "topicId": "inter-vlan",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "interface <interface>.<subinterface>",
+    "example": "interface g0/0.10",
+    "title": "Create a router subinterface",
+    "purpose": {
+      "en": "Creates a logical subinterface on a router port, one per VLAN, for router-on-a-stick. The prompt becomes (config-subif)#."
+    },
+    "anatomy": [
+      { "token": "g0/0", "meaning": { "en": "The physical port connected to the switch trunk" } },
+      {
+        "token": ".10",
+        "meaning": {
+          "en": "Subinterface number; matching it to the VLAN ID is a convention, not a rule"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "The physical interface still needs 'no shutdown'; it does not need an IP address."
+      }
+    ],
+    "verifyWith": ["inter-vlan.show-vlans", "interfaces-ipv4.show-ip-interface-brief"],
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }]
+  },
+  {
+    "id": "inter-vlan.roas-encapsulation",
+    "topicId": "inter-vlan",
+    "kind": "config",
+    "mode": "config-subif",
+    "syntax": "encapsulation dot1q <vlan-id>",
+    "example": "encapsulation dot1q 10",
+    "title": "Tie a subinterface to a VLAN",
+    "purpose": {
+      "en": "Makes the subinterface send and receive frames tagged with this VLAN ID."
+    },
+    "gotchas": [
+      {
+        "en": "Must come before 'ip address': IOS rejects an IP address on a subinterface without encapsulation."
+      }
+    ],
+    "verifyWith": ["inter-vlan.show-vlans"],
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }]
+  },
+  {
+    "id": "inter-vlan.roas-native",
+    "topicId": "inter-vlan",
+    "kind": "config",
+    "mode": "config-subif",
+    "syntax": "encapsulation dot1q <vlan-id> native",
+    "example": "encapsulation dot1q 99 native",
+    "title": "Native VLAN subinterface",
+    "purpose": {
+      "en": "Makes the subinterface handle the trunk's untagged native VLAN. Another way is to put that VLAN's IP on the physical interface."
+    },
+    "gotchas": [{ "en": "The VLAN must match the native VLAN set on the switch trunk." }],
+    "verifyWith": ["inter-vlan.show-vlans"],
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }]
+  },
+  {
+    "id": "inter-vlan.ip-routing",
+    "topicId": "inter-vlan",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip routing",
+    "example": "ip routing",
+    "title": "Turn on routing on a multilayer switch",
+    "purpose": {
+      "en": "Lets a multilayer switch (3560, 3650) route between its SVIs and routed ports."
+    },
+    "defaults": { "en": "Off on multilayer switches; on for routers." },
+    "gotchas": [
+      { "en": "Without it, SVIs can be up/up and still nothing is routed between VLANs." },
+      { "en": "Not available on an L2-only switch such as the 2960." }
+    ],
+    "verifyWith": ["inter-vlan.show-ip-route"],
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }]
+  },
+  {
+    "id": "inter-vlan.svi",
+    "topicId": "inter-vlan",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "interface vlan <vlan-id>",
+    "example": "interface vlan 10",
+    "title": "Create an SVI",
+    "purpose": {
+      "en": "Creates a switch virtual interface: the layer 3 interface of a VLAN, used as that VLAN's default gateway on a multilayer switch."
+    },
+    "gotchas": [
+      { "en": "A new SVI is shut down: add 'no shutdown'." },
+      {
+        "en": "It is up/up only while the VLAN exists and has at least one up, forwarding port."
+      }
+    ],
+    "verifyWith": ["interfaces-ipv4.show-ip-interface-brief", "inter-vlan.show-ip-route"],
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }]
+  },
+  {
+    "id": "inter-vlan.routed-port",
+    "topicId": "inter-vlan",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "no switchport",
+    "example": "no switchport",
+    "title": "Make a routed port",
+    "purpose": {
+      "en": "Turns a multilayer switch port into a layer 3 port that takes an IP address directly, like a router interface."
+    },
+    "gotchas": [
+      { "en": "Not available on the L2-only 2960." },
+      { "en": "The port leaves its VLAN; 'switchport' turns it back into a layer 2 port." }
+    ],
+    "verifyWith": ["interfaces-ipv4.show-ip-interface-brief"],
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }]
+  },
+  {
+    "id": "inter-vlan.show-vlans",
+    "topicId": "inter-vlan",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show vlans",
+    "example": "show vlans",
+    "title": "Router VLAN subinterfaces",
+    "purpose": {
+      "en": "On a router, lists each 802.1Q VLAN with its subinterface and IP address."
+    },
+    "lookFor": {
+      "en": "'Virtual LAN ID: 10 (IEEE 802.1Q Encapsulation)', the trunk subinterface and its address."
+    },
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Router command (not 'show vlan' of a switch); output format to check (VERIFY V-126)."
+      }
+    ],
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }]
+  },
+  {
+    "id": "inter-vlan.show-ip-route",
+    "topicId": "inter-vlan",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip route",
+    "example": "show ip route",
+    "title": "Routes for the VLAN subnets",
+    "purpose": {
+      "en": "Shows the routing table; each up/up subinterface, SVI or routed port adds a connected (C) and a local (L) route."
+    },
+    "lookFor": { "en": "A 'C' and an 'L' line for every VLAN subnet." },
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }]
+  },
+  {
+    "id": "inter-vlan.svi-up-conditions",
+    "topicId": "inter-vlan",
+    "kind": "fact",
+    "title": "When an SVI is up/up",
+    "purpose": {
+      "en": "An SVI is up/up only when the VLAN exists, at least one port in the VLAN (access port or trunk allowing it) is up and forwarding, and the SVI is not shut down."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }]
+  },
+  {
+    "id": "inter-vlan.roas-trunk",
+    "topicId": "inter-vlan",
+    "kind": "fact",
+    "title": "ROAS needs a trunk",
+    "purpose": {
+      "en": "The switch port facing a router-on-a-stick must be an 802.1Q trunk that allows every routed VLAN; an access port would carry only one VLAN, untagged."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }]
+  },
+  {
+    "id": "inter-vlan.methods",
+    "topicId": "inter-vlan",
+    "kind": "fact",
+    "title": "Three ways to route between VLANs",
+    "purpose": {
+      "en": "Router-on-a-stick: one router link, one subinterface per VLAN. SVIs: a multilayer switch routes between 'interface vlan' interfaces after 'ip routing'. Routed ports: 'no switchport' makes a switch port a layer 3 link, for example to a router."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }]
+  },
+  {
+    "id": "inter-vlan.gateway",
+    "topicId": "inter-vlan",
+    "kind": "fact",
+    "title": "Hosts' default gateway",
+    "purpose": {
+      "en": "Each host uses the IP address of its own VLAN's subinterface or SVI as its default gateway, in the same subnet as the host."
+    },
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }]
+  }
+]

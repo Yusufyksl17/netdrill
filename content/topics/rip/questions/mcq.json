@@ -1,0 +1,160 @@
+[
+  {
+    "id": "rip.admin-distance.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "rip",
+    "atoms": ["rip.admin-distance"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.2" }],
+    "stem": "R1 learns 10.5.0.0/16 from both RIP and OSPF. Which route does R1 install?",
+    "options": [
+      { "id": "a", "text": "The OSPF route, because its AD (110) is lower than RIP's (120)" },
+      { "id": "b", "text": "The RIP route, because its AD (120) is higher" },
+      { "id": "c", "text": "The route with the lower metric, whichever protocol it comes from" },
+      { "id": "d", "text": "Both, and R1 load-balances between them" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": { "en": "A lower AD is preferred, not a higher one." },
+      "c": {
+        "en": "Metrics of different protocols cannot be compared; AD decides between protocols."
+      },
+      "d": { "en": "Load balancing happens only between routes from the same source." }
+    },
+    "explanation": {
+      "en": "When two protocols offer the same prefix, the lower administrative distance wins. RIP's AD is 120, so OSPF (110) and EIGRP (90) are preferred."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.metric.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "rip",
+    "atoms": ["rip.metric"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.2" }],
+    "stem": "A RIP update advertises a network with a metric of 16. What does that mean?",
+    "options": [
+      { "id": "a", "text": "The network is unreachable" },
+      { "id": "b", "text": "The network is 16 routers away and usable" },
+      { "id": "c", "text": "The link to the network is 16 Mbps" },
+      { "id": "d", "text": "The route has administrative distance 16" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": { "en": "The largest usable hop count is 15." },
+      "c": { "en": "RIP's metric is hop count; bandwidth is ignored." },
+      "d": { "en": "RIP's AD is 120; the metric is a separate number." }
+    },
+    "explanation": {
+      "en": "RIP counts hops and treats 16 as infinity, so a network advertised with 16 is unreachable. This is how route poisoning works."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.network.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "rip",
+    "atoms": ["rip.network"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "params": {
+      "o2": { "kind": "int", "min": 16, "max": 31 },
+      "o3": { "kind": "int", "min": 1, "max": 254 }
+    },
+    "stem": "R1's Gi0/0 is 172.{o2}.{o3}.1/24. Which command, typed in RIP router mode, enables RIP on it?",
+    "context": {
+      "device": "R1",
+      "mode": "config-router",
+      "prompt": "R1(config-router)#",
+      "model": "isr2911"
+    },
+    "options": [
+      { "id": "a", "text": "network 172.{o2}.0.0" },
+      { "id": "b", "text": "network 172.{o2}.{o3}.0 0.0.0.255" },
+      { "id": "c", "text": "network 172.{o2}.{o3}.0 255.255.255.0" },
+      { "id": "d", "text": "network 172.{o2}.{o3}.0 area 0" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": { "en": "RIP's network command takes no wildcard; that form is for OSPF and EIGRP." },
+      "c": { "en": "RIP's network command takes no mask at all." },
+      "d": { "en": "Areas belong to OSPF." }
+    },
+    "explanation": {
+      "en": "RIP's network command takes a classful network only: 172.{o2}.0.0 is the class B network that holds the interface. Check the 'Routing for Networks' list in 'show ip protocols'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.passive-interface.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "rip",
+    "atoms": ["rip.passive-interface"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "R1 runs RIP with 'network 192.168.1.0' and 'passive-interface g0/0'. Gi0/0 is the LAN 192.168.1.0/24. What is the effect?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No RIP updates are sent out of Gi0/0, but 192.168.1.0/24 is still advertised to neighbours"
+      },
+      { "id": "b", "text": "192.168.1.0/24 is no longer advertised to any neighbour" },
+      { "id": "c", "text": "Gi0/0 is shut down" },
+      { "id": "d", "text": "RIP updates are sent out of Gi0/0 only" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "The network command still includes the interface, so its subnet is advertised out of the other RIP interfaces."
+      },
+      "c": { "en": "Passive affects only routing updates; the interface still forwards traffic." },
+      "d": { "en": "It is the opposite: Gi0/0 is the one interface that sends nothing." }
+    },
+    "hint": { "en": "Passive controls what is sent, not what is advertised." },
+    "explanation": {
+      "en": "A passive interface sends no RIP updates, which keeps routing traffic off a host LAN, while its subnet is still advertised. 'show ip protocols' lists it under 'Passive Interface(s)'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.versions.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "rip",
+    "atoms": ["rip.versions", "rip.version"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "stem": "Where does a router running RIPv2 send its updates?",
+    "options": [
+      { "id": "a", "text": "To multicast 224.0.0.9" },
+      { "id": "b", "text": "To broadcast 255.255.255.255" },
+      { "id": "c", "text": "To multicast 224.0.0.5" },
+      { "id": "d", "text": "As unicast to each neighbour only" }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": { "en": "Broadcast updates are RIPv1." },
+      "c": { "en": "224.0.0.5 is used by OSPF." },
+      "d": { "en": "Unicast is used only when neighbours are configured by hand." }
+    },
+    "explanation": {
+      "en": "RIPv2 sends its updates to 224.0.0.9 on UDP port 520 and includes the subnet mask, which makes it classless. RIPv1 broadcasts and carries no mask."
+    },
+    "status": "review"
+  }
+]

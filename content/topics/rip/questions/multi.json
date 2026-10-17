@@ -1,0 +1,67 @@
+[
+  {
+    "id": "rip.loop-prevention.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "rip",
+    "atoms": ["rip.loop-prevention"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "selectCount": 2,
+    "stem": "Which two mechanisms does RIP use to prevent routing loops? (Choose two.)",
+    "options": [
+      { "id": "a", "text": "Split horizon" },
+      { "id": "b", "text": "Route poisoning" },
+      { "id": "c", "text": "The SPF algorithm" },
+      { "id": "d", "text": "Feasible successors" },
+      { "id": "e", "text": "Spanning Tree Protocol" }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": { "en": "SPF is OSPF's link-state calculation." },
+      "d": { "en": "Feasible successors belong to EIGRP's DUAL." },
+      "e": { "en": "STP prevents Layer 2 loops between switches, not routing loops." }
+    },
+    "hint": { "en": "RIP is a distance-vector protocol." },
+    "explanation": {
+      "en": "Split horizon stops a router from advertising a route back out of the interface it was learned on, and route poisoning advertises a failed route with metric 16. RIP also uses poison reverse, hold-down timers and triggered updates."
+    },
+    "status": "review"
+  },
+  {
+    "id": "rip.version.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "rip",
+    "atoms": ["rip.version", "rip.versions", "rip.auto-summary"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "selectCount": 2,
+    "stem": "Which two statements about RIPv2 are true? (Choose two.)",
+    "options": [
+      { "id": "a", "text": "Its updates include the subnet mask of each route" },
+      {
+        "id": "b",
+        "text": "'no auto-summary' lets it advertise subnets across major network boundaries"
+      },
+      { "id": "c", "text": "It uses bandwidth to calculate its metric" },
+      { "id": "d", "text": "Its 'network' command takes a wildcard mask" },
+      { "id": "e", "text": "It needs a process ID such as 'router rip 1'" }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": { "en": "Every RIP version uses hop count." },
+      "d": { "en": "RIP's network command is classful and has no wildcard." },
+      "e": { "en": "'router rip' takes no number." }
+    },
+    "hint": { "en": "What makes a protocol classless?" },
+    "explanation": {
+      "en": "RIPv2 carries a mask with each route, so it supports VLSM. With 'no auto-summary' it stops summarising to the classful network; check both in 'show ip protocols'."
+    },
+    "status": "review"
+  }
+]

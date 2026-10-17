@@ -1,0 +1,427 @@
+[
+  {
+    "id": "device-hardening.enable-secret.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "device-hardening",
+    "atoms": [
+      "device-hardening.enable-secret",
+      "device-hardening.enable-password",
+      "device-hardening.secret-precedence"
+    ],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "R1 has both enable password Alpha1 and enable secret Bravo2. Which password does the enable command accept?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only Bravo2"
+      },
+      {
+        "id": "b",
+        "text": "Only Alpha1"
+      },
+      {
+        "id": "c",
+        "text": "Either of them"
+      },
+      {
+        "id": "d",
+        "text": "Neither until R1 reloads"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "The plain enable password is ignored while a secret is set."
+      },
+      "c": {
+        "en": "IOS does not try both; the secret takes precedence."
+      },
+      "d": {
+        "en": "Both commands take effect at once; no reload is needed."
+      }
+    },
+    "explanation": {
+      "en": "When an enable secret exists, IOS uses only the secret and ignores the enable password. Check both lines with show running-config | include enable."
+    },
+    "misconceptions": ["M-ENABLE-PASSWORD-VS-SECRET"],
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.login.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "device-hardening",
+    "atoms": [
+      "device-hardening.login",
+      "device-hardening.line-password",
+      "device-hardening.line-vty"
+    ],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "The VTY lines of SW1 have login but no password. What happens when an admin opens a Telnet session to SW1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The session is refused because no password is set"
+      },
+      {
+        "id": "b",
+        "text": "The admin gets a prompt without a password"
+      },
+      {
+        "id": "c",
+        "text": "SW1 asks for a username instead"
+      },
+      {
+        "id": "d",
+        "text": "The enable secret is used as the line password"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "That would be the case with no login command at all."
+      },
+      "c": {
+        "en": "Usernames are asked only with login local."
+      },
+      "d": {
+        "en": "The enable secret protects privileged EXEC, not the lines."
+      }
+    },
+    "hint": {
+      "en": "login checks the password configured on the same line."
+    },
+    "explanation": {
+      "en": "`login` asks for the line password, and with none set IOS refuses the session. Add a password under line vty 0 15, or use login local with a username."
+    },
+    "misconceptions": ["M-LOGIN-NO-PASSWORD"],
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.login-local.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "device-hardening",
+    "atoms": ["device-hardening.login-local", "device-hardening.username"],
+    "level": 1,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "SW1 has line vty 0 15 with password Vty123 and login local. No username is configured. Can an admin log in over Telnet?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No: there is no local account to check"
+      },
+      {
+        "id": "b",
+        "text": "Yes, with the password Vty123"
+      },
+      {
+        "id": "c",
+        "text": "Yes, with any username and Vty123"
+      },
+      {
+        "id": "d",
+        "text": "Yes, with no password at all"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "The line password is ignored while login local is set."
+      },
+      "c": {
+        "en": "The username must exist in the local list."
+      },
+      "d": {
+        "en": "login local always asks for credentials."
+      }
+    },
+    "hint": {
+      "en": "Which list does login local check?"
+    },
+    "explanation": {
+      "en": "login local checks the local username list and ignores the line password, so with no accounts nobody can log in. Create one with username <name> secret <password>."
+    },
+    "misconceptions": ["M-LOGIN-LOCAL-NO-USER"],
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.transport-input.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "device-hardening",
+    "atoms": ["device-hardening.transport-input"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "Which line vty command lets admins in with SSH but blocks Telnet?",
+    "options": [
+      {
+        "id": "a",
+        "text": "transport input ssh"
+      },
+      {
+        "id": "b",
+        "text": "transport input all"
+      },
+      {
+        "id": "c",
+        "text": "transport output ssh"
+      },
+      {
+        "id": "d",
+        "text": "login local"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "all accepts Telnet as well."
+      },
+      "c": {
+        "en": "transport output controls sessions started from this device, not incoming ones."
+      },
+      "d": {
+        "en": "login local asks for a username but does not block Telnet."
+      }
+    },
+    "explanation": {
+      "en": "`transport input ssh` accepts only SSH on the VTY lines. Verify with show running-config | section line."
+    },
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.exec-timeout.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "device-hardening",
+    "atoms": ["device-hardening.exec-timeout"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "What does exec-timeout 0 0 do on the console line?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The session never times out"
+      },
+      {
+        "id": "b",
+        "text": "The session ends as soon as it is idle"
+      },
+      {
+        "id": "c",
+        "text": "It restores the default of 10 minutes"
+      },
+      {
+        "id": "d",
+        "text": "It disables the console port"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "0 0 is the special value for \"no timeout\", not \"instantly\"."
+      },
+      "c": {
+        "en": "The default is set with no exec-timeout."
+      },
+      "d": {
+        "en": "The console keeps working; only the idle timer is off."
+      }
+    },
+    "explanation": {
+      "en": "Zero minutes and zero seconds turns the idle timer off, so the session never times out. Handy in a lab, risky on a production console."
+    },
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.no-domain-lookup.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "device-hardening",
+    "atoms": ["device-hardening.no-domain-lookup"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "You mistype a command at SW1# and the switch stalls for several seconds trying to resolve the word as a hostname. Which global command stops this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "no ip domain-lookup"
+      },
+      {
+        "id": "b",
+        "text": "logging synchronous"
+      },
+      {
+        "id": "c",
+        "text": "no ip domain-name"
+      },
+      {
+        "id": "d",
+        "text": "exec-timeout 0 0"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "This stops log messages breaking your typing, not DNS lookups."
+      },
+      "c": {
+        "en": "The domain name is used for SSH keys and hostnames, not to turn lookups on or off."
+      },
+      "d": {
+        "en": "This only changes the idle timeout."
+      }
+    },
+    "explanation": {
+      "en": "An unknown word at an EXEC prompt is treated as a host to connect to, and IOS asks DNS for it. no ip domain-lookup turns the lookup off, so the error appears at once."
+    },
+    "status": "review"
+  },
+  {
+    "id": "device-hardening.min-length.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "device-hardening",
+    "atoms": ["device-hardening.min-length"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "R1 has security passwords min-length 10. You type enable secret Short1. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "IOS refuses the secret because it is too short"
+      },
+      {
+        "id": "b",
+        "text": "IOS accepts it and pads it to 10 characters"
+      },
+      {
+        "id": "c",
+        "text": "IOS accepts it with a warning only"
+      },
+      {
+        "id": "d",
+        "text": "IOS also deletes the old enable secret"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "IOS never changes the password you type."
+      },
+      "c": {
+        "en": "The rule is enforced, not just reported."
+      },
+      "d": {
+        "en": "A refused command changes nothing."
+      }
+    },
+    "explanation": {
+      "en": "The minimum length applies to every new password or secret, so a 6-character secret is refused. Passwords that already existed are not checked again."
+    },
+    "status": "draft"
+  },
+  {
+    "id": "device-hardening.banner-motd.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "device-hardening",
+    "atoms": ["device-hardening.banner-motd"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.3"
+      }
+    ],
+    "stem": "What is the role of the # characters in banner motd #Authorized access only#?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They mark the start and end of the banner text"
+      },
+      {
+        "id": "b",
+        "text": "They are printed around the banner"
+      },
+      {
+        "id": "c",
+        "text": "They turn the text into a comment"
+      },
+      {
+        "id": "d",
+        "text": "They are required; no other character works"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Only the text between them is shown."
+      },
+      "c": {
+        "en": "IOS has no comment syntax like this."
+      },
+      "d": {
+        "en": "Any character not used in the text can be the delimiter."
+      }
+    },
+    "explanation": {
+      "en": "The first character after motd is the delimiter and the banner ends at the next copy of it. Any character works if it does not appear in the text."
+    },
+    "status": "review"
+  }
+]
