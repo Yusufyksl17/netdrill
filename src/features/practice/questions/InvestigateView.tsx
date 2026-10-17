@@ -101,7 +101,7 @@ export function InvestigateView({
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-start">
       <div className="min-w-0 space-y-3">
         {topo && (
           <div className="rounded-xl border bg-surface p-2">
@@ -132,7 +132,7 @@ export function InvestigateView({
             </button>
           ))}
         </div>
-        <TerminalBox className="p-0 text-[13px] leading-6 sm:text-sm">
+        <TerminalBox className="p-0 text-[13px] leading-6">
           <div
             ref={screen}
             onClick={() => input.current?.focus()}

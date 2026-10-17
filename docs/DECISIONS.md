@@ -2,6 +2,18 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-17 — Phase 5 check fixes
+
+**D-P5-10 · Only templates with parameters repeat in a session.**
+Joseph's check: a 10-question Diagnose session in OSPF showed the same 2 exhibits five times.
+Repeating a template is only practice when it shows new values, so a template without
+parameters is asked once per session and a small pool gives a shorter session (2/2 instead of
+10). Typed and fill-blank templates with parameters still repeat with new values.
+
+**D-P5-11 · Example prompts use R1 for routing commands.**
+Learn cards and Library examples showed `SW1#` for every command; routing topics and router-only
+modes now show `R1#`.
+
 ## 2026-10-17 — Phase 5 topology + diagnose
 
 **D-P5-01 · Own SVG topology, no pan/zoom library.**

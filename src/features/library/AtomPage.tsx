@@ -6,6 +6,7 @@ import { RichText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
 import { useLearning } from '@/data/learning';
 import { practiceContent } from '@/data/practice';
+import { exampleHost } from '@/features/practice/cli';
 import { MasteryBreakdown } from '@/features/practice/Mastery';
 import { PromptLine, TerminalBox } from '@/features/practice/ui';
 
@@ -27,7 +28,9 @@ export function AtomPage() {
   if (!atom) return <p className="text-muted">Command not found.</p>;
   const topic = content.topics.find((t) => t.id === atom.topicId);
   const isIos = atom.mode !== undefined && !atom.mode.startsWith('host-');
-  const promptText = isIos ? prompt({ hostname: 'SW1', mode: atom.mode as IosMode }) : '';
+  const promptText = isIos
+    ? prompt({ hostname: exampleHost(atom, topic?.domain), mode: atom.mode as IosMode })
+    : '';
   const practice = (content.byTopic.get(atom.topicId) ?? []).filter((q) =>
     q.atoms.includes(atom.id),
   ).length;

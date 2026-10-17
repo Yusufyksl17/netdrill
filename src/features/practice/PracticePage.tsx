@@ -24,14 +24,15 @@ export function PracticePage() {
           const questions = content.byTopic.get(t.id)!;
           const done = questions.filter((q) => solved.has(q.id)).length;
           return (
-            <li key={t.id}>
+            <li key={t.id} className="flex">
+              {/* Same height for every card, also when a long title wraps to two lines. */}
               <Link
                 to={`/practice/${t.id}`}
-                className="flex items-center gap-4 rounded-2xl border-2 border-b-4 bg-surface p-4 transition-colors duration-150 hover:border-accent"
+                className="flex min-h-[6.75rem] w-full items-center gap-4 rounded-2xl border-2 border-b-4 bg-surface p-4 transition-colors duration-150 hover:border-accent"
               >
                 <Ring value={done / questions.length} label={`${t.title} progress`} />
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold">{t.title}</span>
+                  <span className="line-clamp-2 font-semibold">{t.title}</span>
                   <span className="flex items-center gap-1.5 text-sm text-muted">
                     <span
                       aria-hidden="true"

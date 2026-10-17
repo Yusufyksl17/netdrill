@@ -22,7 +22,7 @@ export function ExhibitPanel({ exhibit }: { exhibit: Exhibit }) {
       ? `${exhibit.device}# ${exhibit.command}`
       : `${exhibit.device} configuration`;
   return (
-    <TerminalBox className="max-h-[28rem] overflow-y-auto p-0 text-[13px] leading-6 sm:text-sm">
+    <TerminalBox className="max-h-[28rem] overflow-y-auto p-0 text-[13px] leading-6">
       <div className="sticky top-0 border-b border-white/10 bg-term-bg px-4 py-2 text-term-prompt">
         {title}
       </div>
@@ -43,7 +43,7 @@ export function ExhibitView({
   onDraft,
 }: QuestionViewProps<ExhibitQuestion>) {
   return (
-    <div className="grid gap-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start">
       <div className="min-w-0 space-y-3 lg:sticky lg:top-4">
         {q.exhibits.map((e) => (
           <ExhibitPanel key={e.id} exhibit={e} />

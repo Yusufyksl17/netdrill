@@ -60,6 +60,18 @@ describe('buildSession (spec §3.6)', () => {
     expect(new Set(items.map((i) => i.variant)).size).toBe(3);
   });
 
+  it('never repeats a template without parameters', () => {
+    const pool = [
+      { ...cand('fixed', 'exhibit', 5), varies: false },
+      { ...cand('other', 'exhibit', 5), varies: false },
+    ];
+    const items = buildSession(pool, { length: 10, seed: 4 });
+    expect(items.map((i) => i.questionId).sort()).toEqual(['fixed', 'other']);
+    const mixed = buildSession([...pool, cand('p', 'mcq', 1)], { length: 5, seed: 4 });
+    expect(mixed).toHaveLength(5);
+    expect(mixed.filter((i) => i.questionId === 'fixed')).toHaveLength(1);
+  });
+
   it('can be limited to question types (Commands / Quiz)', () => {
     const items = buildSession(POOL, { length: 6, seed: 2, types: ['type-command'] });
     expect(items).toHaveLength(6);

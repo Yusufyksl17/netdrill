@@ -288,5 +288,8 @@ Open https://netdrill.vercel.app on PC and on phone.
   (D-P5-06 … D-P5-09). Packet Tracer items V-100 … V-204.
 - Merged learning quality check 1 (#14). Its coverage check finds no gaps in Wave 1 except
   draft questions waiting on Packet Tracer (V-1xx); added an EIGRP basics question.
+- Joseph's check (first pass): repeated Diagnose questions fixed (D-P5-10), topic cards all
+  the same height, exhibit outputs fit without sideways scrolling on a laptop, R1 prompt for
+  routing examples (D-P5-11).
 - Next: Joseph merges the PR and does the Phase 5 check. Then Phase 6 (accounts + sync) when
   Joseph says so.

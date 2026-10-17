@@ -24,6 +24,7 @@ import {
 } from '@/data/learning';
 import { practiceContent, type PracticeQuestion } from '@/data/practice';
 import { cn } from '@/lib/utils';
+import { exampleHost } from './cli';
 import { Feedback } from './Feedback';
 import { ChoiceView } from './questions/ChoiceView';
 import { ExhibitView } from './questions/ExhibitView';
@@ -439,7 +440,15 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
 /** L0 Learn card (spec §3.2): a worked example before the first question on a new command. */
 function LearnCard({ atom, onDone }: { atom: CommandAtom; onDone: () => void }) {
   const isIos = atom.mode !== undefined && !atom.mode.startsWith('host-');
-  const promptText = isIos ? prompt({ hostname: 'SW1', mode: atom.mode as IosMode }) : '';
+  const promptText = isIos
+    ? prompt({
+        hostname: exampleHost(
+          atom,
+          practiceContent().topics.find((t) => t.id === atom.topicId)?.domain,
+        ),
+        mode: atom.mode as IosMode,
+      })
+    : '';
   return (
     <>
       <main className="mx-auto w-full max-w-2xl flex-1 space-y-5 px-4 pt-4 pb-8">

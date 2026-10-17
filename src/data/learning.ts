@@ -137,6 +137,7 @@ export function topicCandidates(
       atoms: q.atoms,
       seen: seen.get(q.id) ?? 0,
       due: card && isDue(card, now) ? overdueDays(card, now) : undefined,
+      varies: 'params' in q && q.params !== undefined && Object.keys(q.params).length > 0,
     };
   });
 }

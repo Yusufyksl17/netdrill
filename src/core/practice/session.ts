@@ -15,6 +15,8 @@ export interface SessionCandidate {
   seen: number;
   /** Days overdue when the FSRS card is due today (0 = due today); undefined when not due. */
   due?: number;
+  /** False when every variant looks the same (no parameters): such a template is not repeated. */
+  varies?: boolean;
 }
 
 export interface SessionItem {
@@ -64,7 +66,8 @@ export function mixTypes<T extends { type: string }>(items: T[]): T[] {
  * Pick the questions of a topic session (spec §3.6 Topic Practice): due cards first (most
  * overdue first), then the least-seen templates. The question types take turns so a session
  * mixes choosing, building and typing. Within the session easier levels come first. When the
- * topic has fewer templates than the session length, templates repeat with new values.
+ * topic has fewer templates than the session length, templates with parameters repeat with new
+ * values; the others are asked once, so a small pool gives a shorter session.
  */
 export function buildSession(candidates: SessionCandidate[], opts: BuildOptions): SessionItem[] {
   const rng = createRng(opts.seed);
@@ -76,8 +79,11 @@ export function buildSession(candidates: SessionCandidate[], opts: BuildOptions)
 
   const picked: (SessionCandidate & { round: number })[] = [];
   for (let round = 0; picked.length < opts.length; round++) {
+    // Repeat rounds only use templates that show new values; an identical question is no practice.
+    const roundPool = round === 0 ? pool : pool.filter((c) => c.varies !== false);
+    if (roundPool.length === 0) break;
     const byType = new Map<string, SessionCandidate[]>();
-    for (const c of shuffle(pool, rng)) byType.set(c.type, [...(byType.get(c.type) ?? []), c]);
+    for (const c of shuffle(roundPool, rng)) byType.set(c.type, [...(byType.get(c.type) ?? []), c]);
     const queues = shuffle([...byType.values()], rng).map((list) =>
       list
         .map((c) => ({ c, score: (c.due !== undefined ? -1000 - c.due : 0) + c.seen + rng.next() }))
