@@ -239,7 +239,20 @@ describe('practice flow', () => {
       'href',
       '/session/vlans?mode=quiz',
     );
-    expect(screen.getByText('0 of 21 questions solved')).toBeInTheDocument();
+    expect(screen.getByText('0 of 22 questions solved')).toBeInTheDocument();
+  });
+
+  it('a new command: Learn card first, and the answer right after it counts as helped', async () => {
+    renderAt('/session/cli-basics?atom=cli-basics.show-history&n=1');
+    await userEvent.click(await screen.findByRole('button', { name: 'Got it' }, { timeout: 5000 }));
+    // No hint of its own: the pattern from the command's syntax, without giving it away.
+    await userEvent.click(screen.getByRole('button', { name: /Hint/ }));
+    expect(screen.getByText(/Pattern:/)).toHaveTextContent('Pattern: show …');
+    await userEvent.type(screen.getByRole('textbox', { name: 'Command' }), 'show history');
+    await userEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await waitFor(async () => expect(await db.attempts.count()).toBe(1));
+    const [attempt] = await db.attempts.toArray();
+    expect(attempt).toMatchObject({ outcome: 'correct', rating: 2 });
   });
 
   it('a Commands session shows only typing questions', async () => {

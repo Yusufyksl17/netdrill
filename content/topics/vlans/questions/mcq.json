@@ -278,5 +278,56 @@
       "en": "The phone sends its own traffic in the voice VLAN (20). The PC behind it sends untagged frames, which stay in the access VLAN (10)."
     },
     "status": "review"
+  },
+  {
+    "id": "vlans.vlan-dat.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vlans",
+    "atoms": ["vlans.vlan-dat"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "SW1 is in VTP server mode. Where are its normal-range VLANs stored?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In vlan.dat in flash"
+      },
+      {
+        "id": "b",
+        "text": "Only in the running configuration"
+      },
+      {
+        "id": "c",
+        "text": "In the startup configuration in NVRAM"
+      },
+      {
+        "id": "d",
+        "text": "In ROM"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "In server and client mode the VLANs are not part of the running configuration."
+      },
+      "c": {
+        "en": "The startup configuration does not hold them, so erase startup-config alone does not delete the VLANs."
+      },
+      "d": {
+        "en": "ROM holds the bootstrap program; it cannot be written by the switch."
+      }
+    },
+    "explanation": {
+      "en": "In VTP server and client mode, VLANs live in vlan.dat in flash. That is why a switch keeps its VLANs after erase startup-config and reload."
+    },
+    "status": "review"
   }
 ]

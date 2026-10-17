@@ -297,5 +297,160 @@
       "en": "'interface <name>' selects the interface; the prompt becomes SW1(config-if)#. Short names like 'g0/1' or 'f0/1' are accepted."
     },
     "status": "review"
+  },
+  {
+    "id": "cli-basics.disable.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.disable"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Go back from privileged EXEC to user EXEC mode.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["disable"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'disable' takes you from SW1# back to SW1>. 'exit' at this prompt would end the session instead."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.exit.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.exit"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Go up one level, from interface configuration to global configuration mode.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["exit"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'exit' goes up one mode: SW1(config-if)# becomes SW1(config)#. 'end' would go all the way to SW1#."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.reload.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.reload"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Restart R1 so it boots with its saved configuration.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["reload"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'reload' restarts the device, which then boots with the startup configuration. Save first with 'copy running-config startup-config', or unsaved changes are lost."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.show-startup-config.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.show-startup-config"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "Display the configuration saved in NVRAM on R1, the one it will use at the next boot.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show startup-config"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'show startup-config' (short: 'sh start') shows the saved configuration. Compare it with 'show running-config' to see what is not saved yet."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cli-basics.show-history.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.show-history"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "List the commands you typed recently on SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show history"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'show history' lists the recent commands of this session. The up arrow (or Ctrl+P) brings them back one by one."
+    },
+    "status": "review"
   }
 ]

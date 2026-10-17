@@ -198,6 +198,20 @@ export function checkContent(bundle: ContentBundle, opts: CheckOptions = {}): Ch
     }
   }
 
+  // ---------- Coverage (spec §3.2, §3.3) ----------
+  // A learner can only practise and master an atom that has questions; a command counts as
+  // mastered once Recall (L3) is passed, so command atoms need a level-3 question.
+  for (const { item: atom, path } of bundle.atoms) {
+    const qs = bundle.questions
+      .map((q) => q.item)
+      .filter((q) => q.status !== 'draft' && q.atoms.includes(atom.id));
+    const where = `${path} [${atom.id}]`;
+    if (qs.length === 0) warn(where, 'no question practises this atom yet');
+    else if (atom.kind !== 'fact' && !qs.some((q) => q.level >= 3)) {
+      warn(where, 'command atom without a level-3 (Recall) question: it can never be mastered');
+    }
+  }
+
   issues.sort((a, b) =>
     a.severity === b.severity ? a.where.localeCompare(b.where) : a.severity === 'error' ? -1 : 1,
   );

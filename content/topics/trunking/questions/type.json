@@ -439,5 +439,74 @@
       "en": "'show vtp status' shows the VTP version, domain name, operating mode and configuration revision."
     },
     "status": "review"
+  },
+  {
+    "id": "trunking.nonegotiate.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.nonegotiate"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "This port is already a static trunk. Stop it from sending DTP frames.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["switchport nonegotiate"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "'switchport nonegotiate' turns DTP off on a static trunk or access port. A neighbor in a dynamic mode then no longer forms a trunk with it, so set that end to trunk too."
+    },
+    "status": "review"
+  },
+  {
+    "id": "trunking.vtp-password.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.vtp-password"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "params": {
+      "pw": {
+        "kind": "choice",
+        "values": ["Secr3t", "NetLab1", "Vtp2026", "Cisco123"]
+      }
+    },
+    "stem": "Set the VTP password of SW1 to {pw}, exactly as written.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["vtp password {pw}"],
+      "order": "strict",
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "'vtp password <password>' sets the password. Every switch in the domain needs the same one to accept VTP updates."
+    },
+    "status": "review"
   }
 ]

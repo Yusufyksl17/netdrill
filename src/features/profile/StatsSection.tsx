@@ -95,8 +95,8 @@ export function StatsSection() {
           {content.topics
             .filter((t) => stats.byTopic[t.id])
             .map((t) => {
-              const atoms = (content.atomsByTopic.get(t.id) ?? []).filter((a) =>
-                learning.mastery.has(a.id),
+              const atoms = (content.atomsByTopic.get(t.id) ?? []).filter(
+                (a) => a.kind !== 'fact' && learning.mastery.has(a.id),
               );
               const mastered = atoms.filter((a) => learning.mastery.get(a.id)!.mastered).length;
               const m = atoms.length > 0 ? mastered / atoms.length : 0;

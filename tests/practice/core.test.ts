@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildSession, mixTypes, requeue, type SessionCandidate } from '@/core/practice/session';
 import { buildChips, chipsToInput, NEWLINE } from '@/core/practice/tokens';
 import { orderMarks } from '@/core/practice/orderMarks';
+import { syntaxHint } from '@/core/practice/hint';
 import { rateAnswer } from '@/core/srs/rating';
 import { basicStats, localDate, solvedQuestions, type AttemptLike } from '@/core/stats/stats';
 
@@ -246,5 +247,16 @@ describe('order-lines marks', () => {
     expect(
       orderMarks(q, ['name HR', 'vlan 10', 'interface f0/1', 'switchport mode access']).placed,
     ).toEqual([false, false, true, true]);
+  });
+});
+
+describe('syntaxHint (fallback hint)', () => {
+  it('shows patterns with arguments and hides commands without them', () => {
+    expect(syntaxHint([{ syntax: 'vlan <vlan-id>' }, { syntax: 'name <word>' }])).toBe(
+      'Pattern: `vlan <vlan-id>`, then `name <word>`',
+    );
+    expect(syntaxHint([{ syntax: 'show vlan brief' }])).toBe('Pattern: `show …`');
+    expect(syntaxHint([{ syntax: 'disable' }])).toBe('Pattern: `d…`');
+    expect(syntaxHint([{}])).toBeUndefined();
   });
 });

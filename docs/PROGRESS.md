@@ -239,3 +239,11 @@ Open https://netdrill.vercel.app on PC and on phone.
 - Joseph's check: the match question felt like a chore and the percentages were confusing.
   Match is now a tile game that checks itself (D-P4-12); the topic page shows levels per
   command and "X of Y mastered" instead of small percentages (D-P4-13).
+
+### 2026-10-17 (learning quality check 1)
+
+- Joseph asked for regular checks that the app is built around real learning. The checklist and
+  findings live in `docs/LEARNING_AUDIT.md`; a check runs weekly and at each phase end.
+- Fixes (D-QA-01 … D-QA-04): 9 questions so every atom can be practised and every command can
+  reach "mastered"; facts show "Known"; the answer right after a Learn card is assisted; typed
+  questions without a hint show the command's syntax. `content:check` warns about coverage gaps.

@@ -10,6 +10,7 @@ import {
   requeue,
   type SessionItem,
 } from '@/core/practice/session';
+import { syntaxHint } from '@/core/practice/hint';
 import { ACTIVITIES, SESSION_LENGTHS, type Activity } from '@/core/srs/config';
 import { rateAnswer } from '@/core/srs/rating';
 import { RichText } from '@/components/RichText';
@@ -173,6 +174,8 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
   const [draft, setDraft] = useState<Draft>();
   const [result, setResult] = useState<QuestionResult>();
   const [hint, setHint] = useState(false);
+  // The question right after a Learn card is answered with the example still in view.
+  const [afterLearn, setAfterLearn] = useState(false);
   const [guessed, setGuessed] = useState(false);
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
@@ -204,8 +207,9 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
     if (!variant || !draft || result) return;
     const q = variant.question;
     const r = gradeQuestion(q, draft.response);
-    // A re-asked item is a second try: assisted (spec §6.2).
-    const assisted = draft.assisted || hint || item?.relearn === true;
+    // A re-asked item is a second try, and the answer right after a Learn card copies the
+    // example: both assisted (spec §6.2), so they don't count as recall.
+    const assisted = draft.assisted || hint || item?.relearn === true || afterLearn;
     const durationMs = Date.now() - shownAt.current;
     setResult(r);
     const nextCombo = r.outcome === 'correct' ? combo + 1 : 0;
@@ -244,7 +248,7 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
     // A guessed correct answer counts as assisted (spec §3.4).
     const rating = rateAnswer({
       outcome: 'correct',
-      assisted: value || draft.assisted || hint || item?.relearn === true,
+      assisted: value || draft.assisted || hint || item?.relearn === true || afterLearn,
       answerMode: draft.answerMode,
     });
     void db.attempts.update(id, { guessed: value, rating }).catch(() => undefined);
@@ -256,12 +260,14 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
     setDraft(undefined);
     setResult(undefined);
     setHint(false);
+    setAfterLearn(false);
     setGuessed(false);
     window.scrollTo({ top: 0 });
   }
 
   function gotIt() {
     if (learnAtom) setLearned(new Set([...learned, learnAtom.id]));
+    setAfterLearn(true);
     shownAt.current = Date.now();
   }
 
@@ -309,6 +315,11 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
   const q = variant!.question;
   const progress = log.length / Math.max(queue.length, 1);
   const typed = draft?.response.type === 'type-command' ? draft.response.input : undefined;
+  const hintText =
+    q.hint?.en ??
+    (q.type === 'type-command'
+      ? syntaxHint(q.atoms.map((id) => content.atoms.get(id) ?? {}))
+      : undefined);
 
   return (
     <div className="flex min-h-dvh flex-col bg-bg">
@@ -350,11 +361,11 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
               onDraft={setDraft}
               onSubmit={check}
             />
-            {hint && q.hint && (
+            {hint && hintText && (
               <p className="flex items-start gap-2 rounded-lg bg-warning/10 p-3 text-sm">
                 <Lightbulb className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
                 <span>
-                  <RichText text={q.hint.en} />
+                  <RichText text={hintText} />
                 </span>
               </p>
             )}
@@ -375,7 +386,7 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
             ) : (
               <div className="border-t bg-surface">
                 <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-                  {q.hint && !hint && (
+                  {hintText && !hint && (
                     <Button
                       variant="outline"
                       onClick={() => setHint(true)}

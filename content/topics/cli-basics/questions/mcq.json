@@ -443,5 +443,56 @@
       "en": "'show running-config' displays the active configuration in RAM. 'show startup-config' shows what is saved in NVRAM for the next boot."
     },
     "status": "review"
+  },
+  {
+    "id": "cli-basics.reload.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cli-basics",
+    "atoms": ["cli-basics.reload"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.8"
+      }
+    ],
+    "stem": "You changed the configuration of R1 but did not save it. What happens to the changes after reload?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are lost: R1 boots with the startup configuration."
+      },
+      {
+        "id": "b",
+        "text": "They are saved to NVRAM automatically."
+      },
+      {
+        "id": "c",
+        "text": "They stay, because reload only restarts the interfaces."
+      },
+      {
+        "id": "d",
+        "text": "They are copied to flash."
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Nothing is saved for you: only copy running-config startup-config (or write memory) saves."
+      },
+      "c": {
+        "en": "reload restarts the whole device, and the running configuration in RAM is lost."
+      },
+      "d": {
+        "en": "Flash holds the IOS image; the configuration is saved to NVRAM, and only when you save it."
+      }
+    },
+    "explanation": {
+      "en": "The running configuration lives in RAM. After a reload the device loads the startup configuration from NVRAM, so unsaved changes are gone."
+    },
+    "status": "review"
   }
 ]

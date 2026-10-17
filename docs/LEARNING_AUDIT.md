@@ -1,0 +1,57 @@
+# Learning quality checks
+
+Joseph asked (2026-10-17) that NetDrill is checked from time to time for one thing: is it built
+around the learner actually learning? A check runs weekly and at the end of each phase. Each
+check walks the list below, fixes what it can in a small PR, and adds a dated entry to the log.
+
+## Checklist
+
+Spec §3 (learning design) is the yardstick.
+
+1. **Retrieval, not re-reading.** Every practice screen asks something; nothing scores reading.
+2. **Worked example first.** A new command shows its Learn card (L0) before its first question;
+   an answer copied from the card does not count as recall.
+3. **Ladder and production.** Each command atom has questions up to Recall (L3); typing counts
+   more than choosing; recognition alone never shows as mastered. `content:check` warns about
+   gaps.
+4. **Spacing.** Due items come back on later days; level points need different days.
+5. **Help costs.** Hint, `?`, Tab, "I guessed" and second tries are assisted and earn no points.
+   Typed questions offer a hint.
+6. **Feedback explains.** Every wrong option says why; typed answers show the IOS error, the
+   right answer and the explanation; misconceptions are named.
+7. **Relearning.** A wrong answer comes back in the same session with new values, and stays in
+   Mistakes until answered right.
+8. **Variety.** Parameters change values each time; sessions mix question types and topics.
+9. **Concepts before use.** A question never needs an idea the learner has not met yet (or it
+   gives a hint).
+10. **Honest numbers.** One clear number per screen; every goal shown is reachable; the breakdown
+    says why.
+11. **Accuracy.** No invented IOS: unsure items are drafts with a `VERIFY.md` entry.
+12. **Joseph's feedback.** Recent remarks in the project chat are handled (simple, little text,
+    fun).
+
+## Log
+
+### 2026-10-17 — check 1 (after Phase 4)
+
+What exists: engine, 3 topics (cli-basics, vlans, trunking), practice screen, FSRS + mastery.
+
+Fixed (D-QA-01 … D-QA-04):
+
+- 7 atoms had no question and 3 commands had no Recall question, so "mastered" was out of reach
+  for them. Added 9 questions; `content:check` now warns about such gaps (`vtp version` waits on
+  V-005).
+- Facts counted as commands that could never be mastered; they are now "Known".
+- The answer right after a Learn card earned full recall points; it is now assisted.
+- 81 of 85 questions had no hint; typed questions now get a syntax hint.
+
+Looked fine: per-option feedback on every choice question, relearning step with new values,
+level gate in Daily Review, points per day, interleaving, IOS-style errors, content accuracy of
+the seed items.
+
+Open, for later:
+
+- Level 1 (choice, 0.4 a day) needs five different days to pass. Mastery only needs L3, so it
+  does not block, but the L1 pip stays grey a long time. Revisit if Joseph finds it confusing.
+- Token-builder distractors are random words from the topic, not likely mistakes.
+- Turkish explanations exist for 4 of 85 questions; the language switch waits for Phase 6+.

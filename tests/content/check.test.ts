@@ -75,6 +75,37 @@ describe('content check', () => {
     expect(r.report.variantsChecked).toBe(10);
   });
 
+  it('warns about atoms that cannot be practised or mastered', () => {
+    const accessAtom = atom('access', {
+      kind: 'config',
+      mode: 'config-if',
+      syntax: 'switchport mode access',
+      example: 'switchport mode access',
+    });
+    const r = run(
+      [vlanAtom, accessAtom, atom('fact')],
+      [
+        typeQ(),
+        typeQ({
+          id: 'vlans.access.type.001',
+          atoms: ['vlans.access'],
+          level: 2,
+          stem: 'Make it an access port',
+          params: undefined,
+          context: { device: 'SW1', mode: 'config-if', prompt: 'SW1(config-if)#', model: 'c2960' },
+          answer: { lines: ['switchport mode access'], order: 'strict' },
+        }),
+      ],
+    );
+    const warnings = r.issues
+      .filter((i) => i.severity === 'warning')
+      .map((i) => `${i.where}: ${i.message}`)
+      .join('\n');
+    expect(warnings).toMatch(/vlans\.fact\]: no question practises this atom/);
+    expect(warnings).toMatch(/vlans\.access\]: command atom without a level-3/);
+    expect(warnings).not.toMatch(/vlans\.vlan\]: (no question|command atom)/);
+  });
+
   it('reports schema errors with the item id', () => {
     const r = run([vlanAtom], [typeQ({ level: 9 })]);
     expect(errors(r).some((e) => e.includes('[vlans.vlan.type.001]') && e.includes('level'))).toBe(

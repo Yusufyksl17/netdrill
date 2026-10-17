@@ -25,7 +25,9 @@ export function TopicPage() {
   if (!learning) return <p className="text-muted">Loading…</p>;
   const { attempts, mastery } = learning;
   const atoms = (content.atomsByTopic.get(topic.id) ?? []).filter((a) => mastery.has(a.id));
-  const masteredCount = atoms.filter((a) => mastery.get(a.id)!.mastered).length;
+  // Facts are known, not mastered (they have no Recall level): count commands only.
+  const commands = atoms.filter((a) => a.kind !== 'fact');
+  const masteredCount = commands.filter((a) => mastery.get(a.id)!.mastered).length;
   const questions = content.byTopic.get(topic.id) ?? [];
   const solved = solvedQuestions(attempts);
   const progress = (list: typeof questions) =>
@@ -49,9 +51,9 @@ export function TopicPage() {
           <p className="text-sm text-muted">
             {done} of {questions.length} questions solved
           </p>
-          {atoms.length > 0 && (
+          {commands.length > 0 && (
             <p className="text-sm text-muted">
-              {masteredCount} of {atoms.length} commands mastered
+              {masteredCount} of {commands.length} commands mastered
             </p>
           )}
         </div>

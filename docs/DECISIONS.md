@@ -2,6 +2,31 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-17 — Learning quality check 1
+
+Joseph asked for regular checks that the app is built around the learner actually learning
+(checklist and findings: `docs/LEARNING_AUDIT.md`). Fixes from the first check:
+
+**D-QA-01 · Every atom can be practised, and every command can reach "mastered".**
+Seven atoms had no question and three commands had no Recall (L3) question, so "X of Y commands
+mastered" could never reach Y. Nine questions were added for existing atoms (no new IOS syntax;
+`vtp version` waits on V-005). `content:check` now warns about an atom without questions and a
+command atom without a level-3 question.
+
+**D-QA-02 · Facts are "Known", not "mastered".**
+Fact atoms only have Recognise questions (spec §3.3: recognition never counts as mastered), so
+they are left out of "commands mastered" counts and show **Known** once their levels are passed.
+
+**D-QA-03 · The answer right after a Learn card is assisted.**
+Typing a command seconds after reading its example is copying, not recall. That one answer is
+rated Hard (§6.2) and earns no level points; FSRS brings it back sooner.
+
+**D-QA-04 · Typed questions without a hint get one from the syntax.**
+81 of 85 questions had no hint, so "Show hint" (§3.4) was missing where beginners need it most.
+A typed question without its own hint shows its commands' syntax (`vlan <vlan-id>`); a command
+without arguments shows only its first word or letter, so the hint helps without giving the
+answer. Using it marks the answer assisted, as before.
+
 ## 2026-10-17 — Phase 4 SRS + mastery
 
 **D-P4-12 · Match is a two-column tile game that checks itself (Joseph's Phase 4 check).**

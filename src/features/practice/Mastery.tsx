@@ -53,9 +53,15 @@ function currentLevel(m: AtomMastery): Level | undefined {
   return m.levels.filter((l) => l.points > 0 || l.passed).at(-1)?.level;
 }
 
-/** "Mastered", "Level 2 · Assemble" or "New". */
-export function LevelLabel({ mastery: m }: { mastery: AtomMastery }) {
+/**
+ * "Mastered", "Level 2 · Assemble" or "New". A fact has no Recall level, so it is "Known" once
+ * its levels are passed.
+ */
+export function LevelLabel({ mastery: m, fact = false }: { mastery: AtomMastery; fact?: boolean }) {
   if (m.mastered) return <span className="font-semibold text-success">Mastered</span>;
+  if (fact && m.levels.every((l) => l.passed)) {
+    return <span className="font-semibold text-success">Known</span>;
+  }
   const level = currentLevel(m);
   if (level === undefined) return <span className="text-muted">New</span>;
   return (
@@ -120,7 +126,7 @@ export function AtomMasteryList({
                   <LevelPips mastery={m} />
                 </span>
                 <span className="text-sm">
-                  <LevelLabel mastery={m} />
+                  <LevelLabel mastery={m} fact={atom.kind === 'fact'} />
                 </span>
                 <ChevronDown
                   className="size-4 text-muted transition-transform group-open:rotate-180"
