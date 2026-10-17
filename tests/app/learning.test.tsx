@@ -1,0 +1,129 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { routes } from '@/app/routes';
+import { getSettings, updateSettings } from '@/app/settings';
+import { db, recordAttempt } from '@/data/db';
+
+function renderAt(path: string) {
+  const router = createMemoryRouter(routes, { initialEntries: [path] });
+  render(<RouterProvider router={router} />);
+  return router;
+}
+
+const OPTS = { timeout: 5000 };
+
+beforeEach(async () => {
+  await db.attempts.clear();
+  updateSettings({
+    onboarded: false,
+    studiedTopics: [],
+    examDate: '',
+    dailyGoal: 20,
+    newPerDay: 15,
+    answerMode: 'type',
+  });
+});
+
+describe('onboarding (spec §7.2)', () => {
+  it('a first visit opens the welcome screens; finishing saves the choices and shows Home', async () => {
+    const router = renderAt('/');
+    expect(await screen.findByRole('heading', { name: 'NetDrill' }, OPTS)).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/welcome');
+    await userEvent.click(screen.getByRole('button', { name: 'Get started' }));
+    await userEvent.click(screen.getByRole('button', { name: /VLANs and access ports/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await userEvent.click(screen.getByRole('button', { name: /Tokens/ }));
+    await userEvent.click(screen.getByRole('button', { name: '10' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Start' }));
+    expect(await screen.findByRole('img', { name: 'Daily goal: 0/10' }, OPTS)).toBeInTheDocument();
+    const s = getSettings();
+    expect(s).toMatchObject({ onboarded: true, studiedTopics: ['vlans'], answerMode: 'tokens' });
+    expect(s.dailyGoal).toBe(10);
+  });
+
+  it('Skip goes straight to Home', async () => {
+    renderAt('/welcome');
+    await userEvent.click(await screen.findByRole('button', { name: 'Skip' }, OPTS));
+    expect(await screen.findByRole('link', { name: /Start review/ }, OPTS)).toHaveAttribute(
+      'href',
+      '/review/session?kind=daily',
+    );
+  });
+});
+
+describe('Home and Review (spec §7.1)', () => {
+  beforeEach(() => updateSettings({ onboarded: true }));
+
+  it('Home shows the goal ring, the streak and today’s plan', async () => {
+    renderAt('/');
+    expect(await screen.findByRole('img', { name: 'Daily goal: 0/20' }, OPTS)).toBeInTheDocument();
+    expect(screen.getByText('day streak')).toBeInTheDocument();
+    expect(screen.getByText(/Today: 0 to review · \d+ new/)).toBeInTheDocument();
+  });
+
+  it('Review lists Daily Review and Mistakes; a wrong answer appears in Mistakes', async () => {
+    const q = 'vlans.create-name.type.001';
+    await recordAttempt({
+      questionId: q,
+      questionRev: 1,
+      answeredAt: new Date().toISOString(),
+      outcome: 'incorrect',
+      rating: 1,
+      answerMode: 'typed',
+      hintsUsed: 0,
+      guessed: false,
+    });
+    renderAt('/review');
+    expect(await screen.findByRole('link', { name: /Daily Review/ }, OPTS)).toHaveAttribute(
+      'href',
+      '/review/session?kind=daily',
+    );
+    expect(screen.getByRole('link', { name: /Mistakes.*1 to fix/ })).toHaveAttribute(
+      'href',
+      '/review/session?kind=mistakes',
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Commands only' }));
+    expect(screen.getByRole('link', { name: /Daily Review/ })).toHaveAttribute(
+      'href',
+      '/review/session?kind=daily&mode=commands',
+    );
+  });
+
+  it('a Daily Review session starts with a question or a Learn card', async () => {
+    renderAt('/review/session?kind=daily');
+    expect(
+      await screen.findByRole('button', { name: /^(Check|Got it)$/ }, OPTS),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('progressbar', { name: /Daily Review/ })).toBeInTheDocument();
+  });
+
+  it('an empty Mistakes queue says so', async () => {
+    renderAt('/review/session?kind=mistakes');
+    expect(await screen.findByText('No mistakes to fix. Nice!', {}, OPTS)).toBeInTheDocument();
+  });
+});
+
+describe('mastery breakdown (spec §6.3)', () => {
+  beforeEach(() => updateSettings({ onboarded: true }));
+
+  it('the topic page lists commands with a breakdown that explains the number', async () => {
+    await recordAttempt({
+      questionId: 'vlans.create-name.type.001',
+      questionRev: 1,
+      answeredAt: new Date().toISOString(),
+      outcome: 'correct',
+      rating: 3,
+      answerMode: 'typed',
+      hintsUsed: 0,
+      guessed: false,
+    });
+    renderAt('/practice/vlans');
+    const section = await screen.findByRole('region', { name: 'Mastery' }, OPTS);
+    expect(screen.getByText(/Mastery \d+% · 0 of \d+ commands mastered/)).toBeInTheDocument();
+    await userEvent.click(within(section).getByText('Create a VLAN'));
+    expect(within(section).getAllByText(/1\.0 \/ 2\.0 points/).length).toBeGreaterThan(0);
+    expect(within(section).getAllByText(/Points per day: typed 1/).length).toBeGreaterThan(0);
+  });
+});

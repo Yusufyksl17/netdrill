@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { DAILY_GOAL, NEW_PER_DAY } from '@/core/srs/config';
 
 /** Learner settings kept on this device (Phase 6 syncs them). */
 export interface Settings {
@@ -6,10 +7,28 @@ export interface Settings {
   answerMode: 'auto' | 'type' | 'tokens';
   /** IOS-style Tab completion and `?` help in the terminal (spec §5.6). */
   cliHelp: boolean;
+  /** Answers per day for the goal ring and streak (spec §3.7). */
+  dailyGoal: number;
+  /** New items a Daily Review may introduce per day (spec §6.4). */
+  newPerDay: number;
+  /** `YYYY-MM-DD` or empty: caps review intervals (spec §6.4). */
+  examDate: string;
+  /** Topics the learner has already studied (onboarding): Daily Review brings in their new items. */
+  studiedTopics: string[];
+  /** The first-run screens were completed or skipped. */
+  onboarded: boolean;
 }
 
 const KEY = 'netdrill.settings';
-const DEFAULTS: Settings = { answerMode: 'auto', cliHelp: true };
+const DEFAULTS: Settings = {
+  answerMode: 'auto',
+  cliHelp: true,
+  dailyGoal: DAILY_GOAL,
+  newPerDay: NEW_PER_DAY,
+  examDate: '',
+  studiedTopics: [],
+  onboarded: false,
+};
 
 let current: Settings = read();
 const listeners = new Set<() => void>();

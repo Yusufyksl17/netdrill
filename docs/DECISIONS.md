@@ -2,6 +2,62 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-17 — Phase 4 SRS + mastery
+
+**D-P4-01 · Cards are computed in memory; no Dexie migration.**
+Cards are rebuilt from the attempt log on each change (§6.1) with `ts-fsrs` 5.4.2. With a few
+hundred templates this takes milliseconds, so the `cards` table stays unused (it is only a
+cache in the spec). The database schema is unchanged and Phase 3 attempts count as they are.
+
+**D-P4-02 · Whole-day scheduling: short-term steps and fuzz are off.**
+`enable_short_term: false`: every answer schedules at least one day ahead; the same-day repeat
+is the session's relearning step (§3.6). A card is due for the whole local day of its due time,
+so "tomorrow 22:00" shows from tomorrow morning. Fuzz is off so the same log gives the same
+dates on every device (Phase 6 sync).
+
+**D-P4-03 · Exam date also clamps due dates.**
+FSRS keeps Again < Hard < Good < Easy, which can push an interval past `maximum_interval`.
+Besides the cap, a due date after the exam is moved to the day before it (§6.4: everything is
+reviewed at least once before exam day).
+
+**D-P4-04 · How mastery numbers are computed (§6.3 left open).**
+Points: per day, the best answer mode weight among unassisted correct answers at that level
+(two typed answers on one day = 1.0). Unassisted = correct with rating ≥ 3 (no hint, `?`, Tab,
+"I guessed" or second try). Memory: the best retrievability among that level's answered cards.
+Partial progress counts toward the next level that has questions. Topic mastery is the mean of
+its atoms that have questions. Domain readiness waits for more topics (Phase 5).
+
+**D-P4-05 · The ladder gate applies to Daily Review only.**
+New items in Daily Review open level by level (§3.3). Topic activities (Commands, Quiz) and
+"Commands only" in Review skip the gate, like the spec's challenge mode: the learner chose
+the question type (Joseph: someone who wants to type must not be sent through choice first).
+
+**D-P4-06 · A re-asked item is a second try.**
+The relearning copy of a wrong item is rated as assisted (§6.2 "second try"), so it never
+earns mastery points. Phase 3 attempts keep their stored ratings.
+
+**D-P4-07 · Topic rings still show progress; mastery is on the topic page.**
+D-P3-10 stays: the Practice grid ring shows questions solved (Joseph found accuracy confusing,
+and mastery grows slowly over days). The topic page adds "Mastery N%" and a tappable list of
+commands with level pips and the breakdown. To be revisited after Joseph's check.
+
+**D-P4-08 · Streak and goal are derived; freezes are automatic.**
+The streak is computed from the attempt log with the current daily goal. One missed day per
+calendar week (Monday to Sunday) is covered automatically; today never breaks the streak
+before it ends. Changing the goal recomputes past days.
+
+**D-P4-09 · Onboarding is short; existing learners skip it.**
+`/welcome` has three screens: welcome, topics studied + exam date, answer mode + daily goal.
+The explanation-language choice waits until a second language exists. Someone with attempts
+is never redirected; Profile → Learning → "Topics I have studied" reopens it. The new settings
+live in localStorage with the others (D-P3-06).
+
+**D-P4-10 · L0 Learn card for commands never practised.**
+Before the first question on a command with no attempts, the session shows a short "New
+command" card (title, purpose, syntax and example) with "Got it". Fact atoms have no card.
+Home and Review now load the content chunk on demand; the first load of Home is about 225 KB
+gzip (budget 250 KB, §8.11).
+
 ## 2026-10-16 — Phase 3 practice MVP
 
 **D-P3-09 · Topic activities instead of session lengths (Joseph's Phase 3 check).**

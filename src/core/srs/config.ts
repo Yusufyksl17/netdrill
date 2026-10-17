@@ -39,3 +39,49 @@ export type Activity = keyof typeof ACTIVITIES;
 
 /** A wrong item comes back after this many other items (spec §3.6: 3–5). */
 export const RELEARN_GAP = { min: 3, max: 5 } as const;
+
+// ---------- Scheduler (spec §6.4) ----------
+
+/** FSRS desired retention. */
+export const DESIRED_RETENTION = 0.9;
+
+/** New items a Daily Review may introduce per day (default; Profile changes it). */
+export const NEW_PER_DAY = 15;
+
+/** Due items a Daily Review shows per day at most. */
+export const MAX_REVIEWS_PER_DAY = 200;
+
+/** Daily goal in answers (spec §3.7; Profile changes it). */
+export const DAILY_GOAL = 20;
+export const DAILY_GOAL_CHOICES = [10, 20, 30, 50] as const;
+export const NEW_PER_DAY_CHOICES = [5, 10, 15, 25] as const;
+
+/** Streak freezes per calendar week (Monday to Sunday, spec §3.7). */
+export const FREEZES_PER_WEEK = 1;
+
+// ---------- Mastery (spec §3.3, §6.3) ----------
+
+/** The ladder levels that have questions: Recognise … Diagnose (L0 is the Learn card). */
+export const LEVELS = [1, 2, 3, 4, 5] as const;
+export type Level = (typeof LEVELS)[number];
+
+export const LEVEL_NAMES: Record<0 | Level, string> = {
+  0: 'Learn',
+  1: 'Recognise',
+  2: 'Assemble',
+  3: 'Recall',
+  4: 'Apply',
+  5: 'Diagnose',
+};
+
+/** Weighted unassisted correct answers on different days needed to pass a level. */
+export const PASS_POINTS = 2.0;
+
+/** Memory (FSRS retrievability) needed now for a level to count as passed. */
+export const PASS_RETRIEVABILITY = 0.8;
+
+/** An atom counts as mastered once this level is passed (production, spec §3.3). */
+export const MASTERED_LEVEL: Level = 3;
+
+/** Topic exam weights for domain readiness (spec §6.3). */
+export const EXAM_WEIGHT = { core: 1.0, supporting: 0.6, extra: 0.2 } as const;

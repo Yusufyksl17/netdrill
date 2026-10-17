@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import type { AnswerMode } from '@/core/srs/config';
 import { basicStats } from '@/core/stats/stats';
-import { useAttempts } from '@/data/db';
+import { useLearning } from '@/data/learning';
 import { practiceContent } from '@/data/practice';
 import { Ring } from '@/features/practice/ui';
 
@@ -17,9 +17,10 @@ const pct = (v: number | undefined) => (v === undefined ? '–' : `${Math.round(
 
 /** Basic stats (spec §9 Phase 3): totals, per topic, per answer mode, last 7 days, weak spots. */
 export function StatsSection() {
-  const attempts = useAttempts();
+  const learning = useLearning();
   const content = practiceContent();
-  if (attempts === undefined) return <p className="text-sm text-muted">Loading…</p>;
+  if (learning === undefined) return <p className="text-sm text-muted">Loading…</p>;
+  const { attempts, streak, forecast } = learning;
   if (attempts.length === 0) {
     return (
       <p className="text-sm text-muted">
@@ -32,6 +33,9 @@ export function StatsSection() {
   }
   const stats = basicStats(attempts, (id) => content.questions.get(id)?.atoms ?? []);
   const max = Math.max(1, ...stats.last7Days.map((d) => d.answered));
+  const maxDue = Math.max(1, ...forecast.map((d) => d.due));
+  const weekday = (date: string) =>
+    new Date(`${date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'narrow' });
 
   return (
     <div className="space-y-5">
@@ -41,6 +45,9 @@ export function StatsSection() {
           <p className="text-lg font-semibold">{stats.total.answered} answers</p>
           <p className="text-muted">
             {stats.today.answered} today · {stats.total.correct} correct overall
+          </p>
+          <p className="text-muted">
+            Streak {streak.current} {streak.current === 1 ? 'day' : 'days'} · best {streak.best}
           </p>
         </div>
       </div>
@@ -59,18 +66,55 @@ export function StatsSection() {
                 style={{ height: `${(d.answered / max) * 72}px` }}
                 title={`${d.date}: ${d.answered}`}
               />
-              <span className="text-[10px] text-muted">
-                {new Date(`${d.date}T12:00:00`).toLocaleDateString(undefined, {
-                  weekday: 'narrow',
-                })}
-              </span>
+              <span className="text-[10px] text-muted">{weekday(d.date)}</span>
             </div>
           ))}
         </div>
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-sm font-medium text-muted">By topic</h3>
+        <h3 className="text-sm font-medium text-muted">Reviews due, next 7 days</h3>
+        <div className="flex h-24 items-end gap-2" role="img" aria-label="Reviews due per day">
+          {forecast.map((d) => (
+            <div key={d.date} className="flex flex-1 flex-col items-center gap-1">
+              <span className="text-[10px] text-muted tabular-nums">{d.due || ''}</span>
+              <div
+                className="w-full rounded-t bg-warning/70"
+                style={{ height: `${(d.due / maxDue) * 60}px` }}
+                title={`${d.date}: ${d.due}`}
+              />
+              <span className="text-[10px] text-muted">{weekday(d.date)}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <h3 className="text-sm font-medium text-muted">Mastery by topic</h3>
+        <ul className="space-y-2 text-sm">
+          {content.topics
+            .filter((t) => stats.byTopic[t.id])
+            .map((t) => {
+              const m = learning.topicMastery(t.id);
+              return (
+                <li key={t.id} className="space-y-1">
+                  <div className="flex justify-between">
+                    <Link to={`/practice/${t.id}`} className="hover:underline">
+                      {t.title}
+                    </Link>
+                    <span className="text-muted tabular-nums">{pct(m)}</span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-border">
+                    <div className="h-full rounded-full bg-accent" style={{ width: pct(m) }} />
+                  </div>
+                </li>
+              );
+            })}
+        </ul>
+      </div>
+
+      <div className="space-y-2">
+        <h3 className="text-sm font-medium text-muted">Accuracy by topic</h3>
         <ul className="space-y-2 text-sm">
           {content.topics
             .filter((t) => stats.byTopic[t.id])

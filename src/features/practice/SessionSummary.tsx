@@ -1,6 +1,9 @@
-import { Flame, RotateCcw, Timer, Trophy } from 'lucide-react';
+import { CalendarClock, Flame, RotateCcw, Timer, Trophy, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router';
+import { LEVEL_NAMES } from '@/core/srs/config';
+import type { AtomMastery } from '@/core/srs/mastery';
 import { Button } from '@/components/ui/button';
+import { useLearning } from '@/data/learning';
 import { practiceContent } from '@/data/practice';
 import { Ring } from './ui';
 
@@ -11,24 +14,39 @@ export interface SessionLogEntry {
 }
 
 interface Props {
-  topicId: string;
-  topicTitle: string;
+  /** Where "Done" goes. */
+  exitTo: string;
+  title: string;
+  /** Mastery when the session started, to show the levels passed in it. */
+  startMastery: Map<string, AtomMastery>;
   log: SessionLogEntry[];
   bestCombo: number;
   durationMs: number;
   onRestart: () => void;
 }
 
-/** End-of-session summary (spec §3.6): accuracy, best run, what to look at again. */
+/**
+ * End-of-session summary (spec §3.6): accuracy, best run, newly passed levels, what to look at
+ * again and the next review.
+ */
 export function SessionSummary({
-  topicId,
-  topicTitle,
+  exitTo,
+  title,
+  startMastery,
   log,
   bestCombo,
   durationMs,
   onRestart,
 }: Props) {
   const content = practiceContent();
+  const learning = useLearning();
+  const levelUps = learning
+    ? [...learning.mastery.values()]
+        .filter((m) => m.highestPassed > (startMastery.get(m.atomId)?.highestPassed ?? 0))
+        .map((m) => ({ atom: content.atoms.get(m.atomId), level: m.highestPassed }))
+        .filter((x) => x.atom !== undefined)
+    : [];
+  const dueTomorrow = learning?.forecast[1]?.due ?? 0;
   const correct = log.filter((l) => l.outcome === 'correct').length;
   const accuracy = log.length > 0 ? correct / log.length : undefined;
   const missed = [...new Set(log.filter((l) => l.outcome !== 'correct').flatMap((l) => l.atoms))]
@@ -46,7 +64,7 @@ export function SessionSummary({
       />
       <div className="space-y-1">
         <h1 className="text-2xl font-bold">{great ? 'Great session!' : 'Session complete'}</h1>
-        <p className="text-muted">{topicTitle}</p>
+        <p className="text-muted">{title}</p>
       </div>
       <Ring value={accuracy} size={112} label="Accuracy" className="text-lg" />
       <div className="grid w-full grid-cols-3 gap-3 text-sm">
@@ -71,6 +89,26 @@ export function SessionSummary({
           <p className="text-muted">min</p>
         </div>
       </div>
+      {levelUps.length > 0 && (
+        <div className="w-full space-y-2 text-left">
+          <p className="flex items-center gap-1.5 text-sm font-semibold text-success">
+            <TrendingUp className="size-4" aria-hidden="true" /> Level up!
+          </p>
+          <ul className="space-y-1">
+            {levelUps.map(({ atom, level }) => (
+              <li
+                key={atom!.id}
+                className="flex justify-between gap-2 rounded-lg border border-success/40 bg-success/10 px-3 py-2 text-sm"
+              >
+                <span>{atom!.title}</span>
+                <span className="font-semibold text-success">
+                  L{level} {LEVEL_NAMES[level]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {missed.length > 0 && (
         <div className="w-full space-y-2 text-left">
           <p className="text-sm font-medium text-muted">Look at these again</p>
@@ -91,12 +129,18 @@ export function SessionSummary({
           </ul>
         </div>
       )}
+      {dueTomorrow > 0 && (
+        <p className="flex items-center gap-2 text-sm text-muted">
+          <CalendarClock className="size-4" aria-hidden="true" />
+          {dueTomorrow} {dueTomorrow === 1 ? 'question' : 'questions'} to review tomorrow
+        </p>
+      )}
       <div className="flex w-full flex-col gap-2">
         <Button className="h-12 rounded-xl text-base font-semibold" onClick={onRestart}>
           <RotateCcw aria-hidden="true" /> Practice again
         </Button>
         <Button variant="outline" className="h-12 rounded-xl" asChild>
-          <Link to={`/practice/${topicId}`}>Done</Link>
+          <Link to={exitTo}>Done</Link>
         </Button>
       </div>
     </div>

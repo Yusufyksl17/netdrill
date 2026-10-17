@@ -1,44 +1,106 @@
-import { Dumbbell, Flame } from 'lucide-react';
-import { Link } from 'react-router';
-import { localDate } from '@/core/stats/stats';
+import { CalendarCheck, Dumbbell, Flame, Snowflake } from 'lucide-react';
+import { Link, Navigate } from 'react-router';
+import { useSettings } from '@/app/settings';
+import { basicStats } from '@/core/stats/stats';
 import { Button } from '@/components/ui/button';
-import { useAttempts } from '@/data/db';
+import { useLearning } from '@/data/learning';
+import { practiceContent } from '@/data/practice';
+import { Ring } from '@/features/practice/ui';
 
-/** Home (spec §7.1). Phase 4 adds today's plan, the daily goal ring and the streak. */
+/** Home (spec §7.1): daily goal ring, streak, today's plan, start review, weak spots. */
 export function HomePage() {
-  const attempts = useAttempts() ?? [];
-  const today = localDate(new Date());
-  const answeredToday = attempts.filter((a) => localDate(new Date(a.answeredAt)) === today);
-  const correctToday = answeredToday.filter((a) => a.outcome === 'correct').length;
+  const learning = useLearning();
+  const settings = useSettings();
+  const content = practiceContent();
+  if (!learning) return <p className="text-muted">Loading…</p>;
+  if (!settings.onboarded && learning.attempts.length === 0) return <Navigate to="/welcome" />;
+
+  const { streak } = learning;
+  const fresh = Math.min(learning.newLeft, learning.newAvailable.length);
+  const todo = learning.due.length + fresh;
+  const weak = basicStats(learning.attempts, (id) => content.questions.get(id)?.atoms ?? [])
+    .weakestAtoms.slice(0, 3)
+    .map((w) => content.atoms.get(w.atom))
+    .filter((a) => a !== undefined);
 
   return (
     <section aria-labelledby="page-title" className="mx-auto max-w-md space-y-6 pt-4">
-      <div className="space-y-2">
-        <h1 id="page-title" className="text-2xl font-semibold tracking-tight">
-          {attempts.length === 0 ? 'Welcome to NetDrill' : 'Welcome back'}
-        </h1>
-        <p className="text-muted">Practise IOS commands a few minutes a day.</p>
+      <h1 id="page-title" className="text-2xl font-semibold tracking-tight">
+        {learning.attempts.length === 0 ? 'Welcome to NetDrill' : 'Welcome back'}
+      </h1>
+
+      <div className="flex items-center gap-4 rounded-2xl border-2 bg-surface p-4">
+        <Ring
+          value={Math.min(1, streak.today / streak.goal)}
+          size={84}
+          label="Daily goal"
+          text={`${streak.today}/${streak.goal}`}
+        />
+        <div className="min-w-0 flex-1 space-y-1">
+          <p className="font-semibold">
+            {streak.goalMetToday ? 'Goal reached!' : `${streak.goal - streak.today} answers to go`}
+          </p>
+          <p className="flex items-center gap-1.5 text-sm">
+            <Flame
+              className={streak.current > 0 ? 'size-5 text-warning' : 'size-5 text-muted'}
+              aria-hidden="true"
+            />
+            <span>
+              <span className="font-semibold">{streak.current}</span> day streak
+            </span>
+          </p>
+          {streak.freezeLeft && streak.current > 0 && (
+            <p className="flex items-center gap-1.5 text-xs text-muted">
+              <Snowflake className="size-3.5" aria-hidden="true" /> 1 freeze left this week
+            </p>
+          )}
+        </div>
       </div>
-      <div className="overflow-hidden rounded-xl bg-term-bg p-4 font-mono text-sm text-[#e6edf3]">
-        <p>
-          <span className="text-term-prompt">SW1(config)#</span> vlan 10
-        </p>
-        <p>
-          <span className="text-term-prompt">SW1(config-vlan)#</span> name SALES
-          <span className="ml-0.5 inline-block w-2 animate-pulse bg-term-prompt">&nbsp;</span>
-        </p>
-      </div>
-      {answeredToday.length > 0 && (
-        <p className="flex items-center gap-2 text-sm">
-          <Flame className="size-4 text-warning" aria-hidden="true" />
-          Today: {answeredToday.length} answers, {correctToday} correct
-        </p>
-      )}
+
       <Button asChild className="h-14 w-full rounded-2xl text-base font-semibold">
-        <Link to="/practice">
-          <Dumbbell aria-hidden="true" /> Start practising
+        <Link to={todo > 0 ? '/review/session?kind=daily' : '/practice'}>
+          {todo > 0 ? (
+            <>
+              <CalendarCheck aria-hidden="true" /> Start review
+            </>
+          ) : (
+            <>
+              <Dumbbell aria-hidden="true" /> Practise a topic
+            </>
+          )}
         </Link>
       </Button>
+      <p className="-mt-3 text-center text-sm text-muted">
+        {todo > 0
+          ? `Today: ${learning.due.length} to review · ${fresh} new`
+          : 'Nothing due today. Practise any topic for fun.'}
+      </p>
+
+      {todo > 0 && (
+        <Button variant="outline" asChild className="h-12 w-full rounded-2xl">
+          <Link to="/practice">
+            <Dumbbell aria-hidden="true" /> Practise a topic
+          </Link>
+        </Button>
+      )}
+
+      {weak.length > 0 && (
+        <div className="space-y-2">
+          <p className="text-sm font-medium text-muted">Needs work</p>
+          <ul className="space-y-1">
+            {weak.map((a) => (
+              <li key={a.id}>
+                <Link
+                  to={`/library/${a.id}`}
+                  className="block rounded-lg border bg-surface px-3 py-2 text-sm hover:border-accent"
+                >
+                  {a.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

@@ -48,11 +48,14 @@ export function Ring({
   value,
   size = 56,
   label,
+  text,
   className,
 }: {
   value: number | undefined;
   size?: number;
   label: string;
+  /** Shown in the middle instead of the percentage. */
+  text?: string;
   className?: string;
 }) {
   const r = 15.5;
@@ -63,7 +66,9 @@ export function Ring({
       className={cn('relative shrink-0', className)}
       style={{ width: size, height: size }}
       role="img"
-      aria-label={value === undefined ? `${label}: no answers yet` : `${label}: ${pct}%`}
+      aria-label={
+        value === undefined ? `${label}: no answers yet` : `${label}: ${text ?? `${pct}%`}`
+      }
     >
       <svg viewBox="0 0 36 36" className="size-full -rotate-90" aria-hidden="true">
         <circle cx="18" cy="18" r={r} fill="none" strokeWidth="3.5" className="stroke-border" />
@@ -84,7 +89,7 @@ export function Ring({
         aria-hidden="true"
         className="absolute inset-0 flex items-center justify-center text-xs font-semibold"
       >
-        {value === undefined ? '–' : `${pct}%`}
+        {text ?? (value === undefined ? '–' : `${pct}%`)}
       </span>
     </div>
   );

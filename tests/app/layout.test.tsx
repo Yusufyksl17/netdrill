@@ -12,7 +12,7 @@ function renderAt(path: string) {
 
 describe('app shell', () => {
   it('shows all five sections in the main navigation', () => {
-    renderAt('/');
+    renderAt('/profile');
     const [sidebar] = screen.getAllByRole('navigation', { name: 'Main' });
     for (const label of ['Home', 'Practice', 'Review', 'Library', 'Profile']) {
       expect(within(sidebar!).getByRole('link', { name: label })).toBeInTheDocument();
@@ -20,8 +20,8 @@ describe('app shell', () => {
   });
 
   it('navigates between sections and marks the active link', async () => {
-    renderAt('/');
-    expect(screen.getByRole('heading', { level: 1, name: /Welcome/ })).toBeInTheDocument();
+    renderAt('/profile');
+    expect(screen.getByRole('heading', { level: 1, name: 'Profile' })).toBeInTheDocument();
 
     const [sidebar] = screen.getAllByRole('navigation', { name: 'Main' });
     await userEvent.click(within(sidebar!).getByRole('link', { name: 'Library' }));

@@ -2,9 +2,10 @@ import { ArrowLeft, BookOpen, ListChecks, Terminal } from 'lucide-react';
 import { Link, useParams } from 'react-router';
 import { ACTIVITIES, type Activity } from '@/core/srs/config';
 import { solvedQuestions } from '@/core/stats/stats';
-import { useAttempts } from '@/data/db';
+import { useLearning } from '@/data/learning';
 import { practiceContent } from '@/data/practice';
 import { cn } from '@/lib/utils';
+import { AtomMasteryList } from './Mastery';
 import { Ring } from './ui';
 
 const ACTIVITY_INFO: Record<Activity, { title: string; text: string; icon: typeof Terminal }> = {
@@ -17,10 +18,14 @@ export function TopicPage() {
   const { topicId = '' } = useParams();
   const content = practiceContent();
   const topic = content.topics.find((t) => t.id === topicId);
-  const attempts = useAttempts() ?? [];
+  const learning = useLearning();
   if (!topic) {
     return <p className="text-muted">Topic not found.</p>;
   }
+  if (!learning) return <p className="text-muted">Loading…</p>;
+  const { attempts, mastery } = learning;
+  const atoms = (content.atomsByTopic.get(topic.id) ?? []).filter((a) => mastery.has(a.id));
+  const masteredCount = atoms.filter((a) => mastery.get(a.id)!.mastered).length;
   const questions = content.byTopic.get(topic.id) ?? [];
   const solved = solvedQuestions(attempts);
   const progress = (list: typeof questions) =>
@@ -44,6 +49,12 @@ export function TopicPage() {
           <p className="text-sm text-muted">
             {done} of {questions.length} questions solved
           </p>
+          {atoms.length > 0 && (
+            <p className="text-sm text-muted">
+              Mastery {Math.round(learning.topicMastery(topic.id) * 100)}% · {masteredCount} of{' '}
+              {atoms.length} commands mastered
+            </p>
+          )}
         </div>
       </div>
       {questions.length === 0 ? (
@@ -81,6 +92,17 @@ export function TopicPage() {
             );
           })}
         </div>
+      )}
+      {atoms.length > 0 && (
+        <section aria-labelledby="mastery-title" className="space-y-2">
+          <h2
+            id="mastery-title"
+            className="text-sm font-semibold tracking-wide text-muted uppercase"
+          >
+            Mastery
+          </h2>
+          <AtomMasteryList atoms={atoms} mastery={mastery} />
+        </section>
       )}
       <Link
         to={`/library?topic=${topic.id}`}

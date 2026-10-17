@@ -1,13 +1,26 @@
-import { Lightbulb, X } from 'lucide-react';
+import { Lightbulb, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
-import { gradeQuestion, makeVariant, type QuestionResult } from '@/core/content';
-import { buildSession, requeue, type SessionItem } from '@/core/practice/session';
+import { gradeQuestion, makeVariant, type CommandAtom, type QuestionResult } from '@/core/content';
+import { prompt, type IosMode } from '@/core/engine';
+import {
+  buildMistakes,
+  buildReview,
+  buildSession,
+  requeue,
+  type SessionItem,
+} from '@/core/practice/session';
 import { ACTIVITIES, SESSION_LENGTHS, type Activity } from '@/core/srs/config';
 import { rateAnswer } from '@/core/srs/rating';
 import { RichText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
-import { db, recordAttempt, useAttempts, type Attempt } from '@/data/db';
+import { db, recordAttempt } from '@/data/db';
+import {
+  reviewCandidates,
+  topicCandidates,
+  useLearning,
+  type LearningState,
+} from '@/data/learning';
 import { practiceContent, type PracticeQuestion } from '@/data/practice';
 import { cn } from '@/lib/utils';
 import { Feedback } from './Feedback';
@@ -18,7 +31,7 @@ import { OrderLinesView } from './questions/OrderLinesView';
 import { TypeCommandView } from './questions/TypeCommandView';
 import type { Draft, QuestionViewProps } from './questions/types';
 import { SessionSummary, type SessionLogEntry } from './SessionSummary';
-import { ProgressBar } from './ui';
+import { ProgressBar, PromptLine, TerminalBox } from './ui';
 
 /** Short instruction above each question type. */
 const TYPE_LABEL: Record<PracticeQuestion['type'], string> = {
@@ -47,85 +60,115 @@ function QuestionView(props: QuestionViewProps) {
   }
 }
 
-/** Session player (spec §7.2): one question at a time, full screen, Check → feedback. */
+/** Topic session: the Commands or Quiz activity, or one atom from the Library (D-P3-09). */
 export function SessionPage() {
   const { topicId = '' } = useParams();
   const [search] = useSearchParams();
-  const attempts = useAttempts();
+  const learning = useLearning();
   const [round, setRound] = useState(0);
   const content = practiceContent();
   const topic = content.topics.find((t) => t.id === topicId);
   const questions = content.byTopic.get(topicId) ?? [];
-  const length = Number(search.get('n')) || SESSION_LENGTHS.activity;
+  const length = Math.min(Math.max(1, Number(search.get('n')) || SESSION_LENGTHS.activity), 50);
   const atom = search.get('atom') ?? undefined;
   const activity = search.get('mode');
   const types = activity && activity in ACTIVITIES ? ACTIVITIES[activity as Activity] : undefined;
 
   if (!topic || questions.length === 0) {
-    return (
-      <div className="mx-auto max-w-md space-y-4 p-8 text-center">
-        <p>There are no questions for this topic yet.</p>
-        <Button asChild>
-          <Link to="/practice">Back to topics</Link>
-        </Button>
-      </div>
-    );
+    return <Empty text="There are no questions for this topic yet." to="/practice" />;
   }
-  if (attempts === undefined) {
+  if (learning === undefined) {
     return <p className="p-8 text-center text-muted">Loading…</p>;
   }
   return (
     <Player
       key={round}
       onRestart={() => setRound(round + 1)}
-      topicTitle={topic.title}
-      topicId={topicId}
-      questions={questions}
-      attempts={attempts}
-      length={Math.min(Math.max(1, length), 50)}
-      atom={atom}
-      types={types}
+      title={topic.title}
+      exitTo={`/practice/${topicId}`}
+      learning={learning}
+      build={(seed) =>
+        buildSession(topicCandidates(questions, learning), { length, seed, atom, types })
+      }
     />
   );
 }
 
+/** Daily Review and the Mistakes queue (spec §3.6, §7.1 Review). */
+export function ReviewSessionPage() {
+  const [search] = useSearchParams();
+  const learning = useLearning();
+  const [round, setRound] = useState(0);
+  const content = practiceContent();
+  const kind = search.get('kind') === 'mistakes' ? 'mistakes' : 'daily';
+  const activity = search.get('mode');
+  const types = activity && activity in ACTIVITIES ? ACTIVITIES[activity as Activity] : undefined;
+
+  if (learning === undefined) {
+    return <p className="p-8 text-center text-muted">Loading…</p>;
+  }
+  return (
+    <Player
+      key={round}
+      onRestart={() => setRound(round + 1)}
+      title={kind === 'mistakes' ? 'Mistakes' : 'Daily Review'}
+      exitTo="/review"
+      learning={learning}
+      emptyText={
+        kind === 'mistakes'
+          ? 'No mistakes to fix. Nice!'
+          : 'All done for today. Come back tomorrow!'
+      }
+      build={(seed) =>
+        kind === 'mistakes'
+          ? buildMistakes(
+              learning.mistakes.filter(
+                (q) => !types || (types as readonly string[]).includes(q.type),
+              ),
+              { length: SESSION_LENGTHS.standard, seed },
+            )
+          : buildReview(reviewCandidates(content, learning, types), {
+              length: SESSION_LENGTHS.standard,
+              seed,
+              newLimit: learning.newLeft,
+            })
+      }
+    />
+  );
+}
+
+function Empty({ text, to }: { text: string; to: string }) {
+  return (
+    <div className="mx-auto max-w-md space-y-4 p-8 text-center">
+      <p>{text}</p>
+      <Button asChild>
+        <Link to={to}>Back</Link>
+      </Button>
+    </div>
+  );
+}
+
 interface PlayerProps {
-  topicTitle: string;
-  topicId: string;
-  questions: PracticeQuestion[];
-  attempts: Attempt[];
-  length: number;
-  atom?: string;
-  types?: readonly string[];
+  title: string;
+  /** Where "End session" and "Done" go. */
+  exitTo: string;
+  learning: LearningState;
+  /** The session's questions, built once when the session starts. */
+  build: (seed: number) => SessionItem[];
+  emptyText?: string;
   onRestart: () => void;
 }
 
-function Player({
-  topicTitle,
-  topicId,
-  questions,
-  attempts,
-  length,
-  atom,
-  types,
-  onRestart,
-}: PlayerProps) {
+/** Session player (spec §7.2): one question at a time, full screen, Check → feedback. */
+function Player({ title, exitTo, learning, build, emptyText, onRestart }: PlayerProps) {
   const navigate = useNavigate();
+  const content = practiceContent();
   const [seed] = useState(() => Math.floor(Math.random() * 2 ** 31));
-  const [queue, setQueue] = useState<SessionItem[]>(() => {
-    const seen = new Map<string, number>();
-    for (const a of attempts) seen.set(a.questionId, (seen.get(a.questionId) ?? 0) + 1);
-    return buildSession(
-      questions.map((q) => ({
-        id: q.id,
-        type: q.type,
-        level: q.level,
-        atoms: q.atoms,
-        seen: seen.get(q.id) ?? 0,
-      })),
-      { length, seed, atom, types },
-    );
-  });
+  const [queue, setQueue] = useState<SessionItem[]>(() => build(seed));
+  // Snapshot at the start: atoms new to the learner get a Learn card (L0), and the summary
+  // shows the levels passed during the session.
+  const [startMastery] = useState(() => learning.mastery);
+  const [learned, setLearned] = useState<Set<string>>(() => new Set());
   const [index, setIndex] = useState(0);
   const [draft, setDraft] = useState<Draft>();
   const [result, setResult] = useState<QuestionResult>();
@@ -140,12 +183,17 @@ function Player({
   const attemptId = useRef<string | undefined>(undefined);
 
   const item = queue[index];
-  const byId = useMemo(() => new Map(questions.map((q) => [q.id, q])), [questions]);
   const variant = useMemo(() => {
-    const q = item ? byId.get(item.questionId) : undefined;
+    const q = item ? content.questions.get(item.questionId) : undefined;
     return q ? makeVariant(q, item!.variant) : undefined;
-  }, [item, byId]);
+  }, [item, content]);
   const done = index >= queue.length;
+  // L0 (spec §3.3): the first question with a command the learner has never practised shows
+  // its worked example first.
+  const learnAtom = variant?.question.atoms
+    .filter((id) => !learned.has(id) && startMastery.get(id)?.started === false)
+    .map((id) => content.atoms.get(id))
+    .find((a) => a?.syntax !== undefined);
 
   // The answer time of each question starts when it is shown.
   useEffect(() => {
@@ -156,7 +204,8 @@ function Player({
     if (!variant || !draft || result) return;
     const q = variant.question;
     const r = gradeQuestion(q, draft.response);
-    const assisted = draft.assisted || hint;
+    // A re-asked item is a second try: assisted (spec §6.2).
+    const assisted = draft.assisted || hint || item?.relearn === true;
     const durationMs = Date.now() - shownAt.current;
     setResult(r);
     const nextCombo = r.outcome === 'correct' ? combo + 1 : 0;
@@ -195,7 +244,7 @@ function Player({
     // A guessed correct answer counts as assisted (spec §3.4).
     const rating = rateAnswer({
       outcome: 'correct',
-      assisted: value || draft.assisted || hint,
+      assisted: value || draft.assisted || hint || item?.relearn === true,
       answerMode: draft.answerMode,
     });
     void db.attempts.update(id, { guessed: value, rating }).catch(() => undefined);
@@ -211,10 +260,21 @@ function Player({
     window.scrollTo({ top: 0 });
   }
 
+  function gotIt() {
+    if (learnAtom) setLearned(new Set([...learned, learnAtom.id]));
+    shownAt.current = Date.now();
+  }
+
   // Enter checks, then continues (spec §7.4). Terminals handle their own Enter.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key !== 'Enter' || e.defaultPrevented) return;
+      if (learnAtom) {
+        if (e.target instanceof HTMLAnchorElement) return;
+        e.preventDefault();
+        gotIt();
+        return;
+      }
       const t = e.target;
       if (t instanceof HTMLAnchorElement) return;
       if (t instanceof HTMLButtonElement) {
@@ -230,20 +290,14 @@ function Player({
   });
 
   if (queue.length === 0) {
-    return (
-      <div className="mx-auto max-w-md space-y-4 p-8 text-center">
-        <p>There are no questions for this yet.</p>
-        <Button asChild>
-          <Link to={`/practice/${topicId}`}>Back</Link>
-        </Button>
-      </div>
-    );
+    return <Empty text={emptyText ?? 'There are no questions for this yet.'} to={exitTo} />;
   }
   if (done) {
     return (
       <SessionSummary
-        topicId={topicId}
-        topicTitle={topicTitle}
+        exitTo={exitTo}
+        title={title}
+        startMastery={startMastery}
         log={log}
         bestCombo={bestCombo}
         durationMs={finishedAt - startedAt}
@@ -263,79 +317,128 @@ function Player({
           variant="ghost"
           size="icon"
           aria-label="End session"
-          onClick={() => navigate(`/practice/${topicId}`)}
+          onClick={() => navigate(exitTo)}
         >
           <X className="size-6" />
         </Button>
-        <ProgressBar value={progress} label={`${topicTitle}: question ${index + 1}`} />
+        <ProgressBar value={progress} label={`${title}: question ${index + 1}`} />
         <span className="w-12 text-right text-sm text-muted tabular-nums">
           {Math.min(index + 1, queue.length)}/{queue.length}
         </span>
       </header>
 
+      {learnAtom ? (
+        <LearnCard atom={learnAtom} onDone={gotIt} />
+      ) : (
+        <>
+          <main className="mx-auto w-full max-w-2xl flex-1 space-y-5 px-4 pt-4 pb-8">
+            <div className="space-y-2">
+              <p className="text-sm font-semibold tracking-wide text-accent uppercase">
+                {item!.relearn
+                  ? 'Try again'
+                  : q.type === 'multi-select'
+                    ? `Choose ${q.selectCount}`
+                    : TYPE_LABEL[q.type]}
+              </p>
+              <h1 className="text-xl leading-snug font-semibold md:text-2xl">{q.stem}</h1>
+            </div>
+            <QuestionView
+              key={`${index}`}
+              question={q}
+              seed={variant!.seed}
+              result={result}
+              onDraft={setDraft}
+              onSubmit={check}
+            />
+            {hint && q.hint && (
+              <p className="flex items-start gap-2 rounded-lg bg-warning/10 p-3 text-sm">
+                <Lightbulb className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
+                <span>
+                  <RichText text={q.hint.en} />
+                </span>
+              </p>
+            )}
+          </main>
+
+          <footer className="sticky bottom-0 z-10">
+            {result ? (
+              <Feedback
+                question={q}
+                result={result}
+                typed={typed}
+                combo={combo}
+                seed={variant!.seed}
+                guessed={guessed}
+                onGuessed={draft?.answerMode === 'choice' ? markGuessed : undefined}
+                onContinue={next}
+              />
+            ) : (
+              <div className="border-t bg-surface">
+                <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                  {q.hint && !hint && (
+                    <Button
+                      variant="outline"
+                      onClick={() => setHint(true)}
+                      className="h-12 rounded-xl"
+                    >
+                      <Lightbulb aria-hidden="true" /> Hint
+                    </Button>
+                  )}
+                  <Button
+                    onClick={check}
+                    disabled={!draft}
+                    className={cn(
+                      'ml-auto h-12 min-w-36 rounded-xl text-base font-semibold',
+                      !draft && 'opacity-40',
+                    )}
+                  >
+                    Check
+                  </Button>
+                </div>
+              </div>
+            )}
+          </footer>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** L0 Learn card (spec §3.2): a worked example before the first question on a new command. */
+function LearnCard({ atom, onDone }: { atom: CommandAtom; onDone: () => void }) {
+  const isIos = atom.mode !== undefined && !atom.mode.startsWith('host-');
+  const promptText = isIos ? prompt({ hostname: 'SW1', mode: atom.mode as IosMode }) : '';
+  return (
+    <>
       <main className="mx-auto w-full max-w-2xl flex-1 space-y-5 px-4 pt-4 pb-8">
         <div className="space-y-2">
-          <p className="text-sm font-semibold tracking-wide text-accent uppercase">
-            {item!.relearn
-              ? 'Try again'
-              : q.type === 'multi-select'
-                ? `Choose ${q.selectCount}`
-                : TYPE_LABEL[q.type]}
+          <p className="flex items-center gap-1.5 text-sm font-semibold tracking-wide text-accent uppercase">
+            <Sparkles className="size-4" aria-hidden="true" /> New command
           </p>
-          <h1 className="text-xl leading-snug font-semibold md:text-2xl">{q.stem}</h1>
+          <h1 className="text-xl leading-snug font-semibold md:text-2xl">{atom.title}</h1>
+          <p className="text-muted">
+            <RichText text={atom.purpose.en} />
+          </p>
         </div>
-        <QuestionView
-          key={`${index}`}
-          question={q}
-          seed={variant!.seed}
-          result={result}
-          onDraft={setDraft}
-          onSubmit={check}
-        />
-        {hint && q.hint && (
-          <p className="flex items-start gap-2 rounded-lg bg-warning/10 p-3 text-sm">
-            <Lightbulb className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
-            <span>
-              <RichText text={q.hint.en} />
-            </span>
-          </p>
-        )}
+        <TerminalBox>
+          <PromptLine prompt={promptText}>{atom.syntax}</PromptLine>
+          {atom.example && atom.example !== atom.syntax && (
+            <PromptLine prompt={promptText}>
+              <span className="text-[#8b98a5]">e.g.</span> {atom.example}
+            </PromptLine>
+          )}
+        </TerminalBox>
       </main>
-
-      <footer className="sticky bottom-0 z-10">
-        {result ? (
-          <Feedback
-            question={q}
-            result={result}
-            typed={typed}
-            combo={combo}
-            seed={variant!.seed}
-            guessed={guessed}
-            onGuessed={draft?.answerMode === 'choice' ? markGuessed : undefined}
-            onContinue={next}
-          />
-        ) : (
-          <div className="border-t bg-surface">
-            <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-              {q.hint && !hint && (
-                <Button variant="outline" onClick={() => setHint(true)} className="h-12 rounded-xl">
-                  <Lightbulb aria-hidden="true" /> Hint
-                </Button>
-              )}
-              <Button
-                onClick={check}
-                disabled={!draft}
-                className={cn(
-                  'ml-auto h-12 min-w-36 rounded-xl text-base font-semibold',
-                  !draft && 'opacity-40',
-                )}
-              >
-                Check
-              </Button>
-            </div>
-          </div>
-        )}
+      <footer className="sticky bottom-0 z-10 border-t bg-surface">
+        <div className="mx-auto flex max-w-2xl px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <Button
+            onClick={onDone}
+            className="ml-auto h-12 min-w-36 rounded-xl text-base font-semibold"
+          >
+            Got it
+          </Button>
+        </div>
       </footer>
-    </div>
+    </>
   );
 }

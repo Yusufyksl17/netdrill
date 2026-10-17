@@ -13,6 +13,8 @@ export interface SessionCandidate {
   atoms: string[];
   /** How often the learner has answered this template before. */
   seen: number;
+  /** Days overdue when the FSRS card is due today (0 = due today); undefined when not due. */
+  due?: number;
 }
 
 export interface SessionItem {
@@ -59,10 +61,10 @@ export function mixTypes<T extends { type: string }>(items: T[]): T[] {
 }
 
 /**
- * Pick the questions of a session. Without a scheduler yet (Phase 4), the least-seen templates
- * of each question type come first, and the types take turns so every session mixes choosing,
- * building and typing. Within the session easier levels come first. When the topic has fewer
- * templates than the session length, templates repeat with new values.
+ * Pick the questions of a topic session (spec §3.6 Topic Practice): due cards first (most
+ * overdue first), then the least-seen templates. The question types take turns so a session
+ * mixes choosing, building and typing. Within the session easier levels come first. When the
+ * topic has fewer templates than the session length, templates repeat with new values.
  */
 export function buildSession(candidates: SessionCandidate[], opts: BuildOptions): SessionItem[] {
   const rng = createRng(opts.seed);
@@ -78,7 +80,7 @@ export function buildSession(candidates: SessionCandidate[], opts: BuildOptions)
     for (const c of shuffle(pool, rng)) byType.set(c.type, [...(byType.get(c.type) ?? []), c]);
     const queues = shuffle([...byType.values()], rng).map((list) =>
       list
-        .map((c) => ({ c, score: c.seen + rng.next() }))
+        .map((c) => ({ c, score: (c.due !== undefined ? -1000 - c.due : 0) + c.seen + rng.next() }))
         .sort((x, y) => x.score - y.score)
         .map(({ c }) => c),
     );
@@ -110,4 +112,84 @@ export function requeue(queue: SessionItem[], index: number, seed: number): Sess
     relearn: true,
   };
   return [...queue.slice(0, at), copy, ...queue.slice(at)];
+}
+
+export interface ReviewCandidate {
+  id: string;
+  type: string;
+  topicId: string;
+  /** Topic order in the course (spec §3.6: new items in topic order). */
+  topicOrder: number;
+  level: number;
+  /** Days overdue when due today (0 = due today); undefined when not due. */
+  due?: number;
+  /** Never answered. */
+  isNew: boolean;
+  /** Mastery ladder gate passed (spec §3.3). */
+  unlocked: boolean;
+}
+
+export interface ReviewOptions {
+  length: number;
+  seed: number;
+  /** New items still allowed today. */
+  newLimit: number;
+}
+
+/**
+ * Interleave (spec §3.6): no more than 2 items in a row from the same topic, and no question
+ * type three times in a row, keeping the priority order otherwise. Relaxes the type rule, then
+ * the topic rule, when nothing else is left.
+ */
+export function interleave<T extends { topicId: string; type: string }>(items: T[]): T[] {
+  const rest = [...items];
+  const out: T[] = [];
+  const third = (key: (t: T) => string): string | undefined => {
+    const a = out.at(-1);
+    const b = out.at(-2);
+    return a && b && key(a) === key(b) ? key(a) : undefined;
+  };
+  while (rest.length > 0) {
+    const topic = third((t) => t.topicId);
+    const type = third((t) => t.type);
+    let i = rest.findIndex((x) => x.topicId !== topic && x.type !== type);
+    if (i === -1) i = rest.findIndex((x) => x.topicId !== topic);
+    if (i === -1) i = 0;
+    out.push(rest.splice(i, 1)[0]!);
+  }
+  return out;
+}
+
+/**
+ * Daily Review (spec §3.6): due cards across topics, most overdue first; then new items up to
+ * the day's limit, in topic order and level order, only where the ladder gate is open; then
+ * interleaved.
+ */
+export function buildReview(candidates: ReviewCandidate[], opts: ReviewOptions): SessionItem[] {
+  const rng = createRng(opts.seed);
+  const due = shuffle(
+    candidates.filter((c) => c.due !== undefined),
+    rng,
+  ).sort((a, b) => b.due! - a.due!);
+  const fresh = shuffle(
+    candidates.filter((c) => c.isNew && c.unlocked && c.due === undefined),
+    rng,
+  ).sort((a, b) => a.topicOrder - b.topicOrder || a.level - b.level);
+  const picked = [...due.slice(0, opts.length)];
+  picked.push(...fresh.slice(0, Math.max(0, Math.min(opts.newLimit, opts.length - picked.length))));
+  return interleave(picked).map((c) => ({
+    questionId: c.id,
+    variant: hashString(`${opts.seed}:${c.id}`) % 10_000,
+  }));
+}
+
+/** Mistakes queue: the given templates (latest answer wrong), interleaved, up to `length`. */
+export function buildMistakes(
+  candidates: { id: string; type: string; topicId: string }[],
+  opts: { length: number; seed: number },
+): SessionItem[] {
+  return interleave(candidates.slice(0, opts.length)).map((c) => ({
+    questionId: c.id,
+    variant: hashString(`${opts.seed}:${c.id}`) % 10_000,
+  }));
 }

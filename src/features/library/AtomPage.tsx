@@ -4,7 +4,9 @@ import { Link, useParams } from 'react-router';
 import { prompt, type IosMode } from '@/core/engine';
 import { RichText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
+import { useLearning } from '@/data/learning';
 import { practiceContent } from '@/data/practice';
+import { MasteryBreakdown } from '@/features/practice/Mastery';
 import { PromptLine, TerminalBox } from '@/features/practice/ui';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -20,6 +22,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 export function AtomPage() {
   const { atomId = '' } = useParams();
   const content = practiceContent();
+  const learning = useLearning();
   const atom = content.atoms.get(atomId);
   if (!atom) return <p className="text-muted">Command not found.</p>;
   const topic = content.topics.find((t) => t.id === atom.topicId);
@@ -123,6 +126,14 @@ export function AtomPage() {
               </li>
             ))}
           </ul>
+        </Section>
+      )}
+
+      {learning?.mastery.get(atom.id) && (
+        <Section title="Your progress">
+          <div className="rounded-xl border bg-surface p-4">
+            <MasteryBreakdown mastery={learning.mastery.get(atom.id)!} />
+          </div>
         </Section>
       )}
 

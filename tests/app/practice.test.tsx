@@ -169,6 +169,17 @@ describe('question screens (spec §8.10: answer → feedback)', () => {
   });
 });
 
+/** Wait for the next question; a Learn card (L0) for a new command is passed with "Got it". */
+async function nextQuestion(): Promise<HTMLElement | undefined> {
+  for (;;) {
+    const button = await screen
+      .findByRole('button', { name: /^(Check|Got it)$/ }, { timeout: 5000 })
+      .catch(() => undefined);
+    if (button?.textContent !== 'Got it') return button;
+    await userEvent.click(button);
+  }
+}
+
 describe('practice flow', () => {
   beforeEach(async () => {
     await db.attempts.clear();
@@ -201,9 +212,8 @@ describe('practice flow', () => {
   it('a Commands session shows only typing questions', async () => {
     renderAt('/session/vlans?mode=commands&n=3');
     for (let i = 0; i < 3; i++) {
-      expect(
-        await screen.findByRole('textbox', { name: 'Command' }, { timeout: 5000 }),
-      ).toBeInTheDocument();
+      await nextQuestion();
+      expect(screen.getByRole('textbox', { name: 'Command' })).toBeInTheDocument();
       await userEvent.type(screen.getByRole('textbox', { name: 'Command' }), 'show vlan brief');
       await userEvent.click(screen.getByRole('button', { name: 'Check' }));
       await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
@@ -214,9 +224,7 @@ describe('practice flow', () => {
   it('runs a session: question, feedback, summary, and saves the attempts', async () => {
     renderAt('/session/cli-basics?atom=cli-basics.enable&n=2');
     for (let i = 0; i < 6; i++) {
-      const check = await screen
-        .findByRole('button', { name: 'Check' }, { timeout: 5000 })
-        .catch(() => undefined);
+      const check = await nextQuestion();
       if (!check) break;
       // Answer anything: the first option, word, line, or a typed command.
       const input = screen.queryByRole('textbox', { name: 'Command' });

@@ -54,7 +54,19 @@ Joseph's check and this file updated.
   - [x] Tests: completion and help, session builder, token builder, rating, stats, each question
         screen (answer → feedback), a full session (602 tests)
   - [x] Joseph's check (below), PC and phone
-- [ ] **P4 SRS + mastery**
+- [ ] **P4 SRS + mastery** — due items appear on following days; mastery breakdown explains itself
+  - [x] `ts-fsrs` 5.4.2 scheduler: cards rebuilt from the attempt log (`src/core/srs/scheduler.ts`)
+  - [x] Rating mapping (§6.2); a re-asked item counts as a second try (assisted)
+  - [x] Mastery ladder: level points, memory, gates, atom and topic mastery
+        (`src/core/srs/mastery.ts`), breakdown on the topic page and atom pages
+  - [x] Daily Review (due first, then new up to the daily limit, interleaved) and Mistakes queue
+        (`/review`), with an "Everything / Commands only" switch
+  - [x] Home "today": daily goal ring, streak with one freeze per week, start review, weak spots
+  - [x] Exam-date cap, daily goal and new-per-day settings (Profile → Learning)
+  - [x] Onboarding (`/welcome`, 3 screens) and L0 Learn card for new commands
+  - [x] End-of-session "Level up!" and reviews due tomorrow; Stats: due forecast, mastery by topic
+  - [x] Tests (scheduler, mastery, streak, review builder, learning state, screens): 643 tests
+  - [ ] Joseph's check (below), PC and phone
 - [ ] **P5 Topology + diagnose**
 - [ ] **P6 Accounts + sync**
 - [ ] **P7 Config labs**
@@ -122,6 +134,21 @@ Open https://netdrill.vercel.app on PC and on phone.
    answers.
 6. Library → **Create a VLAN** → **Practise this command** starts a short session.
 7. Anything that feels slow, confusing or boring: write it in the chat.
+
+## Joseph's check — Phase 4
+
+Open https://netdrill.vercel.app on PC and on phone.
+
+1. Home shows the goal ring (0/20), the streak and "Today: … to review · … new".
+2. Review → **Daily Review**: answer the questions. A command you have never practised first
+   shows a "New command" card; press **Got it**.
+3. Practice → a topic: under **Mastery**, tap a command. The list says what each level needs
+   (points, memory) and why the percentage is what it is.
+4. Answer one question wrong: it appears in Review → **Mistakes**. Fix it there.
+5. **The next day:** Home and Review show items "to review". Do the Daily Review again; the
+   streak goes up when you reach the daily goal.
+6. Profile → Learning: change the daily goal; Home's ring follows.
+7. Anything confusing, too much text or boring: write it in the chat.
 
 ## Session log
 
@@ -199,3 +226,11 @@ Open https://netdrill.vercel.app on PC and on phone.
 - Joseph found that Tab did nothing after `do` (`do sho` + Tab). Tab and `?` now work on the
   command after `do` as in privileged EXEC (V-025 to confirm in Packet Tracer).
 - Next: Phase 4 (SRS + mastery) when Joseph says "Faz 4 başla".
+
+### 2026-10-17 (Phase 4)
+
+- Joseph said go for Phase 4 and asked the work to continue overnight.
+- Built the learning loop: FSRS cards from the attempt log, mastery ladder with breakdown,
+  Daily Review, Mistakes, goal ring and streak, onboarding, Learn cards, exam-date cap
+  (D-P4-01 … D-P4-10). No database change: Phase 3 attempts are used as they are.
+- Next: Joseph merges the PR, then the Phase 4 check (it needs two days: item 5).

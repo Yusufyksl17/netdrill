@@ -3,12 +3,18 @@ import { AppLayout } from '@/app/layout/AppLayout';
 import { lazyPage } from '@/app/lazy';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { LazyContentPreviewPage } from '@/features/content-preview/LazyContentPreviewPage';
-import { HomePage } from '@/features/home/HomePage';
 import { LazyPlaygroundPage } from '@/features/playground/LazyPlaygroundPage';
 import { ProfilePage } from '@/features/profile/ProfilePage';
-import { ReviewPage } from '@/features/review/ReviewPage';
 
 // Pages that need the content packs and the engine load on demand.
+const HomePage = lazyPage(() => import('@/features/home/HomePage').then((m) => m.HomePage));
+const ReviewPage = lazyPage(() => import('@/features/review/ReviewPage').then((m) => m.ReviewPage));
+const WelcomePage = lazyPage(() =>
+  import('@/features/onboarding/WelcomePage').then((m) => m.WelcomePage),
+);
+const ReviewSessionPage = lazyPage(() =>
+  import('@/features/practice/SessionPage').then((m) => m.ReviewSessionPage),
+);
 const PracticePage = lazyPage(() =>
   import('@/features/practice/PracticePage').then((m) => m.PracticePage),
 );
@@ -24,6 +30,8 @@ const AtomPage = lazyPage(() => import('@/features/library/AtomPage').then((m) =
 export const routes: RouteObject[] = [
   // The session player is full screen, without the navigation (spec §7.2).
   { path: 'session/:topicId', element: <SessionPage /> },
+  { path: 'review/session', element: <ReviewSessionPage /> },
+  { path: 'welcome', element: <WelcomePage /> },
   {
     element: <AppLayout />,
     children: [

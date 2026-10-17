@@ -1,10 +1,11 @@
-import { BookOpenCheck, Moon, Sun, Terminal } from 'lucide-react';
+import { BookOpenCheck, ListChecks, Moon, Sun, Terminal } from 'lucide-react';
 import { useState } from 'react';
 import { lazyPage } from '@/app/lazy';
 import { updateSettings, useSettings, type Settings } from '@/app/settings';
 import { Link } from 'react-router';
 import { getTheme, setTheme, type Theme } from '@/app/theme';
 import { PagePlaceholder } from '@/components/PagePlaceholder';
+import { DAILY_GOAL_CHOICES, NEW_PER_DAY_CHOICES } from '@/core/srs/config';
 import { Button } from '@/components/ui/button';
 
 const StatsSection = lazyPage(() => import('./StatsSection').then((m) => m.StatsSection));
@@ -28,13 +29,52 @@ export function ProfilePage() {
     <PagePlaceholder
       title="Profile"
       description="Stats, settings, account and sync."
-      phase="Phase 4 (mastery) and Phase 6 (account + sync)"
+      phase="Phase 6 (account + sync)"
     >
       <section aria-labelledby="stats-title" className="space-y-3">
         <h2 id="stats-title" className="text-lg font-semibold">
           Stats
         </h2>
         <StatsSection />
+      </section>
+
+      <section aria-labelledby="learning-title" className="space-y-3">
+        <h2 id="learning-title" className="text-lg font-semibold">
+          Learning
+        </h2>
+        <Choices
+          label="Daily goal (answers)"
+          values={DAILY_GOAL_CHOICES}
+          value={settings.dailyGoal}
+          onChange={(dailyGoal) => updateSettings({ dailyGoal })}
+        />
+        <Choices
+          label="New questions per day in Daily Review"
+          values={NEW_PER_DAY_CHOICES}
+          value={settings.newPerDay}
+          onChange={(newPerDay) => updateSettings({ newPerDay })}
+        />
+        <label className="block space-y-1 text-sm">
+          <span className="text-muted">Exam date (reviews are planned before it)</span>
+          <span className="flex gap-2">
+            <input
+              type="date"
+              value={settings.examDate}
+              onChange={(e) => updateSettings({ examDate: e.target.value })}
+              className="h-10 rounded-lg border bg-surface px-3"
+            />
+            {settings.examDate && (
+              <Button variant="ghost" onClick={() => updateSettings({ examDate: '' })}>
+                Clear
+              </Button>
+            )}
+          </span>
+        </label>
+        <Button variant="outline" asChild>
+          <Link to="/welcome">
+            <ListChecks aria-hidden="true" /> Topics I have studied
+          </Link>
+        </Button>
       </section>
 
       <section aria-labelledby="practice-title" className="space-y-3">
@@ -123,5 +163,35 @@ export function ProfilePage() {
         <p className="text-sm text-muted">Code: MIT licence. Question content: CC BY-SA 4.0.</p>
       </section>
     </PagePlaceholder>
+  );
+}
+
+function Choices<T extends number>({
+  label,
+  values,
+  value,
+  onChange,
+}: {
+  label: string;
+  values: readonly T[];
+  value: number;
+  onChange: (v: T) => void;
+}) {
+  return (
+    <div className="space-y-1">
+      <p className="text-sm text-muted">{label}</p>
+      <div role="group" aria-label={label} className="flex gap-2">
+        {values.map((v) => (
+          <Button
+            key={v}
+            variant={value === v ? 'default' : 'outline'}
+            aria-pressed={value === v}
+            onClick={() => onChange(v)}
+          >
+            {v}
+          </Button>
+        ))}
+      </div>
+    </div>
   );
 }
