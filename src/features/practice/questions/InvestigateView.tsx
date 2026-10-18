@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import type { QuestionOf } from '@/core/content';
 import { runShow, type ShowResult } from '@/core/diagnose/investigate';
 import { completeLine, defaultGrammar, helpAt, type DeviceModel } from '@/core/engine';
+import { keySound, warmKeySound } from '@/app/keySound';
 import { prefersTokens } from '@/app/settings';
 import { practiceContent } from '@/data/practice';
 import { cn } from '@/lib/utils';
@@ -73,6 +74,7 @@ export function InvestigateView({
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
+    keySound(e);
     if (e.key === 'Enter') {
       e.preventDefault();
       run(current);
@@ -159,6 +161,7 @@ export function InvestigateView({
                   setHelp(undefined);
                 }}
                 onKeyDown={onKeyDown}
+                onFocus={warmKeySound}
                 autoCapitalize="off"
                 autoCorrect="off"
                 autoComplete="off"

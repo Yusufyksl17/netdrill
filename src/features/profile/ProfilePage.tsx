@@ -7,8 +7,30 @@ import { getTheme, setTheme, type Theme } from '@/app/theme';
 import { PagePlaceholder } from '@/components/PagePlaceholder';
 import { DAILY_GOAL_CHOICES, NEW_PER_DAY_CHOICES } from '@/core/srs/config';
 import { Button } from '@/components/ui/button';
+import {
+  keySound,
+  playKeySound,
+  preloadKeySound,
+  warmKeySound,
+  type SoundPack,
+} from '@/app/keySound';
 
 const StatsSection = lazyPage(() => import('./StatsSection').then((m) => m.StatsSection));
+
+const PACKS: { value: SoundPack; label: string; note: string }[] = [
+  { value: 'deep', label: 'Deep', note: 'deep, thocky' },
+  { value: 'tactile', label: 'Tactile', note: 'brighter' },
+  { value: 'office', label: 'Office', note: 'soft, quiet' },
+];
+
+/** Types a short "show" so the learner can hear a pack before picking it. */
+function preview(pack: SoundPack, volume: number) {
+  void preloadKeySound(pack).then(() => {
+    [...'show', ' ', 'Enter'].forEach((k, i) => {
+      window.setTimeout(() => playKeySound(k, pack, volume), i * 120);
+    });
+  });
+}
 
 const ANSWER_MODES: { value: Settings['answerMode']; label: string }[] = [
   { value: 'auto', label: 'Auto' },
@@ -106,6 +128,68 @@ export function ProfilePage() {
           Tab completion and ? help in the terminal (marks the answer as helped)
         </label>
       </section>
+      <section aria-labelledby="sound-title" className="space-y-3">
+        <h2 id="sound-title" className="text-lg font-semibold">
+          Sound
+        </h2>
+        <label className="flex items-center gap-3 text-sm">
+          <input
+            type="checkbox"
+            checked={settings.keySound}
+            onChange={(e) => updateSettings({ keySound: e.target.checked })}
+            className="size-4 accent-[var(--accent)]"
+          />
+          Keyboard sound when typing commands
+        </label>
+        {settings.keySound && (
+          <>
+            <div className="space-y-1">
+              <p className="text-sm text-muted">Keyboard</p>
+              <div role="group" aria-label="Keyboard" className="flex flex-wrap gap-2">
+                {PACKS.map(({ value, label, note }) => (
+                  <Button
+                    key={value}
+                    variant={settings.keyPack === value ? 'default' : 'outline'}
+                    aria-pressed={settings.keyPack === value}
+                    onClick={() => {
+                      updateSettings({ keyPack: value });
+                      preview(value, settings.keyVolume);
+                    }}
+                  >
+                    {label} <span className="text-xs opacity-70">{note}</span>
+                  </Button>
+                ))}
+              </div>
+            </div>
+            <label className="block space-y-1 text-sm">
+              <span className="text-muted">Volume: {Math.round(settings.keyVolume * 100)}%</span>
+              <input
+                type="range"
+                min={0.05}
+                max={1}
+                step={0.05}
+                value={settings.keyVolume}
+                onChange={(e) => updateSettings({ keyVolume: Number(e.target.value) })}
+                onPointerUp={() => preview(settings.keyPack, settings.keyVolume)}
+                className="block w-full max-w-xs accent-[var(--accent)]"
+              />
+            </label>
+            <input
+              type="text"
+              placeholder="Type here to try it"
+              aria-label="Try the keyboard sound"
+              onKeyDown={(e) => keySound(e)}
+              onFocus={warmKeySound}
+              autoCapitalize="off"
+              autoCorrect="off"
+              autoComplete="off"
+              spellCheck={false}
+              className="h-10 w-full max-w-xs rounded-lg border bg-surface px-3 font-mono text-sm"
+            />
+          </>
+        )}
+      </section>
+
       <section aria-labelledby="appearance-title" className="space-y-3">
         <h2 id="appearance-title" className="text-lg font-semibold">
           Appearance

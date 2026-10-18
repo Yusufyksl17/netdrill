@@ -314,3 +314,10 @@ Open https://netdrill.vercel.app on PC and on phone.
 - "I don't know" button under every question and a **Don't know** list in Review with the
   topics where the gaps are (D-QA-05).
 - The per-command level panel shows steps with marks instead of point fractions (D-QA-06).
+
+### 2026-10-18 (keyboard sound)
+
+- Mechanical keyboard sound while typing commands, from real CC0 recordings (D-KS-01).
+  Profile → Sound: on/off, Deep / Tactile / Office, volume, a box to try it. Off by default on
+  phones. The first, synthesised version was replaced after Joseph's feedback.
+- Next: Joseph listens on the preview and picks a switch; then Phase 6 when he says so.

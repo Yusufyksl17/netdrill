@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { DAILY_GOAL, NEW_PER_DAY } from '@/core/srs/config';
+import type { SoundPack } from '@/app/keySound';
 
 /** Learner settings kept on this device (Phase 6 syncs them). */
 export interface Settings {
@@ -17,6 +18,12 @@ export interface Settings {
   studiedTopics: string[];
   /** The first-run screens were completed or skipped. */
   onboarded: boolean;
+  /** Mechanical keyboard sound while typing commands (on by default except on phones). */
+  keySound: boolean;
+  /** Which recorded keyboard the sound uses. */
+  keyPack: SoundPack;
+  /** Keyboard sound volume, 0 … 1. */
+  keyVolume: number;
 }
 
 const KEY = 'netdrill.settings';
@@ -28,6 +35,9 @@ const DEFAULTS: Settings = {
   examDate: '',
   studiedTopics: [],
   onboarded: false,
+  keySound: !prefersTokens(),
+  keyPack: 'deep',
+  keyVolume: 0.6,
 };
 
 let current: Settings = read();

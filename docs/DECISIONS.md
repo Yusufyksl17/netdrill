@@ -2,6 +2,22 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-18 — Keyboard sound
+
+**D-KS-01 · Mechanical keyboard sound from real CC0 recordings.**
+Joseph asked for a "red switch" sound on each key while typing commands. A first version
+synthesised the sound in code; Joseph rejected it (hollow, "like hitting an empty pipe", and a
+slight delay), so it uses real recordings instead: CC0 mechanical keyboard takes from Freesound
+and OpenGameArt (sources and processing in `src/assets/keys/CREDITS.md`). Three packs to pick by
+ear: Deep (tactile switch recordings pitched down for a thockier sound, default), Tactile (the
+same recordings as recorded) and Office (a Cherry office keyboard). No CC0 recording of a red
+(linear) switch was found, so Deep is the closest. For low latency the silence before each
+keystroke is cut, the pack is decoded when a terminal gets focus, and the sound starts on
+keydown. Twelve takes per pack with a small pitch and level spread; Space and Enter play
+deeper, Backspace lighter. Volume goes down to 5 % (squared gain, so low settings stay quiet).
+Sound plays only in the command terminals; on by default except on touch phones; Profile →
+Sound. Not synced until Phase 6.
+
 ## 2026-10-18 — Test pass before Phase 6
 
 **D-TP-01 · Content accuracy review of every item.**

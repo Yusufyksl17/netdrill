@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { isIosContext, startState, type QuestionOf } from '@/core/content';
 import { completeLine, defaultGrammar, helpAt, runSession, type DeviceModel } from '@/core/engine';
 import { buildChips, chipsToInput, NEWLINE, type Chip } from '@/core/practice/tokens';
+import { keySound, warmKeySound } from '@/app/keySound';
 import { prefersTokens, useSettings } from '@/app/settings';
 import { practiceContent } from '@/data/practice';
 import { cn } from '@/lib/utils';
@@ -145,6 +146,7 @@ function Terminal({
 
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     if (checked) return;
+    keySound(e);
     if (e.key === 'Tab' && cliHelp && !e.shiftKey) {
       e.preventDefault();
       tab();
@@ -212,6 +214,7 @@ function Terminal({
                 publish(done, e.target.value, assisted);
               }}
               onKeyDown={onKeyDown}
+              onFocus={warmKeySound}
               autoCapitalize="off"
               autoCorrect="off"
               autoComplete="off"

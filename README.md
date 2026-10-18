@@ -46,6 +46,7 @@ Vercel. Later phases add Dexie (IndexedDB), ts-fsrs, Supabase and a PWA service 
 
 - Code: [MIT](LICENSE)
 - Question content (`content/`): [CC BY-SA 4.0](CONTENT_LICENSE.md)
+- Keyboard sounds (`src/assets/keys/`): CC0 1.0 recordings, credited in [CREDITS.md](src/assets/keys/CREDITS.md)
 
 ## Disclaimer
 
