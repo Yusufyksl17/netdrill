@@ -237,7 +237,7 @@
       "en": "Summarises every routing protocol running on the router; for EIGRP it shows the AS, K values, router ID, networks and passive interfaces."
     },
     "lookFor": {
-      "en": "Routing Protocol is \"eigrp 100\", K1=1 K2=0 K3=1 K4=0 K5=0, the router ID, Routing for Networks, Passive Interface(s), and Distance: internal 90 external 170."
+      "en": "Routing Protocol is \"eigrp 100\", K1=1, K2=0, K3=1, K4=0, K5=0, the router ID, Routing for Networks, Passive Interface(s), and Distance: internal 90 external 170."
     }
   },
   {

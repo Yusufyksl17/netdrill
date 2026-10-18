@@ -49,7 +49,7 @@
       }
     },
     "explanation": {
-      "en": "interface vlan 1 is the management SVI; it is shut by default, so no shutdown is needed. Verify with show ip interface brief."
+      "en": "interface vlan 1 is the management SVI; it is shut by default, so the 'no shutdown' command is needed. Verify with show ip interface brief."
     },
     "misconceptions": ["M-SVI-DOWN"],
     "status": "review"

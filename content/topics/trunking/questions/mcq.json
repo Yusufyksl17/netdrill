@@ -324,7 +324,7 @@
       }
     },
     "explanation": {
-      "en": "Untagged frames sent in VLAN 99 arrive in VLAN 1 on the other side (and the other way round), and CDP logs a native VLAN mismatch. Tagged VLANs keep working; compare the Native vlan column of 'show interfaces trunk' on both switches."
+      "en": "Untagged frames sent in VLAN 99 arrive in VLAN 1 on the other side (and the other way round), and CDP logs a native VLAN mismatch. Tagged VLANs keep working (on real switches PVST+ may also block the two mismatched VLANs on that link); compare the Native vlan column of 'show interfaces trunk' on both switches."
     },
     "misconceptions": ["M-NATIVE-MISMATCH"],
     "status": "review"

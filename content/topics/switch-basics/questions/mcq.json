@@ -273,7 +273,7 @@
       }
     },
     "explanation": {
-      "en": "Interface Vlan1 is shut down on a new switch, so it needs no shutdown. Check again with show ip interface brief."
+      "en": "Interface Vlan1 is shut down on a new switch, so it needs the 'no shutdown' command. Check again with show ip interface brief."
     },
     "misconceptions": ["M-SVI-DOWN"],
     "status": "review"

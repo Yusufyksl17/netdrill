@@ -242,7 +242,7 @@
     },
     "gotchas": [
       {
-        "en": "Unsaved changes in the running configuration are lost."
+        "en": "If the configuration changed, IOS first asks 'System configuration has been modified. Save? [yes/no]:'. Answer no and unsaved changes are lost."
       }
     ],
     "examRefs": [

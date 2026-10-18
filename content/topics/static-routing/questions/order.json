@@ -24,7 +24,7 @@
   },
   {
     "id": "static-routing.ip-route.order.001",
-    "rev": 1,
+    "rev": 2,
     "type": "order-lines",
     "topicId": "static-routing",
     "atoms": ["static-routing.ip-route", "static-routing.show-ip-route"],
@@ -32,11 +32,11 @@
     "skill": "troubleshoot",
     "difficulty": 3,
     "examRefs": [{ "version": "v1.1", "code": "3.3" }],
-    "stem": "R1 has 'ip route 192.168.2.0 255.255.0.0 10.0.12.2', but the LAN is 192.168.2.0/24. Put the commands in order to replace the route and list the static routes.",
+    "stem": "R1 has 'ip route 192.168.2.0 255.255.255.128 10.0.12.2', but the LAN is 192.168.2.0/24. Put the commands in order to replace the route and list the static routes.",
     "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
     "lines": [
       "configure terminal",
-      "no ip route 192.168.2.0 255.255.0.0 10.0.12.2",
+      "no ip route 192.168.2.0 255.255.255.128 10.0.12.2",
       "ip route 192.168.2.0 255.255.255.0 10.0.12.2",
       "end",
       "show ip route static"

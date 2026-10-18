@@ -430,7 +430,9 @@ export const CommandSignatureSchema = z.strictObject({
   atom: AtomIdSchema.optional(),
   models: z.array(DeviceModelSchema).min(1).optional(),
   aliasOf: z.string().min(1).optional(),
-  rule: z.enum(['trunk-encapsulation-required', 'subif-encapsulation-required']).optional(),
+  rule: z
+    .enum(['trunk-encapsulation-required', 'subif-encapsulation-required', 'stp-priority-step'])
+    .optional(),
 });
 
 export const GrammarPackSchema = z.strictObject({

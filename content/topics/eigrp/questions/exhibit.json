@@ -1,7 +1,7 @@
 [
   {
     "id": "eigrp.show-ip-eigrp-topology.exhibit.001",
-    "rev": 1,
+    "rev": 2,
     "type": "exhibit",
     "topicId": "eigrp",
     "atoms": ["eigrp.show-ip-eigrp-topology", "eigrp.successor"],
@@ -28,16 +28,16 @@
           "",
           "P 10.0.12.0/30, 1 successors, FD is 2816",
           "        via Connected, GigabitEthernet0/0",
-          "P 10.0.13.0/30, 1 successors, FD is 28160",
-          "        via Connected, FastEthernet0/1",
+          "P 10.0.13.0/30, 1 successors, FD is 2169856",
+          "        via Connected, Serial0/0/0",
           "P 10.0.24.0/30, 1 successors, FD is 3072",
           "        via 10.0.12.2 (3072/2816), GigabitEthernet0/0",
           "P 10.0.34.0/30, 1 successors, FD is 3328",
           "        via 10.0.12.2 (3328/3072), GigabitEthernet0/0",
-          "        via 10.0.13.3 (28416/2816), FastEthernet0/1",
+          "        via 10.0.13.3 (2170112/2816), Serial0/0/0",
           "P 192.168.4.0/24, 1 successors, FD is 3328",
           "        via 10.0.12.2 (3328/3072), GigabitEthernet0/0",
-          "        via 10.0.13.3 (28672/3072), FastEthernet0/1"
+          "        via 10.0.13.3 (2170368/3072), Serial0/0/0"
         ],
         "source": "authored"
       }
@@ -78,7 +78,7 @@
           },
           {
             "id": "b",
-            "text": "No: its FD 28672 is higher than 3328"
+            "text": "No: its FD 2170368 is higher than 3328"
           },
           {
             "id": "c",

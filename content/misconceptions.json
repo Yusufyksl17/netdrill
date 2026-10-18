@@ -185,7 +185,7 @@
     "detect": "Port-channel configured before its members, or with mismatched settings",
     "detector": "content",
     "feedback": {
-      "en": "Put the member ports in the bundle with `channel-group` first, with matching settings, then configure the Port-channel interface."
+      "en": "Members only bundle when their settings match. The usual order is `channel-group` on the members first (this creates the Port-channel), then the Port-channel settings, which are copied to the members."
     },
     "topics": ["etherchannel"]
   },

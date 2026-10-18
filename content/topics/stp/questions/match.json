@@ -127,7 +127,7 @@
       }
     ],
     "hint": {
-      "en": "Two of these shut the port or block it; one only stops BPDUs."
+      "en": "Three of these shut down or block the port; one only stops BPDUs."
     },
     "explanation": {
       "en": "PortFast speeds up edge ports; BPDU Guard and BPDU Filter react to BPDUs on them; Root Guard and Loop Guard put ports into an inconsistent (blocked) state instead of err-disabling them."

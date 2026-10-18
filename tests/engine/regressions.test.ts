@@ -435,3 +435,18 @@ describe('matcher', () => {
     );
   });
 });
+
+/** Found in the pre-Phase-6 test pass. */
+describe('test pass fixes', () => {
+  it('rejects a bridge priority that is not a multiple of 4096', () => {
+    const bad = line('spanning-tree vlan 10 priority 100', 'global', 'c2960');
+    expect(bad.error?.errorClass).toBe('wrong-value');
+    expect(bad.error?.message).toMatch(/increments of 4096/);
+    expect(line('spanning-tree vlan 10 priority 24576', 'global', 'c2960').error).toBeUndefined();
+    expect(line('no spanning-tree vlan 10 priority', 'global', 'c2960').error).toBeUndefined();
+  });
+
+  it('accepts show ip route connected', () => {
+    expect(line('show ip route connected', 'priv-exec', 'isr2911').error).toBeUndefined();
+  });
+});

@@ -256,7 +256,7 @@
         "en": "Passive does the opposite: the subnet is still advertised, but no hellos are sent."
       },
       "c": {
-        "en": "passive-interface works the same way in EIGRP, OSPF and RIP."
+        "en": "passive-interface also works in EIGRP: as in OSPF, it stops hellos, so no neighbor can form."
       },
       "d": {
         "en": "The interface stays up and keeps forwarding traffic."

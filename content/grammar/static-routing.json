@@ -3,7 +3,7 @@
   "modes": {
     "priv-exec": [
       {
-        "pattern": "show ip route [static]",
+        "pattern": "show ip route [{static|connected}]",
         "atom": "static-routing.show-ip-route"
       },
       {

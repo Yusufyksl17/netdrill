@@ -2,6 +2,36 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-18 — Test pass before Phase 6
+
+**D-TP-01 · Content accuracy review of every item.**
+Joseph asked for a full check that what the app teaches is what CCNA 200-301 and real IOS treat
+as correct. Every atom (214), question (458), stored output, topology (4), misconception (47) and
+topic entry was reviewed against IOS behaviour and the exam. Wrong facts were fixed (rev bumped
+where the question or its answer changed); anything not certain went to `docs/VERIFY.md`
+(V-220 … V-231) instead of being guessed.
+
+**D-TP-02 · Bridge priority must be a multiple of 4096.**
+The engine accepted `spanning-tree vlan 10 priority 100`. It now answers with the IOS message
+(wording to confirm in V-141). `show ip route connected` is accepted.
+
+**D-TP-03 · Session score counts each question once.**
+The summary showed "0/20 correct" for a 10-question session because re-asked items counted, and
+a ring with a percentage next to the same number. It now shows one number: questions right the
+first time, out of the session's questions. The header counter no longer grows when a question
+is re-asked; a re-asked item shows a "try again" icon instead.
+
+**D-TP-04 · Library topics fold; "Topics I have studied" edits in place.**
+The Library listed all 214 commands in one long page on a phone. Topics are now folded rows that
+open on tap (open when searching or when one topic is picked), with a message when a search finds
+nothing. Profile → Topics I have studied opens only the topics screen with Save/Cancel and returns
+to Profile, instead of restarting onboarding.
+
+**Known limit (not changed):** all routing protocols share one `(config-router)` mode in the
+engine, so e.g. `network 10.0.0.0 0.0.0.255 area 0` under `router rip` is not rejected (the
+answer is still graded wrong). Splitting the mode per protocol is planned with the Phase 7
+config labs, where it matters most.
+
 ## 2026-10-17 — Phase 5 check fixes
 
 **D-P5-10 · Only templates with parameters repeat in a session.**

@@ -518,7 +518,7 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "Priority 0 removes the interface from the election. The neighbors then show R1 as DROTHER in show ip ospf neighbor."
+      "en": "Priority 0 removes the interface from the election. After the next election the neighbors show R1 as DROTHER in show ip ospf neighbor."
     },
     "status": "review"
   },

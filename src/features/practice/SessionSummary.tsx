@@ -11,6 +11,8 @@ export interface SessionLogEntry {
   questionId: string;
   outcome: 'correct' | 'partial' | 'incorrect';
   atoms: string[];
+  /** A re-asked item after a wrong answer: not counted in the score. */
+  retry?: boolean;
 }
 
 interface Props {
@@ -47,8 +49,11 @@ export function SessionSummary({
         .filter((x) => x.atom !== undefined)
     : [];
   const dueTomorrow = learning?.forecast[1]?.due ?? 0;
-  const correct = log.filter((l) => l.outcome === 'correct').length;
-  const accuracy = log.length > 0 ? correct / log.length : undefined;
+  // One number (Joseph): questions right on the first try, out of the session's questions.
+  // Re-asked items would double count, so they only show up in "best run".
+  const firsts = log.filter((l) => !l.retry);
+  const correct = firsts.filter((l) => l.outcome === 'correct').length;
+  const accuracy = firsts.length > 0 ? correct / firsts.length : undefined;
   const missed = [...new Set(log.filter((l) => l.outcome !== 'correct').flatMap((l) => l.atoms))]
     .map((id) => content.atoms.get(id))
     .filter((a) => a !== undefined)
@@ -66,14 +71,17 @@ export function SessionSummary({
         <h1 className="text-2xl font-bold">{great ? 'Great session!' : 'Session complete'}</h1>
         <p className="text-muted">{title}</p>
       </div>
-      <Ring value={accuracy} size={112} label="Accuracy" className="text-lg" />
-      <div className="grid w-full grid-cols-3 gap-3 text-sm">
-        <div className="rounded-xl border bg-surface p-3">
-          <p className="text-xl font-bold">
-            {correct}/{log.length}
-          </p>
-          <p className="text-muted">correct</p>
-        </div>
+      <div className="space-y-1">
+        <Ring
+          value={accuracy}
+          size={112}
+          label="Right first time"
+          text={`${correct}/${firsts.length}`}
+          className="mx-auto text-lg"
+        />
+        <p className="text-sm text-muted">right first time</p>
+      </div>
+      <div className="grid w-full grid-cols-2 gap-3 text-sm">
         <div className="rounded-xl border bg-surface p-3">
           <p className="flex items-center justify-center gap-1 text-xl font-bold">
             <Flame className="size-5 text-warning" aria-hidden="true" />

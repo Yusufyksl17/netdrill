@@ -1,4 +1,4 @@
-import { Lightbulb, Sparkles, X } from 'lucide-react';
+import { Lightbulb, RotateCcw, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { gradeQuestion, makeVariant, type CommandAtom, type QuestionResult } from '@/core/content';
@@ -224,7 +224,10 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
     const nextCombo = r.outcome === 'correct' ? combo + 1 : 0;
     setCombo(nextCombo);
     setBestCombo(Math.max(bestCombo, nextCombo));
-    setLog([...log, { questionId: q.id, outcome: r.outcome, atoms: q.atoms }]);
+    setLog([
+      ...log,
+      { questionId: q.id, outcome: r.outcome, atoms: q.atoms, retry: item?.relearn === true },
+    ]);
     if (r.outcome !== 'correct') setQueue(requeue(queue, index, seed));
     const attempt = {
       questionId: q.id,
@@ -323,6 +326,9 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
 
   const q = variant!.question;
   const progress = log.length / Math.max(queue.length, 1);
+  // The counter counts the session's questions; re-asked items don't make the total grow.
+  const questionCount = queue.filter((x) => !x.relearn).length;
+  const questionNo = queue.slice(0, index + 1).filter((x) => !x.relearn).length;
   const typed = draft?.response.type === 'type-command' ? draft.response.input : undefined;
   const hintText =
     q.hint?.en ??
@@ -343,7 +349,11 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
         </Button>
         <ProgressBar value={progress} label={`${title}: question ${index + 1}`} />
         <span className="w-12 text-right text-sm text-muted tabular-nums">
-          {Math.min(index + 1, queue.length)}/{queue.length}
+          {item!.relearn ? (
+            <RotateCcw className="ml-auto size-4" aria-label="Try again" />
+          ) : (
+            `${questionNo}/${questionCount}`
+          )}
         </span>
       </header>
 

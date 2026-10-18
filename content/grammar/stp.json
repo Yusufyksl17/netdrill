@@ -53,6 +53,7 @@
         "noPattern": "spanning-tree vlan <vlan-list> priority [<number:0-61440>]",
         "negatable": true,
         "atom": "stp.priority",
+        "rule": "stp-priority-step",
         "models": ["c2960", "c3560", "c3650"]
       },
       {

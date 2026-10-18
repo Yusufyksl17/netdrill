@@ -113,7 +113,7 @@
     },
     "gotchas": [
       {
-        "en": "If the VLAN does not exist yet, IOS creates it (without a name) and prints \"% Access VLAN does not exist. Creating vlan …\"."
+        "en": "If the VLAN does not exist yet, IOS creates it with the default name (e.g. VLAN0040) and prints \"% Access VLAN does not exist. Creating vlan …\"."
       }
     ],
     "examRefs": [

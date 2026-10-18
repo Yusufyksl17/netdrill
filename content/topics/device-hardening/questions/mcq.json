@@ -334,7 +334,7 @@
     "examRefs": [
       {
         "version": "v1.1",
-        "code": "5.3"
+        "code": "5.4"
       }
     ],
     "stem": "R1 has security passwords min-length 10. You type enable secret Short1. What happens?",

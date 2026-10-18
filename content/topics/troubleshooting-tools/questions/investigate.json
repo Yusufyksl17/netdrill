@@ -130,7 +130,7 @@
     "atoms": [
       "troubleshooting-tools.protocol-detective",
       "troubleshooting-tools.route-codes",
-      "ospf.show-ip-protocols"
+      "rip.show-ip-route-rip"
     ],
     "level": 5,
     "skill": "verify",
@@ -280,7 +280,8 @@
     "atoms": [
       "troubleshooting-tools.protocol-detective",
       "troubleshooting-tools.route-codes",
-      "ospf.show-ip-protocols"
+      "eigrp.show-ip-protocols",
+      "eigrp.show-ip-eigrp-neighbors"
     ],
     "level": 5,
     "skill": "verify",
@@ -698,7 +699,8 @@
             "lines": [
               "Interface              IP-Address      OK? Method Status                Protocol",
               "GigabitEthernet0/0     10.1.2.2        YES manual up                    up",
-              "GigabitEthernet0/1     192.168.2.1     YES manual up                    up"
+              "GigabitEthernet0/1     192.168.2.1     YES manual up                    up",
+              "GigabitEthernet0/2     unassigned      YES unset  administratively down down"
             ]
           }
         ]
@@ -711,7 +713,8 @@
             "lines": [
               "Interface              IP-Address      OK? Method Status                Protocol",
               "GigabitEthernet0/0     10.1.3.2        YES manual up                    up",
-              "GigabitEthernet0/1     192.168.3.1     YES manual up                    up"
+              "GigabitEthernet0/1     192.168.3.1     YES manual up                    up",
+              "GigabitEthernet0/2     unassigned      YES unset  administratively down down"
             ]
           }
         ]
@@ -724,7 +727,8 @@
             "lines": [
               "Interface              IP-Address      OK? Method Status                Protocol",
               "GigabitEthernet0/0     10.1.4.2        YES manual up                    up",
-              "GigabitEthernet0/1     192.168.4.1     YES manual up                    up"
+              "GigabitEthernet0/1     192.168.4.1     YES manual up                    up",
+              "GigabitEthernet0/2     unassigned      YES unset  administratively down down"
             ]
           }
         ]
@@ -853,7 +857,7 @@
     "examRefs": [
       {
         "version": "v1.1",
-        "code": "3.1"
+        "code": "3.4"
       }
     ],
     "stem": "R1 and R2 are OSPF neighbors, but R2 has no neighbor toward R3. Find the cause.",
@@ -879,7 +883,8 @@
             "lines": [
               "Interface              IP-Address      OK? Method Status                Protocol",
               "GigabitEthernet0/0     10.0.12.2       YES manual up                    up",
-              "GigabitEthernet0/1     10.0.23.2       YES manual up                    up"
+              "GigabitEthernet0/1     10.0.23.2       YES manual up                    up",
+              "GigabitEthernet0/2     unassigned      YES unset  administratively down down"
             ]
           }
         ]
@@ -915,7 +920,8 @@
             "lines": [
               "Interface              IP-Address      OK? Method Status                Protocol",
               "GigabitEthernet0/0     10.0.23.3       YES manual up                    up",
-              "GigabitEthernet0/1     192.168.3.1     YES manual up                    up"
+              "GigabitEthernet0/1     192.168.3.1     YES manual up                    up",
+              "GigabitEthernet0/2     unassigned      YES unset  administratively down down"
             ]
           }
         ]

@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react';
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { getSettings, updateSettings, type Settings } from '@/app/settings';
 import { DAILY_GOAL_CHOICES } from '@/core/srs/config';
 import { Button } from '@/components/ui/button';
@@ -13,12 +13,18 @@ const ANSWER_MODES: { value: Settings['answerMode']; label: string; text: string
   { value: 'tokens', label: 'Tokens', text: 'Always tap words' },
 ];
 
-/** First run (spec §7.2 Onboarding, ≤ 3 screens): welcome, topics studied, answer mode. */
+/**
+ * First run (spec §7.2 Onboarding, ≤ 3 screens): welcome, topics studied, answer mode.
+ * `?edit=topics` (Profile → Topics I have studied) shows only the topics screen and goes back
+ * to Profile.
+ */
 export function WelcomePage() {
   const navigate = useNavigate();
+  const [search] = useSearchParams();
+  const editTopics = search.get('edit') === 'topics';
   const content = practiceContent();
   const initial = getSettings();
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(editTopics ? 1 : 0);
   const [studied, setStudied] = useState<string[]>(initial.studiedTopics);
   const [examDate, setExamDate] = useState(initial.examDate);
   const [answerMode, setAnswerMode] = useState(initial.answerMode);
@@ -36,9 +42,17 @@ export function WelcomePage() {
     navigate('/');
   }
 
+  function saveTopics() {
+    updateSettings({ studiedTopics: studied, examDate });
+    navigate('/profile');
+  }
+
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col px-4 py-8">
-      <div className="mb-8 flex justify-center gap-2" aria-hidden="true">
+      <div
+        className={cn('mb-8 flex justify-center gap-2', editTopics && 'invisible')}
+        aria-hidden="true"
+      >
         {[0, 1, 2].map((i) => (
           <span
             key={i}
@@ -145,8 +159,20 @@ export function WelcomePage() {
         )}
       </main>
 
-      <footer className="flex gap-3 pt-6">
-        {step === 0 ? (
+      <footer className="sticky bottom-0 flex gap-3 bg-bg pt-6 pb-[env(safe-area-inset-bottom)]">
+        {editTopics ? (
+          <>
+            <Button variant="ghost" className="h-12" onClick={() => navigate('/profile')}>
+              Cancel
+            </Button>
+            <Button
+              className="ml-auto h-12 min-w-36 rounded-xl text-base font-semibold"
+              onClick={saveTopics}
+            >
+              Save
+            </Button>
+          </>
+        ) : step === 0 ? (
           <Button variant="ghost" className="h-12" onClick={finish}>
             Skip
           </Button>
@@ -155,12 +181,14 @@ export function WelcomePage() {
             Back
           </Button>
         )}
-        <Button
-          className="ml-auto h-12 min-w-36 rounded-xl text-base font-semibold"
-          onClick={() => (step < 2 ? setStep(step + 1) : finish())}
-        >
-          {step === 0 ? 'Get started' : step < 2 ? 'Next' : 'Start'}
-        </Button>
+        {!editTopics && (
+          <Button
+            className="ml-auto h-12 min-w-36 rounded-xl text-base font-semibold"
+            onClick={() => (step < 2 ? setStep(step + 1) : finish())}
+          >
+            {step === 0 ? 'Get started' : step < 2 ? 'Next' : 'Start'}
+          </Button>
+        )}
       </footer>
     </div>
   );

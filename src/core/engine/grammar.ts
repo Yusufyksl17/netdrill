@@ -67,6 +67,7 @@ const MODELS: DeviceModel[] = ['c2960', 'c3560', 'c3650', 'isr2911', 'isr4321', 
 const RULES: NonNullable<CommandSignature['rule']>[] = [
   'trunk-encapsulation-required',
   'subif-encapsulation-required',
+  'stp-priority-step',
 ];
 
 // ---------- DSL parsing ----------

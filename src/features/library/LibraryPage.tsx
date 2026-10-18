@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react';
+import { ChevronDown, Search } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import type { CommandAtom } from '@/core/content';
@@ -21,9 +21,16 @@ export function LibraryPage() {
   const topics = content.topics.filter(
     (t) => (content.atomsByTopic.get(t.id)?.length ?? 0) > 0 && (!only || t.id === only),
   );
+  const sections = topics
+    .map((t) => ({
+      topic: t,
+      atoms: content.atomsByTopic.get(t.id)!.filter((a) => matches(a, query)),
+    }))
+    .filter((x) => x.atoms.length > 0);
+  const open = only !== null || query.trim() !== '';
 
   return (
-    <section aria-labelledby="page-title" className="space-y-6">
+    <section aria-labelledby="page-title" className="space-y-3">
       <h1 id="page-title" className="text-2xl font-semibold tracking-tight">
         Library
       </h1>
@@ -46,29 +53,35 @@ export function LibraryPage() {
           Show all topics
         </Link>
       )}
-      {topics.map((t) => {
-        const atoms = content.atomsByTopic.get(t.id)!.filter((a) => matches(a, query));
-        if (atoms.length === 0) return null;
-        return (
-          <section key={t.id} aria-label={t.title} className="space-y-2">
-            <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">{t.title}</h2>
-            <ul className="divide-y overflow-hidden rounded-xl border bg-surface">
-              {atoms.map((a) => (
-                <li key={a.id}>
-                  <Link to={`/library/${a.id}`} className="block px-4 py-3 hover:bg-border/40">
-                    <span className="block font-medium">{a.title}</span>
-                    {a.syntax && (
-                      <span className="block truncate font-mono text-sm text-muted">
-                        {a.syntax}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })}
+      {sections.length === 0 && (
+        <p className="py-8 text-center text-muted">No commands match “{query.trim()}”.</p>
+      )}
+      {sections.map(({ topic: t, atoms }) => (
+        // Closed by default so the page is a short list of topics; open when searching or
+        // when one topic is chosen.
+        <details key={`${t.id}:${open}`} open={open} className="group rounded-xl border bg-surface">
+          <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+            <span className="min-w-0 flex-1 font-semibold">{t.title}</span>
+            <span className="text-sm text-muted tabular-nums">{atoms.length}</span>
+            <ChevronDown
+              className="size-4 text-muted transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <ul className="divide-y border-t">
+            {atoms.map((a) => (
+              <li key={a.id}>
+                <Link to={`/library/${a.id}`} className="block px-4 py-3 hover:bg-border/40">
+                  <span className="block font-medium">{a.title}</span>
+                  {a.syntax && (
+                    <span className="block truncate font-mono text-sm text-muted">{a.syntax}</span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
     </section>
   );
 }

@@ -84,6 +84,10 @@ const MODE_PREFERENCE: IosMode[] = [
 const TRUNK_ENCAP_REJECTED =
   'Command rejected: An interface whose trunk encapsulation is "Auto" can not be configured to "trunk" mode.';
 
+/** Switches only take bridge priorities in steps of 4096 (spec App. A.5, V-141). */
+const STP_PRIORITY_STEP =
+  '% Bridge Priority must be in increments of 4096.\n% Allowed values are:\n  0     4096  8192  12288 16384 20480 24576 28672\n  32768 36864 40960 45056 49152 53248 57344 61440';
+
 const SUBIF_IP_REJECTED =
   '% Configuring IP routing on a LAN subinterface is only allowed if that subinterface is already configured as part of an IEEE 802.10, IEEE 802.1Q, or ISL vLAN.';
 
@@ -164,6 +168,13 @@ function transition(
   if (signature.rule === 'subif-encapsulation-required' && !negated) {
     if (!memory.subifEncapsulation.has(subif)) {
       return { state, error: { errorClass: 'wrong-order', message: SUBIF_IP_REJECTED } };
+    }
+  }
+
+  if (signature.rule === 'stp-priority-step' && !negated) {
+    const value = Number(words.at(-1)?.text);
+    if (Number.isInteger(value) && value % 4096 !== 0) {
+      return { state, error: { errorClass: 'wrong-value', message: STP_PRIORITY_STEP } };
     }
   }
 

@@ -293,3 +293,18 @@ Open https://netdrill.vercel.app on PC and on phone.
   routing examples (D-P5-11).
 - Next: Joseph merges the PR and does the Phase 5 check. Then Phase 6 (accounts + sync) when
   Joseph says so.
+
+### 2026-10-18 (test pass before Phase 6)
+
+- Joseph asked for a full test of the site and of the content's accuracy before Phase 6.
+- Every topic × activity (Commands, Quiz, Diagnose) was played through automatically on a PC
+  and a phone screen size, plus every page; no crashes, console errors or sideways overflow.
+- Content accuracy review of all 458 questions and 214 commands (D-TP-01). Fixes include a
+  2911 exhibit that used a FastEthernet port (2911s have only GigabitEthernet), an `ip route`
+  IOS would refuse, the reload save prompt, a RIP "passive-interface" claim, wrong atoms on two
+  diagnose scenarios and missing Gi0/2 lines in stored outputs. 12 new Packet Tracer items.
+- Engine: bridge priority step of 4096, `show ip route connected` (D-TP-02).
+- Screens: one score number on the summary, stable question counter, folded Library, topics
+  editing from Profile (D-TP-03, D-TP-04).
+- Next: Joseph merges the PR and checks it on his phone. Then Phase 6 (accounts + sync) when he
+  says so.

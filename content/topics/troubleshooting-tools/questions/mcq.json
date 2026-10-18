@@ -97,7 +97,7 @@
       }
     },
     "explanation": {
-      "en": "EIGRP routes use D (from its older name, DUAL). E is not used for EIGRP; O is OSPF and R is RIP."
+      "en": "EIGRP routes use D (for DUAL, the algorithm EIGRP runs). There is no plain E code for EIGRP; O is OSPF and R is RIP."
     },
     "status": "review"
   },
@@ -113,7 +113,7 @@
     "examRefs": [
       {
         "version": "v1.1",
-        "code": "3.1"
+        "code": "3.2"
       }
     ],
     "stem": "A router learns 10.5.0.0/16 from RIP and from OSPF. Which route goes into the routing table?",

@@ -135,7 +135,7 @@
   },
   {
     "id": "interfaces-ipv4.loopback.fill.001",
-    "rev": 1,
+    "rev": 2,
     "type": "fill-blank",
     "topicId": "interfaces-ipv4",
     "atoms": ["interfaces-ipv4.loopback", "interfaces-ipv4.ip-address"],
@@ -144,7 +144,7 @@
     "difficulty": 2,
     "examRefs": [{ "version": "v1.1", "code": "1.6" }],
     "params": { "n": { "kind": "int", "min": 1, "max": 9 } },
-    "stem": "Create Loopback0 on R{n} with the host address {n}.{n}.{n}.{n}/32.",
+    "stem": "Create Loopback0 on R1 with the host address {n}.{n}.{n}.{n}/32.",
     "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
     "template": ["interface {{1}}0", "ip address {n}.{n}.{n}.{n} {{2}}"],
     "blanks": {

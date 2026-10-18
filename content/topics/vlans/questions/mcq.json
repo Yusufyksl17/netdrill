@@ -160,7 +160,7 @@
       }
     },
     "explanation": {
-      "en": "IOS creates the missing VLAN automatically, without a name, and prints \"% Access VLAN does not exist. Creating vlan 40\". Creating and naming the VLAN first keeps show vlan brief readable."
+      "en": "IOS creates the missing VLAN automatically, with the default name VLAN0040, and prints \"% Access VLAN does not exist. Creating vlan 40\". Creating and naming the VLAN first keeps show vlan brief readable."
     },
     "misconceptions": ["M-ACCESS-VLAN-AUTOCREATE"],
     "status": "review"

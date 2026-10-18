@@ -55,7 +55,7 @@ export interface CommandSignature {
   /** Canonical form to report instead of the typed keywords (e.g. `write` → `write memory`). */
   aliasOf?: string;
   /** Named device rule run after a successful parse (see `transition` in normalize.ts). */
-  rule?: 'trunk-encapsulation-required' | 'subif-encapsulation-required';
+  rule?: 'trunk-encapsulation-required' | 'subif-encapsulation-required' | 'stp-priority-step';
 }
 
 export interface GrammarPack {

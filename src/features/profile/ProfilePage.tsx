@@ -71,7 +71,7 @@ export function ProfilePage() {
           </span>
         </label>
         <Button variant="outline" asChild>
-          <Link to="/welcome">
+          <Link to="/welcome?edit=topics">
             <ListChecks aria-hidden="true" /> Topics I have studied
           </Link>
         </Button>

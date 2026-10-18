@@ -37,7 +37,7 @@
         "right": "Directly connected network"
       }
     ],
-    "extraRight": ["EIGRP summary route, AD 110"],
+    "extraRight": ["OSPF route, AD 110"],
     "explanation": {
       "en": "D is from DUAL, EIGRP's algorithm; EX marks routes redistributed into EIGRP from another source, which get the higher AD of 170."
     },
@@ -117,7 +117,7 @@
       },
       {
         "left": "variance 2",
-        "right": "Feasible successors with up to twice the best metric are also used"
+        "right": "Feasible successors with less than twice the best metric are also used"
       },
       {
         "left": "network 10.0.0.0",

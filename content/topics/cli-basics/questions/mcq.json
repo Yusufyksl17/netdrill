@@ -446,7 +446,7 @@
   },
   {
     "id": "cli-basics.reload.mcq.001",
-    "rev": 1,
+    "rev": 2,
     "type": "mcq",
     "topicId": "cli-basics",
     "atoms": ["cli-basics.reload"],
@@ -459,7 +459,7 @@
         "code": "2.8"
       }
     ],
-    "stem": "You changed the configuration of R1 but did not save it. What happens to the changes after reload?",
+    "stem": "You changed the configuration of R1 but did not save it. You reload and answer no when IOS asks to save. What happens to the changes?",
     "options": [
       {
         "id": "a",
@@ -491,7 +491,7 @@
       }
     },
     "explanation": {
-      "en": "The running configuration lives in RAM. After a reload the device loads the startup configuration from NVRAM, so unsaved changes are gone."
+      "en": "The running configuration lives in RAM. After a reload the device loads the startup configuration from NVRAM, so unsaved changes are gone. If the configuration changed, IOS first asks 'System configuration has been modified. Save? [yes/no]:'."
     },
     "status": "review"
   }

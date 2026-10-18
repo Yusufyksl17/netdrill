@@ -70,7 +70,7 @@
         "correct": ["a"],
         "optionFeedback": {
           "b": {
-            "en": "Vlan10 and Vlan20 route fine, and 'ip routing' does not affect SVI status."
+            "en": "The stem says 'ip routing' is on, and 'ip routing' does not affect SVI status anyway."
           },
           "c": {
             "en": "That command belongs to router subinterfaces."

@@ -33,15 +33,23 @@
   "links": [
     {
       "a": ["R1", "GigabitEthernet0/0"],
-      "b": ["R2", "GigabitEthernet0/0"]
+      "b": ["R2", "GigabitEthernet0/0"],
+      "label": "10.1.2.0/30"
     },
     {
       "a": ["R1", "GigabitEthernet0/1"],
-      "b": ["R3", "GigabitEthernet0/0"]
+      "b": ["R3", "GigabitEthernet0/0"],
+      "label": "10.1.3.0/30"
     },
     {
       "a": ["R1", "GigabitEthernet0/2"],
-      "b": ["R4", "GigabitEthernet0/0"]
+      "b": ["R4", "GigabitEthernet0/0"],
+      "label": "10.1.4.0/30"
     }
+  ],
+  "annotations": [
+    { "kind": "subnet", "text": "192.168.2.0/24", "near": "R2" },
+    { "kind": "subnet", "text": "192.168.3.0/24", "near": "R3" },
+    { "kind": "subnet", "text": "192.168.4.0/24", "near": "R4" }
   ]
 }

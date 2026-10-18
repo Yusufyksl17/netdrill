@@ -555,7 +555,7 @@
     "kind": "fact",
     "title": "DR/BDR election",
     "purpose": {
-      "en": "On broadcast links the highest priority becomes DR, then BDR; ties go to the highest router ID. Priority 0 never takes part, and the election is not preemptive."
+      "en": "On broadcast links the highest priority becomes DR and the second highest BDR; ties go to the highest router ID. Priority 0 never takes part, and the election is not preemptive."
     },
     "examRefs": [
       {
