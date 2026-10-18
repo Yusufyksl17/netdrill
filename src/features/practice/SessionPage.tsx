@@ -1,4 +1,4 @@
-import { Lightbulb, RotateCcw, Sparkles, X } from 'lucide-react';
+import { CircleHelp, Lightbulb, RotateCcw, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { gradeQuestion, makeVariant, type CommandAtom, type QuestionResult } from '@/core/content';
@@ -11,7 +11,13 @@ import {
   type SessionItem,
 } from '@/core/practice/session';
 import { syntaxHint } from '@/core/practice/hint';
-import { ACTIVITIES, SESSION_LENGTHS, type Activity } from '@/core/srs/config';
+import {
+  ACTIVITIES,
+  DONT_KNOW,
+  SESSION_LENGTHS,
+  type Activity,
+  type AnswerMode,
+} from '@/core/srs/config';
 import { rateAnswer } from '@/core/srs/rating';
 import { RichText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
@@ -48,6 +54,30 @@ const TYPE_LABEL: Record<PracticeQuestion['type'], string> = {
   exhibit: 'Read the output',
   investigate: 'Investigate',
 };
+
+/** The answer mode a question is normally answered in (for an "I don't know" attempt). */
+function defaultMode(q: PracticeQuestion): AnswerMode {
+  if (q.type === 'type-command') return 'typed';
+  if (q.type === 'fill-blank' || q.type === 'order-lines') return 'ordered';
+  return 'choice';
+}
+
+/**
+ * "I don't know": an incorrect result with every part wrong, so each question screen shows its
+ * right answer as it does after a wrong Check.
+ */
+function dontKnowResult(q: PracticeQuestion): QuestionResult {
+  const keys =
+    q.type === 'fill-blank'
+      ? Object.keys(q.blanks)
+      : q.type === 'exhibit' || q.type === 'investigate'
+        ? q.items.map((i) => i.id)
+        : [];
+  return {
+    outcome: 'incorrect',
+    parts: keys.length > 0 ? Object.fromEntries(keys.map((k) => [k, 'incorrect'])) : undefined,
+  };
+}
 
 function QuestionView(props: QuestionViewProps) {
   const q = props.question;
@@ -110,7 +140,8 @@ export function ReviewSessionPage() {
   const learning = useLearning();
   const [round, setRound] = useState(0);
   const content = practiceContent();
-  const kind = search.get('kind') === 'mistakes' ? 'mistakes' : 'daily';
+  const kindParam = search.get('kind');
+  const kind = kindParam === 'mistakes' || kindParam === 'dontknow' ? kindParam : 'daily';
   const activity = search.get('mode');
   const types = activity && activity in ACTIVITIES ? ACTIVITIES[activity as Activity] : undefined;
 
@@ -121,18 +152,20 @@ export function ReviewSessionPage() {
     <Player
       key={round}
       onRestart={() => setRound(round + 1)}
-      title={kind === 'mistakes' ? 'Mistakes' : 'Daily Review'}
+      title={kind === 'mistakes' ? 'Mistakes' : kind === 'dontknow' ? 'Don’t know' : 'Daily Review'}
       exitTo="/review"
       learning={learning}
       emptyText={
         kind === 'mistakes'
           ? 'No mistakes to fix. Nice!'
-          : 'All done for today. Come back tomorrow!'
+          : kind === 'dontknow'
+            ? 'Nothing here. You know them all!'
+            : 'All done for today. Come back tomorrow!'
       }
       build={(seed) =>
-        kind === 'mistakes'
+        kind !== 'daily'
           ? buildMistakes(
-              learning.mistakes.filter(
+              (kind === 'mistakes' ? learning.mistakes : learning.dontKnow).filter(
                 (q) => !types || (types as readonly string[]).includes(q.type),
               ),
               { length: SESSION_LENGTHS.standard, seed },
@@ -186,6 +219,7 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
   // The question right after a Learn card is answered with the example still in view.
   const [afterLearn, setAfterLearn] = useState(false);
   const [guessed, setGuessed] = useState(false);
+  const [dontKnow, setDontKnow] = useState(false);
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
   const [log, setLog] = useState<SessionLogEntry[]>([]);
@@ -253,6 +287,35 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
     });
   }
 
+  /** "I don't know" (Joseph): show the answer, count it as wrong, list it under Don't know. */
+  function giveUp() {
+    if (!variant || result) return;
+    const q = variant.question;
+    const durationMs = Date.now() - shownAt.current;
+    setResult(dontKnowResult(q));
+    setDontKnow(true);
+    setCombo(0);
+    setLog([
+      ...log,
+      { questionId: q.id, outcome: 'incorrect', atoms: q.atoms, retry: item?.relearn === true },
+    ]);
+    setQueue(requeue(queue, index, seed));
+    attemptId.current = undefined;
+    void recordAttempt({
+      questionId: q.id,
+      questionRev: q.rev,
+      variantSeed: String(variant.seed),
+      answeredAt: new Date().toISOString(),
+      outcome: 'incorrect',
+      rating: 1,
+      answerMode: draft?.answerMode ?? defaultMode(q),
+      hintsUsed: hint ? 1 : 0,
+      guessed: false,
+      durationMs,
+      errorClass: DONT_KNOW,
+    });
+  }
+
   function markGuessed(value: boolean) {
     setGuessed(value);
     const id = attemptId.current;
@@ -274,6 +337,7 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
     setHint(false);
     setAfterLearn(false);
     setGuessed(false);
+    setDontKnow(false);
     window.scrollTo({ top: 0 });
   }
 
@@ -405,6 +469,7 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
                 combo={combo}
                 seed={variant!.seed}
                 guessed={guessed}
+                dontKnow={dontKnow}
                 onGuessed={draft?.answerMode === 'choice' ? markGuessed : undefined}
                 onContinue={next}
               />
@@ -420,10 +485,13 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
                       <Lightbulb aria-hidden="true" /> Hint
                     </Button>
                   )}
+                  <Button variant="ghost" onClick={giveUp} className="h-12 rounded-xl text-muted">
+                    <CircleHelp aria-hidden="true" /> I don&apos;t know
+                  </Button>
                   {q.type === 'match' ? (
                     // Match checks itself when every pair is found (D-P4-12).
                     <p className="ml-auto flex h-12 items-center text-sm text-muted">
-                      Tap two tiles that go together
+                      Tap two that match
                     </p>
                   ) : (
                     <Button

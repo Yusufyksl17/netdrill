@@ -308,3 +308,9 @@ Open https://netdrill.vercel.app on PC and on phone.
   editing from Profile (D-TP-03, D-TP-04).
 - Next: Joseph merges the PR and checks it on his phone. Then Phase 6 (accounts + sync) when he
   says so.
+
+### 2026-10-18 (Joseph's feedback)
+
+- "I don't know" button under every question and a **Don't know** list in Review with the
+  topics where the gaps are (D-QA-05).
+- The per-command level panel shows steps with marks instead of point fractions (D-QA-06).

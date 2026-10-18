@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useSettings, type Settings } from '@/app/settings';
-import { MAX_REVIEWS_PER_DAY } from '@/core/srs/config';
+import { DONT_KNOW, MAX_REVIEWS_PER_DAY } from '@/core/srs/config';
 import { computeMastery, isUnlocked, topicMastery, type AtomMastery } from '@/core/srs/mastery';
 import { deriveCards, dueForecast, isDue, overdueDays, type Card } from '@/core/srs/scheduler';
 import { computeStreak, type StreakInfo } from '@/core/stats/streak';
@@ -31,8 +31,10 @@ export interface LearningState {
   newAll: PracticeQuestion[];
   /** Topics Daily Review draws new items from: studied (onboarding) or started. */
   activeTopics: string[];
-  /** Latest answer was not correct; most recent first. */
+  /** Latest answer was not correct (and not "I don't know"); most recent first. */
   mistakes: PracticeQuestion[];
+  /** Latest answer was "I don't know"; most recent first. */
+  dontKnow: PracticeQuestion[];
   forecast: { date: string; due: number }[];
   topicMastery: (topicId: string) => number;
 }
@@ -84,9 +86,14 @@ export function learningState(
     .sort((a, b) => order.get(a.topicId)! - order.get(b.topicId)! || a.level - b.level);
   const newAvailable = newAll.filter((q) => isUnlocked(q, mastery));
 
-  const mistakes = [...latest.values()]
+  const notCorrect = [...latest.values()]
     .filter((a) => a.outcome !== 'correct')
-    .sort((a, b) => b.answeredAt.localeCompare(a.answeredAt))
+    .sort((a, b) => b.answeredAt.localeCompare(a.answeredAt));
+  const mistakes = notCorrect
+    .filter((a) => a.errorClass !== DONT_KNOW)
+    .map((a) => content.questions.get(a.questionId)!);
+  const dontKnow = notCorrect
+    .filter((a) => a.errorClass === DONT_KNOW)
     .map((a) => content.questions.get(a.questionId)!);
 
   return {
@@ -101,6 +108,7 @@ export function learningState(
     newAll,
     activeTopics,
     mistakes,
+    dontKnow,
     forecast: dueForecast(cards.values(), now),
     topicMastery: (topicId) =>
       topicMastery((content.atomsByTopic.get(topicId) ?? []).map((a) => mastery.get(a.id))),

@@ -95,6 +95,22 @@ feedback instead of `% Incomplete command`.
 (`clock rate`, `errdisable recovery interval`) are written without a range and `line console 0`
 uses a literal `0`. `channel-group` accepts 1–48 on every switch (V-151). To fix with the test.
 
+## 2026-10-18 — "I don't know" and a simpler level panel (Joseph)
+
+**D-QA-05 · "I don't know" under every question.**
+Joseph wants to mark a gap honestly instead of guessing. The button shows the right answer and
+the explanation, saves an incorrect attempt (FSRS Again, no points) with
+`errorClass: "dont-know"`, and re-asks the question 3–5 items later with new values, so it is
+not a skip. Review gets a **Don't know** list (latest answer was "I don't know") with the topics
+where the gaps are; it leaves Mistakes, which keeps the questions answered wrong. No database
+change: `errorClass` already exists on attempts.
+
+**D-QA-06 · The per-command level panel shows marks, not points.**
+"0.6 of 2 points" and the per-mode weights were hard to read, and "L5" after "L3" looked like a
+missing level. Each step now has a name, what you do ("type it") and a mark (done, in progress,
+review once more); the right side shows one status (Mastered, Known, the current step or New);
+one line says how to move up. The scoring itself is unchanged (D-P4-04).
+
 ## 2026-10-17 — Learning quality check 1
 
 Joseph asked for regular checks that the app is built around the learner actually learning

@@ -1,35 +1,39 @@
 import { Check, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router';
 import type { CommandAtom } from '@/core/content';
-import {
-  ANSWER_MODE_WEIGHT,
-  LEVEL_NAMES,
-  LEVELS,
-  MASTERED_LEVEL,
-  PASS_POINTS,
-  type Level,
-} from '@/core/srs/config';
+import { LEVEL_NAMES, PASS_POINTS, type Level } from '@/core/srs/config';
 import type { AtomMastery, LevelProgress } from '@/core/srs/mastery';
 import { cn } from '@/lib/utils';
 
-/** One pip per ladder level: filled when passed, outlined when it has points. */
+/** What the learner does at each level, in two words. */
+const LEVEL_TASK: Record<Level, string> = {
+  1: 'choose it',
+  2: 'build it',
+  3: 'type it',
+  4: 'configure it',
+  5: 'find the fault',
+};
+
+type StepState = 'done' | 'almost' | 'started' | 'todo';
+
+function stepState(l: LevelProgress): StepState {
+  if (l.passed) return 'done';
+  if (l.points >= PASS_POINTS) return 'almost';
+  return l.points > 0 ? 'started' : 'todo';
+}
+
+/** One pip per level the command has questions for: filled when passed, half when started. */
 export function LevelPips({ mastery }: { mastery: AtomMastery | undefined }) {
   return (
     <span className="flex gap-1" aria-hidden="true">
-      {LEVELS.map((level) => {
-        const l = mastery?.levels.find((x) => x.level === level);
+      {(mastery?.levels ?? []).map((l) => {
+        const state = stepState(l);
         return (
           <span
-            key={level}
+            key={l.level}
             className={cn(
               'h-2 w-4 rounded-full',
-              !l
-                ? 'bg-border/40'
-                : l.passed
-                  ? 'bg-success'
-                  : l.points > 0
-                    ? 'bg-accent/50'
-                    : 'bg-border',
+              state === 'done' ? 'bg-success' : state === 'todo' ? 'bg-border' : 'bg-accent/50',
             )}
           />
         );
@@ -38,15 +42,8 @@ export function LevelPips({ mastery }: { mastery: AtomMastery | undefined }) {
   );
 }
 
-function levelText(l: LevelProgress): string {
-  if (l.passed) return 'Passed';
-  if (l.points === 0) return 'Not started';
-  if (l.points >= PASS_POINTS) return 'Almost: review it once more';
-  return `${l.points.toFixed(1)} of ${PASS_POINTS} points`;
-}
-
 /**
- * The level the learner is working on: the highest one with a correct answer without help.
+ * The step the learner is working on: the highest one with a correct answer without help.
  * Shown instead of a percentage, which stays tiny for days (Joseph, Phase 4 check).
  */
 function currentLevel(m: AtomMastery): Level | undefined {
@@ -54,8 +51,8 @@ function currentLevel(m: AtomMastery): Level | undefined {
 }
 
 /**
- * "Mastered", "Level 2 · Assemble" or "New". A fact has no Recall level, so it is "Known" once
- * its levels are passed.
+ * One status per command: "Mastered", "Known" (a fact: it has no Recall level), the step being
+ * worked on ("Assemble") or "New".
  */
 export function LevelLabel({ mastery: m, fact = false }: { mastery: AtomMastery; fact?: boolean }) {
   if (m.mastered) return <span className="font-semibold text-success">Mastered</span>;
@@ -64,42 +61,53 @@ export function LevelLabel({ mastery: m, fact = false }: { mastery: AtomMastery;
   }
   const level = currentLevel(m);
   if (level === undefined) return <span className="text-muted">New</span>;
-  return (
-    <span>
-      Level {level} <span className="text-muted">· {LEVEL_NAMES[level]}</span>
-    </span>
-  );
+  return <span>{LEVEL_NAMES[level]}</span>;
 }
 
-/** Why an atom's mastery is what it is (spec §6.3: tap → breakdown). */
+/**
+ * Why a command is where it is (spec §6.3: tap → breakdown), kept short (Joseph, 2026-10-18):
+ * the steps with what you do and a mark, and one line on how to move up. No points.
+ */
 export function MasteryBreakdown({ mastery }: { mastery: AtomMastery }) {
   return (
     <div className="space-y-3 text-sm">
       <ul className="space-y-1.5">
-        {mastery.levels.map((l) => (
-          <li key={l.level} className="flex items-start gap-2">
-            <span
-              className={cn(
-                'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold',
-                l.passed ? 'bg-success text-white' : 'bg-border text-muted',
-              )}
-            >
-              {l.passed ? <Check className="size-3" aria-hidden="true" /> : l.level}
-            </span>
-            <span>
-              <span className="font-medium">
-                L{l.level} {LEVEL_NAMES[l.level]}
-              </span>{' '}
-              <span className="text-muted">· {levelText(l)}</span>
-            </span>
-          </li>
-        ))}
+        {mastery.levels.map((l) => {
+          const state = stepState(l);
+          return (
+            <li key={l.level} className="flex items-center gap-2">
+              <span
+                className={cn(
+                  'flex size-5 shrink-0 items-center justify-center rounded-full border-2',
+                  state === 'done' && 'border-success bg-success text-white',
+                  (state === 'started' || state === 'almost') && 'border-accent bg-accent/30',
+                  state === 'todo' && 'border-border',
+                )}
+                aria-hidden="true"
+              >
+                {state === 'done' && <Check className="size-3" />}
+              </span>
+              <span>
+                <span className="font-medium">{LEVEL_NAMES[l.level]}</span>{' '}
+                <span className="text-muted">· {LEVEL_TASK[l.level]}</span>
+              </span>
+              <span
+                className={cn('ml-auto text-xs', state === 'done' ? 'text-success' : 'text-muted')}
+              >
+                {state === 'done'
+                  ? 'Done'
+                  : state === 'almost'
+                    ? 'Review once more'
+                    : state === 'started'
+                      ? 'In progress'
+                      : ''}
+              </span>
+            </li>
+          );
+        })}
       </ul>
       <p className="text-xs text-muted">
-        A level is passed with {PASS_POINTS} points: correct answers on different days, without
-        hints. One day typing = {ANSWER_MODE_WEIGHT.typed} point, tokens {ANSWER_MODE_WEIGHT.tokens}
-        , fill or order {ANSWER_MODE_WEIGHT.ordered}, choice {ANSWER_MODE_WEIGHT.choice}. Recall
-        (Level {MASTERED_LEVEL}) passed = mastered.
+        Move up by answering right on different days, without hints. Typing counts most.
       </p>
     </div>
   );

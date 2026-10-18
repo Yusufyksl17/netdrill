@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -100,6 +100,26 @@ describe('Home and Review (spec §7.1)', () => {
     expect(screen.getByRole('progressbar', { name: /Daily Review/ })).toBeInTheDocument();
   });
 
+  it('"I don\'t know" shows the answer and lists the question under Review → Don\'t know', async () => {
+    updateSettings({ onboarded: true });
+    renderAt('/session/cli-basics?atom=cli-basics.show-history&n=1');
+    await userEvent.click(await screen.findByRole('button', { name: 'Got it' }, OPTS));
+    await userEvent.click(screen.getByRole('button', { name: /I don.t know/ }));
+    expect(screen.getByRole('status')).toHaveTextContent('Here’s the answer');
+    expect(screen.getByText('show history')).toBeInTheDocument();
+    await waitFor(async () => expect(await db.attempts.count()).toBe(1));
+    expect((await db.attempts.toArray())[0]).toMatchObject({
+      outcome: 'incorrect',
+      rating: 1,
+      errorClass: 'dont-know',
+    });
+    cleanup();
+    renderAt('/review');
+    expect(await screen.findByText('1 to learn', {}, OPTS)).toBeInTheDocument();
+    expect(screen.getByText('Nothing to fix')).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Gaps by topic' })).toHaveTextContent(/· 1/);
+  });
+
   it('an empty Mistakes queue says so', async () => {
     renderAt('/review/session?kind=mistakes');
     expect(await screen.findByText('No mistakes to fix. Nice!', {}, OPTS)).toBeInTheDocument();
@@ -125,9 +145,11 @@ describe('mastery breakdown (spec §6.3)', () => {
     expect(screen.getByText(/^0 of \d+ commands mastered$/)).toBeInTheDocument();
     // Levels, not tiny percentages (Joseph, Phase 4 check).
     expect(within(section).queryByText(/\d+%/)).not.toBeInTheDocument();
-    expect(within(section).getAllByText(/Level 3/).length).toBeGreaterThan(0);
+    expect(within(section).getAllByText(/^Recall$/).length).toBeGreaterThan(0);
     await userEvent.click(within(section).getByText('Create a VLAN'));
-    expect(within(section).getAllByText(/1\.0 of 2 points/).length).toBeGreaterThan(0);
-    expect(within(section).getAllByText(/One day typing = 1 point/).length).toBeGreaterThan(0);
+    // One mark per step, no point fractions (Joseph, 2026-10-18).
+    expect(within(section).getAllByText('In progress').length).toBeGreaterThan(0);
+    expect(within(section).queryByText(/points?\b/)).not.toBeInTheDocument();
+    expect(within(section).getAllByText(/Typing counts most/).length).toBeGreaterThan(0);
   });
 });

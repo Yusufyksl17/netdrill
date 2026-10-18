@@ -27,17 +27,20 @@ interface FeedbackProps {
   combo: number;
   seed: number;
   guessed: boolean;
+  /** The learner pressed "I don't know": show the answer kindly, nothing was wrong. */
+  dontKnow?: boolean;
   onGuessed?: (guessed: boolean) => void;
   onContinue: () => void;
 }
 
 /** Correct answer of a question, as terminal lines (only for answers that are commands). */
-function answerLines(q: PracticeQuestion): string[] | undefined {
+function answerLines(q: PracticeQuestion, dontKnow: boolean): string[] | undefined {
   switch (q.type) {
     case 'type-command':
       return q.answer.lines;
     case 'order-lines':
-      return undefined; // shown in the question itself
+      // Shown in the question itself after a Check; nothing was placed after "I don't know".
+      return dontKnow ? q.lines : undefined;
     case 'fill-blank':
       return q.template.map((l) =>
         l.replace(/\{\{(\d+)\}\}/g, (_, k: string) => q.blanks[k]?.accept[0] ?? ''),
@@ -86,6 +89,7 @@ export function Feedback({
   combo,
   seed,
   guessed,
+  dontKnow = false,
   onGuessed,
   onContinue,
 }: FeedbackProps) {
@@ -93,7 +97,7 @@ export function Feedback({
   const content = practiceContent();
   const { outcome } = result;
   const options = HEADLINES[outcome];
-  const headline = options[seed % options.length]!;
+  const headline = dontKnow ? 'Here’s the answer' : options[seed % options.length]!;
 
   const command = result.command;
   const misconception = command?.misconceptionIds
@@ -105,7 +109,7 @@ export function Feedback({
     (command?.errorClass && outcome !== 'correct' && !command.iosMessage
       ? ERROR_FEEDBACK[command.errorClass]
       : undefined);
-  const lines = answerLines(q);
+  const lines = answerLines(q, dontKnow);
   const showAnswer = outcome !== 'correct' && lines;
   // Abbreviations are expanded so the learner sees the full form (spec §3.5).
   const fullForm =
@@ -127,7 +131,7 @@ export function Feedback({
     correct: 'border-success bg-success/10 text-success',
     partial: 'border-warning bg-warning/10 text-warning',
     incorrect: 'border-danger bg-danger/10 text-danger',
-  }[outcome];
+  }[dontKnow ? 'partial' : outcome];
 
   return (
     <section
@@ -149,7 +153,19 @@ export function Feedback({
           )}
         </div>
 
-        {typed !== undefined && outcome !== 'correct' && (
+        {dontKnow && (
+          <p className="text-sm text-muted">Saved to Review → Don’t know. It comes back soon.</p>
+        )}
+        {dontKnow && q.type === 'match' && (
+          <ul className="space-y-1 text-sm">
+            {q.pairs.map((p) => (
+              <li key={p.left}>
+                <span className="font-mono text-accent">{p.left}</span> → {p.right}
+              </li>
+            ))}
+          </ul>
+        )}
+        {typed !== undefined && outcome !== 'correct' && !dontKnow && (
           <IosError q={q} typed={typed} result={result} />
         )}
         {errorLine && (

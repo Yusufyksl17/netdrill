@@ -5,6 +5,12 @@
 export type AnswerMode = 'choice' | 'tokens' | 'typed' | 'ordered' | 'lab';
 
 /**
+ * `errorClass` of an attempt where the learner pressed "I don't know" (Joseph, 2026-10-18): an
+ * incorrect answer (Again) that also lists the question under Review → Don't know.
+ */
+export const DONT_KNOW = 'dont-know';
+
+/**
  * A correct, unassisted typed or ordered answer faster than this is rated Easy (spec §6.2).
  * Choice answers are never Easy.
  */
