@@ -67,7 +67,7 @@ Joseph's check and this file updated.
   - [x] End-of-session "Level up!" and reviews due tomorrow; Stats: due forecast, mastery by topic
   - [x] Tests (scheduler, mastery, streak, review builder, learning state, screens): 643 tests
   - [ ] Joseph's check (below), PC and phone
-- [ ] **P5 Topology + diagnose** — Joseph solves an investigate scenario by typing show
+- [x] **P5 Topology + diagnose** — Joseph solves an investigate scenario by typing show
       commands on PC and by menu on phone
   - [x] SVG topology renderer (`src/features/topology/TopologyView.tsx`): device glyphs, interface
         labels, thicker trunks, EtherChannel oval, serial zigzag, annotations, text alternative
@@ -81,7 +81,7 @@ Joseph's check and this file updated.
         detective, OSPF passive-interface fault) in `troubleshooting-tools`; 4 topologies
   - [x] Wave 1 content: 13 topics, 448 templates (30 exhibit/investigate), 214 atoms
   - [x] Tests: stored outputs, filters, topology helpers, Wave 1 coverage (987 tests)
-  - [ ] Joseph's check (below), PC and phone
+  - [x] Joseph's check (below), PC and phone: passed 2026-10-18
   - [ ] Packet Tracer checks V-100 … V-204 in `docs/VERIFY.md`; not blocking Phase 6
 - [ ] **P6 Accounts + sync**
 - [ ] **P7 Config labs**
@@ -321,3 +321,12 @@ Open https://netdrill.vercel.app on PC and on phone.
   Profile → Sound: on/off, Deep / Tactile / Office, volume, a box to try it. Off by default on
   phones. The first, synthesised version was replaced after Joseph's feedback.
 - Next: Joseph listens on the preview and picks a switch; then Phase 6 when he says so.
+
+### 2026-10-18 (Phase 5 done)
+
+- Joseph checked the live site after the Phase 5 fixes, the test pass and the follow-ups
+  (#16 … #19) and said everything is OK: **Phase 5 is done**. Packet Tracer items stay open and
+  do not block Phase 6.
+- Queued: an animation pilot (OSPF DR/BDR, step by step) after the test pass, as Joseph asked.
+- Next: Phase 6 (accounts + sync) when Joseph writes "Faz 6 başla". It needs a free Supabase
+  account from him.
