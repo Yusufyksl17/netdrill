@@ -437,3 +437,9 @@ Open https://netdrill.vercel.app on PC and on phone.
 - Scenario sets (D-UX-07): pilot with two OSPF sets on the OSPF topic page.
 - Next: Joseph tries the pilot (OSPF → Scenarios) and says whether other topics get sets.
   V-316 added to the Packet Tracer list.
+
+### 2026-10-23 (scenario sets for the main topics)
+
+- Joseph liked the OSPF pilot. Scenario sets now exist for VLANs, trunking, inter-VLAN, static
+  routing, STP, EtherChannel and EIGRP too (D-UX-08), one set each.
+- Next: Phase 8 when Joseph says go. Still queued: the animation pilot (OSPF DR/BDR election).

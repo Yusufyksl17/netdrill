@@ -12,10 +12,26 @@
     "level": 3,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
-    "params": { "vid": { "kind": "vlanId", "min": 2, "max": 254 } },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 254
+      }
+    },
     "stem": "G0/0 on R1 is already up. Create subinterface G0/0.{vid} as the gateway 192.168.{vid}.1/24 for VLAN {vid}.",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
     "answer": {
       "lines": [
         "interface g0/0.{vid}",
@@ -40,14 +56,34 @@
     "level": 3,
     "skill": "config",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "params": {
-      "a": { "kind": "vlanId", "min": 2, "max": 254 },
-      "b": { "kind": "vlanId", "min": 2, "max": 254 }
+      "a": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 254
+      },
+      "b": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 254
+      }
     },
-    "paramConstraints": { "distinct": [["a", "b"]] },
+    "paramConstraints": {
+      "distinct": [["a", "b"]]
+    },
     "stem": "R1 is new. Set up router-on-a-stick on G0/1 for VLAN {a} (192.168.{a}.1/24) and VLAN {b} (192.168.{b}.1/24).",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
     "answer": {
       "lines": [
         "interface g0/1",
@@ -80,10 +116,26 @@
     "level": 3,
     "skill": "config",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
-    "params": { "vid": { "kind": "vlanId", "min": 2, "max": 254 } },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 254
+      }
+    },
     "stem": "On R2 (an ISR 4321), create subinterface {vid} on G0/0/0 for VLAN {vid} with the address 10.{vid}.0.1/24.",
-    "context": { "device": "R2", "mode": "global", "prompt": "R2(config)#", "model": "isr4321" },
+    "context": {
+      "device": "R2",
+      "mode": "global",
+      "prompt": "R2(config)#",
+      "model": "isr4321"
+    },
     "answer": {
       "lines": [
         "interface g0/0/0.{vid}",
@@ -93,7 +145,9 @@
       "order": "mode-aware",
       "allowExtra": "navigation"
     },
-    "hint": { "en": "Add the subinterface number after the full port number, with a dot." },
+    "hint": {
+      "en": "Add the subinterface number after the full port number, with a dot."
+    },
     "explanation": {
       "en": "On a 4321 the port is G0/0/0, so the subinterface is G0/0/0.{vid}. Encapsulation first, then the IP; verify with 'show vlans'."
     },
@@ -109,8 +163,19 @@
     "level": 3,
     "skill": "config",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
-    "params": { "vid": { "kind": "vlanId", "min": 2, "max": 999 } },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
     "stem": "Make subinterface G0/0.{vid} on R1 handle 802.1Q-tagged frames of VLAN {vid}.",
     "context": {
       "device": "R1",
@@ -119,7 +184,10 @@
       "model": "isr2911",
       "enter": ["interface g0/0.{vid}"]
     },
-    "answer": { "lines": ["encapsulation dot1q {vid}"], "order": "strict" },
+    "answer": {
+      "lines": ["encapsulation dot1q {vid}"],
+      "order": "strict"
+    },
     "explanation": {
       "en": "'encapsulation dot1q {vid}' binds the subinterface to VLAN {vid}. Check with 'show vlans'."
     },
@@ -134,8 +202,18 @@
     "level": 3,
     "skill": "config",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
-    "params": { "nat": { "kind": "choice", "values": ["99", "999", "100", "500"] } },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "nat": {
+        "kind": "choice",
+        "values": ["99", "999", "100", "500"]
+      }
+    },
     "stem": "The switch trunk uses native VLAN {nat}. Make subinterface G0/0.{nat} on R1 the router's interface for that native VLAN.",
     "context": {
       "device": "R1",
@@ -144,8 +222,13 @@
       "model": "isr2911",
       "enter": ["interface g0/0.{nat}"]
     },
-    "answer": { "lines": ["encapsulation dot1q {nat} native"], "order": "strict" },
-    "hint": { "en": "Same command as for a tagged VLAN, plus one keyword." },
+    "answer": {
+      "lines": ["encapsulation dot1q {nat} native"],
+      "order": "strict"
+    },
+    "hint": {
+      "en": "Same command as for a tagged VLAN, plus one keyword."
+    },
     "explanation": {
       "en": "The 'native' keyword makes the subinterface use untagged frames, matching the switch's native VLAN {nat}. Verify with 'show vlans'."
     },
@@ -161,10 +244,23 @@
     "level": 3,
     "skill": "config",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "stem": "SW1 is a multilayer switch with working SVIs, but it does not route between them. Fix it.",
-    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c3560" },
-    "answer": { "lines": ["ip routing"], "order": "strict" },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c3560"
+    },
+    "answer": {
+      "lines": ["ip routing"],
+      "order": "strict"
+    },
     "explanation": {
       "en": "Multilayer switches route only after 'ip routing'. 'show ip route' then lists the SVI subnets as connected."
     },
@@ -180,10 +276,26 @@
     "level": 3,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
-    "params": { "vid": { "kind": "vlanId", "min": 2, "max": 254 } },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 254
+      }
+    },
     "stem": "'ip routing' is already on. Create the gateway 172.16.{vid}.1/24 for VLAN {vid} on SW1 (a 3650).",
-    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c3650" },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c3650"
+    },
     "answer": {
       "lines": ["interface vlan {vid}", "ip address 172.16.{vid}.1 255.255.255.0", "no shutdown"],
       "order": "mode-aware",
@@ -204,14 +316,34 @@
     "level": 3,
     "skill": "config",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "params": {
-      "a": { "kind": "vlanId", "min": 2, "max": 254 },
-      "b": { "kind": "vlanId", "min": 2, "max": 254 }
+      "a": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 254
+      },
+      "b": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 254
+      }
     },
-    "paramConstraints": { "distinct": [["a", "b"]] },
+    "paramConstraints": {
+      "distinct": [["a", "b"]]
+    },
     "stem": "SW1 (a 3560) has VLANs {a} and {b} with active ports. Make it route between them with gateways 192.168.{a}.1/24 and 192.168.{b}.1/24.",
-    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c3560" },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c3560"
+    },
     "answer": {
       "lines": [
         "ip routing",
@@ -225,7 +357,9 @@
       "order": "mode-aware",
       "allowExtra": "navigation"
     },
-    "hint": { "en": "Three parts: routing on, one SVI per VLAN, each SVI enabled." },
+    "hint": {
+      "en": "Three parts: routing on, one SVI per VLAN, each SVI enabled."
+    },
     "explanation": {
       "en": "Each VLAN needs an enabled SVI with its gateway address, and the switch needs 'ip routing' to route between them. 'show ip route' should show both subnets as connected."
     },
@@ -241,15 +375,40 @@
     "level": 3,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "params": {
-      "intf": { "kind": "choice", "values": ["g0/1", "g0/2"] },
-      "net": { "kind": "ipv4Subnet", "prefix": 30, "pool": "10.0.0.0/8" },
-      "ip": { "kind": "derived", "of": "net", "expr": "lastHost" },
-      "mask": { "kind": "derived", "of": "net", "expr": "mask" }
+      "intf": {
+        "kind": "choice",
+        "values": ["g0/1", "g0/2"]
+      },
+      "net": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "lastHost"
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "mask"
+      }
     },
     "stem": "Make {intf} on SW1 (a 3560) a routed uplink to R1 with the address {ip}/30.",
-    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c3560" },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c3560"
+    },
     "answer": {
       "lines": ["interface {intf}", "no switchport", "ip address {ip} {mask}"],
       "order": "mode-aware",
@@ -269,10 +428,23 @@
     "level": 3,
     "skill": "verify",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "stem": "On router R1, list each 802.1Q VLAN with the subinterface that serves it.",
-    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
-    "answer": { "lines": ["show vlans"], "order": "strict" },
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show vlans"],
+      "order": "strict"
+    },
     "explanation": {
       "en": "On a router, 'show vlans' (with an s) lists each VLAN, its subinterface and address. Switches use 'show vlan brief' instead."
     },
@@ -287,12 +459,118 @@
     "level": 3,
     "skill": "verify",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "stem": "Check that R1 has connected routes for all its VLAN subnets.",
-    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
-    "answer": { "lines": ["show ip route"], "order": "strict" },
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip route"],
+      "order": "strict"
+    },
     "explanation": {
       "en": "Every up/up subinterface adds a C (connected) and an L (local) route to 'show ip route'."
+    },
+    "status": "review"
+  },
+  {
+    "id": "inter-vlan.show-vlans.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "inter-vlan",
+    "atoms": ["inter-vlan.show-vlans"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "PCs in VLAN 20 cannot reach their gateway 192.168.20.1 on R1 (router-on-a-stick on G0/0); VLAN 10 works. On R1, list each 802.1Q VLAN with the subinterface that serves it.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show vlans"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "On a router, show vlans lists each 802.1Q VLAN ID with its subinterface and address. A subinterface tagged with the wrong VLAN shows up here."
+    },
+    "status": "review"
+  },
+  {
+    "id": "inter-vlan.show-ip-interface-brief.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "inter-vlan",
+    "atoms": ["interfaces-ipv4.show-ip-interface-brief"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "Now check on R1 that G0/0.20 is up/up and has the address 192.168.20.1, with one line per interface.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip interface brief"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Subinterfaces have their own line in show ip interface brief. A subinterface follows its physical interface: if G0/0 is down, G0/0.20 is down too."
+    },
+    "status": "review"
+  },
+  {
+    "id": "inter-vlan.show-interfaces-trunk.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "inter-vlan",
+    "atoms": ["trunking.show-interfaces-trunk"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "R1 looks right. On SW1, check that G0/1 toward R1 is a trunk and that VLAN 20 is allowed and active on it.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show interfaces trunk"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Router-on-a-stick needs a trunk on the switch port facing the router, carrying every routed VLAN."
     },
     "status": "review"
   }

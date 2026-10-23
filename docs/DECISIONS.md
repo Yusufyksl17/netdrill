@@ -48,6 +48,14 @@ back at the end as in any session. Pilot: two OSPF sets ("R1 and R2 are not neig
 is missing from the routing table") with 8 new typed steps, a new mcq and a new match; Joseph
 decides after trying them whether other topics get sets.
 
+**D-UX-08 · Scenario sets for the main topics (Joseph liked the pilot).**
+One set each for VLANs (a PC in the wrong VLAN), trunking (a VLAN does not cross the trunk),
+inter-VLAN (one VLAN cannot reach its ROAS gateway), static routing (a ping with no reply),
+STP (a port err-disabled by BPDU Guard), EtherChannel (the bundle does not form) and EIGRP (no
+neighbor). 19 new typed steps; the rest reuse existing questions whose story matches. Steps
+whose output would differ on a down port (e.g. `show spanning-tree interface` on an err-disabled
+port) were left out rather than guessed.
+
 ## 2026-10-23 — Commands questions start at `R1>`
 
 **D-CMD-01 · Typing questions start in user EXEC, like the labs and the exam.**

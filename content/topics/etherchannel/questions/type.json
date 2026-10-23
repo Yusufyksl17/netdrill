@@ -447,5 +447,67 @@
       "en": "The load-balance view shows the method; the port-channel view shows the protocol and members."
     },
     "status": "review"
+  },
+  {
+    "id": "etherchannel.show-summary.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.show-summary"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Gi0/1 and Gi0/2 between SW1 and SW2 should form Port-channel 1, but it does not come up. Show one line per EtherChannel with its flags and member ports.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show etherchannel summary"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The flags next to each member tell the story: (P) bundled, (I) stand-alone, (s) suspended. A Port-channel with no (P) member is down."
+    },
+    "status": "review"
+  },
+  {
+    "id": "etherchannel.show-lacp-neighbor.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "etherchannel",
+    "atoms": ["etherchannel.show-lacp-neighbor"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.4"
+      }
+    ],
+    "stem": "Both members show (I), stand-alone. Check whether SW1 sees an LACP partner on each member port.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show lacp neighbor"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show lacp neighbor lists the partner of each member port. No partner means the other side is not negotiating LACP with this port."
+    },
+    "status": "review"
   }
 ]

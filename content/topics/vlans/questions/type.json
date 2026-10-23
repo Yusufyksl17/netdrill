@@ -390,5 +390,98 @@
       "en": "'show interfaces <if> switchport' shows the administrative and operational mode and the VLANs of one port."
     },
     "status": "review"
+  },
+  {
+    "id": "vlans.show-vlan-brief.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "vlans",
+    "atoms": ["vlans.show-vlan-brief"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "PC3 on SW1 Fa0/7 cannot reach the other sales PCs in VLAN 10. First, list every VLAN with its access ports to see which VLAN Fa0/7 is in.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show vlan brief"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show vlan brief lists each VLAN with its access ports, so a port in the wrong VLAN stands out. Trunk ports are not listed."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.show-interfaces-switchport.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "vlans",
+    "atoms": ["vlans.show-interfaces-switchport"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "Fa0/7 is listed under VLAN 1, not VLAN 10. Check Fa0/7's administrative mode and access VLAN.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show interfaces FastEthernet0/7 switchport"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show interfaces … switchport shows one port's administrative and operational mode, its access VLAN and its voice VLAN."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.show-vlan-id.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "vlans",
+    "atoms": ["vlans.show-vlan-id"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "You moved Fa0/7 to VLAN 10. Show only VLAN 10 to confirm that Fa0/7 is now one of its ports.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show vlan id 10"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show vlan id shows one VLAN: its name, status and ports. Handy when the full table is long."
+    },
+    "status": "review"
   }
 ]

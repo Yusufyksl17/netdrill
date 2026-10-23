@@ -1,0 +1,18 @@
+[
+  {
+    "id": "stp.port-err-disabled",
+    "topicId": "stp",
+    "title": "A port shut itself down",
+    "problem": {
+      "en": "A user plugged a small switch into the \"Lab-desk\" port Fa0/9 on SW1, and now nothing on that port works. Find out why."
+    },
+    "steps": [
+      "stp.show-err-disabled.type.002",
+      "stp.show-spanning-tree-summary.type.001",
+      "stp.bpduguard.exhibit.001",
+      "stp.show-errdisable-recovery.type.002",
+      "stp.show-spanning-tree.match.001"
+    ],
+    "status": "review"
+  }
+]

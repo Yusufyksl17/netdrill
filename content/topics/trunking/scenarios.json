@@ -1,0 +1,19 @@
+[
+  {
+    "id": "trunking.vlan-not-crossing",
+    "topicId": "trunking",
+    "title": "A VLAN does not cross the trunk",
+    "problem": {
+      "en": "VLANs 10 and 20 work between SW1 and SW2 over the G0/1 trunk, but VLAN 30 does not. Find out why."
+    },
+    "steps": [
+      "trunking.show-interfaces-trunk.type.002",
+      "trunking.allowed-vlan-add.mcq.001",
+      "trunking.allowed-vlan-add.type.001",
+      "trunking.show-vlan-brief.type.001",
+      "trunking.native.mcq.002",
+      "trunking.show-interfaces-trunk.match.001"
+    ],
+    "status": "review"
+  }
+]

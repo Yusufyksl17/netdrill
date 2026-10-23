@@ -1,0 +1,18 @@
+[
+  {
+    "id": "etherchannel.not-bundling",
+    "topicId": "etherchannel",
+    "title": "The EtherChannel does not form",
+    "problem": {
+      "en": "Gi0/1 and Gi0/2 between SW1 and SW2 should form Port-channel 1 with LACP, but the bundle does not come up. Find out why."
+    },
+    "steps": [
+      "etherchannel.show-summary.type.002",
+      "etherchannel.show-lacp-neighbor.type.002",
+      "etherchannel.mode-matrix.mcq.001",
+      "etherchannel.channel-group-lacp.type.001",
+      "etherchannel.show-summary.match.001"
+    ],
+    "status": "review"
+  }
+]

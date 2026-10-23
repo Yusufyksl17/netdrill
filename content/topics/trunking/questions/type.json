@@ -516,5 +516,67 @@
       "en": "'vtp password <password>' sets the password. Every switch in the domain needs the same one to accept VTP updates."
     },
     "status": "review"
+  },
+  {
+    "id": "trunking.show-interfaces-trunk.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["trunking.show-interfaces-trunk"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "VLANs 10 and 20 cross the G0/1 trunk between SW1 and SW2, but VLAN 30 does not. On SW1, check the trunks: mode, native VLAN and allowed VLANs.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show interfaces trunk"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show interfaces trunk lists each trunk with its mode, encapsulation, native VLAN, the allowed VLANs and the VLANs that are allowed and active."
+    },
+    "status": "review"
+  },
+  {
+    "id": "trunking.show-vlan-brief.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "trunking",
+    "atoms": ["vlans.show-vlan-brief"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "VLAN 30 is now allowed on the trunk. A trunk only carries VLANs that exist on the switch, so list SW2's VLANs in the short table to check that VLAN 30 exists there.",
+    "context": {
+      "device": "SW2",
+      "mode": "priv-exec",
+      "prompt": "SW2#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show vlan brief"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "A VLAN that is allowed on a trunk but missing from the switch's VLAN database is not forwarded. show vlan brief shows whether it exists."
+    },
+    "status": "review"
   }
 ]

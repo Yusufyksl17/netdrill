@@ -1,0 +1,18 @@
+[
+  {
+    "id": "vlans.wrong-vlan",
+    "topicId": "vlans",
+    "title": "A PC in the wrong VLAN",
+    "problem": {
+      "en": "PC3 on SW1 Fa0/7 should be in VLAN 10 (sales), but it cannot reach the other sales PCs. Find out why."
+    },
+    "steps": [
+      "vlans.show-vlan-brief.type.002",
+      "vlans.show-interfaces-switchport.type.002",
+      "vlans.show-vlan-brief.mcq.001",
+      "vlans.show-vlan-id.type.002",
+      "vlans.show-vlan-brief.match.001"
+    ],
+    "status": "review"
+  }
+]

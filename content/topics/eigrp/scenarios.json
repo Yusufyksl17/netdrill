@@ -1,0 +1,19 @@
+[
+  {
+    "id": "eigrp.no-neighbor",
+    "topicId": "eigrp",
+    "title": "R1 and R2 are not EIGRP neighbors",
+    "problem": {
+      "en": "R1 and R2 share 10.0.12.0/30 on G0/0, but R1 has no EIGRP routes from R2. Find out why, one command at a time."
+    },
+    "steps": [
+      "eigrp.show-ip-eigrp-neighbors.type.002",
+      "eigrp.show-ip-eigrp-interfaces.type.002",
+      "eigrp.show-ip-protocols.type.002",
+      "eigrp.router-eigrp.mcq.001",
+      "eigrp.passive-interface.mcq.001",
+      "eigrp.show-commands.match.001"
+    ],
+    "status": "review"
+  }
+]

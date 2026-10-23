@@ -1,0 +1,19 @@
+[
+  {
+    "id": "inter-vlan.roas-vlan-down",
+    "topicId": "inter-vlan",
+    "title": "One VLAN cannot reach its gateway",
+    "problem": {
+      "en": "Router-on-a-stick on R1 G0/0: PCs in VLAN 10 reach their gateway, but PCs in VLAN 20 cannot reach 192.168.20.1. Find out why."
+    },
+    "steps": [
+      "inter-vlan.show-vlans.type.002",
+      "inter-vlan.show-ip-interface-brief.type.001",
+      "inter-vlan.roas-encapsulation.exhibit.001",
+      "inter-vlan.show-interfaces-trunk.type.001",
+      "inter-vlan.gateway.mcq.001",
+      "inter-vlan.show-vlans.match.001"
+    ],
+    "status": "review"
+  }
+]

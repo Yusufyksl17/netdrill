@@ -1,0 +1,19 @@
+[
+  {
+    "id": "static-routing.no-reply",
+    "topicId": "static-routing",
+    "title": "A ping with no reply",
+    "problem": {
+      "en": "PC1 (192.168.1.10) behind R1 cannot ping PC2 (192.168.2.10) behind R2. R1 and R2 are connected on 10.0.12.0/30. Find out why."
+    },
+    "steps": [
+      "static-routing.show-ip-route.type.003",
+      "static-routing.show-ip-route-prefix.type.002",
+      "static-routing.show-ip-route.type.004",
+      "static-routing.return-route.mcq.001",
+      "static-routing.ip-route.type.002",
+      "static-routing.show-ip-route.match.001"
+    ],
+    "status": "review"
+  }
+]

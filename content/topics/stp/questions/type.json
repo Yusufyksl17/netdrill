@@ -614,5 +614,67 @@
       "en": "'show errdisable recovery' lists each cause as Enabled or Disabled and the timer interval."
     },
     "status": "review"
+  },
+  {
+    "id": "stp.show-err-disabled.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.show-err-disabled"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "A user plugged a small switch into Fa0/9 (\"Lab-desk\") on SW1, and the port stopped working. List only the err-disabled ports, with the reason.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show interfaces status err-disabled"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "This list shows each err-disabled port and why, for example bpduguard."
+    },
+    "status": "review"
+  },
+  {
+    "id": "stp.show-errdisable-recovery.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "stp",
+    "atoms": ["stp.show-errdisable-recovery"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Will SW1 bring Fa0/9 back up by itself? Check which err-disable causes recover automatically, and the timer.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show errdisable recovery"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "By default no cause recovers automatically, so the port stays down until you shut it and no shut it. show errdisable recovery shows the enabled causes and the interval."
+    },
+    "status": "review"
   }
 ]

@@ -338,5 +338,80 @@
       "en": "show ip protocols summarises every routing protocol: AS, K values, router ID, networks, passive interfaces and distances."
     },
     "status": "review"
+  },
+  {
+    "id": "eigrp.show-ip-eigrp-neighbors.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.show-ip-eigrp-neighbors"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "stem": "R1 and R2 share 10.0.12.0/30 on G0/0, but R1 has no EIGRP routes from R2. Check whether R1 lists R2 as an EIGRP neighbor.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip eigrp neighbors"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ip eigrp neighbors lists each neighbor with its address and interface. No line for R2 means no adjacency."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.show-ip-eigrp-interfaces.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.show-ip-eigrp-interfaces"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "stem": "R2 is not listed. Check which interfaces of R1 EIGRP is running on.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip eigrp interfaces"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ip eigrp interfaces lists the interfaces EIGRP sends hellos on, with the number of peers on each."
+    },
+    "status": "review"
+  },
+  {
+    "id": "eigrp.show-ip-protocols.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "eigrp",
+    "atoms": ["eigrp.show-ip-protocols"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "stem": "With one command, check R1's EIGRP AS number, its networks and its passive interfaces.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip protocols"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ip protocols shows the AS number, the K values, the networks and the passive interfaces. Neighbors need the same AS number and K values."
+    },
+    "status": "review"
   }
 ]
