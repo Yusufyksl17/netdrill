@@ -1,4 +1,7 @@
 import { checkOutputs, type InvestigateDevice } from '../diagnose/investigate';
+import { parseInterface } from '../engine/interfaces';
+import { Lab, replayLab, taskResults } from '../sim/lab';
+import { generatedShow } from '../sim/show';
 import { checkTopology } from '../diagnose/topology';
 import { compileGrammar, type CompiledGrammar } from '../engine/grammar';
 import { DETECTED_MISCONCEPTIONS } from '../engine/misconceptions';
@@ -11,6 +14,8 @@ import {
   gradeQuestion,
   isGradable,
   isIosContext,
+  labSpec,
+  solutionLines,
   startState,
   type GradableType,
 } from './grade';
@@ -199,7 +204,7 @@ export function checkContent(bundle: ContentBundle, opts: CheckOptions = {}): Ch
     // Self-grading (spec §8.10): every variant's canonical answer must grade as correct.
     const count = params.length > 0 ? variants : 1;
     for (let attempt = 0; attempt < count; attempt++) {
-      const problem = checkVariant(q, attempt, grammar);
+      const problem = checkVariant(q, attempt, grammar, topologies);
       if (problem) {
         error(where, problem);
         break;
@@ -337,9 +342,98 @@ function checkQuestionShape(q: Question, where: string, error: Report, warn: Rep
       }
       break;
     case 'config-lab':
-    case 'troubleshoot-lab':
+    case 'troubleshoot-lab': {
+      for (const d of duplicates(q.tasks.map((t) => t.id)))
+        error(where, `duplicate task id "${d}"`);
+      const devices = Object.keys(q.devices);
+      for (const t of q.tasks) {
+        for (const c of t.checks) {
+          if (!devices.includes(c.device))
+            error(where, `task ${t.id}: check on unknown device "${c.device}"`);
+        }
+        for (const sol of t.solution) {
+          if (!devices.includes(sol.device))
+            error(where, `task ${t.id}: solution for unknown device "${sol.device}"`);
+        }
+      }
+      if (q.type === 'troubleshoot-lab' && q.rootCause) {
+        checkSubItems([q.rootCause], where, error);
+        if (q.tasks.some((t) => t.id === q.rootCause!.id))
+          error(where, `rootCause id "${q.rootCause.id}" is also a task id`);
+      }
       break;
+    }
   }
+}
+
+/**
+ * A lab must be solvable and must need solving (D-P7-03): the start-up configuration runs, every
+ * solution line is accepted, the tasks fail before (config-lab: each one; troubleshoot-lab: at
+ * least one) and pass after their solutions, task by task as Guided mode applies them.
+ */
+function checkLab(
+  q: QuestionOf<'config-lab' | 'troubleshoot-lab'>,
+  grammar: CompiledGrammar,
+  topology: Topology | undefined,
+): string | undefined {
+  if (!topology) return `unknown topology "${q.topologyId}"`;
+  for (const [name, d] of Object.entries(q.devices)) {
+    const node = topology.devices.find((x) => x.id === name);
+    if (!node) return `device "${name}" is not in topology "${topology.id}"`;
+    if (node.model && node.model !== d.model)
+      return `device "${name}" is a ${d.model} but the topology says ${node.model}`;
+  }
+  for (const l of topology.links) {
+    for (const [dev, intf] of [l.a, l.b]) {
+      const d = q.devices[dev];
+      if (!d) continue;
+      if (parseInterface(intf, d.model as DeviceModel)?.canonical !== intf)
+        return `topology link ${dev} "${intf}" is not a canonical ${d.model} interface name`;
+    }
+  }
+  const spec = labSpec(q, topology);
+  let lab: Lab;
+  try {
+    lab = new Lab(spec, grammar);
+  } catch (e) {
+    return `initialConfig: ${(e as Error).message}`;
+  }
+  for (const [name, d] of Object.entries(spec.devices)) {
+    const outputs = d.outputs ?? [];
+    const problem = checkOutputs({ model: d.model, outputs }, { grammar })[0];
+    if (problem) return `${name}: ${problem}`;
+    for (const o of outputs) {
+      const r = resolveLine(o.command, { grammar, mode: 'priv-exec', model: d.model });
+      if (r.ok && generatedShow(r.normalized.toLowerCase(), lab.devices, lab.links, name)) {
+        return `${name}: "${o.command}" is generated from the lab state; do not store it`;
+      }
+    }
+  }
+  const before = taskResults(lab, q.tasks);
+  const failing = q.tasks.filter((t) => !before[t.id]);
+  if (q.type === 'config-lab' && failing.length < q.tasks.length) {
+    return `task ${q.tasks.find((t) => before[t.id])!.id} already passes before any change`;
+  }
+  if (failing.length === 0) return 'every task already passes before any change';
+  for (const [device, lines] of Object.entries(solutionLines(q.tasks))) {
+    for (const text of lines) {
+      const out = lab.run(device, text);
+      if (out.error) return `${device}: solution line "${text}" is refused: ${out.error.message}`;
+    }
+  }
+  const after = taskResults(lab, q.tasks);
+  const stillFailing = q.tasks.find((t) => !after[t.id]);
+  if (stillFailing) return `task ${stillFailing.id} fails after the full solution`;
+  // Guided mode applies the tasks one by one: each must pass once its own lines ran.
+  const guided = replayLab(spec, grammar, {});
+  for (const task of q.tasks) {
+    for (const [device, lines] of Object.entries(solutionLines([task]))) {
+      for (const text of lines) guided.run(device, text);
+    }
+    if (!taskResults(guided, [task])[task.id])
+      return `task ${task.id} fails after its own solution`;
+  }
+  return undefined;
 }
 
 /**
@@ -380,6 +474,7 @@ function checkVariant(
   q: QuestionOf<GradableType>,
   attempt: number,
   grammar: CompiledGrammar,
+  topologies: Map<string, Topology>,
 ): string | undefined {
   let v: QuestionOf<GradableType>;
   try {
@@ -415,6 +510,11 @@ function checkVariant(
     if (bad) return `${label}: line "${bad.text}" does not parse: ${bad.error!.message}`;
   }
 
+  if (v.type === 'config-lab' || v.type === 'troubleshoot-lab') {
+    const problem = checkLab(v, grammar, topologies.get(v.topologyId));
+    if (problem) return `${label}: ${problem}`;
+  }
+
   try {
     const responses = [canonicalResponse(v)];
     if (v.type === 'type-command') {
@@ -422,7 +522,7 @@ function checkVariant(
         responses.push({ type: 'type-command', input: alt.join('\n') });
     }
     for (const response of responses) {
-      const result = gradeQuestion(v, response, { grammar });
+      const result = gradeQuestion(v, response, { grammar, topologies });
       if (result.outcome !== 'correct') {
         const detail = result.command
           ? ` (${result.command.errorClass ?? ''}${result.command.iosMessage ? `: ${result.command.iosMessage.text}` : ''})`

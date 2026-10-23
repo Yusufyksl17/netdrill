@@ -17,7 +17,7 @@
     "stem": "Make every OSPF interface on R1 passive by default, then allow hellos on G0/0 (toward R2).",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-ospf",
       "prompt": "R1(config-router)#"
     },
     "template": ["passive-interface {{1}}", "{{2}} passive-interface g0/0"],
@@ -76,7 +76,7 @@
     "stem": "Enable OSPF in area 0 on the interface in {net}/30.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-ospf",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },
@@ -115,7 +115,7 @@
     "stem": "Make OSPF calculate costs from a 10 Gbps reference.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-ospf",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },
@@ -273,7 +273,7 @@
     "stem": "Advertise a default route into OSPF even when R1 has no default route of its own.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-ospf",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },
@@ -311,7 +311,7 @@
     "stem": "Limit OSPF to two equal-cost paths per destination.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-ospf",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },

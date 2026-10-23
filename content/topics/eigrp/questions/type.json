@@ -76,7 +76,7 @@
     "stem": "Enable EIGRP on R1's LAN interface in {net}/24 only.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-eigrp",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },
@@ -108,7 +108,7 @@
     "stem": "Set R1's EIGRP router ID to {rid}.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-eigrp",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },
@@ -133,7 +133,7 @@
     "stem": "Make sure EIGRP does not summarise subnets at classful boundaries.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-eigrp",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },
@@ -164,7 +164,7 @@
     "stem": "Stop EIGRP hellos on {intf}, a LAN with only PCs.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-eigrp",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },
@@ -196,7 +196,7 @@
     "stem": "Allow unequal-cost load balancing over feasible successors with a metric up to {v} times the best one.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-eigrp",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },

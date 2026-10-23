@@ -4,7 +4,10 @@ import { grade as gradeCommand } from '../engine/matcher';
 import { ALL_MODES } from '../engine/modes';
 import { runSession, type SessionOptions } from '../engine/normalize';
 import type { CliState, DeviceModel, GradeResult, IosMode } from '../engine/types';
-import type { CliContext, Question, QuestionOf, SubItem } from './schema';
+import type { StoredOutput } from '../diagnose/investigate';
+import { linesToConfig } from '../engine/modes';
+import { LAB_START_MODE, replayLab, taskResults, type LabSpec } from '../sim/lab';
+import type { CliContext, Question, QuestionOf, SubItem, Topology } from './schema';
 
 /**
  * Graders for every question type (spec §4.4). They work on a concrete variant (params already
@@ -23,7 +26,13 @@ export type Response =
   | { type: 'fill-blank'; blanks: Record<string, string> }
   | { type: 'order-lines'; lines: string[] }
   | { type: 'type-command'; input: string; assisted?: boolean }
-  | { type: 'exhibit' | 'investigate'; items: Record<string, SubResponse> };
+  | { type: 'exhibit' | 'investigate'; items: Record<string, SubResponse> }
+  /** Lines typed on each lab device, in order, starting in user EXEC mode (D-P7-02). */
+  | {
+      type: 'config-lab' | 'troubleshoot-lab';
+      devices: Record<string, string[]>;
+      rootCause?: SubResponse;
+    };
 
 export interface QuestionResult {
   outcome: Outcome;
@@ -37,9 +46,11 @@ export interface QuestionResult {
 
 export interface GradeOptions {
   grammar?: CompiledGrammar;
+  /** Topologies by id: labs need the cabling to know which links come up. */
+  topologies?: Map<string, Topology>;
 }
 
-/** Question types that have a grader now; labs are graded on device state from Phase 7. */
+/** Question types that have a grader (labs are graded on device state, spec §4.4). */
 export const GRADABLE_TYPES = [
   'mcq',
   'multi-select',
@@ -49,6 +60,8 @@ export const GRADABLE_TYPES = [
   'type-command',
   'exhibit',
   'investigate',
+  'config-lab',
+  'troubleshoot-lab',
 ] as const;
 export type GradableType = (typeof GRADABLE_TYPES)[number];
 
@@ -216,6 +229,70 @@ function gradeTypeCommand(
   return { outcome: command.outcome, command };
 }
 
+// ---------- Labs ----------
+
+export type LabQuestion = QuestionOf<'config-lab' | 'troubleshoot-lab'>;
+
+/** The simulator's view of a lab question: its devices, cabled as in its topology. */
+export function labSpec(q: LabQuestion, topology: Topology | undefined): LabSpec {
+  return {
+    devices: Object.fromEntries(
+      Object.entries(q.devices).map(([name, d]): [string, LabSpec['devices'][string]] => [
+        name,
+        {
+          model: d.model as DeviceModel,
+          initialConfig: d.initialConfig,
+          outputs: 'outputs' in d ? (d.outputs as StoredOutput[] | undefined) : undefined,
+        },
+      ]),
+    ),
+    links: (topology?.links ?? []).map((l) => ({ a: l.a, b: l.b })),
+  };
+}
+
+/**
+ * Lines that solve the given tasks, per device: `enable`, `configure terminal`, each task's solution
+ * lines, `end` (the solutions are written from global configuration mode).
+ */
+export function solutionLines(
+  tasks: LabQuestion['tasks'],
+  pick: (task: LabQuestion['tasks'][number], device: string) => string[] = (t, d) =>
+    t.solution.filter((s) => s.device === d).flatMap((s) => s.lines),
+): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const task of tasks) {
+    for (const device of new Set(task.solution.map((s) => s.device))) {
+      const lines = pick(task, device);
+      if (lines.length > 0) {
+        (out[device] ??= []).push(...linesToConfig(LAB_START_MODE), ...lines, 'end');
+      }
+    }
+  }
+  return out;
+}
+
+/** Each task passes or fails on the final device state; the root cause is one more part. */
+function gradeLab(
+  q: LabQuestion,
+  devices: Record<string, string[]>,
+  rootCause: SubResponse | undefined,
+  opts: GradeOptions,
+): QuestionResult {
+  const lab = replayLab(
+    labSpec(q, opts.topologies?.get(q.topologyId)),
+    opts.grammar ?? defaultGrammar(),
+    devices,
+  );
+  const passed = taskResults(lab, q.tasks);
+  const parts: Record<string, Outcome> = Object.fromEntries(
+    q.tasks.map((t): [string, Outcome] => [t.id, passed[t.id] ? 'correct' : 'incorrect']),
+  );
+  if (q.type === 'troubleshoot-lab' && q.rootCause) {
+    parts[q.rootCause.id] = gradeSubItem(q.rootCause, rootCause);
+  }
+  return { outcome: summarize(Object.values(parts)), parts };
+}
+
 // ---------- Entry points ----------
 
 export function gradeQuestion(
@@ -249,6 +326,11 @@ export function gradeQuestion(
     case 'type-command':
       return response.type === 'type-command'
         ? gradeTypeCommand(q, response.input, response.assisted ?? false, opts)
+        : { outcome: 'incorrect' };
+    case 'config-lab':
+    case 'troubleshoot-lab':
+      return response.type === q.type
+        ? gradeLab(q, response.devices, response.rootCause, opts)
         : { outcome: 'incorrect' };
     case 'exhibit':
     case 'investigate': {
@@ -287,6 +369,14 @@ export function canonicalResponse(q: QuestionOf<GradableType>): Response {
       return {
         type: q.type,
         items: Object.fromEntries(q.items.map((item) => [item.id, canonicalSub(item)])),
+      };
+    case 'config-lab':
+    case 'troubleshoot-lab':
+      return {
+        type: q.type,
+        devices: solutionLines(q.tasks),
+        rootCause:
+          q.type === 'troubleshoot-lab' && q.rootCause ? canonicalSub(q.rootCause) : undefined,
       };
   }
 }

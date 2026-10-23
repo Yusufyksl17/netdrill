@@ -1,0 +1,47 @@
+{
+  "id": "topo.roas-basic",
+  "devices": [
+    {
+      "id": "R1",
+      "type": "router",
+      "model": "isr2911",
+      "x": 20,
+      "y": 0
+    },
+    {
+      "id": "SW1",
+      "type": "l2switch",
+      "x": 50,
+      "y": 30
+    },
+    {
+      "id": "PC1",
+      "type": "pc",
+      "model": "host",
+      "x": 15,
+      "y": 70
+    },
+    {
+      "id": "PC2",
+      "type": "pc",
+      "model": "host",
+      "x": 85,
+      "y": 70
+    }
+  ],
+  "links": [
+    {
+      "a": ["R1", "GigabitEthernet0/0"],
+      "b": ["SW1", "GigabitEthernet0/1"],
+      "kind": "trunk"
+    },
+    {
+      "a": ["SW1", "FastEthernet0/1"],
+      "b": ["PC1", "FastEthernet0"]
+    },
+    {
+      "a": ["SW1", "FastEthernet0/2"],
+      "b": ["PC2", "FastEthernet0"]
+    }
+  ]
+}

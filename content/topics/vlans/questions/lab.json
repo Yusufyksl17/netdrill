@@ -1,0 +1,242 @@
+[
+  {
+    "id": "vlans.access-vlan.lab.001",
+    "rev": 1,
+    "type": "config-lab",
+    "topicId": "vlans",
+    "atoms": [
+      "vlans.vlan",
+      "vlans.name",
+      "vlans.interface-range",
+      "vlans.mode-access",
+      "vlans.access-vlan"
+    ],
+    "level": 4,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "Put PC1 and PC2 in VLAN {v1} ({n1}) and PC3 in VLAN {v2} ({n2}).",
+    "params": {
+      "v1": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "v2": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "n1": {
+        "kind": "choice",
+        "values": ["SALES", "HR", "ENG", "FINANCE"]
+      },
+      "n2": {
+        "kind": "choice",
+        "values": ["GUEST", "ADMIN", "STAFF", "LAB"]
+      }
+    },
+    "paramConstraints": {
+      "distinct": [["v1", "v2"]]
+    },
+    "topologyId": "topo.lab-switch",
+    "devices": {
+      "SW1": {
+        "model": "c2960",
+        "initialConfig": ["hostname SW1"]
+      }
+    },
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "Create VLAN {v1} named {n1} and VLAN {v2} named {n2}.",
+        "checks": [
+          {
+            "device": "SW1",
+            "path": ["vlans", "{v1}", "name"],
+            "op": "eq",
+            "value": "{n1}"
+          },
+          {
+            "device": "SW1",
+            "path": ["vlans", "{v2}", "name"],
+            "op": "eq",
+            "value": "{n2}"
+          }
+        ],
+        "solution": [
+          {
+            "device": "SW1",
+            "lines": ["vlan {v1}", "name {n1}", "vlan {v2}", "name {n2}"]
+          }
+        ],
+        "distractors": ["switchport mode trunk"]
+      },
+      {
+        "id": "t2",
+        "text": "Make Fa0/1 and Fa0/2 access ports in VLAN {v1}.",
+        "checks": [
+          {
+            "device": "SW1",
+            "path": ["interfaces", "FastEthernet0/1", "switchport", "mode"],
+            "op": "eq",
+            "value": "access"
+          },
+          {
+            "device": "SW1",
+            "path": ["interfaces", "FastEthernet0/1", "switchport", "accessVlan"],
+            "op": "eq",
+            "value": "{v1}"
+          },
+          {
+            "device": "SW1",
+            "path": ["interfaces", "FastEthernet0/2", "switchport", "mode"],
+            "op": "eq",
+            "value": "access"
+          },
+          {
+            "device": "SW1",
+            "path": ["interfaces", "FastEthernet0/2", "switchport", "accessVlan"],
+            "op": "eq",
+            "value": "{v1}"
+          }
+        ],
+        "solution": [
+          {
+            "device": "SW1",
+            "lines": [
+              "interface range f0/1 - 2",
+              "switchport mode access",
+              "switchport access vlan {v1}"
+            ]
+          }
+        ],
+        "distractors": ["switchport voice vlan {v1}"]
+      },
+      {
+        "id": "t3",
+        "text": "Make Fa0/3 an access port in VLAN {v2}.",
+        "checks": [
+          {
+            "device": "SW1",
+            "path": ["interfaces", "FastEthernet0/3", "switchport", "mode"],
+            "op": "eq",
+            "value": "access"
+          },
+          {
+            "device": "SW1",
+            "path": ["interfaces", "FastEthernet0/3", "switchport", "accessVlan"],
+            "op": "eq",
+            "value": "{v2}"
+          }
+        ],
+        "solution": [
+          {
+            "device": "SW1",
+            "lines": ["interface f0/3", "switchport mode access", "switchport access vlan {v2}"]
+          }
+        ]
+      }
+    ],
+    "commandProfile": ["cli-basics", "l2-access-trunk"],
+    "explanation": {
+      "en": "VLANs are created in global configuration (`vlan <id>`, then `name`). `interface range` configures several ports at once. `switchport mode access` stops the port from negotiating a trunk with DTP, and `switchport access vlan` picks its VLAN; a missing VLAN would be created for you. Check with `show vlan brief`: the ports are listed under their VLAN."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vlans.voice-vlan.lab.001",
+    "rev": 1,
+    "type": "config-lab",
+    "topicId": "vlans",
+    "atoms": ["vlans.mode-access", "vlans.access-vlan", "vlans.voice-vlan"],
+    "level": 4,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "An IP phone with a PC behind it plugs into Fa0/1. Data goes in VLAN {d}, voice in VLAN {vv}.",
+    "params": {
+      "d": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "vv": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "paramConstraints": {
+      "distinct": [["d", "vv"]]
+    },
+    "topologyId": "topo.lab-switch",
+    "devices": {
+      "SW1": {
+        "model": "c2960",
+        "initialConfig": ["hostname SW1", "vlan {d}", "name DATA", "vlan {vv}", "name VOICE"]
+      }
+    },
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "Make Fa0/1 an access port in data VLAN {d}.",
+        "checks": [
+          {
+            "device": "SW1",
+            "path": ["interfaces", "FastEthernet0/1", "switchport", "mode"],
+            "op": "eq",
+            "value": "access"
+          },
+          {
+            "device": "SW1",
+            "path": ["interfaces", "FastEthernet0/1", "switchport", "accessVlan"],
+            "op": "eq",
+            "value": "{d}"
+          }
+        ],
+        "solution": [
+          {
+            "device": "SW1",
+            "lines": ["interface f0/1", "switchport mode access", "switchport access vlan {d}"]
+          }
+        ],
+        "distractors": ["switchport mode trunk"]
+      },
+      {
+        "id": "t2",
+        "text": "Add voice VLAN {vv} to Fa0/1.",
+        "checks": [
+          {
+            "device": "SW1",
+            "path": ["interfaces", "FastEthernet0/1", "switchport", "voiceVlan"],
+            "op": "eq",
+            "value": "{vv}"
+          }
+        ],
+        "solution": [
+          {
+            "device": "SW1",
+            "lines": ["interface f0/1", "switchport voice vlan {vv}"]
+          }
+        ],
+        "distractors": ["switchport access vlan {vv}"]
+      }
+    ],
+    "commandProfile": ["cli-basics", "l2-access-trunk"],
+    "explanation": {
+      "en": "The port stays an access port: PC traffic goes untagged in the access VLAN, and the phone tags its voice traffic with the voice VLAN (learned through CDP). Do not make the port a trunk. Check with `show interfaces f0/1 switchport` (Access Mode VLAN and Voice VLAN)."
+    },
+    "status": "review"
+  }
+]

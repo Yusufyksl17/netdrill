@@ -67,7 +67,7 @@
     "stem": "R1's RIP advertises 10.0.0.0/8 instead of its 10.1.1.0/24 subnet. Turn off automatic summarisation.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-rip",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },
@@ -96,7 +96,7 @@
     "stem": "Enable RIP on R1's LAN interface 192.168.{o3}.1/24.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-rip",
       "prompt": "R1(config-router)#",
       "model": "isr4321"
     },
@@ -125,7 +125,7 @@
     "stem": "{intf} on R1 connects only to PCs. Stop RIP from sending updates out of it.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-rip",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },
@@ -151,7 +151,7 @@
     "stem": "R1 has a static default route to the ISP. Make RIP advertise a default route to the other routers.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-rip",
       "prompt": "R1(config-router)#",
       "model": "isr4321"
     },
@@ -198,7 +198,7 @@
     "stem": "You just finished the RIP configuration. Without leaving router configuration mode, list the RIP routes.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-rip",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },

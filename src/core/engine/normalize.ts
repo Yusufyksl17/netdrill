@@ -1,6 +1,6 @@
 import type { CompiledGrammar } from './grammar';
 import { interfaceRangeMembers } from './interfaces';
-import { ALL_MODES, isSubConfigMode, MODES, stripPrompt } from './modes';
+import { ALL_MODES, isRouterMode, isSubConfigMode, MODES, stripPrompt } from './modes';
 import { detectLineMisconceptions } from './misconceptions';
 import { IOS_MESSAGES, resolveLine, type LineError, type ParsedLine } from './resolve';
 import { splitLines } from './tokenize';
@@ -75,6 +75,9 @@ const MODE_PREFERENCE: IosMode[] = [
   'config-if',
   'config-vlan',
   'config-router',
+  'config-router-ospf',
+  'config-router-rip',
+  'config-router-eigrp',
   'config-line',
   'config-subif',
   'config-if-range',
@@ -190,12 +193,15 @@ function transition(
 /**
  * Find another mode where this line is valid, for a wrong-mode explanation. A subinterface is
  * still an interface, so interface commands are not "wrong mode" there; they are simply not
- * valid (or not simulated) on a subinterface.
+ * valid (or not simulated) on a subinterface. The same goes for the routing protocols.
  */
 function findOtherMode(text: string, from: IosMode, opts: SessionOptions): IosMode | undefined {
   for (const mode of new Set(MODE_PREFERENCE)) {
     if (mode === from) continue;
     if (from === 'config-subif' && (mode === 'config-if' || mode === 'config-if-range')) continue;
+    // Another protocol's router command is not "wrong mode": IOS rejects it as invalid input
+    // (D-P7-01). The misconception detector names the protocol mix-up instead.
+    if (isRouterMode(from) && isRouterMode(mode)) continue;
     const r = resolveLine(text, { grammar: opts.grammar, model: opts.model, mode });
     if (r.ok && !r.signature.nav) return mode;
   }
@@ -281,19 +287,44 @@ function runLine(
   return { text, before: state, after: state, error: toError(text, r) };
 }
 
+/** A CLI session that runs one line at a time and keeps its state (the lab terminals). */
+export interface SessionRunner {
+  readonly state: CliState;
+  /** Run one typed line. Returns undefined for a blank line. */
+  run(text: string): SessionLine | undefined;
+  /** Move to a state without running a line (e.g. the end of a lab's start-up config). */
+  reset(state: CliState): void;
+}
+
+export function createRunner(start: CliState, opts: SessionOptions): SessionRunner {
+  const memory: SessionMemory = { trunkEncapsulation: new Map(), subifEncapsulation: new Set() };
+  let state = start;
+  return {
+    get state() {
+      return state;
+    },
+    run(rawLine) {
+      const text = stripPrompt(rawLine.trim().replace(/[ \t]+/g, ' '));
+      if (text === '') return undefined;
+      const line = runLine(text, state, memory, opts);
+      state = line.after;
+      return { ...line, misconceptionIds: detectLineMisconceptions(line, opts) };
+    },
+    reset(next) {
+      state = next;
+    },
+  };
+}
+
 /** Run raw input (one or more lines) from a starting CLI state. */
 export function runSession(raw: string, start: CliState, opts: SessionOptions): SessionResult {
-  const memory: SessionMemory = { trunkEncapsulation: new Map(), subifEncapsulation: new Set() };
+  const runner = createRunner(start, opts);
   const lines: SessionLine[] = [];
-  let state = start;
   for (const rawLine of splitLines(raw)) {
-    const text = stripPrompt(rawLine);
-    if (text === '') continue;
-    const line = runLine(text, state, memory, opts);
-    lines.push({ ...line, misconceptionIds: detectLineMisconceptions(line, opts) });
-    state = line.after;
+    const line = runner.run(rawLine);
+    if (line) lines.push(line);
   }
-  return { lines, final: state };
+  return { lines, final: runner.state };
 }
 
 export { IOS_MESSAGES };

@@ -97,8 +97,40 @@ Joseph's check and this file updated.
         settings), export/import, sign-in → sync → delete with a mocked client, sign-in link (1022 tests)
   - [x] Joseph's Supabase project (EU, Frankfurt) set up; URL + publishable key in `.env.production`
   - [x] Joseph's check (below), phone and PC: passed 2026-10-23
-- [ ] **P7 Config labs**
+- [ ] **P7 Config labs** — the ROAS lab and the OSPF passive-interface troubleshoot lab are
+      graded on the device state
+  - [x] One router mode per routing protocol (D-P7-01, replaces D-P5-08)
+  - [x] Device simulator `src/core/sim`: interfaces, VLANs, access/trunk + DTP, subinterfaces,
+        static routes, OSPFv2 (neighbors, DR/BDR, SPF), generated show outputs, console
+        messages on both ends of a link (D-P7-05)
+  - [x] Lab grading per task on the final state; troubleshoot root cause as its own part
+  - [x] `content:check` replays every lab: start-up config, initial fail, solution accepted,
+        tasks pass after the solution (D-P7-03)
+  - [x] Lab screen: terminal per device (Tab, `?`, history), Guided mode on the phone (D-P7-04),
+        per-task marks and model answers from `R1>` (D-P7-02)
+  - [x] Labs activity on topic pages, out of Daily Review (D-P7-06)
+  - [x] 16 labs: VLANs (2), trunking (3), inter-VLAN ROAS (2), static routing (4), OSPF (5),
+        incl. the ROAS lab (B.9) and the OSPF passive lab (B.10); 6 lab topologies
+  - [x] Tests: simulator, lab grading, lab content checks, lab screen (1146 tests)
+  - [ ] Joseph's check (below)
+  - [ ] Packet Tracer checks V-300 … V-315 in `docs/VERIFY.md`; not blocking
 - [ ] **P8 v1.0 release**
+
+## Joseph's check — Phase 7
+
+On https://netdrill.vercel.app (Ctrl+Shift+R first), PC and phone:
+
+1. PC: Practice → **Inter-VLAN routing** → **Labs**. The terminal starts at `R1>`. Type
+   `enable`, `conf t`, configure R1 and SW1 (tap a device to switch), then **Check my work**.
+   Each task gets a mark; a wrong task shows the model answer.
+2. PC: in a lab, try `show ip interface brief`, `show vlan brief`, `do show ip route` and Tab /
+   `?`. A link that comes up prints `%LINK-5-CHANGED` on both devices.
+3. PC: Practice → **OSPF** → **Labs** → "R1 has no OSPF neighbor": find the cause with show
+   commands, fix it, pick the root cause, Check. The neighbor comes up (`%OSPF-5-ADJCHG …
+FULL`).
+4. Phone: open any Labs. **Guided** is on: tap the lines in order for each task, Check.
+5. Phone and PC: the topology fits the screen and nothing scrolls sideways.
+6. Daily Review does not show labs; a wrong lab appears under Review → Mistakes.
 
 ## Joseph's check — Phase 6
 
@@ -373,3 +405,14 @@ Open https://netdrill.vercel.app on PC and on phone.
   the device. **Phase 6 is done.**
 - Next: Phase 7 (config labs) when Joseph writes "Faz 7 başla". Still queued: the animation
   pilot (OSPF DR/BDR election).
+
+### 2026-10-23 (Phase 7)
+
+- Joseph started Phase 7. One PR: router modes per protocol (D-P7-01), the lab simulator,
+  state grading, the lab screen with Guided mode, 16 labs, docs (D-P7-01 … D-P7-07,
+  V-300 … V-315).
+- Joseph noticed that typing questions start in the right mode, so he does not practise getting
+  there (`enable`, `conf t`), which the exam needs. Labs start at `R1>` now (D-P7-02); moving the
+  Commands questions to `R1>` is queued for right after Phase 7.
+- Next: Joseph's check (above). Then the `R1>` change for Commands; the animation pilot (OSPF
+  DR/BDR election) stays queued.

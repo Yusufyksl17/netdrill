@@ -468,5 +468,15 @@
       "en": "Match speed and duplex on both ends, or leave both on auto."
     },
     "topics": ["interfaces-ipv4", "troubleshooting-tools"]
+  },
+  {
+    "id": "M-WRONG-ROUTER-PROTOCOL",
+    "title": "Another routing protocol's command",
+    "detect": "A line rejected under one `router` process that is valid under another (e.g. OSPF `network … area 0` under `router rip`)",
+    "detector": "engine",
+    "feedback": {
+      "en": "Each routing protocol has its own commands, even though the prompt is always `(config-router)`. OSPF: `network <ip> <wildcard> area <area>`. EIGRP: `network <ip> [<wildcard>]`. RIP: `network <classful-network>` only."
+    },
+    "topics": ["rip", "eigrp", "ospf"]
   }
 ]

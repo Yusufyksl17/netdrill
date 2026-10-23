@@ -1,4 +1,4 @@
-import { isConfigMode } from './modes';
+import { isConfigMode, isRouterMode, ROUTER_MODES } from './modes';
 import type { SessionLine, SessionOptions } from './normalize';
 import { resolveLine, type ParsedLine } from './resolve';
 import { ipv4ToNumber, isContiguousMask, isContiguousWildcard } from './values';
@@ -18,6 +18,7 @@ export const DETECTED_MISCONCEPTIONS = [
   'M-ENCAP-NOT-SUPPORTED',
   'M-MASK-AS-WILDCARD',
   'M-ALLOWED-OVERWRITE',
+  'M-WRONG-ROUTER-PROTOCOL',
 ] as const;
 
 type LineInput = Omit<SessionLine, 'misconceptionIds'>;
@@ -53,6 +54,16 @@ export function detectLineMisconceptions(line: LineInput, opts: SessionOptions):
       if (resolveLine(fixed, { grammar: opts.grammar, model: opts.model, mode }).ok) {
         ids.push('M-ALLOWED-SPACES');
       }
+    }
+    // Another routing protocol's command, e.g. an OSPF `network … area 0` under `router rip`.
+    if (isRouterMode(mode) && mode !== 'config-router') {
+      const elsewhere = ROUTER_MODES.some(
+        (m) =>
+          m !== mode &&
+          m !== 'config-router' &&
+          resolveLine(line.text, { grammar: opts.grammar, model: opts.model, mode: m }).ok,
+      );
+      if (elsewhere) ids.push('M-WRONG-ROUTER-PROTOCOL');
     }
     // A command that exists, just not on this device model: 802.1Q-only switches.
     if (opts.model === 'c2960' || opts.model === 'c3650') {

@@ -101,7 +101,7 @@ describe('spec §5.9 engine cases', () => {
   it('global: router ospf 1 then network … area 0 (mode-aware)', () => {
     const s = run('router ospf 1\nnetwork 10.0.12.0 0.0.0.3 area 0', 'global', 'isr2911');
     expect(s.lines.map((l) => l.error)).toEqual([undefined, undefined]);
-    expect(s.lines[1]!.before).toMatchObject({ mode: 'config-router', context: '1' });
+    expect(s.lines[1]!.before).toMatchObject({ mode: 'config-router-ospf', context: '1' });
     expect(s.lines[1]!.parsed?.normalized).toBe('network 10.0.12.0 0.0.0.3 area 0');
     expect(s.lines[1]!.misconceptionIds).not.toContain('M-MASK-AS-WILDCARD');
   });

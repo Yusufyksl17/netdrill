@@ -1,0 +1,351 @@
+[
+  {
+    "id": "static-routing.ip-route.lab.001",
+    "rev": 1,
+    "type": "config-lab",
+    "topicId": "static-routing",
+    "atoms": [
+      "static-routing.ip-route",
+      "static-routing.return-route",
+      "static-routing.show-ip-route"
+    ],
+    "level": 4,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
+    "stem": "Connect the two LANs with static routes, so PC1 can ping PC2.",
+    "topologyId": "topo.lab-two-routers",
+    "devices": {
+      "R1": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R1",
+          "interface g0/0",
+          "ip address 10.0.12.1 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.1.1 255.255.255.0",
+          "no shutdown"
+        ]
+      },
+      "R2": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R2",
+          "interface g0/0",
+          "ip address 10.0.12.2 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.2.1 255.255.255.0",
+          "no shutdown"
+        ]
+      }
+    },
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "R1: route 192.168.2.0/24 to R2's address, 10.0.12.2.",
+        "checks": [
+          {
+            "device": "R1",
+            "path": ["routes"],
+            "op": "includes",
+            "value": {
+              "code": "S",
+              "prefix": "192.168.2.0",
+              "mask": "255.255.255.0",
+              "nextHops": ["10.0.12.2"]
+            }
+          }
+        ],
+        "solution": [
+          {
+            "device": "R1",
+            "lines": ["ip route 192.168.2.0 255.255.255.0 10.0.12.2"]
+          }
+        ],
+        "distractors": ["ip route 192.168.2.0 0.0.0.255 10.0.12.2"]
+      },
+      {
+        "id": "t2",
+        "text": "R2: add the return route to 192.168.1.0/24 through R1.",
+        "checks": [
+          {
+            "device": "R2",
+            "path": ["routes"],
+            "op": "includes",
+            "value": {
+              "code": "S",
+              "prefix": "192.168.1.0",
+              "mask": "255.255.255.0",
+              "nextHops": ["10.0.12.1"]
+            }
+          }
+        ],
+        "solution": [
+          {
+            "device": "R2",
+            "lines": ["ip route 192.168.1.0 255.255.255.0 10.0.12.1"]
+          }
+        ],
+        "distractors": ["ip route 192.168.1.0 255.255.255.0 10.0.12.2"]
+      }
+    ],
+    "commandProfile": ["cli-basics", "static-routing"],
+    "explanation": {
+      "en": "A static route names the destination network, its subnet mask (not a wildcard) and the next hop. Ping needs a route both ways: without R2's return route, the replies have nowhere to go. Check with `show ip route static`: the routes show as `S`."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.default-route.lab.001",
+    "rev": 1,
+    "type": "config-lab",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.default-route", "static-routing.ip-route"],
+    "level": 4,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
+    "stem": "R1 is the edge router toward the ISP. Give both routers the routes they need.",
+    "topologyId": "topo.lab-edge",
+    "devices": {
+      "R1": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R1",
+          "interface g0/0",
+          "ip address 10.0.12.1 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 203.0.113.2 255.255.255.252",
+          "no shutdown"
+        ]
+      },
+      "R2": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R2",
+          "interface g0/0",
+          "ip address 10.0.12.2 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.2.1 255.255.255.0",
+          "no shutdown"
+        ]
+      }
+    },
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "R1: send every unknown destination to the ISP, 203.0.113.1.",
+        "checks": [
+          {
+            "device": "R1",
+            "path": ["routes"],
+            "op": "includes",
+            "value": {
+              "code": "S",
+              "prefix": "0.0.0.0",
+              "mask": "0.0.0.0",
+              "nextHops": ["203.0.113.1"]
+            }
+          }
+        ],
+        "solution": [
+          {
+            "device": "R1",
+            "lines": ["ip route 0.0.0.0 0.0.0.0 203.0.113.1"]
+          }
+        ],
+        "distractors": ["ip default-gateway 203.0.113.1"]
+      },
+      {
+        "id": "t2",
+        "text": "R1: route 192.168.2.0/24 to R2 (10.0.12.2).",
+        "checks": [
+          {
+            "device": "R1",
+            "path": ["routes"],
+            "op": "includes",
+            "value": {
+              "code": "S",
+              "prefix": "192.168.2.0",
+              "mask": "255.255.255.0",
+              "nextHops": ["10.0.12.2"]
+            }
+          }
+        ],
+        "solution": [
+          {
+            "device": "R1",
+            "lines": ["ip route 192.168.2.0 255.255.255.0 10.0.12.2"]
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "text": "R2: send every unknown destination to R1.",
+        "checks": [
+          {
+            "device": "R2",
+            "path": ["routes"],
+            "op": "includes",
+            "value": {
+              "code": "S",
+              "prefix": "0.0.0.0",
+              "mask": "0.0.0.0",
+              "nextHops": ["10.0.12.1"]
+            }
+          }
+        ],
+        "solution": [
+          {
+            "device": "R2",
+            "lines": ["ip route 0.0.0.0 0.0.0.0 10.0.12.1"]
+          }
+        ]
+      }
+    ],
+    "commandProfile": ["cli-basics", "static-routing"],
+    "explanation": {
+      "en": "A default route is `ip route 0.0.0.0 0.0.0.0 <next hop>`; `show ip route` then says \"Gateway of last resort is …\" and marks it `S*`. `ip default-gateway` is for a switch (or a router with routing off), not a router. R1 still needs a route to R2's LAN, or the ISP's replies to PC2 would be sent back to the ISP."
+    },
+    "status": "review"
+  },
+  {
+    "id": "static-routing.floating-static.lab.001",
+    "rev": 1,
+    "type": "config-lab",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.floating-static", "static-routing.admin-distance"],
+    "level": 4,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
+    "stem": "R1 reaches PC2's LAN (192.168.2.0/24) directly through R2, with R3 as the backup path.",
+    "topologyId": "topo.lab-triangle",
+    "devices": {
+      "R1": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R1",
+          "interface g0/0",
+          "ip address 10.0.12.1 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 10.0.13.1 255.255.255.252",
+          "no shutdown"
+        ]
+      },
+      "R2": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R2",
+          "interface g0/0",
+          "ip address 10.0.12.2 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 10.0.23.2 255.255.255.252",
+          "no shutdown",
+          "interface g0/2",
+          "ip address 192.168.2.1 255.255.255.0",
+          "no shutdown"
+        ]
+      },
+      "R3": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R3",
+          "interface g0/0",
+          "ip address 10.0.13.2 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 10.0.23.1 255.255.255.252",
+          "no shutdown",
+          "exit",
+          "ip route 192.168.2.0 255.255.255.0 10.0.23.2"
+        ]
+      }
+    },
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "R1: route 192.168.2.0/24 through R2 (10.0.12.2).",
+        "checks": [
+          {
+            "device": "R1",
+            "path": ["routes"],
+            "op": "includes",
+            "value": {
+              "code": "S",
+              "prefix": "192.168.2.0",
+              "mask": "255.255.255.0",
+              "nextHops": ["10.0.12.2"]
+            }
+          }
+        ],
+        "solution": [
+          {
+            "device": "R1",
+            "lines": ["ip route 192.168.2.0 255.255.255.0 10.0.12.2"]
+          }
+        ]
+      },
+      {
+        "id": "t2",
+        "text": "R1: add a backup route through R3 (10.0.13.2) with administrative distance 5, used only when the R2 path fails.",
+        "checks": [
+          {
+            "device": "R1",
+            "path": ["staticRoutes"],
+            "op": "includes",
+            "value": {
+              "prefix": "192.168.2.0",
+              "mask": "255.255.255.0",
+              "nextHop": "10.0.13.2",
+              "ad": 5
+            }
+          },
+          {
+            "device": "R1",
+            "path": ["routes"],
+            "op": "excludes",
+            "value": {
+              "code": "S",
+              "prefix": "192.168.2.0",
+              "nextHops": ["10.0.13.2"]
+            }
+          }
+        ],
+        "solution": [
+          {
+            "device": "R1",
+            "lines": ["ip route 192.168.2.0 255.255.255.0 10.0.13.2 5"]
+          }
+        ],
+        "distractors": ["ip route 192.168.2.0 255.255.255.0 10.0.13.2"]
+      }
+    ],
+    "commandProfile": ["cli-basics", "static-routing"],
+    "explanation": {
+      "en": "A floating static route has a higher administrative distance than the primary (static routes default to 1), so it stays out of the routing table while the primary works. `show ip route` shows only the R2 route; `show running-config` shows both."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "trunking.allowed-vlan.troubleshoot.001",
+    "rev": 1,
+    "type": "troubleshoot-lab",
+    "topicId": "trunking",
+    "atoms": [
+      "trunking.allowed-vlan",
+      "trunking.allowed-vlan-add",
+      "trunking.show-interfaces-trunk"
+    ],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "PC2 and PC4 (VLAN {v2}) cannot reach each other. PC1 and PC3 (VLAN {v1}) can. Find the fault and fix it.",
+    "params": {
+      "v1": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "v2": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "nat": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "paramConstraints": {
+      "distinct": [["v1", "v2", "nat"]]
+    },
+    "topologyId": "topo.lab-two-switches",
+    "devices": {
+      "SW1": {
+        "model": "c2960",
+        "initialConfig": [
+          "hostname SW1",
+          "vlan {v1}",
+          "name USERS",
+          "vlan {v2}",
+          "name SERVERS",
+          "vlan {nat}",
+          "name NATIVE",
+          "interface f0/1",
+          "switchport mode access",
+          "switchport access vlan {v1}",
+          "interface f0/2",
+          "switchport mode access",
+          "switchport access vlan {v2}",
+          "interface g0/1",
+          "switchport mode trunk",
+          "switchport trunk allowed vlan {v1},{v2}"
+        ]
+      },
+      "SW2": {
+        "model": "c2960",
+        "initialConfig": [
+          "hostname SW2",
+          "vlan {v1}",
+          "name USERS",
+          "vlan {v2}",
+          "name SERVERS",
+          "vlan {nat}",
+          "name NATIVE",
+          "interface f0/1",
+          "switchport mode access",
+          "switchport access vlan {v1}",
+          "interface f0/2",
+          "switchport mode access",
+          "switchport access vlan {v2}",
+          "interface g0/1",
+          "switchport mode trunk",
+          "switchport trunk allowed vlan {v1}"
+        ]
+      }
+    },
+    "symptom": "VLAN {v2} hosts on different switches cannot ping each other.",
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "Fix the trunk so VLAN {v2} crosses it.",
+        "checks": [
+          {
+            "device": "SW1",
+            "path": ["trunkVlans", "GigabitEthernet0/1"],
+            "op": "includes",
+            "value": "{v2}"
+          },
+          {
+            "device": "SW2",
+            "path": ["trunkVlans", "GigabitEthernet0/1"],
+            "op": "includes",
+            "value": "{v2}"
+          }
+        ],
+        "solution": [
+          {
+            "device": "SW2",
+            "lines": ["interface g0/1", "switchport trunk allowed vlan add {v2}"]
+          }
+        ],
+        "distractors": ["switchport trunk allowed vlan {v2}"]
+      }
+    ],
+    "rootCause": {
+      "id": "rc",
+      "type": "mcq",
+      "stem": "What is the root cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "VLAN {v2} is not allowed on SW2's trunk"
+        },
+        {
+          "id": "b",
+          "text": "The native VLANs do not match"
+        },
+        {
+          "id": "c",
+          "text": "VLAN {v2} does not exist on SW1"
+        },
+        {
+          "id": "d",
+          "text": "SW2 G0/1 is an access port"
+        }
+      ],
+      "correct": ["a"]
+    },
+    "commandProfile": ["cli-basics", "l2-access-trunk"],
+    "explanation": {
+      "en": "`show interfaces trunk` on SW2 lists only VLAN {v1} under \"Vlans allowed on trunk\". A VLAN must be allowed on both ends. `switchport trunk allowed vlan add {v2}` adds it; without `add`, the list would be replaced and VLAN {v1} would break instead."
+    },
+    "misconceptions": ["M-ALLOWED-OVERWRITE"],
+    "status": "review"
+  }
+]

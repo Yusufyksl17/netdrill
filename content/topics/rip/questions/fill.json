@@ -42,7 +42,7 @@
     "stem": "Enable RIP on Gi0/1 (172.{o2}.{o3}.1/24). Enter the classful network that IOS keeps in the configuration.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-rip",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },

@@ -24,8 +24,11 @@ describe('seed content', () => {
     expect(bundle.questions.length).toBeGreaterThanOrEqual(60);
     for (const topic of ['cli-basics', 'vlans', 'trunking']) {
       const types = new Set(
-        bundle.questions.filter((q) => q.item.topicId === topic).map((q) => q.item.type),
+        bundle.questions
+          .filter((q) => q.item.topicId === topic && !q.item.type.endsWith('-lab'))
+          .map((q) => q.item.type),
       );
+      // Labs (Phase 7) come on top of these.
       expect([...types].sort()).toEqual([
         'fill-blank',
         'match',

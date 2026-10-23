@@ -3,6 +3,7 @@ import {
   defaultGrammar,
   grade,
   parseInterfaceRange,
+  prompt,
   resolveLine,
   type CliState,
   type CommandAnswer,
@@ -448,5 +449,48 @@ describe('test pass fixes', () => {
 
   it('accepts show ip route connected', () => {
     expect(line('show ip route connected', 'priv-exec', 'isr2911').error).toBeUndefined();
+  });
+});
+
+/** Phase 7: each routing protocol has its own router mode (D-P7-01, was D-TP-04). */
+describe('router modes per protocol', () => {
+  it('rejects OSPF network syntax under router rip, with the IOS caret', () => {
+    const s = run('router rip\nnetwork 10.0.0.0 0.0.0.255 area 0', 'global', 'isr2911');
+    expect(s.lines[0]!.after.mode).toBe('config-router-rip');
+    const bad = s.lines[1]!;
+    expect(bad.error?.errorClass).toBe('syntax');
+    expect(bad.error?.message).toBe("% Invalid input detected at '^' marker.");
+    expect(bad.error?.caret).toBe('network 10.0.0.0 '.length);
+    expect(bad.misconceptionIds).toContain('M-WRONG-ROUTER-PROTOCOL');
+  });
+
+  it('keeps the (config-router) prompt for every protocol', () => {
+    for (const cmd of ['router ospf 1', 'router rip', 'router eigrp 100']) {
+      const s = run(cmd, 'global', 'isr2911');
+      expect(prompt(s.final)).toMatch(/^R\w*\(config-router\)#$/);
+    }
+  });
+
+  it('accepts each protocol its own commands', () => {
+    const ok = (text: string) => run(text, 'global', 'isr2911').lines.every((l) => !l.error);
+    expect(
+      ok('router rip\nversion 2\nno auto-summary\nnetwork 10.0.0.0\npassive-interface g0/1'),
+    ).toBe(true);
+    expect(
+      ok('router eigrp 100\nnetwork 10.0.12.0 0.0.0.3\nnetwork 10.0.0.0\nno auto-summary'),
+    ).toBe(true);
+    expect(ok('router ospf 1\nrouter-id 1.1.1.1\nnetwork 10.0.12.0 0.0.0.3 area 0')).toBe(true);
+    expect(ok('router eigrp 100\nversion 2')).toBe(false);
+    expect(ok('router ospf 1\nnetwork 10.0.0.0')).toBe(false);
+  });
+
+  it('moves straight from one router process to another', () => {
+    const s = run(
+      'router rip\nrouter ospf 1\nnetwork 10.0.0.0 0.0.0.255 area 0',
+      'global',
+      'isr2911',
+    );
+    expect(s.lines.map((l) => l.error)).toEqual([undefined, undefined, undefined]);
+    expect(s.final.mode).toBe('config-router-ospf');
   });
 });

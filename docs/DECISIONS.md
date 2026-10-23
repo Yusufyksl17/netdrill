@@ -2,6 +2,65 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-23 — Phase 7: config labs
+
+**D-P7-01 · One router configuration mode per routing protocol.**
+Replaces D-P5-08 and the known limit of the test pass. `router ospf`, `router rip` and
+`router eigrp` enter `config-router-ospf`, `-rip` and `-eigrp`; all keep the `(config-router)#`
+prompt, as IOS does. Each grammar pack registers its commands in its own mode, so `version 2`
+under `router ospf 1` gets the IOS `% Invalid input` caret, and the new misconception
+M-WRONG-ROUTER-PROTOCOL explains it. `config-router` remains the union of the three for
+questions that do not say which protocol (none do today).
+
+**D-P7-02 · Every lab terminal starts at `R1>` (user EXEC).**
+Joseph: in the exam the learner types `enable` and `configure terminal` first, so the labs do
+too, and the model answer shows those lines. A typed command in the wrong mode keeps the
+engine's existing hint ("… is an EXEC command; you are in user EXEC mode") rather than only the
+IOS caret, because noticing the mode is the point. The start mode is one constant
+(`LAB_START_MODE`) and `linesToConfig(mode)` gives the lines to reach configuration mode, so the
+same logic can move the Commands questions to `R1>` after Phase 7 (queued, Joseph 2026-10-23).
+
+**D-P7-03 · Lab tasks carry a model `solution`; `content:check` proves every lab.**
+Spec §4.4 gives tasks checks only. Each task now also has `solution` (lines per device, from
+global configuration) and optional `distractors` (spec samples B.9 and B.10 amended; schema is
+additive). `content:check` replays each lab on the simulator: the start-up config must run, a
+config lab must fail every task at the start (a troubleshoot lab at least one), every solution
+line must be accepted and every task must pass after the full solution and after its own one.
+So a lab whose answer does not work cannot ship.
+
+**D-P7-04 · Guided mode on the phone: put each task's lines in order.**
+Typing a whole lab on a phone keyboard is slow. Guided (default on touch, a toggle on both) turns
+each task and device into a line-ordering step with the task's distractors mixed in. It is
+graded the same way, on the final state, but counts as an ordered answer (weight 0.6) instead of
+typed (lab, 1.0).
+
+**D-P7-05 · What the simulator simplifies.**
+`src/core/sim` simulates only what the labs check: interfaces and IPv4, VLANs, access/trunk ports
+with DTP, 802.1Q subinterfaces, static routes, OSPFv2 (single and multi-area, passive, cost,
+priority, timers, router ID, DR/BDR, SPF with ECMP). Choices:
+
+- A new OSPF router ID applies at once; real IOS needs `clear ip ospf process` (or a reload).
+  The explanation of the first OSPF lab says so.
+- The DR/BDR election is deterministic (priority, then router ID), as if all routers booted
+  together; real IOS keeps an existing DR.
+- Adjacencies form at once (no INIT/2WAY/EXSTART steps or timers); the messages are the final
+  `LOADING to FULL` and `FULL to DOWN` lines.
+- `show running-config` lists only the simulated parts, with a first line saying so.
+- Link messages use the Packet Tracer form (`%LINK-5-CHANGED`, `%LINEPROTO-5-UPDOWN`).
+- Commands the simulator does not model are refused with "NetDrill does not simulate … yet",
+  never accepted silently; `ping` and `traceroute` are not simulated.
+  Generated show formats and messages are listed for Packet Tracer in `VERIFY.md` V-300 ….
+
+**D-P7-06 · Labs are their own activity and stay out of Daily Review.**
+A lab takes minutes, so it would block a review session. Labs appear under **Labs** on the topic
+page, never open with a Learn card, and a Labs session is each lab of the topic once. A wrong lab
+still appears under Mistakes.
+
+**D-P7-07 · Lab topologies fit a phone.**
+Lab topologies stay within 80 grid units wide, so they need no sideways scroll on a phone, and
+subnet labels now sit on the other side of a link from the interface names (they overlapped on
+short links).
+
 ## 2026-10-23 — Phase 6: accounts and sync
 
 **D-P6-01 · The public Supabase URL and key live in `.env.production`.**
@@ -161,7 +220,7 @@ Wave 1 has 448 templates (target ~350) because every command atom got its own L1
 items, and 30 exhibit/investigate items (target 10). Content was written per topic pair in
 parallel and reviewed together; each pair has its own `VERIFY.md` id range (V-100 … V-204).
 
-**D-P5-08 · One `config-router` mode for RIP, EIGRP and OSPF.**
+**D-P5-08 · One `config-router` mode for RIP, EIGRP and OSPF.** (Replaced by D-P7-01.)
 The engine has no per-process sub-mode, so `network <ipv4>` (RIP), `network <ipv4> <wildcard>`
 (EIGRP) and `network … area …` (OSPF) all parse in `config-router`. Grading compares with the
 expected answer, so a RIP-style line under OSPF is still wrong, but with "different command"

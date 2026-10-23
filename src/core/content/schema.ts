@@ -250,6 +250,16 @@ const StateCheckSchema = z.strictObject({
   value: z.unknown().optional(),
 });
 
+/**
+ * One device's lines of a task's model answer, typed from global configuration mode. They are
+ * the answer shown after Check, the steps of Guided mode on a phone, and what `content:check`
+ * types to prove the task can be solved (D-P7-03).
+ */
+const LabSolutionSchema = z.strictObject({
+  device: z.string().min(1),
+  lines: z.array(z.string().min(1)).min(1),
+});
+
 const LabFields = {
   topologyId: z.string().min(1),
   tasks: z
@@ -258,6 +268,9 @@ const LabFields = {
         id: z.string().min(1),
         text: z.string().min(1),
         checks: z.array(StateCheckSchema).min(1),
+        solution: z.array(LabSolutionSchema).min(1),
+        /** Wrong lines offered next to the solution in Guided mode. */
+        distractors: z.array(z.string().min(1)).optional(),
       }),
     )
     .min(1),

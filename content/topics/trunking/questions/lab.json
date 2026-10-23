@@ -1,0 +1,370 @@
+[
+  {
+    "id": "trunking.mode-trunk.lab.001",
+    "rev": 1,
+    "type": "config-lab",
+    "topicId": "trunking",
+    "atoms": ["trunking.mode-trunk", "trunking.native", "trunking.allowed-vlan"],
+    "level": 4,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "Connect SW1 and SW2 with an 802.1Q trunk on G0/1.",
+    "params": {
+      "v1": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "v2": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "nat": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "paramConstraints": {
+      "distinct": [["v1", "v2", "nat"]]
+    },
+    "topologyId": "topo.lab-two-switches",
+    "devices": {
+      "SW1": {
+        "model": "c2960",
+        "initialConfig": [
+          "hostname SW1",
+          "vlan {v1}",
+          "name USERS",
+          "vlan {v2}",
+          "name SERVERS",
+          "vlan {nat}",
+          "name NATIVE",
+          "interface f0/1",
+          "switchport mode access",
+          "switchport access vlan {v1}",
+          "interface f0/2",
+          "switchport mode access",
+          "switchport access vlan {v2}"
+        ]
+      },
+      "SW2": {
+        "model": "c2960",
+        "initialConfig": [
+          "hostname SW2",
+          "vlan {v1}",
+          "name USERS",
+          "vlan {v2}",
+          "name SERVERS",
+          "vlan {nat}",
+          "name NATIVE",
+          "interface f0/1",
+          "switchport mode access",
+          "switchport access vlan {v1}",
+          "interface f0/2",
+          "switchport mode access",
+          "switchport access vlan {v2}"
+        ]
+      }
+    },
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "Make G0/1 a static trunk on both switches.",
+        "checks": [
+          {
+            "device": "SW1",
+            "path": ["interfaces", "GigabitEthernet0/1", "switchport", "mode"],
+            "op": "eq",
+            "value": "trunk"
+          },
+          {
+            "device": "SW2",
+            "path": ["interfaces", "GigabitEthernet0/1", "switchport", "mode"],
+            "op": "eq",
+            "value": "trunk"
+          }
+        ],
+        "solution": [
+          {
+            "device": "SW1",
+            "lines": ["interface g0/1", "switchport mode trunk"]
+          },
+          {
+            "device": "SW2",
+            "lines": ["interface g0/1", "switchport mode trunk"]
+          }
+        ],
+        "distractors": ["switchport mode dynamic auto"]
+      },
+      {
+        "id": "t2",
+        "text": "Use VLAN {nat} as the native VLAN on both ends.",
+        "checks": [
+          {
+            "device": "SW1",
+            "path": ["interfaces", "GigabitEthernet0/1", "switchport", "trunk", "nativeVlan"],
+            "op": "eq",
+            "value": "{nat}"
+          },
+          {
+            "device": "SW2",
+            "path": ["interfaces", "GigabitEthernet0/1", "switchport", "trunk", "nativeVlan"],
+            "op": "eq",
+            "value": "{nat}"
+          }
+        ],
+        "solution": [
+          {
+            "device": "SW1",
+            "lines": ["interface g0/1", "switchport trunk native vlan {nat}"]
+          },
+          {
+            "device": "SW2",
+            "lines": ["interface g0/1", "switchport trunk native vlan {nat}"]
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "text": "Allow only VLANs {v1}, {v2} and {nat} on the trunk, on both ends.",
+        "checks": [
+          {
+            "device": "SW1",
+            "path": ["trunkVlans", "GigabitEthernet0/1"],
+            "op": "includes",
+            "value": "{v1}"
+          },
+          {
+            "device": "SW1",
+            "path": ["trunkVlans", "GigabitEthernet0/1"],
+            "op": "includes",
+            "value": "{v2}"
+          },
+          {
+            "device": "SW1",
+            "path": ["trunkVlans", "GigabitEthernet0/1"],
+            "op": "includes",
+            "value": "{nat}"
+          },
+          {
+            "device": "SW1",
+            "path": ["trunkVlans", "GigabitEthernet0/1"],
+            "op": "excludes",
+            "value": 1
+          },
+          {
+            "device": "SW2",
+            "path": ["trunkVlans", "GigabitEthernet0/1"],
+            "op": "includes",
+            "value": "{v1}"
+          },
+          {
+            "device": "SW2",
+            "path": ["trunkVlans", "GigabitEthernet0/1"],
+            "op": "includes",
+            "value": "{v2}"
+          },
+          {
+            "device": "SW2",
+            "path": ["trunkVlans", "GigabitEthernet0/1"],
+            "op": "includes",
+            "value": "{nat}"
+          },
+          {
+            "device": "SW2",
+            "path": ["trunkVlans", "GigabitEthernet0/1"],
+            "op": "excludes",
+            "value": 1
+          }
+        ],
+        "solution": [
+          {
+            "device": "SW1",
+            "lines": ["interface g0/1", "switchport trunk allowed vlan {v1},{v2},{nat}"]
+          },
+          {
+            "device": "SW2",
+            "lines": ["interface g0/1", "switchport trunk allowed vlan {v1},{v2},{nat}"]
+          }
+        ],
+        "distractors": ["switchport trunk allowed vlan add {v1}"]
+      }
+    ],
+    "commandProfile": ["cli-basics", "l2-access-trunk"],
+    "explanation": {
+      "en": "`switchport mode trunk` makes the port trunk without DTP negotiation. The native VLAN must match on both ends, or untagged frames land in the wrong VLAN (CDP reports a native VLAN mismatch). The allowed list without `add` replaces the default (all VLANs); type the VLANs without spaces after the commas. Check with `show interfaces trunk`."
+    },
+    "misconceptions": ["M-ALLOWED-SPACES"],
+    "status": "review"
+  },
+  {
+    "id": "trunking.encapsulation.lab.001",
+    "rev": 1,
+    "type": "config-lab",
+    "topicId": "trunking",
+    "atoms": ["trunking.encapsulation", "trunking.mode-trunk", "trunking.nonegotiate"],
+    "level": 4,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.2"
+      }
+    ],
+    "stem": "SW1 and SW2 are Catalyst 3560 switches. Trunk them on G0/1.",
+    "params": {
+      "v1": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "v2": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      },
+      "nat": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
+    "paramConstraints": {
+      "distinct": [["v1", "v2", "nat"]]
+    },
+    "topologyId": "topo.lab-two-switches",
+    "devices": {
+      "SW1": {
+        "model": "c3560",
+        "initialConfig": [
+          "hostname SW1",
+          "vlan {v1}",
+          "name USERS",
+          "vlan {v2}",
+          "name SERVERS",
+          "vlan {nat}",
+          "name NATIVE",
+          "interface f0/1",
+          "switchport mode access",
+          "switchport access vlan {v1}",
+          "interface f0/2",
+          "switchport mode access",
+          "switchport access vlan {v2}"
+        ]
+      },
+      "SW2": {
+        "model": "c3560",
+        "initialConfig": [
+          "hostname SW2",
+          "vlan {v1}",
+          "name USERS",
+          "vlan {v2}",
+          "name SERVERS",
+          "vlan {nat}",
+          "name NATIVE",
+          "interface f0/1",
+          "switchport mode access",
+          "switchport access vlan {v1}",
+          "interface f0/2",
+          "switchport mode access",
+          "switchport access vlan {v2}"
+        ]
+      }
+    },
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "Make G0/1 a static 802.1Q trunk on both switches.",
+        "checks": [
+          {
+            "device": "SW1",
+            "path": ["interfaces", "GigabitEthernet0/1", "switchport", "mode"],
+            "op": "eq",
+            "value": "trunk"
+          },
+          {
+            "device": "SW1",
+            "path": ["interfaces", "GigabitEthernet0/1", "switchport", "trunk", "encapsulation"],
+            "op": "eq",
+            "value": "dot1q"
+          },
+          {
+            "device": "SW2",
+            "path": ["interfaces", "GigabitEthernet0/1", "switchport", "mode"],
+            "op": "eq",
+            "value": "trunk"
+          },
+          {
+            "device": "SW2",
+            "path": ["interfaces", "GigabitEthernet0/1", "switchport", "trunk", "encapsulation"],
+            "op": "eq",
+            "value": "dot1q"
+          }
+        ],
+        "solution": [
+          {
+            "device": "SW1",
+            "lines": [
+              "interface g0/1",
+              "switchport trunk encapsulation dot1q",
+              "switchport mode trunk"
+            ]
+          },
+          {
+            "device": "SW2",
+            "lines": [
+              "interface g0/1",
+              "switchport trunk encapsulation dot1q",
+              "switchport mode trunk"
+            ]
+          }
+        ],
+        "distractors": ["switchport trunk encapsulation isl"]
+      },
+      {
+        "id": "t2",
+        "text": "Stop both trunk ports from sending DTP frames.",
+        "checks": [
+          {
+            "device": "SW1",
+            "path": ["interfaces", "GigabitEthernet0/1", "switchport", "trunk", "nonegotiate"],
+            "op": "eq",
+            "value": true
+          },
+          {
+            "device": "SW2",
+            "path": ["interfaces", "GigabitEthernet0/1", "switchport", "trunk", "nonegotiate"],
+            "op": "eq",
+            "value": true
+          }
+        ],
+        "solution": [
+          {
+            "device": "SW1",
+            "lines": ["interface g0/1", "switchport nonegotiate"]
+          },
+          {
+            "device": "SW2",
+            "lines": ["interface g0/1", "switchport nonegotiate"]
+          }
+        ],
+        "distractors": ["switchport mode dynamic desirable"]
+      }
+    ],
+    "commandProfile": ["cli-basics", "l2-access-trunk"],
+    "explanation": {
+      "en": "A 3560 supports ISL and 802.1Q, and its default encapsulation is negotiate, so `switchport mode trunk` is rejected until `switchport trunk encapsulation dot1q` is set. `switchport nonegotiate` turns DTP off; it only works once the mode is trunk or access."
+    },
+    "misconceptions": ["M-TRUNK-ENCAP-AUTO"],
+    "status": "review"
+  }
+]

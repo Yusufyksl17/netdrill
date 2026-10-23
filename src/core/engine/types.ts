@@ -12,6 +12,9 @@ export type IosMode =
   | 'config-line'
   | 'config-vlan'
   | 'config-router'
+  | 'config-router-ospf'
+  | 'config-router-rip'
+  | 'config-router-eigrp'
   | 'dhcp-config'
   | 'config-std-nacl'
   | 'config-ext-nacl';

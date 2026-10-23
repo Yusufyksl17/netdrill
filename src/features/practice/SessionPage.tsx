@@ -37,6 +37,7 @@ import { ChoiceView } from './questions/ChoiceView';
 import { ExhibitView } from './questions/ExhibitView';
 import { FillBlankView } from './questions/FillBlankView';
 import { InvestigateView } from './questions/InvestigateView';
+import { LabView } from './questions/LabView';
 import { MatchView } from './questions/MatchView';
 import { OrderLinesView } from './questions/OrderLinesView';
 import { TypeCommandView } from './questions/TypeCommandView';
@@ -54,12 +55,17 @@ const TYPE_LABEL: Record<PracticeQuestion['type'], string> = {
   'type-command': 'Type the command',
   exhibit: 'Read the output',
   investigate: 'Investigate',
+  'config-lab': 'Lab',
+  'troubleshoot-lab': 'Fix the network',
 };
+
+const isLab = (q: PracticeQuestion) => q.type === 'config-lab' || q.type === 'troubleshoot-lab';
 
 /** The answer mode a question is normally answered in (for an "I don't know" attempt). */
 function defaultMode(q: PracticeQuestion): AnswerMode {
   if (q.type === 'type-command') return 'typed';
   if (q.type === 'fill-blank' || q.type === 'order-lines') return 'ordered';
+  if (isLab(q)) return 'lab';
   return 'choice';
 }
 
@@ -73,7 +79,12 @@ function dontKnowResult(q: PracticeQuestion): QuestionResult {
       ? Object.keys(q.blanks)
       : q.type === 'exhibit' || q.type === 'investigate'
         ? q.items.map((i) => i.id)
-        : [];
+        : q.type === 'config-lab' || q.type === 'troubleshoot-lab'
+          ? [
+              ...q.tasks.map((t) => t.id),
+              ...(q.type === 'troubleshoot-lab' && q.rootCause ? [q.rootCause.id] : []),
+            ]
+          : [];
   return {
     outcome: 'incorrect',
     parts: keys.length > 0 ? Object.fromEntries(keys.map((k) => [k, 'incorrect'])) : undefined,
@@ -98,6 +109,9 @@ function QuestionView(props: QuestionViewProps) {
       return <ExhibitView {...props} question={q} />;
     case 'investigate':
       return <InvestigateView {...props} question={q} />;
+    case 'config-lab':
+    case 'troubleshoot-lab':
+      return <LabView {...props} question={q} />;
   }
 }
 
@@ -110,7 +124,10 @@ export function SessionPage() {
   const content = practiceContent();
   const topic = content.topics.find((t) => t.id === topicId);
   const questions = content.byTopic.get(topicId) ?? [];
-  const length = Math.min(Math.max(1, Number(search.get('n')) || SESSION_LENGTHS.activity), 50);
+  const requested = Number(search.get('n')) || SESSION_LENGTHS.activity;
+  // A lab takes minutes: a Labs session is each of the topic's labs once (D-P7-06).
+  const labCount = questions.filter(isLab).length;
+  const length = Math.min(Math.max(1, search.get('mode') === 'labs' ? labCount : requested), 50);
   const atom = search.get('atom') ?? undefined;
   const activity = search.get('mode');
   const types = activity && activity in ACTIVITIES ? ACTIVITIES[activity as Activity] : undefined;
@@ -237,7 +254,9 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
   const done = index >= queue.length;
   // L0 (spec §3.3): the first question with a command the learner has never practised shows
   // its worked example first.
+  // Labs (L4–L5) apply commands already learned, so they never open with a Learn card.
   const learnAtom = variant?.question.atoms
+    .filter(() => !isLab(variant.question))
     .filter((id) => !learned.has(id) && startMastery.get(id)?.started === false)
     .map((id) => content.atoms.get(id))
     .find((a) => a?.syntax !== undefined);
@@ -258,7 +277,7 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
   function check() {
     if (!variant || !draft || result) return;
     const q = variant.question;
-    const r = gradeQuestion(q, draft.response);
+    const r = gradeQuestion(q, draft.response, { topologies: content.topologies });
     // A re-asked item is a second try, and the answer right after a Learn card copies the
     // example: both assisted (spec §6.2), so they don't count as recall.
     const assisted = draft.assisted || hint || item?.relearn === true || afterLearn;
@@ -438,7 +457,9 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
             className={cn(
               'mx-auto w-full flex-1 space-y-5 px-4 pt-4 pb-8',
               // Outputs and a topology need room: side by side with the questions on a PC.
-              q.type === 'exhibit' || q.type === 'investigate' ? 'max-w-6xl' : 'max-w-2xl',
+              q.type === 'exhibit' || q.type === 'investigate' || isLab(q)
+                ? 'max-w-6xl'
+                : 'max-w-2xl',
             )}
           >
             <div className="space-y-2">
@@ -511,7 +532,7 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
                         !draft && 'opacity-40',
                       )}
                     >
-                      Check
+                      {isLab(q) ? 'Check my work' : 'Check'}
                     </Button>
                   )}
                 </div>

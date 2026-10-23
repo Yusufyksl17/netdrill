@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useSettings, type Settings } from '@/app/settings';
-import { DONT_KNOW, MAX_REVIEWS_PER_DAY } from '@/core/srs/config';
+import { DONT_KNOW, LAB_TYPES, MAX_REVIEWS_PER_DAY } from '@/core/srs/config';
 import { computeMastery, isUnlocked, topicMastery, type AtomMastery } from '@/core/srs/mastery';
 import { deriveCards, dueForecast, isDue, overdueDays, type Card } from '@/core/srs/scheduler';
 import { computeStreak, type StreakInfo } from '@/core/stats/streak';
@@ -19,7 +19,7 @@ export interface LearningState {
   cards: Map<string, Card>;
   mastery: Map<string, AtomMastery>;
   streak: StreakInfo;
-  /** Due today, most overdue first, at most `MAX_REVIEWS_PER_DAY`. */
+  /** Due today, most overdue first, at most `MAX_REVIEWS_PER_DAY` (labs excluded, D-P7-06). */
   due: PracticeQuestion[];
   /** Templates answered for the first time today. */
   newToday: number;
@@ -63,6 +63,7 @@ export function learningState(
   const newToday = [...firstSeen.values()].filter((t) => localDate(new Date(t)) === today).length;
 
   const due = questions
+    .filter((q) => !LAB_TYPES.includes(q.type))
     .filter((q) => {
       const card = cards.get(q.id);
       return card !== undefined && isDue(card, now);
@@ -82,7 +83,7 @@ export function learningState(
   const order = new Map(content.topics.map((t) => [t.id, t.order]));
   const newAll = activeTopics
     .flatMap((t) => content.byTopic.get(t) ?? [])
-    .filter((q) => !cards.has(q.id))
+    .filter((q) => !cards.has(q.id) && !LAB_TYPES.includes(q.type))
     .sort((a, b) => order.get(a.topicId)! - order.get(b.topicId)! || a.level - b.level);
   const newAvailable = newAll.filter((q) => isUnlocked(q, mastery));
 

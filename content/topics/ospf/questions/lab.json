@@ -1,0 +1,308 @@
+[
+  {
+    "id": "ospf.network.lab.001",
+    "rev": 1,
+    "type": "config-lab",
+    "topicId": "ospf",
+    "atoms": ["ospf.router-ospf", "ospf.router-id", "ospf.network", "ospf.passive-interface"],
+    "level": 4,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Run single-area OSPF between R1 and R2.",
+    "topologyId": "topo.lab-two-routers",
+    "devices": {
+      "R1": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R1",
+          "interface g0/0",
+          "ip address 10.0.12.1 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.1.1 255.255.255.0",
+          "no shutdown"
+        ]
+      },
+      "R2": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R2",
+          "interface g0/0",
+          "ip address 10.0.12.2 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.2.1 255.255.255.0",
+          "no shutdown"
+        ]
+      }
+    },
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "R1: OSPF process 1, router ID 1.1.1.1, both interfaces in area 0.",
+        "checks": [
+          {
+            "device": "R1",
+            "path": ["routerId", 1],
+            "op": "eq",
+            "value": "1.1.1.1"
+          },
+          {
+            "device": "R1",
+            "path": ["ospfInterfaces", "GigabitEthernet0/0", "area"],
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "device": "R1",
+            "path": ["ospfInterfaces", "GigabitEthernet0/1", "area"],
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "solution": [
+          {
+            "device": "R1",
+            "lines": [
+              "router ospf 1",
+              "router-id 1.1.1.1",
+              "network 10.0.12.0 0.0.0.3 area 0",
+              "network 192.168.1.0 0.0.0.255 area 0"
+            ]
+          }
+        ],
+        "distractors": ["network 10.0.12.0 255.255.255.252 area 0"]
+      },
+      {
+        "id": "t2",
+        "text": "R2: OSPF process 1, router ID 2.2.2.2, both interfaces in area 0. R1 and R2 become neighbors.",
+        "checks": [
+          {
+            "device": "R2",
+            "path": ["routerId", 1],
+            "op": "eq",
+            "value": "2.2.2.2"
+          },
+          {
+            "device": "R2",
+            "path": ["ospfInterfaces", "GigabitEthernet0/0", "area"],
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "device": "R2",
+            "path": ["ospfInterfaces", "GigabitEthernet0/1", "area"],
+            "op": "eq",
+            "value": 0
+          },
+          {
+            "device": "R2",
+            "path": ["ospfNeighbors"],
+            "op": "includes",
+            "value": "R1"
+          }
+        ],
+        "solution": [
+          {
+            "device": "R2",
+            "lines": [
+              "router ospf 1",
+              "router-id 2.2.2.2",
+              "network 10.0.12.0 0.0.0.3 area 0",
+              "network 192.168.2.0 0.0.0.255 area 0"
+            ]
+          }
+        ],
+        "distractors": ["network 192.168.2.0 0.0.0.255 area 1"]
+      },
+      {
+        "id": "t3",
+        "text": "Stop OSPF hellos toward the PCs (G0/1 on both routers), and keep the neighbors.",
+        "checks": [
+          {
+            "device": "R1",
+            "path": ["ospfInterfaces", "GigabitEthernet0/1", "passive"],
+            "op": "eq",
+            "value": true
+          },
+          {
+            "device": "R2",
+            "path": ["ospfInterfaces", "GigabitEthernet0/1", "passive"],
+            "op": "eq",
+            "value": true
+          },
+          {
+            "device": "R1",
+            "path": ["ospfNeighbors"],
+            "op": "includes",
+            "value": "R2"
+          }
+        ],
+        "solution": [
+          {
+            "device": "R1",
+            "lines": ["router ospf 1", "passive-interface g0/1"]
+          },
+          {
+            "device": "R2",
+            "lines": ["router ospf 1", "passive-interface g0/1"]
+          }
+        ],
+        "distractors": ["passive-interface g0/0"]
+      }
+    ],
+    "commandProfile": ["cli-basics", "ospf"],
+    "explanation": {
+      "en": "`network <address> <wildcard> area <area>` enables OSPF on every interface whose address matches; `ip ospf 1 area 0` on the interface works too. A passive interface still advertises its network but sends no hellos, which is right toward PCs and wrong toward a neighbor. Set `router-id` first: on a real router, changing it once OSPF has chosen one only takes effect after `clear ip ospf process` (NetDrill applies it at once). Check with `show ip ospf neighbor` (FULL) and `show ip route ospf`."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.network.lab.002",
+    "rev": 1,
+    "type": "config-lab",
+    "topicId": "ospf",
+    "atoms": ["ospf.router-ospf", "ospf.network", "ospf.router-id", "ospf.show-ip-route-ospf"],
+    "level": 4,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1 and R3 already run OSPF. Configure R2 so PC1's and PC3's networks reach each other.",
+    "topologyId": "topo.lab-three-routers",
+    "devices": {
+      "R1": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R1",
+          "interface g0/0",
+          "ip address 10.0.12.1 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.1.1 255.255.255.0",
+          "no shutdown",
+          "router ospf 1",
+          "router-id 1.1.1.1",
+          "network 10.0.12.0 0.0.0.3 area 0",
+          "network 192.168.1.0 0.0.0.255 area 0",
+          "passive-interface g0/1"
+        ]
+      },
+      "R2": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R2",
+          "interface g0/0",
+          "ip address 10.0.12.2 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 10.0.23.2 255.255.255.252",
+          "no shutdown"
+        ]
+      },
+      "R3": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R3",
+          "interface g0/0",
+          "ip address 10.0.23.1 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.3.1 255.255.255.0",
+          "no shutdown",
+          "router ospf 1",
+          "router-id 3.3.3.3",
+          "network 10.0.23.0 0.0.0.3 area 0",
+          "network 192.168.3.0 0.0.0.255 area 0",
+          "passive-interface g0/1"
+        ]
+      }
+    },
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "R2: OSPF process 1 with router ID 2.2.2.2.",
+        "checks": [
+          {
+            "device": "R2",
+            "path": ["routerId", 1],
+            "op": "eq",
+            "value": "2.2.2.2"
+          }
+        ],
+        "solution": [
+          {
+            "device": "R2",
+            "lines": ["router ospf 1", "router-id 2.2.2.2"]
+          }
+        ],
+        "distractors": ["ospf router-id 2.2.2.2"]
+      },
+      {
+        "id": "t2",
+        "text": "R2: enable OSPF in area 0 on both links, so R1 learns 192.168.3.0/24 and R3 learns 192.168.1.0/24.",
+        "checks": [
+          {
+            "device": "R2",
+            "path": ["ospfNeighbors"],
+            "op": "includes",
+            "value": "R1"
+          },
+          {
+            "device": "R2",
+            "path": ["ospfNeighbors"],
+            "op": "includes",
+            "value": "R3"
+          },
+          {
+            "device": "R1",
+            "path": ["routes"],
+            "op": "includes",
+            "value": {
+              "code": "O",
+              "prefix": "192.168.3.0",
+              "mask": "255.255.255.0"
+            }
+          },
+          {
+            "device": "R3",
+            "path": ["routes"],
+            "op": "includes",
+            "value": {
+              "code": "O",
+              "prefix": "192.168.1.0",
+              "mask": "255.255.255.0"
+            }
+          }
+        ],
+        "solution": [
+          {
+            "device": "R2",
+            "lines": [
+              "router ospf 1",
+              "network 10.0.12.0 0.0.0.3 area 0",
+              "network 10.0.23.0 0.0.0.3 area 0"
+            ]
+          }
+        ],
+        "distractors": ["network 10.0.0.0 255.0.0.0 area 0"]
+      }
+    ],
+    "commandProfile": ["cli-basics", "ospf"],
+    "explanation": {
+      "en": "R2 sits in the middle, so both of its links need OSPF; one statement such as `network 10.0.0.0 0.255.255.255 area 0` would also match both. Check on R1 with `show ip route ospf`: 192.168.3.0/24 appears as `O` with cost 3 (three Gigabit hops)."
+    },
+    "status": "review"
+  }
+]

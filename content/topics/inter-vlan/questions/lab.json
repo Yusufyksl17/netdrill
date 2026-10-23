@@ -1,0 +1,105 @@
+[
+  {
+    "id": "inter-vlan.roas-subif.lab.001",
+    "rev": 1,
+    "type": "config-lab",
+    "topicId": "inter-vlan",
+    "atoms": [
+      "inter-vlan.roas-subif",
+      "inter-vlan.roas-encapsulation",
+      "inter-vlan.roas-trunk",
+      "trunking.mode-trunk"
+    ],
+    "level": 4,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "stem": "Set up router-on-a-stick so PC1 (VLAN {v1}) and PC2 (VLAN {v2}) can reach each other.",
+    "params": {
+      "v1": { "kind": "vlanId", "min": 2, "max": 99 },
+      "v2": { "kind": "vlanId", "min": 2, "max": 99 }
+    },
+    "paramConstraints": { "distinct": [["v1", "v2"]] },
+    "topologyId": "topo.roas-basic",
+    "devices": {
+      "R1": { "model": "isr2911", "initialConfig": ["hostname R1"] },
+      "SW1": {
+        "model": "c2960",
+        "initialConfig": [
+          "hostname SW1",
+          "vlan {v1}",
+          "name USERS",
+          "vlan {v2}",
+          "name SERVERS",
+          "interface f0/1",
+          "switchport mode access",
+          "switchport access vlan {v1}",
+          "interface f0/2",
+          "switchport mode access",
+          "switchport access vlan {v2}"
+        ]
+      }
+    },
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "SW1: make G0/1 (toward R1) a static 802.1Q trunk.",
+        "checks": [
+          {
+            "device": "SW1",
+            "path": ["interfaces", "GigabitEthernet0/1", "switchport", "mode"],
+            "op": "eq",
+            "value": "trunk"
+          }
+        ],
+        "solution": [{ "device": "SW1", "lines": ["interface g0/1", "switchport mode trunk"] }],
+        "distractors": ["switchport trunk encapsulation dot1q"]
+      },
+      {
+        "id": "t2",
+        "text": "R1: create G0/0.{v1} for VLAN {v1} with 192.168.{v1}.1/24, and G0/0.{v2} for VLAN {v2} with 192.168.{v2}.1/24.",
+        "checks": [
+          {
+            "device": "R1",
+            "path": ["subinterfaces"],
+            "op": "includes",
+            "value": { "vlan": "{v1}", "address": "192.168.{v1}.1", "mask": "255.255.255.0" }
+          },
+          {
+            "device": "R1",
+            "path": ["subinterfaces"],
+            "op": "includes",
+            "value": { "vlan": "{v2}", "address": "192.168.{v2}.1", "mask": "255.255.255.0" }
+          }
+        ],
+        "solution": [
+          {
+            "device": "R1",
+            "lines": [
+              "interface g0/0.{v1}",
+              "encapsulation dot1q {v1}",
+              "ip address 192.168.{v1}.1 255.255.255.0",
+              "interface g0/0.{v2}",
+              "encapsulation dot1q {v2}",
+              "ip address 192.168.{v2}.1 255.255.255.0"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "t3",
+        "text": "R1: bring G0/0 up.",
+        "checks": [
+          { "device": "R1", "path": ["linkUp"], "op": "includes", "value": "GigabitEthernet0/0" }
+        ],
+        "solution": [{ "device": "R1", "lines": ["interface g0/0", "no shutdown"] }],
+        "distractors": ["ip address 192.168.1.1 255.255.255.0"]
+      }
+    ],
+    "commandProfile": ["cli-basics", "l2-access-trunk", "router-subif"],
+    "explanation": {
+      "en": "The switch port toward the router must trunk so both VLANs arrive tagged. Each subinterface takes one VLAN tag (`encapsulation dot1q <vlan>`) before its IP address, which is the gateway of that VLAN. The physical interface needs only `no shutdown`: router interfaces start shut. Verify with `show ip interface brief` on R1 and `show interfaces trunk` on SW1."
+    },
+    "status": "review"
+  }
+]

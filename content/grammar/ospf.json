@@ -38,13 +38,13 @@
     "global": [
       {
         "pattern": "router ospf <process-id>",
-        "enters": "config-router",
+        "enters": "config-router-ospf",
         "negatable": true,
         "atom": "ospf.router-ospf",
         "models": ["c3560", "c3650", "isr2911", "isr4321"]
       }
     ],
-    "config-router": [
+    "config-router-ospf": [
       {
         "pattern": "router-id <ipv4>",
         "noPattern": "router-id [<ipv4>]",
@@ -166,7 +166,7 @@
     ]
   },
   "siblings": {
-    "config-router": [
+    "config-router-ospf": [
       "area",
       "auto-cost",
       "default",

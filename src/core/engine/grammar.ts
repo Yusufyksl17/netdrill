@@ -226,8 +226,14 @@ const NAVIGATION: { pattern: string; nav: 'exit' | 'end' | 'do' }[] = [
 /** Show commands that need privileged EXEC (spec App. A.1); other show commands also run in user EXEC. */
 const PRIVILEGED_SHOW = ['show running-config', 'show startup-config'];
 
-/** Interface range mode accepts the interface commands (IOS applies them to every member). */
-const INHERITS: Partial<Record<IosMode, IosMode>> = { 'config-if-range': 'config-if' };
+/**
+ * Interface range mode accepts the interface commands (IOS applies them to every member).
+ * The generic `config-router` mode accepts the commands of every routing protocol (D-P7-01).
+ */
+const INHERITS: Partial<Record<IosMode, IosMode[]>> = {
+  'config-if-range': ['config-if'],
+  'config-router': ['config-router-ospf', 'config-router-rip', 'config-router-eigrp'],
+};
 
 /** Merge grammar packs into one grammar, with navigation commands added to every config mode. */
 export function compileGrammar(packs: unknown[]): CompiledGrammar {
@@ -252,9 +258,11 @@ export function compileGrammar(packs: unknown[]): CompiledGrammar {
     }
   }
 
-  for (const [child, parent] of Object.entries(INHERITS) as [IosMode, IosMode][]) {
-    grammar[child].signatures.push(...grammar[parent].signatures);
-    for (const w of grammar[parent].siblings) grammar[child].siblings.add(w);
+  for (const [child, parents] of Object.entries(INHERITS) as [IosMode, IosMode[]][]) {
+    for (const parent of parents) {
+      grammar[child].signatures.push(...grammar[parent].signatures);
+      for (const w of grammar[parent].siblings) grammar[child].siblings.add(w);
+    }
   }
 
   // Most show commands also run in user EXEC; the configuration files need privileged EXEC.

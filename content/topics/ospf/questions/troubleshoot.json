@@ -1,0 +1,346 @@
+[
+  {
+    "id": "ospf.passive-interface.troubleshoot.001",
+    "rev": 1,
+    "type": "troubleshoot-lab",
+    "topicId": "ospf",
+    "atoms": ["ospf.passive-interface", "ospf.show-ip-ospf-interface"],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1 and R2 should be OSPF neighbors on their G0/0 link, but R1 has no OSPF routes. Find the fault and fix it.",
+    "topologyId": "topo.lab-two-routers",
+    "devices": {
+      "R1": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R1",
+          "interface g0/0",
+          "ip address 10.0.12.1 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.1.1 255.255.255.0",
+          "no shutdown",
+          "router ospf 1",
+          "router-id 1.1.1.1",
+          "network 10.0.12.0 0.0.0.3 area 0",
+          "network 192.168.1.0 0.0.0.255 area 0",
+          "passive-interface g0/0"
+        ],
+        "outputs": [
+          {
+            "command": "show ip ospf interface g0/0",
+            "lines": [
+              "GigabitEthernet0/0 is up, line protocol is up",
+              "  Internet Address 10.0.12.1/30, Area 0",
+              "  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1",
+              "  Transmit Delay is 1 sec, State DR, Priority 1",
+              "  Designated Router (ID) 1.1.1.1, Interface address 10.0.12.1",
+              "  No backup designated router on this network",
+              "  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5",
+              "    No Hellos (Passive interface)",
+              "  Neighbor Count is 0, Adjacent neighbor count is 0"
+            ]
+          }
+        ]
+      },
+      "R2": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R2",
+          "interface g0/0",
+          "ip address 10.0.12.2 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.2.1 255.255.255.0",
+          "no shutdown",
+          "router ospf 1",
+          "router-id 2.2.2.2",
+          "network 10.0.12.0 0.0.0.3 area 0",
+          "network 192.168.2.0 0.0.0.255 area 0"
+        ]
+      }
+    },
+    "symptom": "R1: 'show ip ospf neighbor' is empty.",
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "Fix R1 so that it forms an OSPF adjacency with R2.",
+        "checks": [
+          {
+            "device": "R1",
+            "path": ["ospfNeighbors"],
+            "op": "includes",
+            "value": "R2"
+          }
+        ],
+        "solution": [
+          {
+            "device": "R1",
+            "lines": ["router ospf 1", "no passive-interface g0/0"]
+          }
+        ],
+        "distractors": ["passive-interface g0/1"]
+      }
+    ],
+    "rootCause": {
+      "id": "rc",
+      "type": "mcq",
+      "stem": "What is the root cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Area mismatch between R1 and R2"
+        },
+        {
+          "id": "b",
+          "text": "R1 G0/0 is passive, so R1 sends no hellos to R2"
+        },
+        {
+          "id": "c",
+          "text": "Different OSPF process IDs"
+        },
+        {
+          "id": "d",
+          "text": "The R1–R2 link is administratively down"
+        }
+      ],
+      "correct": ["b"]
+    },
+    "commandProfile": ["cli-basics", "ospf"],
+    "explanation": {
+      "en": "'No Hellos (Passive interface)' in `show ip ospf interface g0/0` is the giveaway. `no passive-interface g0/0` under `router ospf 1` restores hellos; the network was still advertised, but no adjacency can form without hellos."
+    },
+    "misconceptions": ["M-PASSIVE-TOWARD-NEIGHBOR"],
+    "status": "review"
+  },
+  {
+    "id": "ospf.neighbor-requirements.troubleshoot.001",
+    "rev": 1,
+    "type": "troubleshoot-lab",
+    "topicId": "ospf",
+    "atoms": ["ospf.neighbor-requirements", "ospf.network"],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1 and R2 run OSPF but are not neighbors. Fix R2 without changing R1.",
+    "topologyId": "topo.lab-two-routers",
+    "devices": {
+      "R1": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R1",
+          "interface g0/0",
+          "ip address 10.0.12.1 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.1.1 255.255.255.0",
+          "no shutdown",
+          "router ospf 1",
+          "router-id 1.1.1.1",
+          "network 10.0.12.0 0.0.0.3 area 0",
+          "network 192.168.1.0 0.0.0.255 area 0"
+        ]
+      },
+      "R2": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R2",
+          "interface g0/0",
+          "ip address 10.0.12.2 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.2.1 255.255.255.0",
+          "no shutdown",
+          "router ospf 2",
+          "router-id 2.2.2.2",
+          "network 10.0.12.0 0.0.0.3 area 1",
+          "network 192.168.2.0 0.0.0.255 area 0"
+        ]
+      }
+    },
+    "symptom": "'show ip ospf neighbor' is empty on both routers.",
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "Fix R2 so it becomes R1's OSPF neighbor.",
+        "checks": [
+          {
+            "device": "R2",
+            "path": ["ospfNeighbors"],
+            "op": "includes",
+            "value": "R1"
+          },
+          {
+            "device": "R1",
+            "path": ["ospfInterfaces", "GigabitEthernet0/0", "area"],
+            "op": "eq",
+            "value": 0
+          }
+        ],
+        "solution": [
+          {
+            "device": "R2",
+            "lines": [
+              "router ospf 2",
+              "no network 10.0.12.0 0.0.0.3 area 1",
+              "network 10.0.12.0 0.0.0.3 area 0"
+            ]
+          }
+        ],
+        "distractors": ["router ospf 1"]
+      }
+    ],
+    "rootCause": {
+      "id": "rc",
+      "type": "mcq",
+      "stem": "What is the root cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The process IDs differ (1 and 2)"
+        },
+        {
+          "id": "b",
+          "text": "R2 puts the shared link in area 1, R1 in area 0"
+        },
+        {
+          "id": "c",
+          "text": "Both routers use the same router ID"
+        },
+        {
+          "id": "d",
+          "text": "R2 G0/0 is passive"
+        }
+      ],
+      "correct": ["b"]
+    },
+    "commandProfile": ["cli-basics", "ospf"],
+    "explanation": {
+      "en": "`show running-config | section router` shows the R1–R2 link in area 0 on R1 but area 1 on R2. Neighbors must agree on the area (and subnet, timers, authentication). The process IDs (1 and 2) do not have to match: they are local to each router."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.timers.troubleshoot.001",
+    "rev": 1,
+    "type": "troubleshoot-lab",
+    "topicId": "ospf",
+    "atoms": ["ospf.timers", "ospf.neighbor-requirements"],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1 and R2 do not become OSPF neighbors. Find the fault and fix it.",
+    "topologyId": "topo.lab-two-routers",
+    "devices": {
+      "R1": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R1",
+          "interface g0/0",
+          "ip address 10.0.12.1 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.1.1 255.255.255.0",
+          "no shutdown",
+          "router ospf 1",
+          "router-id 1.1.1.1",
+          "network 10.0.12.0 0.0.0.3 area 0",
+          "network 192.168.1.0 0.0.0.255 area 0"
+        ]
+      },
+      "R2": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R2",
+          "interface g0/0",
+          "ip address 10.0.12.2 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.2.1 255.255.255.0",
+          "no shutdown",
+          "router ospf 1",
+          "router-id 2.2.2.2",
+          "network 10.0.12.0 0.0.0.3 area 0",
+          "network 192.168.2.0 0.0.0.255 area 0",
+          "interface g0/0",
+          "ip ospf hello-interval 5"
+        ]
+      }
+    },
+    "symptom": "No OSPF adjacency on the R1–R2 link.",
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "Make R1 and R2 OSPF neighbors again, with the default timers.",
+        "checks": [
+          {
+            "device": "R1",
+            "path": ["ospfNeighbors"],
+            "op": "includes",
+            "value": "R2"
+          },
+          {
+            "device": "R2",
+            "path": ["interfaces", "GigabitEthernet0/0", "ospf", "hello"],
+            "op": "absent"
+          }
+        ],
+        "solution": [
+          {
+            "device": "R2",
+            "lines": ["interface g0/0", "no ip ospf hello-interval"]
+          }
+        ],
+        "distractors": ["ip ospf dead-interval 40"]
+      }
+    ],
+    "rootCause": {
+      "id": "rc",
+      "type": "mcq",
+      "stem": "What is the root cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The hello and dead intervals do not match on the link"
+        },
+        {
+          "id": "b",
+          "text": "The router IDs are the same"
+        },
+        {
+          "id": "c",
+          "text": "The interface costs differ"
+        },
+        {
+          "id": "d",
+          "text": "R1 G0/0 is passive"
+        }
+      ],
+      "correct": ["a"]
+    },
+    "commandProfile": ["cli-basics", "ospf"],
+    "explanation": {
+      "en": "R2's G0/0 has `ip ospf hello-interval 5`, which also sets its dead interval to 20. R1 uses 10 and 40. Hello and dead intervals must match, so the hellos are ignored. `no ip ospf hello-interval` puts both back to 10 and 40."
+    },
+    "status": "review"
+  }
+]

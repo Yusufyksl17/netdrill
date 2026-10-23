@@ -239,7 +239,7 @@ describe('practice flow', () => {
       'href',
       '/session/vlans?mode=quiz',
     );
-    expect(screen.getByText('0 of 22 questions solved')).toBeInTheDocument();
+    expect(screen.getByText('0 of 24 questions solved')).toBeInTheDocument();
   });
 
   it('a new command: Learn card first, and the answer right after it counts as helped', async () => {

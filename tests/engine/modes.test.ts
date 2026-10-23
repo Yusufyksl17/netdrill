@@ -28,7 +28,7 @@ describe('mode tracker (spec §5.4)', () => {
       'config-if',
       'config-vlan',
       'config-vlan',
-      'config-router',
+      'config-router-ospf',
     ]);
     expect(s.lines[2]!.before.context).toBe('20');
     expect(s.lines[1]!.viaGlobal).toBe(true);

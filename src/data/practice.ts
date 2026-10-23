@@ -11,8 +11,8 @@ import {
 import { loadBundledContent } from './content';
 
 /**
- * The content the practice screens use: questions a learner can answer now (every type except
- * the Phase 7 labs, not drafts), grouped by topic, plus atoms and misconceptions for feedback and the Library.
+ * The content the practice screens use: questions a learner can answer now (not drafts), grouped
+ * by topic, plus atoms and misconceptions for feedback and the Library.
  */
 
 export const PRACTICE_TYPES = [
@@ -24,6 +24,8 @@ export const PRACTICE_TYPES = [
   'type-command',
   'exhibit',
   'investigate',
+  'config-lab',
+  'troubleshoot-lab',
 ] as const;
 
 export type PracticeQuestion = QuestionOf<(typeof PRACTICE_TYPES)[number]>;

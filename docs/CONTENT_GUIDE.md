@@ -52,6 +52,13 @@ Runs in CI. It checks:
   two that normalise to the same), and every device must be in the topology; topology links
   must name real devices and valid interface names.
 
+- **Labs** (`config-lab`, `troubleshoot-lab`): every device is in the topology with the same
+  model, and topology links use canonical interface names; each `initialConfig` runs on the
+  simulator; stored outputs are valid and are not commands the lab generates; a config lab fails
+  every task before any change, a troubleshoot lab at least one; every `solution` line is
+  accepted, every task passes after the full solution, and each task passes once its own
+  solution has run (Guided mode applies them one by one).
+
 Warnings (e.g. a config atom without `verifyWith`) are printed but do not fail the check.
 
 The developer page `/content-preview` (Profile → Developer tools) shows every question with one
@@ -94,3 +101,24 @@ one item. Hand-written outputs use `source: "authored"`, stay `review` and get a
 `docs/VERIFY.md` so they can be compared with Packet Tracer. In an `investigate` scenario a
 learner can only run the stored commands, so store every command the questions need on each
 device, plus one or two that help rule things out.
+
+## Labs
+
+A lab (spec §4.4) is graded on the final device state, never on the keystrokes, so any valid way
+of reaching the goal passes. Fields:
+
+- `topologyId`: a topology under `content/topologies/` with every lab device in it. Keep lab
+  topologies within about 80 grid units wide so they fit a phone without scrolling.
+- `devices.<name>`: `model` and `initialConfig`, typed from global configuration mode. Type
+  `exit` before a global command that follows interface lines. A troubleshoot lab may add
+  `outputs` for show commands the simulator does not generate (they get a "saved before your
+  changes" note once the learner changes that device).
+- `tasks[]`: `text` (one goal), `checks` (state checks, see `src/core/sim/checks.ts` for the
+  view fields), `solution` (lines per device, from global configuration mode; the screen adds
+  `enable`, `configure terminal` and `end`) and optional `distractors` (wrong lines shown in
+  Guided mode).
+- `troubleshoot-lab` also has `symptom` and an optional `rootCause` sub-question.
+
+Every lab terminal starts at user EXEC (`R1>`), as in the exam. Check the effect, not the
+command: "OSPF runs on G0/0 in area 0" (`ospfInterfaces`) instead of "a network statement exists".
+Generated show outputs are listed in `GENERATED_SHOW` (`src/core/sim/show.ts`).

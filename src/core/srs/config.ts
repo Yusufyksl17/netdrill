@@ -41,7 +41,15 @@ export const ACTIVITIES = {
   quiz: ['mcq', 'multi-select', 'match', 'fill-blank', 'order-lines'],
   /** Level 5 (Phase 5): read show outputs, investigate devices. */
   diagnose: ['exhibit', 'investigate'],
+  /** Levels 4–5 (Phase 7): configure devices, fix broken networks. */
+  labs: ['config-lab', 'troubleshoot-lab'],
 } as const;
+
+/**
+ * Labs take minutes, not seconds, so they are their own activity and stay out of Daily Review
+ * (D-P7-06). A wrong lab still shows up under Mistakes.
+ */
+export const LAB_TYPES: readonly string[] = ACTIVITIES.labs;
 
 export type Activity = keyof typeof ACTIVITIES;
 

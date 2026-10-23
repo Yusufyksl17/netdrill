@@ -27,6 +27,6 @@ export function promptsFor(lines: string[], context: CliContext | undefined): st
  * otherwise, so `show ip ospf neighbor` is not shown on a switch.
  */
 export function exampleHost(atom: { mode?: string }, domain?: string): string {
-  const routerMode = atom.mode === 'config-router' || atom.mode === 'config-subif';
+  const routerMode = atom.mode?.startsWith('config-router') || atom.mode === 'config-subif';
   return domain === 'routing' || routerMode ? 'R1' : 'SW1';
 }

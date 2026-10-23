@@ -1,0 +1,108 @@
+[
+  {
+    "id": "static-routing.ip-route.troubleshoot.001",
+    "rev": 1,
+    "type": "troubleshoot-lab",
+    "topicId": "static-routing",
+    "atoms": ["static-routing.ip-route", "static-routing.route-install"],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
+    "stem": "PC1 cannot reach PC2. Find the fault on R1 and fix it.",
+    "topologyId": "topo.lab-two-routers",
+    "devices": {
+      "R1": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R1",
+          "interface g0/0",
+          "ip address 10.0.12.1 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.1.1 255.255.255.0",
+          "no shutdown",
+          "exit",
+          "ip route 192.168.2.0 255.255.255.0 10.0.21.2"
+        ]
+      },
+      "R2": {
+        "model": "isr2911",
+        "initialConfig": [
+          "hostname R2",
+          "interface g0/0",
+          "ip address 10.0.12.2 255.255.255.252",
+          "no shutdown",
+          "interface g0/1",
+          "ip address 192.168.2.1 255.255.255.0",
+          "no shutdown",
+          "exit",
+          "ip route 192.168.1.0 255.255.255.0 10.0.12.1"
+        ]
+      }
+    },
+    "symptom": "R1's routing table has no route to 192.168.2.0/24.",
+    "tasks": [
+      {
+        "id": "t1",
+        "text": "Fix R1's route to 192.168.2.0/24.",
+        "checks": [
+          {
+            "device": "R1",
+            "path": ["routes"],
+            "op": "includes",
+            "value": {
+              "code": "S",
+              "prefix": "192.168.2.0",
+              "mask": "255.255.255.0"
+            }
+          }
+        ],
+        "solution": [
+          {
+            "device": "R1",
+            "lines": [
+              "no ip route 192.168.2.0 255.255.255.0 10.0.21.2",
+              "ip route 192.168.2.0 255.255.255.0 10.0.12.2"
+            ]
+          }
+        ],
+        "distractors": ["ip route 192.168.2.0 255.255.255.0 10.0.12.1"]
+      }
+    ],
+    "rootCause": {
+      "id": "rc",
+      "type": "mcq",
+      "stem": "What is the root cause?",
+      "options": [
+        {
+          "id": "a",
+          "text": "R1's next hop 10.0.21.2 is not on a connected network, so the route is not installed"
+        },
+        {
+          "id": "b",
+          "text": "R2 has no return route to 192.168.1.0/24"
+        },
+        {
+          "id": "c",
+          "text": "The static route uses the wrong subnet mask"
+        },
+        {
+          "id": "d",
+          "text": "R1 G0/0 is shut down"
+        }
+      ],
+      "correct": ["a"]
+    },
+    "commandProfile": ["cli-basics", "static-routing"],
+    "explanation": {
+      "en": "The route is in `show running-config` but not in `show ip route`: its next hop 10.0.21.2 (a typo for 10.0.12.2) is on no network R1 knows, so IOS does not install it. Remove the bad route with `no ip route …` and add the right one."
+    },
+    "status": "review"
+  }
+]

@@ -61,6 +61,24 @@ export const MODES: Record<IosMode, ModeInfo> = {
     name: 'router configuration mode',
     parent: 'global',
   },
+  'config-router-ospf': {
+    promptSuffix: '(config-router)',
+    promptChar: '#',
+    name: 'router configuration mode (router ospf)',
+    parent: 'global',
+  },
+  'config-router-rip': {
+    promptSuffix: '(config-router)',
+    promptChar: '#',
+    name: 'router configuration mode (router rip)',
+    parent: 'global',
+  },
+  'config-router-eigrp': {
+    promptSuffix: '(config-router)',
+    promptChar: '#',
+    name: 'router configuration mode (router eigrp)',
+    parent: 'global',
+  },
   'dhcp-config': {
     promptSuffix: '(dhcp-config)',
     promptChar: '#',
@@ -87,9 +105,36 @@ export function isConfigMode(mode: IosMode): boolean {
   return mode !== 'user-exec' && mode !== 'priv-exec';
 }
 
+/**
+ * IOS shows `(config-router)` for every routing protocol, but each protocol has its own
+ * commands (D-P7-01). `config-router` itself accepts the commands of all three; it is kept for
+ * content that does not say which protocol it is in.
+ */
+export const ROUTER_MODES: IosMode[] = [
+  'config-router',
+  'config-router-ospf',
+  'config-router-rip',
+  'config-router-eigrp',
+];
+
+export function isRouterMode(mode: IosMode): boolean {
+  return ROUTER_MODES.includes(mode);
+}
+
 /** A configuration sub-mode (anything below global configuration). */
 export function isSubConfigMode(mode: IosMode): boolean {
   return isConfigMode(mode) && mode !== 'global';
+}
+
+/**
+ * Lines that take a learner from a start mode to global configuration mode. Labs start in user
+ * EXEC (`R1>`), as on the exam, so the learner types `enable` and `configure terminal` (Joseph,
+ * D-P7-02). Shared so other screens can start in user EXEC the same way.
+ */
+export function linesToConfig(start: IosMode): string[] {
+  if (start === 'user-exec') return ['enable', 'configure terminal'];
+  if (start === 'priv-exec') return ['configure terminal'];
+  return [];
 }
 
 export function prompt(state: CliState): string {

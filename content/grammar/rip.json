@@ -10,13 +10,13 @@
     "global": [
       {
         "pattern": "router rip",
-        "enters": "config-router",
+        "enters": "config-router-rip",
         "negatable": true,
         "atom": "rip.router-rip",
         "models": ["c3560", "c3650", "isr2911", "isr4321"]
       }
     ],
-    "config-router": [
+    "config-router-rip": [
       {
         "pattern": "version {1|2}",
         "noPattern": "version [{1|2}]",
@@ -32,14 +32,33 @@
         "pattern": "network <ipv4>",
         "negatable": true,
         "atom": "rip.network"
+      },
+      {
+        "pattern": "passive-interface <interface>",
+        "negatable": true,
+        "atom": "rip.passive-interface"
+      },
+      {
+        "pattern": "passive-interface default",
+        "negatable": true,
+        "atom": "rip.passive-interface"
+      },
+      {
+        "pattern": "default-information originate",
+        "negatable": true,
+        "atom": "rip.default-information"
       }
     ]
   },
   "siblings": {
-    "config-router": [
+    "config-router-rip": [
+      "default-metric",
+      "distance",
       "distribute-list",
+      "maximum-paths",
       "neighbor",
       "offset-list",
+      "redistribute",
       "timers",
       "validate-update-source"
     ]

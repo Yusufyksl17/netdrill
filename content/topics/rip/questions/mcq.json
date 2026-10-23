@@ -74,7 +74,7 @@
     "stem": "R1's Gi0/0 is 172.{o2}.{o3}.1/24. Which command, typed in RIP router mode, enables RIP on it?",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-rip",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },

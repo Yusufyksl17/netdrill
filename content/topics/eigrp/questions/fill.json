@@ -33,7 +33,7 @@
     "stem": "Enable EIGRP on the interface in {net}/30 only.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-eigrp",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },
@@ -105,7 +105,7 @@
     "stem": "Let EIGRP also use feasible successors whose metric is up to twice the best metric.",
     "context": {
       "device": "R1",
-      "mode": "config-router",
+      "mode": "config-router-eigrp",
       "prompt": "R1(config-router)#",
       "model": "isr2911"
     },

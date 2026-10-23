@@ -1,0 +1,62 @@
+{
+  "id": "topo.lab-three-routers",
+  "devices": [
+    {
+      "id": "PC1",
+      "type": "pc",
+      "model": "host",
+      "x": 15,
+      "y": 60
+    },
+    {
+      "id": "R1",
+      "type": "router",
+      "model": "isr2911",
+      "x": 0,
+      "y": 10
+    },
+    {
+      "id": "R2",
+      "type": "router",
+      "model": "isr2911",
+      "x": 40,
+      "y": 10
+    },
+    {
+      "id": "R3",
+      "type": "router",
+      "model": "isr2911",
+      "x": 80,
+      "y": 10
+    },
+    {
+      "id": "PC3",
+      "type": "pc",
+      "model": "host",
+      "x": 65,
+      "y": 60
+    }
+  ],
+  "links": [
+    {
+      "a": ["PC1", "FastEthernet0"],
+      "b": ["R1", "GigabitEthernet0/1"],
+      "label": "192.168.1.0/24"
+    },
+    {
+      "a": ["R1", "GigabitEthernet0/0"],
+      "b": ["R2", "GigabitEthernet0/0"],
+      "label": "10.0.12.0/30"
+    },
+    {
+      "a": ["R2", "GigabitEthernet0/1"],
+      "b": ["R3", "GigabitEthernet0/0"],
+      "label": "10.0.23.0/30"
+    },
+    {
+      "a": ["R3", "GigabitEthernet0/1"],
+      "b": ["PC3", "FastEthernet0"],
+      "label": "192.168.3.0/24"
+    }
+  ]
+}

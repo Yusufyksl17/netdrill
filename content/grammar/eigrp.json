@@ -22,15 +22,15 @@
     "global": [
       {
         "pattern": "router eigrp <as-number>",
-        "enters": "config-router",
+        "enters": "config-router-eigrp",
         "negatable": true,
         "atom": "eigrp.router-eigrp",
         "models": ["c3560", "c3650", "isr2911", "isr4321"]
       }
     ],
-    "config-router": [
+    "config-router-eigrp": [
       {
-        "pattern": "network <ipv4> <wildcard>",
+        "pattern": "network <ipv4> [<wildcard>]",
         "negatable": true,
         "atom": "eigrp.network"
       },
@@ -45,10 +45,37 @@
         "noPattern": "variance [<number:1-128>]",
         "negatable": true,
         "atom": "eigrp.variance"
+      },
+      {
+        "pattern": "auto-summary",
+        "negatable": true,
+        "atom": "eigrp.no-auto-summary"
+      },
+      {
+        "pattern": "passive-interface <interface>",
+        "negatable": true,
+        "atom": "eigrp.passive-interface"
+      },
+      {
+        "pattern": "passive-interface default",
+        "negatable": true,
+        "atom": "eigrp.passive-interface"
       }
     ]
   },
   "siblings": {
-    "config-router": ["auto-summary", "eigrp", "metric", "neighbor", "offset-list", "variance"]
+    "config-router-eigrp": [
+      "auto-summary",
+      "default-information",
+      "default-metric",
+      "distance",
+      "eigrp",
+      "maximum-paths",
+      "metric",
+      "neighbor",
+      "offset-list",
+      "redistribute",
+      "variance"
+    ]
   }
 }

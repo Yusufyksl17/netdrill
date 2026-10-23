@@ -239,7 +239,8 @@ export function TopologyView({
                 {shortInterface(link.b[1])}
               </Label>
               {link.label && (
-                <Label p={along(a, b, 0.5, -16)} className="font-medium">
+                // The subnet goes on the other side of the line from the interface names.
+                <Label p={along(a, b, 0.5, 16)} className="font-medium">
                   {link.label}
                 </Label>
               )}
