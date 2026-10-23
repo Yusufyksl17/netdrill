@@ -463,6 +463,27 @@ export const GrammarPackSchema = z.strictObject({
   siblings: z.partialRecord(IosModeSchema, z.array(z.string().min(1))).optional(),
 });
 
+// ---------- Scenario sets (Joseph, 2026-10-23) ----------
+
+/**
+ * One problem worked through with several questions in a fixed order, so the learner compares
+ * the commands that look at it back to back (e.g. which `show` command reveals what). The
+ * questions are ordinary questions of the topic; they also appear in the normal sessions.
+ */
+export const ScenarioSchema = z.strictObject({
+  /** `<topicId>.<slug>`, e.g. `ospf.no-neighbor`. */
+  id: AtomIdSchema,
+  topicId: TopicIdSchema,
+  title: z.string().min(1),
+  /** The situation, shown above every question of the set. */
+  problem: LocalizedSchema,
+  /** Question ids, asked in this order. */
+  steps: z.array(z.string().min(1)).min(3),
+  status: z.enum(['draft', 'review', 'published']),
+});
+
+export const ScenariosFileSchema = z.array(ScenarioSchema);
+
 // ---------- Inferred types ----------
 
 export type Localized = z.infer<typeof LocalizedSchema>;
@@ -478,3 +499,4 @@ export type SubItem = z.infer<typeof SubItemSchema>;
 export type Exhibit = z.infer<typeof ExhibitSchema>;
 export type Misconception = z.infer<typeof MisconceptionSchema>;
 export type Topology = z.infer<typeof TopologySchema>;
+export type Scenario = z.infer<typeof ScenarioSchema>;

@@ -554,5 +554,56 @@
     },
     "misconceptions": ["M-OSPF-TIMER-MISMATCH"],
     "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-ospf-interface.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-ospf-interface", "ospf.network", "ospf.passive-interface"],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "On R2, show ip ospf interface brief lists Gi0/0 but not Gi0/1, the 192.168.2.0/24 LAN. What is the most likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No network statement (or ip ospf area command) covers Gi0/1"
+      },
+      {
+        "id": "b",
+        "text": "Gi0/1 is a passive interface"
+      },
+      {
+        "id": "c",
+        "text": "The hello timers on Gi0/1 differ from R1's"
+      },
+      {
+        "id": "d",
+        "text": "R2's router ID is the same as Gi0/1's address"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "A passive interface is still an OSPF interface: it is listed and its network is advertised; it only sends no hellos."
+      },
+      "c": {
+        "en": "Timers affect neighbors, not which interfaces are in OSPF. There is no OSPF neighbor on a LAN with only PCs anyway."
+      },
+      "d": {
+        "en": "The router ID can be any interface address; that does not take an interface out of OSPF."
+      }
+    },
+    "explanation": {
+      "en": "show ip ospf interface brief lists every interface OSPF runs on, passive ones too. A missing interface is not covered by any network statement or ip ospf area command."
+    },
+    "status": "review"
   }
 ]

@@ -5,11 +5,13 @@ import {
   GrammarPackSchema,
   MisconceptionsFileSchema,
   QuestionSchema,
+  ScenariosFileSchema,
   TopicsFileSchema,
   TopologySchema,
   type CommandAtom,
   type Misconception,
   type Question,
+  type Scenario,
   type Topic,
   type Topology,
 } from './schema';
@@ -34,6 +36,8 @@ export interface ContentSource {
   atoms: ContentFile[];
   /** `content/topics/<topicId>/questions/*.json` */
   questions: ContentFile[];
+  /** `content/topics/<topicId>/scenarios.json` (optional per topic). */
+  scenarios?: ContentFile[];
 }
 
 export interface ContentIssue {
@@ -55,6 +59,7 @@ export interface ContentBundle {
   topologies: Located<Topology>[];
   atoms: Located<CommandAtom>[];
   questions: Located<Question>[];
+  scenarios: Located<Scenario>[];
 }
 
 function zodIssues(path: string, error: z.ZodError, data: unknown): ContentIssue[] {
@@ -96,6 +101,7 @@ export function sourceFromFiles(files: ContentFile[]): ContentSource {
     topologies: under(/^content\/topologies\/[^/]+\.json$/),
     atoms: under(/^content\/topics\/[^/]+\/atoms\.json$/),
     questions: under(/^content\/topics\/[^/]+\/questions\/[^/]+\.json$/),
+    scenarios: under(/^content\/topics\/[^/]+\/scenarios\.json$/),
   };
 }
 
@@ -113,6 +119,7 @@ export function loadContent(src: ContentSource): { bundle: ContentBundle; issues
     topologies: [],
     atoms: [],
     questions: [],
+    scenarios: [],
   };
 
   function parse<S extends z.ZodType>(file: ContentFile, schema: S): z.infer<S> | undefined {
@@ -179,6 +186,26 @@ export function loadContent(src: ContentSource): { bundle: ContentBundle; issues
     for (const question of parseItems(file, QuestionSchema)) {
       checkFolder(file.path, question);
       bundle.questions.push({ item: question, path: file.path });
+    }
+  }
+  const questionTopic = new Map(bundle.questions.map(({ item }) => [item.id, item.topicId]));
+  for (const file of src.scenarios ?? []) {
+    for (const scenario of parse(file, ScenariosFileSchema) ?? []) {
+      checkFolder(file.path, scenario);
+      for (const step of scenario.steps) {
+        const topic = questionTopic.get(step);
+        if (topic !== scenario.topicId) {
+          issues.push({
+            severity: 'error',
+            where: `${file.path} [${scenario.id}]`,
+            message:
+              topic === undefined
+                ? `step "${step}" is not a question`
+                : `step "${step}" belongs to topic "${topic}"`,
+          });
+        }
+      }
+      bundle.scenarios.push({ item: scenario, path: file.path });
     }
   }
   return { bundle, issues };

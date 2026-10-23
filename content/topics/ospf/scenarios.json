@@ -1,0 +1,36 @@
+[
+  {
+    "id": "ospf.no-neighbor",
+    "topicId": "ospf",
+    "title": "R1 and R2 are not neighbors",
+    "problem": {
+      "en": "R1 and R2 share 10.0.12.0/30 on G0/0, but R1 has no OSPF routes from R2. Find out why, one command at a time."
+    },
+    "steps": [
+      "ospf.show-ip-ospf-neighbor.type.002",
+      "ospf.show-ip-interface-brief.type.001",
+      "ospf.show-ip-ospf-interface.type.003",
+      "ospf.show-ip-ospf-interface.type.004",
+      "ospf.timers.exhibit.001",
+      "ospf.show-ip-ospf-neighbor.type.003",
+      "ospf.show-for-symptom.match.001"
+    ],
+    "status": "review"
+  },
+  {
+    "id": "ospf.missing-route",
+    "topicId": "ospf",
+    "title": "A LAN is missing from the routing table",
+    "problem": {
+      "en": "R1 and R2 are FULL OSPF neighbors, but R1 has no route to R2's LAN 192.168.2.0/24 (R2 Gi0/1). Find out why."
+    },
+    "steps": [
+      "ospf.show-ip-route-ospf.type.001",
+      "ospf.show-ip-ospf-interface.type.005",
+      "ospf.show-ip-ospf-interface.mcq.001",
+      "ospf.show-ip-protocols.type.002",
+      "ospf.show-commands.match.001"
+    ],
+    "status": "review"
+  }
+]

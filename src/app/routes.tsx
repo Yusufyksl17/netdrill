@@ -20,6 +20,9 @@ const PracticePage = lazyPage(() =>
   import('@/features/practice/PracticePage').then((m) => m.PracticePage),
 );
 const TopicPage = lazyPage(() => import('@/features/practice/TopicPage').then((m) => m.TopicPage));
+const ScenarioSessionPage = lazyPage(() =>
+  import('@/features/practice/SessionPage').then((m) => m.ScenarioSessionPage),
+);
 const SessionPage = lazyPage(() =>
   import('@/features/practice/SessionPage').then((m) => m.SessionPage),
 );
@@ -38,6 +41,7 @@ export const routes: RouteObject[] = [
     children: [
       // The session player is full screen, without the navigation (spec §7.2).
       { path: 'session/:topicId', element: <SessionPage /> },
+      { path: 'scenario/:scenarioId', element: <ScenarioSessionPage /> },
       { path: 'review/session', element: <ReviewSessionPage /> },
       { path: 'welcome', element: <WelcomePage /> },
       {

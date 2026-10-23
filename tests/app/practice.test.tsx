@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router';
@@ -239,6 +239,22 @@ describe('practice flow', () => {
     ).toHaveAttribute('href', '/practice/vlans');
     expect(screen.getByText(/more topics coming/)).toBeInTheDocument();
   });
+
+  it('lists scenario sets on a topic and shows the problem above each step', async () => {
+    renderAt('/practice/ospf');
+    const link = await screen.findByRole(
+      'link',
+      { name: /R1 and R2 are not neighbors/ },
+      { timeout: 5000 },
+    );
+    expect(link).toHaveAttribute('href', '/scenario/ospf.no-neighbor');
+    cleanup();
+    renderAt('/scenario/ospf.no-neighbor');
+    // A command new to the learner opens with its Learn card.
+    await userEvent.click(await screen.findByRole('button', { name: 'Got it' }, { timeout: 5000 }));
+    expect(await screen.findByText('Problem:', {}, { timeout: 5000 })).toBeInTheDocument();
+    expect(screen.getByText(/R1 and R2 share 10\.0\.12\.0\/30/)).toBeInTheDocument();
+  }, 20_000);
 
   it('offers Commands and Quiz on a topic, and Commands only asks typing questions', async () => {
     renderAt('/practice/vlans');

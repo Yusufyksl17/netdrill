@@ -3,9 +3,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { gradeQuestion, makeVariant, type CommandAtom, type QuestionResult } from '@/core/content';
 import { prompt, type IosMode } from '@/core/engine';
+import { useSettings } from '@/app/settings';
 import {
   buildMistakes,
   buildReview,
+  buildScenario,
   buildSession,
   requeue,
   type SessionItem,
@@ -120,11 +122,12 @@ export function SessionPage() {
   const { topicId = '' } = useParams();
   const [search] = useSearchParams();
   const learning = useLearning();
+  const settings = useSettings();
   const [round, setRound] = useState(0);
   const content = practiceContent();
   const topic = content.topics.find((t) => t.id === topicId);
   const questions = content.byTopic.get(topicId) ?? [];
-  const requested = Number(search.get('n')) || SESSION_LENGTHS.activity;
+  const requested = Number(search.get('n')) || settings.sessionLength;
   // A lab takes minutes: a Labs session is each of the topic's labs once (D-P7-06).
   const labCount = questions.filter(isLab).length;
   const length = Math.min(Math.max(1, search.get('mode') === 'labs' ? labCount : requested), 50);
@@ -148,6 +151,33 @@ export function SessionPage() {
       build={(seed) =>
         buildSession(topicCandidates(questions, learning), { length, seed, atom, types })
       }
+    />
+  );
+}
+
+/**
+ * A scenario set (Joseph, 2026-10-23): one problem, its questions in a fixed order, so the
+ * commands that look at it are compared back to back.
+ */
+export function ScenarioSessionPage() {
+  const { scenarioId = '' } = useParams();
+  const learning = useLearning();
+  const [round, setRound] = useState(0);
+  const scenario = practiceContent().scenarios.get(scenarioId);
+
+  if (!scenario) return <Empty text="This scenario does not exist." to="/practice" />;
+  if (learning === undefined) {
+    return <p className="p-8 text-center text-muted">Loading…</p>;
+  }
+  return (
+    <Player
+      key={round}
+      onRestart={() => setRound(round + 1)}
+      title={scenario.title}
+      banner={scenario.problem.en}
+      exitTo={`/practice/${scenario.topicId}`}
+      learning={learning}
+      build={(seed) => buildScenario(scenario.steps, seed)}
     />
   );
 }
@@ -217,11 +247,13 @@ interface PlayerProps {
   /** The session's questions, built once when the session starts. */
   build: (seed: number) => SessionItem[];
   emptyText?: string;
+  /** A scenario set's problem, shown above every question of the set. */
+  banner?: string;
   onRestart: () => void;
 }
 
 /** Session player (spec §7.2): one question at a time, full screen, Check → feedback. */
-function Player({ title, exitTo, learning, build, emptyText, onRestart }: PlayerProps) {
+function Player({ title, exitTo, learning, build, emptyText, banner, onRestart }: PlayerProps) {
   const navigate = useNavigate();
   const content = practiceContent();
   const [seed] = useState(() => Math.floor(Math.random() * 2 ** 31));
@@ -290,7 +322,7 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
       ...log,
       { questionId: q.id, outcome: r.outcome, atoms: q.atoms, retry: item?.relearn === true },
     ]);
-    if (r.outcome !== 'correct') setQueue(requeue(queue, index, seed));
+    if (r.outcome !== 'correct') setQueue(requeue(queue, index));
     const attempt = {
       questionId: q.id,
       questionRev: q.rev,
@@ -327,7 +359,7 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
       ...log,
       { questionId: q.id, outcome: 'incorrect', atoms: q.atoms, retry: item?.relearn === true },
     ]);
-    setQueue(requeue(queue, index, seed));
+    setQueue(requeue(queue, index));
     attemptId.current = undefined;
     void recordAttempt({
       questionId: q.id,
@@ -440,9 +472,13 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
           <X className="size-6" />
         </Button>
         <ProgressBar value={progress} label={`${title}: question ${index + 1}`} />
-        <span className="w-12 text-right text-sm text-muted tabular-nums">
+        <span className="flex w-14 items-center justify-end gap-1 text-sm text-muted tabular-nums">
           {item!.relearn ? (
-            <RotateCcw className="ml-auto size-4" aria-label="Try again" />
+            // The mistakes come back at the end: show how many are left to fix.
+            <>
+              <RotateCcw className="size-4" aria-label="Mistakes left" />
+              {queue.length - index}
+            </>
           ) : (
             `${questionNo}/${questionCount}`
           )}
@@ -462,10 +498,16 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
                 : 'max-w-2xl',
             )}
           >
+            {banner && (
+              <p className="rounded-xl border bg-surface px-4 py-3 text-sm">
+                <span className="font-semibold text-accent">Problem: </span>
+                {banner}
+              </p>
+            )}
             <div className="space-y-2">
               <p className="text-sm font-semibold tracking-wide text-accent uppercase">
                 {item!.relearn
-                  ? 'Try again'
+                  ? 'Fix your mistake'
                   : q.type === 'multi-select'
                     ? `Choose ${q.selectCount}`
                     : TYPE_LABEL[q.type]}
@@ -528,7 +570,7 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
                       onClick={check}
                       disabled={!draft}
                       className={cn(
-                        'ml-auto h-12 min-w-36 rounded-xl text-base font-semibold',
+                        'ml-auto h-12 min-w-28 sm:min-w-36 rounded-xl text-base font-semibold',
                         !draft && 'opacity-40',
                       )}
                     >

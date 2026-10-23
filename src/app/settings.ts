@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import { DAILY_GOAL, NEW_PER_DAY } from '@/core/srs/config';
+import { DAILY_GOAL, NEW_PER_DAY, SESSION_LENGTH_CHOICES } from '@/core/srs/config';
 import type { SoundPack } from '@/app/keySound';
 
 /** Learner settings kept on this device; the learning ones also sync to the account (D-P6-04). */
@@ -24,6 +24,8 @@ export interface Settings {
   keyPack: SoundPack;
   /** Keyboard sound volume, 0 … 1. */
   keyVolume: number;
+  /** Questions in a Commands, Quiz or Diagnose session (Joseph, 2026-10-23: 20 or 40). */
+  sessionLength: number;
 }
 
 const KEY = 'netdrill.settings';
@@ -38,6 +40,7 @@ const DEFAULTS: Settings = {
   keySound: !prefersTokens(),
   keyPack: 'deep',
   keyVolume: 0.6,
+  sessionLength: SESSION_LENGTH_CHOICES[0],
 };
 
 /**
@@ -51,6 +54,7 @@ export const SYNCED_SETTINGS = [
   'studiedTopics',
   'onboarded',
   'cliHelp',
+  'sessionLength',
 ] as const satisfies readonly (keyof Settings)[];
 export type SyncedSettings = Pick<Settings, (typeof SYNCED_SETTINGS)[number]>;
 

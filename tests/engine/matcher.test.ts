@@ -33,6 +33,21 @@ describe('matcher (spec §5.5)', () => {
     expect(r.outcome).not.toBe('correct');
   });
 
+  it('says what is missing when a line stops short or goes on too long (Joseph)', () => {
+    const atExec = { hostname: 'R1', mode: 'priv-exec' as const };
+    const filtered: CommandAnswer = {
+      lines: ['show running-config | include hostname'],
+      order: 'strict',
+    };
+    const short = check('show running-config', filtered, atExec);
+    expect(short.outcome).toBe('incorrect');
+    expect(short.errorClass).toBe('missing-filter');
+    const plain: CommandAnswer = { lines: ['show running-config'], order: 'strict' };
+    expect(check('show running-config | include hostname', plain, atExec).errorClass).toBe(
+      'extra-part',
+    );
+  });
+
   it('reports a different value as wrong-value with a token diff', () => {
     const r = check('vlan 42\nname HR', vlanAnswer);
     expect(r.outcome).toBe('incorrect');

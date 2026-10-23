@@ -2,6 +2,52 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-23 — Simpler screens, one rule for mistakes (Joseph's feedback)
+
+**D-UX-01 · A wrong answer comes back at the end of the same session.**
+Replaces spec §3.6's "re-asked once, 3–5 items later". Joseph saw wrong answers come back
+sometimes and not other times: a re-asked item answered wrong again was never asked a third
+time, and the 3–5 gap was invisible. Now every wrong (or "I don't know") answer is appended to
+the end of the session with new values; wrong again, it comes back again, at most
+`RELEARN_MAX` (2) times. The end of the session is a visible "Fix your mistake" round with a
+counter of what is left. Re-asked answers still count as assisted and are not in the score.
+
+**D-UX-02 · One number on Home and on a topic page.**
+Home showed the daily goal (16/20) next to "Today: 85 to review · 5 new", two unrelated counts.
+Home now keeps the goal ring and a Start review button with one line on what a review is; the
+due count stays on the Review page. A topic page shows "N of M questions solved" only.
+
+**D-UX-03 · The per-command level list leaves the topic page.**
+Joseph: nobody comes to check which command they type well; they come to practise. The mastery
+data is unchanged and still drives scheduling and the ladder gate; a command's steps are still
+in the Library ("Your progress").
+
+**D-UX-04 · Profile is one stats card and a settings list.**
+Removed from Profile: the 7-day review forecast, commands mastered per topic, accuracy per
+topic and per answer mode, and the weak-spot list (it is on Home). Settings are rows grouped
+under Account, Learning and Practice; "Your data" and "About and developer tools" are folded.
+
+**D-UX-05 · Session length 20 or 40 (replaces the fixed 10 of D-P3-09).**
+Joseph wants long typing sessions. The topic page has "Questions per session: 20 | 40"
+(default 20, synced setting `sessionLength`); it applies to Commands, Quiz and Diagnose. A topic
+with few templates still gives a shorter session, because only templates with parameters repeat.
+Daily Review and Mistakes stay at 15.
+
+**D-UX-06 · Precise feedback for a line that stops short or goes on too long.**
+`show running-config` for `show running-config | include hostname` said "a value (VLAN,
+address…) is different". The matcher now reports `missing-filter` (the missing part starts with
+`|`), `missing-part` or `extra-part`, each with its own message.
+
+**D-UX-07 · Scenario sets: one problem, the commands that look at it, back to back.**
+Joseph wants to learn which `show` command reveals what, by typing them in varied situations one
+after another. Normal sessions stay mixed (interleaving is what builds the exam skill of
+choosing the command); the comparison lives in scenario sets instead. A set is a problem plus an
+ordered list of the topic's questions (`content/topics/<topic>/scenarios.json`), listed on the
+topic page under Scenarios and played with the problem shown above every step. Mistakes come
+back at the end as in any session. Pilot: two OSPF sets ("R1 and R2 are not neighbors", "A LAN
+is missing from the routing table") with 8 new typed steps, a new mcq and a new match; Joseph
+decides after trying them whether other topics get sets.
+
 ## 2026-10-23 — Commands questions start at `R1>`
 
 **D-CMD-01 · Typing questions start in user EXEC, like the labs and the exam.**

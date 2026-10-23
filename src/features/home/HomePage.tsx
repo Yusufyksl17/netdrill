@@ -7,7 +7,7 @@ import { useLearning } from '@/data/learning';
 import { practiceContent } from '@/data/practice';
 import { Ring } from '@/features/practice/ui';
 
-/** Home (spec §7.1): daily goal ring, streak, today's plan, start review, weak spots. */
+/** Home (spec §7.1): daily goal ring, streak, start review, weak spots. */
 export function HomePage() {
   const learning = useLearning();
   const settings = useSettings();
@@ -70,9 +70,11 @@ export function HomePage() {
           )}
         </Link>
       </Button>
+      {/* One number on Home (Joseph, 2026-10-23): the daily goal. How many reviews are due is
+          on the Review page; here one line says what a review is. */}
       <p className="-mt-3 text-center text-sm text-muted">
         {todo > 0
-          ? `Today: ${learning.due.length} to review · ${fresh} new`
+          ? 'Questions you answered before come back just before you would forget them.'
           : 'Nothing due today. Practise any topic for fun.'}
       </p>
 

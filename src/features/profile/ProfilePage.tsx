@@ -1,12 +1,12 @@
-import { BookOpenCheck, ListChecks, Moon, Sun, Terminal } from 'lucide-react';
-import { useState } from 'react';
+import { BookOpenCheck, ChevronRight, Moon, Sun, Terminal } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router';
 import { lazyPage } from '@/app/lazy';
 import { updateSettings, useSettings, type Settings } from '@/app/settings';
-import { Link } from 'react-router';
 import { getTheme, setTheme, type Theme } from '@/app/theme';
-import { PagePlaceholder } from '@/components/PagePlaceholder';
-import { DAILY_GOAL_CHOICES, NEW_PER_DAY_CHOICES } from '@/core/srs/config';
+import { Segmented } from '@/components/Segmented';
 import { Button } from '@/components/ui/button';
+import { DAILY_GOAL_CHOICES, NEW_PER_DAY_CHOICES } from '@/core/srs/config';
 import {
   keySound,
   playKeySound,
@@ -18,10 +18,10 @@ import {
 const StatsSection = lazyPage(() => import('./StatsSection').then((m) => m.StatsSection));
 const AccountSection = lazyPage(() => import('./AccountSection').then((m) => m.AccountSection));
 
-const PACKS: { value: SoundPack; label: string; note: string }[] = [
-  { value: 'deep', label: 'Deep', note: 'deep, thocky' },
-  { value: 'tactile', label: 'Tactile', note: 'brighter' },
-  { value: 'office', label: 'Office', note: 'soft, quiet' },
+const PACKS: { value: SoundPack; label: string }[] = [
+  { value: 'deep', label: 'Deep' },
+  { value: 'tactile', label: 'Tactile' },
+  { value: 'office', label: 'Office' },
 ];
 
 /** Types a short "show" so the learner can hear a pack before picking it. */
@@ -39,6 +39,10 @@ const ANSWER_MODES: { value: Settings['answerMode']; label: string }[] = [
   { value: 'tokens', label: 'Tokens' },
 ];
 
+/**
+ * Profile (Joseph, 2026-10-23: "too many different things, tiring to read"): one stats card,
+ * the account, then the settings as one list of rows. Rarely used parts are folded.
+ */
 export function ProfilePage() {
   const [theme, setThemeState] = useState<Theme>(getTheme);
   const settings = useSettings();
@@ -49,119 +53,94 @@ export function ProfilePage() {
   }
 
   return (
-    <PagePlaceholder title="Profile" description="Stats, settings, account and sync.">
-      <section aria-labelledby="stats-title" className="space-y-3">
-        <h2 id="stats-title" className="text-lg font-semibold">
-          Stats
-        </h2>
-        <StatsSection />
-      </section>
+    <section aria-labelledby="page-title" className="mx-auto max-w-md space-y-6 pt-4">
+      <h1 id="page-title" className="text-2xl font-semibold tracking-tight">
+        Profile
+      </h1>
 
-      <AccountSection />
+      <StatsSection />
 
-      <section aria-labelledby="learning-title" className="space-y-3">
-        <h2 id="learning-title" className="text-lg font-semibold">
-          Learning
-        </h2>
-        <Choices
-          label="Daily goal (answers)"
-          values={DAILY_GOAL_CHOICES}
-          value={settings.dailyGoal}
-          onChange={(dailyGoal) => updateSettings({ dailyGoal })}
-        />
-        <Choices
-          label="New questions per day in Daily Review"
-          values={NEW_PER_DAY_CHOICES}
-          value={settings.newPerDay}
-          onChange={(newPerDay) => updateSettings({ newPerDay })}
-        />
-        <label className="block space-y-1 text-sm">
-          <span className="text-muted">Exam date (reviews are planned before it)</span>
-          <span className="flex gap-2">
+      <Group title="Account">
+        <div className="p-4">
+          <AccountSection />
+        </div>
+      </Group>
+
+      <Group title="Learning">
+        <Row label="Daily goal" note="answers a day">
+          <Segmented
+            label="Daily goal"
+            options={DAILY_GOAL_CHOICES.map((v) => ({ value: v as number, label: v }))}
+            value={settings.dailyGoal}
+            onChange={(dailyGoal) => updateSettings({ dailyGoal })}
+          />
+        </Row>
+        <Row label="New questions" note="a day in Daily Review">
+          <Segmented
+            label="New questions per day"
+            options={NEW_PER_DAY_CHOICES.map((v) => ({ value: v as number, label: v }))}
+            value={settings.newPerDay}
+            onChange={(newPerDay) => updateSettings({ newPerDay })}
+          />
+        </Row>
+        <Row label="Exam date" note="reviews are planned before it">
+          <span className="flex items-center gap-1">
             <input
               type="date"
+              aria-label="Exam date"
               value={settings.examDate}
               onChange={(e) => updateSettings({ examDate: e.target.value })}
-              className="h-10 rounded-lg border bg-surface px-3"
+              className="h-9 rounded-lg border bg-surface px-2 text-sm"
             />
             {settings.examDate && (
-              <Button variant="ghost" onClick={() => updateSettings({ examDate: '' })}>
+              <Button variant="ghost" size="sm" onClick={() => updateSettings({ examDate: '' })}>
                 Clear
               </Button>
             )}
           </span>
-        </label>
-        <Button variant="outline" asChild>
-          <Link to="/welcome?edit=topics">
-            <ListChecks aria-hidden="true" /> Topics I have studied
-          </Link>
-        </Button>
-      </section>
+        </Row>
+        <Link
+          to="/welcome?edit=topics"
+          className="flex items-center justify-between px-4 py-3 text-sm hover:bg-bg/40"
+        >
+          Topics I have studied
+          <ChevronRight className="size-4 text-muted" aria-hidden="true" />
+        </Link>
+      </Group>
 
-      <section aria-labelledby="practice-title" className="space-y-3">
-        <h2 id="practice-title" className="text-lg font-semibold">
-          Practice
-        </h2>
-        <div className="space-y-1">
-          <p className="text-sm text-muted">Typed commands start in</p>
-          <div role="group" aria-label="Answer mode" className="flex gap-2">
-            {ANSWER_MODES.map(({ value, label }) => (
-              <Button
-                key={value}
-                variant={settings.answerMode === value ? 'default' : 'outline'}
-                aria-pressed={settings.answerMode === value}
-                onClick={() => updateSettings({ answerMode: value })}
-              >
-                {label}
-              </Button>
-            ))}
-          </div>
-        </div>
-        <label className="flex items-center gap-3 text-sm">
-          <input
-            type="checkbox"
-            checked={settings.cliHelp}
-            onChange={(e) => updateSettings({ cliHelp: e.target.checked })}
-            className="size-4 accent-[var(--accent)]"
+      <Group title="Practice">
+        <Row label="Typed commands" note="how you answer">
+          <Segmented
+            label="Answer mode"
+            options={ANSWER_MODES}
+            value={settings.answerMode}
+            onChange={(answerMode) => updateSettings({ answerMode })}
           />
-          Tab completion and ? help in the terminal (marks the answer as helped)
-        </label>
-      </section>
-      <section aria-labelledby="sound-title" className="space-y-3">
-        <h2 id="sound-title" className="text-lg font-semibold">
-          Sound
-        </h2>
-        <label className="flex items-center gap-3 text-sm">
-          <input
-            type="checkbox"
-            checked={settings.keySound}
-            onChange={(e) => updateSettings({ keySound: e.target.checked })}
-            className="size-4 accent-[var(--accent)]"
-          />
-          Keyboard sound when typing commands
-        </label>
+        </Row>
+        <Toggle
+          label="Tab completion and ? help"
+          note="An answer with help counts as helped."
+          checked={settings.cliHelp}
+          onChange={(cliHelp) => updateSettings({ cliHelp })}
+        />
+        <Toggle
+          label="Keyboard sound"
+          checked={settings.keySound}
+          onChange={(on) => updateSettings({ keySound: on })}
+        />
         {settings.keySound && (
-          <>
-            <div className="space-y-1">
-              <p className="text-sm text-muted">Keyboard</p>
-              <div role="group" aria-label="Keyboard" className="flex flex-wrap gap-2">
-                {PACKS.map(({ value, label, note }) => (
-                  <Button
-                    key={value}
-                    variant={settings.keyPack === value ? 'default' : 'outline'}
-                    aria-pressed={settings.keyPack === value}
-                    onClick={() => {
-                      updateSettings({ keyPack: value });
-                      preview(value, settings.keyVolume);
-                    }}
-                  >
-                    {label} <span className="text-xs opacity-70">{note}</span>
-                  </Button>
-                ))}
-              </div>
-            </div>
-            <label className="block space-y-1 text-sm">
-              <span className="text-muted">Volume: {Math.round(settings.keyVolume * 100)}%</span>
+          <div className="space-y-3 px-4 py-3">
+            <Segmented
+              label="Keyboard"
+              options={PACKS}
+              value={settings.keyPack}
+              onChange={(keyPack) => {
+                updateSettings({ keyPack });
+                preview(keyPack, settings.keyVolume);
+              }}
+            />
+            <label className="flex items-center gap-3 text-sm text-muted">
+              Volume
               <input
                 type="range"
                 min={0.05}
@@ -170,7 +149,7 @@ export function ProfilePage() {
                 value={settings.keyVolume}
                 onChange={(e) => updateSettings({ keyVolume: Number(e.target.value) })}
                 onPointerUp={() => preview(settings.keyPack, settings.keyVolume)}
-                className="block w-full max-w-xs accent-[var(--accent)]"
+                className="block flex-1 accent-[var(--accent)]"
               />
             </label>
             <input
@@ -183,98 +162,118 @@ export function ProfilePage() {
               autoCorrect="off"
               autoComplete="off"
               spellCheck={false}
-              className="h-10 w-full max-w-xs rounded-lg border bg-surface px-3 font-mono text-sm"
+              className="h-9 w-full rounded-lg border bg-surface px-3 font-mono text-sm"
             />
-          </>
+          </div>
         )}
-      </section>
+        <Row label="Theme">
+          <Segmented
+            label="Theme"
+            options={[
+              {
+                value: 'dark' as Theme,
+                label: (
+                  <>
+                    <Moon aria-hidden="true" /> Dark
+                  </>
+                ),
+              },
+              {
+                value: 'light' as Theme,
+                label: (
+                  <>
+                    <Sun aria-hidden="true" /> Light
+                  </>
+                ),
+              },
+            ]}
+            value={theme}
+            onChange={choose}
+          />
+        </Row>
+      </Group>
 
-      <section aria-labelledby="appearance-title" className="space-y-3">
-        <h2 id="appearance-title" className="text-lg font-semibold">
-          Appearance
-        </h2>
-        <div role="group" aria-label="Theme" className="flex gap-2">
-          <Button
-            variant={theme === 'dark' ? 'default' : 'outline'}
-            aria-pressed={theme === 'dark'}
-            onClick={() => choose('dark')}
-          >
-            <Moon aria-hidden="true" /> Dark
-          </Button>
-          <Button
-            variant={theme === 'light' ? 'default' : 'outline'}
-            aria-pressed={theme === 'light'}
-            onClick={() => choose('light')}
-          >
-            <Sun aria-hidden="true" /> Light
-          </Button>
+      <details className="group rounded-2xl border bg-surface">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm text-muted [&::-webkit-details-marker]:hidden">
+          About and developer tools
+          <ChevronRight
+            className="size-4 transition-transform group-open:rotate-90"
+            aria-hidden="true"
+          />
+        </summary>
+        <div className="space-y-3 px-4 pb-4 text-sm text-muted">
+          <p>
+            NetDrill is an independent learning project and is not affiliated with, endorsed by or
+            sponsored by Cisco Systems, Inc. Cisco, CCNA, Cisco IOS and Packet Tracer are trademarks
+            or registered trademarks of Cisco Systems, Inc. All questions are original and do not
+            contain exam content.
+          </p>
+          <p>Code: MIT licence. Question content: CC BY-SA 4.0.</p>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/playground">
+                <Terminal aria-hidden="true" /> Engine playground
+              </Link>
+            </Button>
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/content-preview">
+                <BookOpenCheck aria-hidden="true" /> Content preview
+              </Link>
+            </Button>
+          </div>
         </div>
-      </section>
-
-      <section aria-labelledby="dev-title" className="space-y-2">
-        <h2 id="dev-title" className="text-lg font-semibold">
-          Developer tools
-        </h2>
-        <p className="text-sm text-muted">
-          Try the command engine directly (abbreviations, modes and IOS error messages), or browse
-          the question content and check that every item grades itself.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" asChild>
-            <Link to="/playground">
-              <Terminal aria-hidden="true" /> Engine playground
-            </Link>
-          </Button>
-          <Button variant="outline" asChild>
-            <Link to="/content-preview">
-              <BookOpenCheck aria-hidden="true" /> Content preview
-            </Link>
-          </Button>
-        </div>
-      </section>
-
-      <section aria-labelledby="about-title" className="space-y-2">
-        <h2 id="about-title" className="text-lg font-semibold">
-          About
-        </h2>
-        <p className="text-sm text-muted">
-          NetDrill is an independent learning project and is not affiliated with, endorsed by or
-          sponsored by Cisco Systems, Inc. Cisco, CCNA, Cisco IOS and Packet Tracer are trademarks
-          or registered trademarks of Cisco Systems, Inc. All questions are original and do not
-          contain exam content.
-        </p>
-        <p className="text-sm text-muted">Code: MIT licence. Question content: CC BY-SA 4.0.</p>
-      </section>
-    </PagePlaceholder>
+      </details>
+    </section>
   );
 }
 
-function Choices<T extends number>({
+/** A titled card whose rows are separated by lines. */
+function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section aria-label={title} className="space-y-2">
+      <h2 className="px-1 text-sm font-semibold text-muted">{title}</h2>
+      <div className="divide-y rounded-2xl border bg-surface">{children}</div>
+    </section>
+  );
+}
+
+/** One setting: its name on the left, the control on the right (below it on a narrow screen). */
+function Row({ label, note, children }: { label: string; note?: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3">
+      <div className="min-w-0 text-sm">
+        <p>{label}</p>
+        {note && <p className="text-xs text-muted">{note}</p>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function Toggle({
   label,
-  values,
-  value,
+  note,
+  checked,
   onChange,
 }: {
   label: string;
-  values: readonly T[];
-  value: number;
-  onChange: (v: T) => void;
+  note?: string;
+  checked: boolean;
+  onChange: (value: boolean) => void;
 }) {
   return (
-    <div className="space-y-1">
-      <p className="text-sm text-muted">{label}</p>
-      <div role="group" aria-label={label} className="flex gap-2">
-        {values.map((v) => (
-          <Button
-            key={v}
-            variant={value === v ? 'default' : 'outline'}
-            aria-pressed={value === v}
-            onClick={() => onChange(v)}
-          >
-            {v}
-          </Button>
-        ))}
-      </div>
-    </div>
+    <label className="flex cursor-pointer items-center justify-between gap-4 px-4 py-3 text-sm">
+      <span className="min-w-0">
+        <span className="block">{label}</span>
+        {note && <span className="block text-xs text-muted">{note}</span>}
+      </span>
+      <input
+        type="checkbox"
+        role="switch"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="size-5 shrink-0 accent-[var(--accent)]"
+      />
+    </label>
   );
 }

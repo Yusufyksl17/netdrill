@@ -194,7 +194,7 @@ function compare(
       if (!diff.some((x) => x.line === d.line && x.tokenIndex === d.tokenIndex)) diff.push(d);
     }
   }
-  if (diff.length > 0) return { outcome: 'incorrect', errorClass: 'wrong-value', diff, score };
+  if (diff.length > 0) return { outcome: 'incorrect', errorClass: diffClass(diff), diff, score };
 
   if (harmful.length === 0 && matched > 0) {
     return { outcome: 'partial', errorClass: 'missing-line', score };
@@ -204,6 +204,20 @@ function compare(
     return { outcome: 'incorrect', errorClass: 'missing-line', score };
   }
   return { outcome: 'incorrect', errorClass: 'wrong-command', score };
+}
+
+/**
+ * What kind of difference a same-command diff is (Joseph, 2026-10-23): a line that stops short
+ * (e.g. `show running-config` for `show running-config | include hostname`) or goes on too long
+ * is not "a different value".
+ */
+function diffClass(diff: Diff): ErrorClass {
+  if (diff.every((d) => d.got === undefined && d.expected !== undefined)) {
+    const first = diff.reduce((a, b) => (b.tokenIndex < a.tokenIndex ? b : a));
+    return first.expected === '|' ? 'missing-filter' : 'missing-part';
+  }
+  if (diff.every((d) => d.expected === undefined && d.got !== undefined)) return 'extra-part';
+  return 'wrong-value';
 }
 
 /** Answer-level detectors that need the task, not only the typed line (spec App. D). */

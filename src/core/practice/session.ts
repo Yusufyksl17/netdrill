@@ -1,5 +1,5 @@
 import { createRng, hashString, type Rng } from '../content/prng';
-import { RELEARN_GAP } from '../srs/config';
+import { RELEARN_MAX } from '../srs/config';
 
 /**
  * Topic practice sessions (spec §3.6): which questions to ask, in what order, and the
@@ -25,6 +25,8 @@ export interface SessionItem {
   variant: number;
   /** Re-asked after a wrong answer in this session (spec §3.6). */
   relearn?: boolean;
+  /** How many times this item has been re-asked so far. */
+  tries?: number;
 }
 
 export interface BuildOptions {
@@ -104,20 +106,22 @@ export function buildSession(candidates: SessionCandidate[], opts: BuildOptions)
 }
 
 /**
- * Relearning step (spec §3.6): put a wrong item back 3–5 places later, with new values.
- * Items already re-asked once are not re-asked again.
+ * Relearning step: a wrong item comes back at the end of the session, with new values (Joseph,
+ * 2026-10-23: one rule the learner can count on, instead of spec §3.6's "3–5 items later").
+ * Wrong again, it comes back again, up to RELEARN_MAX times.
  */
-export function requeue(queue: SessionItem[], index: number, seed: number): SessionItem[] {
+export function requeue(queue: SessionItem[], index: number): SessionItem[] {
   const item = queue[index];
-  if (!item || item.relearn) return queue;
-  const rng = createRng(hashString(`${seed}:relearn:${index}`));
-  const at = Math.min(queue.length, index + 1 + rng.int(RELEARN_GAP.min, RELEARN_GAP.max));
-  const copy: SessionItem = {
-    questionId: item.questionId,
-    variant: item.variant + 1,
-    relearn: true,
-  };
-  return [...queue.slice(0, at), copy, ...queue.slice(at)];
+  if (!item || (item.tries ?? 0) >= RELEARN_MAX) return queue;
+  return [
+    ...queue,
+    {
+      questionId: item.questionId,
+      variant: item.variant + 1,
+      relearn: true,
+      tries: (item.tries ?? 0) + 1,
+    },
+  ];
 }
 
 export interface ReviewCandidate {
@@ -198,4 +202,9 @@ export function buildMistakes(
     questionId: c.id,
     variant: hashString(`${opts.seed}:${c.id}`) % 10_000,
   }));
+}
+
+/** A scenario set: its steps in the given order, each with its own variant. */
+export function buildScenario(steps: readonly string[], seed: number): SessionItem[] {
+  return steps.map((id) => ({ questionId: id, variant: hashString(`${seed}:${id}`) % 10_000 }));
 }

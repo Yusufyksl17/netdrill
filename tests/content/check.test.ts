@@ -75,6 +75,27 @@ describe('content check', () => {
     expect(r.report.variantsChecked).toBe(10);
   });
 
+  it('checks that every scenario step is a question of its topic', () => {
+    const src = source([vlanAtom], [typeQ()]);
+    const scenario = (steps: string[]) => ({
+      id: 'vlans.demo',
+      topicId: 'vlans',
+      title: 'Demo',
+      problem: { en: 'x' },
+      steps,
+      status: 'review',
+    });
+    src.scenarios = [
+      {
+        path: 'content/topics/vlans/scenarios.json',
+        data: [scenario(['vlans.vlan.type.001', 'vlans.vlan.type.001', 'vlans.nope.type.001'])],
+      },
+    ];
+    const { bundle, issues } = loadContent(src);
+    expect(bundle.scenarios).toHaveLength(1);
+    expect(issues.map((i) => i.message)).toContain('step "vlans.nope.type.001" is not a question');
+  });
+
   it('warns about atoms that cannot be practised or mastered', () => {
     const accessAtom = atom('access', {
       kind: 'config',

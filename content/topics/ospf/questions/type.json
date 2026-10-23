@@ -760,5 +760,254 @@
       "en": "show ip protocols lists Routing for Networks, Passive Interface(s), the router ID and the distance (110)."
     },
     "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-ospf-neighbor.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-ospf-neighbor"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1 should learn routes from R2 over G0/0, but they are missing. Start with the most direct check: does R1 list R2 as an OSPF neighbor?",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip ospf neighbor"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ip ospf neighbor lists each neighbor with its state. No line for R2 means no adjacency at all; a line stuck in INIT or EXSTART points to a different fault."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-interface-brief.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["interfaces-ipv4.show-ip-interface-brief"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R2 is not in R1's neighbor list. Before blaming OSPF, check that R1's G0/0 is up/up and has the address you expect, with one line per interface.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip interface brief"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "OSPF can only form a neighbor over an interface that is up/up. The brief view shows each interface's address and status, but not the mask; for the mask use show ip interface on that interface."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-ospf-interface.type.003",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-ospf-interface"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1's G0/0 is up/up. Is OSPF running on it, and in which area? Use the view with one line per OSPF interface.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip ospf interface brief"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "An interface missing from this list is not in OSPF: no network statement or ip ospf area command covers it. Passive interfaces are still listed here."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-ospf-interface.type.004",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-ospf-interface", "ospf.timers"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "G0/0 is in area 0 on both routers. Now look at the hello and dead timers of R1's GigabitEthernet0/0, to compare them with R2's.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip ospf interface GigabitEthernet0/0"],
+      "order": "strict",
+      "alternatives": [["show ip ospf interface"]]
+    },
+    "explanation": {
+      "en": "The detailed view shows the timers, together with the network type, priority and DR/BDR. Naming the interface shows only that one; without a name you get every OSPF interface. The brief view has none of these."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-ospf-neighbor.type.003",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-ospf-neighbor", "ospf.neighbor-states"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "You set R2's timers back to hello 10 and dead 40. Confirm that R1 and R2 have now reached the FULL state.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip ospf neighbor"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The same command as at the start, now as proof: R2 is listed and its state begins with FULL."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-route-ospf.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-route-ospf"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1 and R2 are FULL neighbors, but PCs behind R1 cannot reach R2's LAN 192.168.2.0/24. List only the OSPF routes in R1's routing table.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip route ospf"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "OSPF routes are marked O. A FULL neighbor with no O route for a network means R2 is not advertising that network."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-ospf-interface.type.005",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-ospf-interface"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "There is no O route for 192.168.2.0/24 on R1. On R2, check which interfaces run OSPF, one line per interface.",
+    "context": {
+      "device": "R2",
+      "mode": "priv-exec",
+      "prompt": "R2#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip ospf interface brief"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "R2 advertises the networks of the interfaces in this list. If its LAN interface is missing, OSPF does not know that network."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ospf.show-ip-protocols.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ospf",
+    "atoms": ["ospf.show-ip-protocols"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "On R2, confirm it with one command that shows the OSPF network statements and the passive interfaces.",
+    "context": {
+      "device": "R2",
+      "mode": "priv-exec",
+      "prompt": "R2#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip protocols"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Under \"Routing for Networks\" show ip protocols lists the network statements, and below them the passive interfaces. A LAN network missing from that list is the fault."
+    },
+    "status": "review"
   }
 ]

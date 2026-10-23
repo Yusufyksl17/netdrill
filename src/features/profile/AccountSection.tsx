@@ -1,4 +1,12 @@
-import { CloudUpload, Download, LogOut, RefreshCw, Trash2, Upload } from 'lucide-react';
+import {
+  ChevronRight,
+  CloudUpload,
+  Download,
+  LogOut,
+  RefreshCw,
+  Trash2,
+  Upload,
+} from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { Button } from '@/components/ui/button';
@@ -22,10 +30,7 @@ export function AccountSection() {
 
   return (
     <>
-      <section aria-labelledby="account-title" className="space-y-3">
-        <h2 id="account-title" className="text-lg font-semibold">
-          Account and sync
-        </h2>
+      <section aria-label="Account and sync" className="space-y-3">
         {!account.configured ? (
           <p className="text-sm text-muted">Sign-in is not set up yet.</p>
         ) : account.loading && !account.email ? (
@@ -244,71 +249,77 @@ function DataSection({ signedIn }: { signedIn: boolean }) {
   }
 
   return (
-    <section aria-labelledby="data-title" className="space-y-3">
-      <h2 id="data-title" className="text-lg font-semibold">
-        Your data
-      </h2>
-      <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={() => void downloadExport()}>
-          <Download aria-hidden="true" /> Download my data
-        </Button>
-        <Button variant="outline" onClick={() => file.current?.click()}>
-          <Upload aria-hidden="true" /> Import data
-        </Button>
-        <input
-          ref={file}
-          type="file"
-          accept="application/json,.json"
-          aria-label="NetDrill data file"
-          className="hidden"
-          onChange={(e) => void onFile(e.target.files?.[0])}
+    <details className="group mt-4 border-t pt-3">
+      <summary className="flex cursor-pointer list-none items-center justify-between text-sm text-muted [&::-webkit-details-marker]:hidden">
+        Your data: download, import, erase
+        <ChevronRight
+          className="size-4 transition-transform group-open:rotate-90"
+          aria-hidden="true"
         />
-      </div>
-      {message && (
-        <p role="status" className="text-sm text-muted">
-          {message}
-        </p>
-      )}
-      {!signedIn &&
-        (!confirmErase ? (
-          <Button variant="ghost" className="text-danger" onClick={() => setConfirmErase(true)}>
-            <Trash2 aria-hidden="true" /> Erase progress on this device
+      </summary>
+      <div className="mt-3 space-y-3">
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={() => void downloadExport()}>
+            <Download aria-hidden="true" /> Download my data
           </Button>
-        ) : (
-          <div
-            role="alertdialog"
-            aria-label="Erase progress"
-            className="space-y-2 rounded-lg border border-danger p-3"
-          >
-            <p className="text-sm">
-              All answers on this device are deleted. Download your data first if you want to keep a
-              copy.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                className="bg-danger text-white hover:bg-danger/90"
-                onClick={() =>
-                  void eraseDevice().then(() => {
-                    setConfirmErase(false);
-                    setMessage('Progress on this device was erased.');
-                  })
-                }
-              >
-                Erase
-              </Button>
-              <Button variant="outline" onClick={() => setConfirmErase(false)}>
-                Cancel
-              </Button>
+          <Button variant="outline" onClick={() => file.current?.click()}>
+            <Upload aria-hidden="true" /> Import data
+          </Button>
+          <input
+            ref={file}
+            type="file"
+            accept="application/json,.json"
+            aria-label="NetDrill data file"
+            className="hidden"
+            onChange={(e) => void onFile(e.target.files?.[0])}
+          />
+        </div>
+        {message && (
+          <p role="status" className="text-sm text-muted">
+            {message}
+          </p>
+        )}
+        {!signedIn &&
+          (!confirmErase ? (
+            <Button variant="ghost" className="text-danger" onClick={() => setConfirmErase(true)}>
+              <Trash2 aria-hidden="true" /> Erase progress on this device
+            </Button>
+          ) : (
+            <div
+              role="alertdialog"
+              aria-label="Erase progress"
+              className="space-y-2 rounded-lg border border-danger p-3"
+            >
+              <p className="text-sm">
+                All answers on this device are deleted. Download your data first if you want to keep
+                a copy.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  className="bg-danger text-white hover:bg-danger/90"
+                  onClick={() =>
+                    void eraseDevice().then(() => {
+                      setConfirmErase(false);
+                      setMessage('Progress on this device was erased.');
+                    })
+                  }
+                >
+                  Erase
+                </Button>
+                <Button variant="outline" onClick={() => setConfirmErase(false)}>
+                  Cancel
+                </Button>
+              </div>
             </div>
-          </div>
-        ))}
-      {!signedIn && (
-        <p className="text-xs text-muted">
-          <CloudUpload aria-hidden="true" className="mr-1 inline size-3.5" />
-          Without an account, progress stays only in this browser.
-        </p>
-      )}
-    </section>
+          ))}
+        {!signedIn && (
+          <p className="text-xs text-muted">
+            <CloudUpload aria-hidden="true" className="mr-1 inline size-3.5" />
+            Without an account, progress stays only in this browser.
+          </p>
+        )}
+      </div>
+    </details>
   );
 }
 

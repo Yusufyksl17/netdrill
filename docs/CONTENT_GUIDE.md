@@ -12,6 +12,7 @@ How NetDrill questions are written and reviewed. The full content model is in
 | `content/grammar/*.json`                  | Grammar packs for the command engine (§5.3) |
 | `content/topics/<topic>/atoms.json`       | Command atoms of one topic (§4.3)           |
 | `content/topics/<topic>/questions/*.json` | Questions, one file per type (`mcq.json` …) |
+| `content/topics/<topic>/scenarios.json`   | Scenario sets of one topic (optional)       |
 | `content/topologies/*.json`               | Topologies for exhibits and scenarios       |
 
 The schemas are in `src/core/content/schema.ts` (Zod). Objects are strict: a misspelt field
@@ -131,3 +132,13 @@ of reaching the goal passes. Fields:
 Every lab terminal starts at user EXEC (`R1>`), as in the exam. Check the effect, not the
 command: "OSPF runs on G0/0 in area 0" (`ospfInterfaces`) instead of "a network statement exists".
 Generated show outputs are listed in `GENERATED_SHOW` (`src/core/sim/show.ts`).
+
+## Scenario sets
+
+A scenario set (D-UX-07) is one problem worked through with several questions in a fixed order,
+so the learner compares the commands that look at it back to back. Fields: `id`
+(`<topic>.<slug>`), `topicId`, `title`, `problem` (shown above every step), `steps` (question
+ids of the same topic, at least 3) and `status`. The steps are ordinary questions and also appear
+in normal sessions, so write each stem so it reads well alone. A good set moves from the most
+direct check to the cause and ends with a comparison (a match of "question I have" → "command
+that answers it") or a check that proves the fix.

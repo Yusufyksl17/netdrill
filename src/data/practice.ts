@@ -5,6 +5,7 @@ import {
   type GradableType,
   type Misconception,
   type QuestionOf,
+  type Scenario,
   type Topic,
   type Topology,
 } from '@/core/content';
@@ -41,6 +42,9 @@ export interface PracticeContent {
   tokenPool: Map<string, string[]>;
   /** Topologies by id (exhibits and investigate scenarios). */
   topologies: Map<string, Topology>;
+  /** Scenario sets by id, and per topic in file order (only those whose steps can all be asked). */
+  scenarios: Map<string, Scenario>;
+  scenariosByTopic: Map<string, Scenario[]>;
 }
 
 function isPracticeQuestion(q: QuestionOf<GradableType>): q is PracticeQuestion {
@@ -74,6 +78,16 @@ export function practiceContent(): PracticeContent {
   for (const atom of atoms.values()) {
     atomsByTopic.set(atom.topicId, [...(atomsByTopic.get(atom.topicId) ?? []), atom]);
   }
+  const scenarios = new Map(
+    bundle.scenarios
+      .map(({ item }) => item)
+      .filter((sc) => sc.status !== 'draft' && sc.steps.every((id) => questions.has(id)))
+      .map((sc) => [sc.id, sc]),
+  );
+  const scenariosByTopic = new Map<string, Scenario[]>();
+  for (const sc of scenarios.values()) {
+    scenariosByTopic.set(sc.topicId, [...(scenariosByTopic.get(sc.topicId) ?? []), sc]);
+  }
   cached = {
     topics: [...bundle.topics].sort((a, b) => a.order - b.order),
     questions,
@@ -83,6 +97,8 @@ export function practiceContent(): PracticeContent {
     misconceptions: new Map(bundle.misconceptions.map((m) => [m.id, m])),
     tokenPool,
     topologies: new Map(bundle.topologies.map(({ item }) => [item.id, item])),
+    scenarios,
+    scenariosByTopic,
   };
   return cached;
 }

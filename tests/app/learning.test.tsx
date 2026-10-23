@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -56,11 +56,13 @@ describe('onboarding (spec §7.2)', () => {
 describe('Home and Review (spec §7.1)', () => {
   beforeEach(() => updateSettings({ onboarded: true }));
 
-  it('Home shows the goal ring, the streak and today’s plan', async () => {
+  it('Home shows the goal ring, the streak and one review button, without a due count', async () => {
     renderAt('/');
     expect(await screen.findByRole('img', { name: 'Daily goal: 0/20' }, OPTS)).toBeInTheDocument();
     expect(screen.getByText('day streak')).toBeInTheDocument();
-    expect(screen.getByText(/Today: 0 to review · \d+ new/)).toBeInTheDocument();
+    // One number on Home (Joseph, 2026-10-23): the due count is on the Review page.
+    expect(screen.getByRole('link', { name: /Start review/ })).toBeInTheDocument();
+    expect(screen.queryByText(/to review/)).not.toBeInTheDocument();
   });
 
   it('Review lists Daily Review and Mistakes; a wrong answer appears in Mistakes', async () => {
@@ -129,7 +131,7 @@ describe('Home and Review (spec §7.1)', () => {
 describe('mastery breakdown (spec §6.3)', () => {
   beforeEach(() => updateSettings({ onboarded: true }));
 
-  it('the topic page lists commands with a breakdown that explains the number', async () => {
+  it('the topic page shows one number; the per-command breakdown is in the Library', async () => {
     await recordAttempt({
       questionId: 'vlans.create-name.type.001',
       questionRev: 1,
@@ -141,15 +143,27 @@ describe('mastery breakdown (spec §6.3)', () => {
       guessed: false,
     });
     renderAt('/practice/vlans');
-    const section = await screen.findByRole('region', { name: 'Your level per command' }, OPTS);
-    expect(screen.getByText(/^0 of \d+ commands mastered$/)).toBeInTheDocument();
-    // Levels, not tiny percentages (Joseph, Phase 4 check).
-    expect(within(section).queryByText(/\d+%/)).not.toBeInTheDocument();
-    expect(within(section).getAllByText(/^Recall$/).length).toBeGreaterThan(0);
-    await userEvent.click(within(section).getByText('Create a VLAN'));
-    // One mark per step, no point fractions (Joseph, 2026-10-18).
-    expect(within(section).getAllByText('In progress').length).toBeGreaterThan(0);
-    expect(within(section).queryByText(/points?\b/)).not.toBeInTheDocument();
-    expect(within(section).getAllByText(/Typing counts most/).length).toBeGreaterThan(0);
+    expect(await screen.findByText(/^1 of \d+ questions solved$/, {}, OPTS)).toBeInTheDocument();
+    // No per-command level list on the topic page (Joseph, 2026-10-23).
+    expect(screen.queryByText(/commands mastered/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Create a VLAN')).not.toBeInTheDocument();
+    expect(screen.getByRole('group', { name: 'Questions per session' })).toBeInTheDocument();
+  });
+
+  it('the Library shows a command’s steps with marks, no points', async () => {
+    await recordAttempt({
+      questionId: 'vlans.create-name.type.001',
+      questionRev: 1,
+      answeredAt: new Date().toISOString(),
+      outcome: 'correct',
+      rating: 3,
+      answerMode: 'typed',
+      hintsUsed: 0,
+      guessed: false,
+    });
+    renderAt('/library/vlans.vlan');
+    expect((await screen.findAllByText('In progress', {}, OPTS)).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/points?\b/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Typing counts most/)).toBeInTheDocument();
   });
 });

@@ -427,3 +427,13 @@ Open https://netdrill.vercel.app on PC and on phone.
   name their interface or process now; questions about a mode itself keep their start.
 - Joseph's check: Practice → any topic → Commands. The prompt shows `SW1>`/`R1>`; a command
   typed in the wrong mode gets the IOS message, and the correct answer starts with `enable`.
+
+### 2026-10-23 (simpler screens, Joseph's feedback)
+
+- Joseph found the screens cluttered and the mistakes rule unclear. One PR (D-UX-01 … D-UX-06):
+  every wrong answer comes back at the end of the session; Home shows one number (the daily
+  goal); the per-command level list left the topic page; Profile is one stats card and a short
+  settings list; 20 or 40 questions per session; precise feedback for a missing `| include`.
+- Scenario sets (D-UX-07): pilot with two OSPF sets on the OSPF topic page.
+- Next: Joseph tries the pilot (OSPF → Scenarios) and says whether other topics get sets.
+  V-316 added to the Packet Tracer list.

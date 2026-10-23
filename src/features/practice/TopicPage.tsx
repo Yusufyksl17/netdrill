@@ -1,11 +1,12 @@
-import { ArrowLeft, BookOpen, ListChecks, Network, Search, Terminal } from 'lucide-react';
+import { ArrowLeft, BookOpen, ListChecks, Network, Route, Search, Terminal } from 'lucide-react';
 import { Link, useParams } from 'react-router';
-import { ACTIVITIES, type Activity } from '@/core/srs/config';
+import { updateSettings, useSettings } from '@/app/settings';
+import { ACTIVITIES, SESSION_LENGTH_CHOICES, type Activity } from '@/core/srs/config';
 import { solvedQuestions } from '@/core/stats/stats';
 import { useLearning } from '@/data/learning';
 import { practiceContent } from '@/data/practice';
+import { Segmented } from '@/components/Segmented';
 import { cn } from '@/lib/utils';
-import { AtomMasteryList } from './Mastery';
 import { Ring } from './ui';
 
 const ACTIVITY_INFO: Record<Activity, { title: string; text: string; icon: typeof Terminal }> = {
@@ -21,16 +22,16 @@ export function TopicPage() {
   const content = practiceContent();
   const topic = content.topics.find((t) => t.id === topicId);
   const learning = useLearning();
+  const settings = useSettings();
   if (!topic) {
     return <p className="text-muted">Topic not found.</p>;
   }
   if (!learning) return <p className="text-muted">Loading…</p>;
-  const { attempts, mastery } = learning;
-  const atoms = (content.atomsByTopic.get(topic.id) ?? []).filter((a) => mastery.has(a.id));
-  // Facts are known, not mastered (they have no Recall level): count commands only.
-  const commands = atoms.filter((a) => a.kind !== 'fact');
-  const masteredCount = commands.filter((a) => mastery.get(a.id)!.mastered).length;
+  // One number per screen (Joseph, 2026-10-23): questions solved. The per-command levels stay
+  // behind the scenes for scheduling and in the Library.
+  const { attempts } = learning;
   const questions = content.byTopic.get(topic.id) ?? [];
+  const scenarios = content.scenariosByTopic.get(topic.id) ?? [];
   const solved = solvedQuestions(attempts);
   const progress = (list: typeof questions) =>
     list.length > 0 ? list.filter((q) => solved.has(q.id)).length / list.length : 0;
@@ -53,11 +54,6 @@ export function TopicPage() {
           <p className="text-sm text-muted">
             {done} of {questions.length} questions solved
           </p>
-          {commands.length > 0 && (
-            <p className="text-sm text-muted">
-              {masteredCount} of {commands.length} commands mastered
-            </p>
-          )}
         </div>
       </div>
       {questions.length === 0 ? (
@@ -96,16 +92,39 @@ export function TopicPage() {
           })}
         </div>
       )}
-      {atoms.length > 0 && (
-        <section aria-labelledby="mastery-title" className="space-y-2">
-          <h2
-            id="mastery-title"
-            className="text-sm font-semibold tracking-wide text-muted uppercase"
-          >
-            Your level per command
+      {questions.length > 0 && (
+        <div className="flex items-center justify-between gap-3 text-sm">
+          <span className="text-muted">Questions per session</span>
+          <Segmented
+            label="Questions per session"
+            options={SESSION_LENGTH_CHOICES.map((n) => ({ value: n as number, label: n }))}
+            value={settings.sessionLength}
+            onChange={(sessionLength) => updateSettings({ sessionLength })}
+          />
+        </div>
+      )}
+      {scenarios.length > 0 && (
+        <section aria-labelledby="scenarios-title" className="space-y-2">
+          <h2 id="scenarios-title" className="flex items-center gap-2 font-semibold">
+            <Route className="size-5 text-accent" aria-hidden="true" /> Scenarios
           </h2>
-          <p className="text-sm text-muted">Tap a command to see what the next level needs.</p>
-          <AtomMasteryList atoms={atoms} mastery={mastery} />
+          <p className="text-sm text-muted">One problem, step by step: which command shows what.</p>
+          <ul className="grid gap-2">
+            {scenarios.map((sc) => (
+              <li key={sc.id}>
+                <Link
+                  to={`/scenario/${sc.id}`}
+                  className="flex items-center gap-3 rounded-2xl border-2 bg-surface p-4 transition-colors duration-150 hover:border-accent"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold">{sc.title}</span>
+                    <span className="block text-sm text-muted">{sc.problem.en}</span>
+                  </span>
+                  <span className="text-sm text-muted tabular-nums">{sc.steps.length} steps</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
       <Link

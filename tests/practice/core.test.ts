@@ -105,24 +105,17 @@ describe('mixTypes', () => {
 describe('requeue (relearning step, spec §3.6)', () => {
   const queue = Array.from({ length: 10 }, (_, i) => ({ questionId: `q${i}`, variant: i }));
 
-  it('re-asks a wrong item 3–5 items later, with a new variant', () => {
-    const next = requeue(queue, 2, 9);
+  it('re-asks a wrong item at the end of the session, with a new variant', () => {
+    const next = requeue(queue, 2);
     expect(next).toHaveLength(11);
-    const at = next.findIndex((item, i) => i > 2 && item.questionId === 'q2');
-    expect(at - 2 - 1).toBeGreaterThanOrEqual(3);
-    expect(at - 2 - 1).toBeLessThanOrEqual(5);
-    expect(next[at]).toMatchObject({ relearn: true, variant: 3 });
+    expect(next.at(-1)).toMatchObject({ questionId: 'q2', relearn: true, variant: 3, tries: 1 });
   });
 
-  it('re-asks only once', () => {
-    const once = requeue(queue, 0, 1);
-    const at = once.findIndex((item, i) => i > 0 && item.questionId === 'q0');
-    expect(requeue(once, at, 1)).toBe(once);
-  });
-
-  it('appends at the end near the end of the session', () => {
-    const next = requeue(queue, 9, 1);
-    expect(next.at(-1)).toMatchObject({ questionId: 'q9', relearn: true });
+  it('re-asks again when wrong again, at most twice', () => {
+    const once = requeue(queue, 0);
+    const twice = requeue(once, once.length - 1);
+    expect(twice.at(-1)).toMatchObject({ questionId: 'q0', tries: 2 });
+    expect(requeue(twice, twice.length - 1)).toBe(twice);
   });
 });
 

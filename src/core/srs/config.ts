@@ -29,8 +29,14 @@ export const ANSWER_MODE_WEIGHT: Record<AnswerMode, number> = {
   choice: 0.4,
 };
 
-/** Session lengths (spec §3.6). Topic activities use `activity` (D-P3-09). */
-export const SESSION_LENGTHS = { quick: 5, activity: 10, standard: 15, long: 30 } as const;
+/** Session lengths (spec §3.6). Daily Review and the Mistakes queue use `standard`. */
+export const SESSION_LENGTHS = { quick: 5, standard: 15, long: 30 } as const;
+
+/**
+ * Topic activity lengths the learner picks from (Joseph, 2026-10-23: longer Commands sessions
+ * for typing the same commands many times). The first is the default.
+ */
+export const SESSION_LENGTH_CHOICES = [20, 40] as const;
 
 /**
  * Topic activities (Joseph, Phase 3 check): typing commands is its own activity, so someone who
@@ -53,8 +59,11 @@ export const LAB_TYPES: readonly string[] = ACTIVITIES.labs;
 
 export type Activity = keyof typeof ACTIVITIES;
 
-/** A wrong item comes back after this many other items (spec §3.6: 3–5). */
-export const RELEARN_GAP = { min: 3, max: 5 } as const;
+/**
+ * A wrong item comes back at the end of the same session, at most this many times (Joseph,
+ * 2026-10-23; replaces spec §3.6's "3–5 items later").
+ */
+export const RELEARN_MAX = 2;
 
 // ---------- Scheduler (spec §6.4) ----------
 
