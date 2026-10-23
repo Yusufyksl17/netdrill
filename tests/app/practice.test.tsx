@@ -147,10 +147,14 @@ describe('question screens (spec §8.10: answer → feedback)', () => {
     const q = question('trunking.mode-trunk.type.001');
     render(<Harness q={q} View={TypeCommandView} />);
     const input = screen.getByRole('textbox', { name: 'Command' });
-    await userEvent.type(input, 'sw');
+    // The terminal starts at SW1> (D-CMD-01): Enter moves on until an empty line checks.
+    expect(screen.getByText('SW1>')).toBeInTheDocument();
+    await userEvent.type(input, 'en{enter}conf t{enter}int g0/1{enter}sw');
     expect(outcome()).toBe('');
     expect(screen.queryByText(/Invalid input/)).not.toBeInTheDocument();
     await userEvent.type(input, ' mo tr{enter}');
+    expect(outcome()).toBe('');
+    await userEvent.type(input, '{enter}');
     expect(outcome()).toBe('correct');
     expect(screen.getByTestId('assisted')).toHaveTextContent('no');
   });
@@ -159,7 +163,7 @@ describe('question screens (spec §8.10: answer → feedback)', () => {
     const q = question('trunking.mode-trunk.type.001');
     render(<Harness q={q} View={TypeCommandView} />);
     const input = screen.getByRole('textbox', { name: 'Command' });
-    await userEvent.type(input, 'sw');
+    await userEvent.type(input, 'en{enter}conf t{enter}int g0/1{enter}sw');
     await userEvent.tab();
     expect(input).toHaveValue('switchport ');
     expect(input).toHaveFocus();
@@ -174,6 +178,9 @@ describe('question screens (spec §8.10: answer → feedback)', () => {
     if (q.type !== 'type-command') throw new Error('expected type-command');
     render(<Harness q={q} View={TypeCommandView} />);
     const input = screen.getByRole('textbox', { name: 'Command' });
+    await userEvent.type(input, 'enable{enter}');
+    expect(screen.getByText('SW1#')).toBeInTheDocument();
+    await userEvent.type(input, 'configure terminal{enter}');
     await userEvent.type(input, `${q.answer.lines[0]}{enter}`);
     expect(screen.getByText('SW1(config-vlan)#')).toBeInTheDocument();
     expect(outcome()).toBe('');
@@ -185,6 +192,9 @@ describe('question screens (spec §8.10: answer → feedback)', () => {
     const q = question('trunking.mode-trunk.type.001');
     render(<Harness q={q} View={TypeCommandView} />);
     await userEvent.click(screen.getByRole('button', { name: 'Tokens' }));
+    // The way into interface mode is typed for you (D-CMD-01).
+    expect(screen.getByText('configure terminal')).toBeInTheDocument();
+    expect(screen.getByText('SW1(config-if)#')).toBeInTheDocument();
     const tray = screen.getByRole('group', { name: 'Tokens' });
     for (const word of ['switchport', 'mode', 'trunk']) {
       await userEvent.click(within(tray).getAllByRole('button', { name: word })[0]!);

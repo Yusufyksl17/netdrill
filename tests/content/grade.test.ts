@@ -2,6 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   canonicalResponse,
+  commandStart,
+  pathLines,
   gradeQuestion,
   QuestionSchema,
   type GradableType,
@@ -168,7 +170,7 @@ describe('type-command', () => {
     id: 'trunking.native.type.001',
     type: 'type-command',
     stem: 'Add VLAN 30',
-    context: sw,
+    context: { ...sw, from: 'config-if' },
     answer: { lines: ['switchport trunk allowed vlan add 30'], order: 'strict' },
   });
   it('uses the engine grader', () => {
@@ -184,6 +186,65 @@ describe('type-command', () => {
   });
   it('rejects a response of another type', () => {
     expect(() => gradeQuestion(type, { type: 'mcq', selected: [] })).toThrow(/cannot answer/);
+  });
+
+  describe('starting at the user EXEC prompt (D-CMD-01)', () => {
+    const fromStart = q<'type-command'>({
+      id: 'trunking.native.type.002',
+      type: 'type-command',
+      stem: 'On G0/1 of SW1, add VLAN 30',
+      context: { ...sw, enter: ['interface g0/1'] },
+      answer: { lines: ['switchport trunk allowed vlan add 30'], order: 'strict' },
+    });
+    const show = q<'type-command'>({
+      id: 'trunking.native.type.003',
+      type: 'type-command',
+      stem: 'List the trunks',
+      context: { device: 'SW1', mode: 'priv-exec', prompt: 'SW1#', model: 'c2960' },
+      answer: { lines: ['show interfaces trunk'], order: 'strict' },
+    });
+    const grade = (question: typeof type, input: string) =>
+      gradeQuestion(question, { type: 'type-command', input });
+
+    it('starts at SW1> and shows the way in as part of the answer', () => {
+      expect(commandStart(fromStart.context as never)).toEqual({
+        hostname: 'SW1',
+        mode: 'user-exec',
+      });
+      expect(pathLines(fromStart.context as never)).toEqual([
+        'enable',
+        'configure terminal',
+        'interface g0/1',
+      ]);
+      expect(canonicalResponse(fromStart)).toEqual({
+        type: 'type-command',
+        input: 'enable\nconfigure terminal\ninterface g0/1\nswitchport trunk allowed vlan add 30',
+      });
+    });
+
+    it('needs the answer to run on the right interface, however the learner got there', () => {
+      expect(grade(fromStart, 'en\nconf t\nint g0/1\nsw tr al vl add 30').outcome).toBe('correct');
+      expect(
+        grade(fromStart, 'en\nconf t\nint g0/2\nexit\nint gi0/1\nsw tr al vl add 30').outcome,
+      ).toBe('correct');
+      expect(grade(fromStart, 'en\nconf t\nint g0/2\nsw tr al vl add 30').outcome).toBe(
+        'incorrect',
+      );
+    });
+
+    it('fails a command typed in the wrong mode with the IOS message', () => {
+      const r = grade(fromStart, 'switchport trunk allowed vlan add 30');
+      expect(r.outcome).toBe('incorrect');
+      expect(r.command?.iosMessage?.text).toMatch(
+        /interface configuration mode; you are in user EXEC/,
+      );
+      expect(grade(fromStart, 'en\nsw tr al vl add 30').outcome).toBe('incorrect');
+    });
+
+    it('does not need enable for a show command that runs in user EXEC', () => {
+      expect(grade(show, 'show interfaces trunk').outcome).toBe('correct');
+      expect(grade(show, 'en\nsh int trunk').outcome).toBe('correct');
+    });
   });
 });
 

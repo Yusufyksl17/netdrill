@@ -97,8 +97,8 @@ Joseph's check and this file updated.
         settings), export/import, sign-in → sync → delete with a mocked client, sign-in link (1022 tests)
   - [x] Joseph's Supabase project (EU, Frankfurt) set up; URL + publishable key in `.env.production`
   - [x] Joseph's check (below), phone and PC: passed 2026-10-23
-- [ ] **P7 Config labs** — the ROAS lab and the OSPF passive-interface troubleshoot lab are
-      graded on the device state
+- [x] **P7 Config labs** — the ROAS lab and the OSPF passive-interface troubleshoot lab are
+      graded on the device state (done 2026-10-23)
   - [x] One router mode per routing protocol (D-P7-01, replaces D-P5-08)
   - [x] Device simulator `src/core/sim`: interfaces, VLANs, access/trunk + DTP, subinterfaces,
         static routes, OSPFv2 (neighbors, DR/BDR, SPF), generated show outputs, console
@@ -112,7 +112,7 @@ Joseph's check and this file updated.
   - [x] 16 labs: VLANs (2), trunking (3), inter-VLAN ROAS (2), static routing (4), OSPF (5),
         incl. the ROAS lab (B.9) and the OSPF passive lab (B.10); 6 lab topologies
   - [x] Tests: simulator, lab grading, lab content checks, lab screen (1146 tests)
-  - [ ] Joseph's check (below)
+  - [x] Joseph's check (below), PC and phone: passed 2026-10-23
   - [ ] Packet Tracer checks V-300 … V-315 in `docs/VERIFY.md`; not blocking
 - [ ] **P8 v1.0 release**
 
@@ -414,5 +414,16 @@ Open https://netdrill.vercel.app on PC and on phone.
 - Joseph noticed that typing questions start in the right mode, so he does not practise getting
   there (`enable`, `conf t`), which the exam needs. Labs start at `R1>` now (D-P7-02); moving the
   Commands questions to `R1>` is queued for right after Phase 7.
-- Next: Joseph's check (above). Then the `R1>` change for Commands; the animation pilot (OSPF
-  DR/BDR election) stays queued.
+- Joseph's check found that the terminal's command line slid under the Check bar as output
+  grew; fixed in PR #24 (the page now scrolls with it). Joseph then passed the check.
+  **Phase 7 is done.**
+- Next: Commands questions start at `R1>` (Joseph), then Phase 8 when Joseph says go. The
+  animation pilot (OSPF DR/BDR election) stays queued.
+
+### 2026-10-23 (Commands start at `R1>`)
+
+- Every Commands question now starts at `R1>`/`SW1>`; the learner types `enable`,
+  `configure terminal` and the interface or process line (D-CMD-01). 50 sub-mode questions
+  name their interface or process now; questions about a mode itself keep their start.
+- Joseph's check: Practice → any topic → Commands. The prompt shows `SW1>`/`R1>`; a command
+  typed in the wrong mode gets the IOS message, and the correct answer starts with `enable`.

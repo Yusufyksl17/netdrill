@@ -151,7 +151,7 @@
   },
   {
     "id": "stp.portfast.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "stp",
     "atoms": ["stp.portfast", "stp.bpduguard"],
@@ -164,12 +164,13 @@
         "code": "2.5"
       }
     ],
-    "stem": "This access port connects a printer. Enable PortFast and BPDU Guard on it.",
+    "stem": "Fa0/5 on SW1 is an access port to a printer. Enable PortFast and BPDU Guard on it.",
     "context": {
       "device": "SW1",
       "mode": "config-if",
       "prompt": "SW1(config-if)#",
-      "model": "c2960"
+      "model": "c2960",
+      "enter": ["interface f0/5"]
     },
     "answer": {
       "lines": ["spanning-tree portfast", "spanning-tree bpduguard enable"],
@@ -297,7 +298,7 @@
   },
   {
     "id": "stp.cost.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "stp",
     "atoms": ["stp.cost"],
@@ -310,7 +311,7 @@
         "code": "2.5"
       }
     ],
-    "stem": "Set the STP cost of this port to {cost} for VLAN {vid} only.",
+    "stem": "Set the STP cost of G0/1 on SW2 to {cost} for VLAN {vid} only.",
     "params": {
       "vid": {
         "kind": "vlanId",
@@ -327,7 +328,8 @@
       "device": "SW2",
       "mode": "config-if",
       "prompt": "SW2(config-if)#",
-      "model": "c2960"
+      "model": "c2960",
+      "enter": ["interface g0/1"]
     },
     "answer": {
       "lines": ["spanning-tree vlan {vid} cost {cost}"],
@@ -340,7 +342,7 @@
   },
   {
     "id": "stp.port-priority.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "stp",
     "atoms": ["stp.port-priority"],
@@ -353,7 +355,7 @@
         "code": "2.5"
       }
     ],
-    "stem": "Set the STP port priority of this port to {pp} in all VLANs.",
+    "stem": "Set the STP port priority of G0/2 on SW1 to {pp} in all VLANs.",
     "params": {
       "pp": {
         "kind": "choice",
@@ -364,7 +366,8 @@
       "device": "SW1",
       "mode": "config-if",
       "prompt": "SW1(config-if)#",
-      "model": "c2960"
+      "model": "c2960",
+      "enter": ["interface g0/2"]
     },
     "answer": {
       "lines": ["spanning-tree port-priority {pp}"],
@@ -377,7 +380,7 @@
   },
   {
     "id": "stp.guard.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "stp",
     "atoms": ["stp.guard"],
@@ -390,12 +393,13 @@
         "code": "2.5"
       }
     ],
-    "stem": "Enable Root Guard on this port.",
+    "stem": "Enable Root Guard on G0/1 of SW1.",
     "context": {
       "device": "SW1",
       "mode": "config-if",
       "prompt": "SW1(config-if)#",
-      "model": "c3560"
+      "model": "c3560",
+      "enter": ["interface g0/1"]
     },
     "answer": {
       "lines": ["spanning-tree guard root"],
@@ -408,7 +412,7 @@
   },
   {
     "id": "stp.bpdufilter.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "stp",
     "atoms": ["stp.bpdufilter"],
@@ -421,12 +425,13 @@
         "code": "2.5"
       }
     ],
-    "stem": "Stop this port from sending or processing BPDUs.",
+    "stem": "Stop Fa0/6 on SW1 from sending or processing BPDUs.",
     "context": {
       "device": "SW1",
       "mode": "config-if",
       "prompt": "SW1(config-if)#",
-      "model": "c2960"
+      "model": "c2960",
+      "enter": ["interface f0/6"]
     },
     "answer": {
       "lines": ["spanning-tree bpdufilter enable"],

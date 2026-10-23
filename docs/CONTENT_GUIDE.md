@@ -102,6 +102,15 @@ one item. Hand-written outputs use `source: "authored"`, stay `review` and get a
 learner can only run the stored commands, so store every command the questions need on each
 device, plus one or two that help rule things out.
 
+## Typing questions
+
+A `type-command` terminal starts at user EXEC (`R1>`), and the learner types the way in
+(D-CMD-01). `context.mode` and `context.prompt` describe where the answer runs. For a sub-mode,
+add `context.enter` with the lines that enter it from global configuration and name that
+interface or process in the stem ("On Fa0/7 of SW1 …", "In OSPF process 1 on R1 …"). Set
+`context.from` to `context.mode` only when the question is about that mode itself (`exit`, `end`,
+"without leaving configuration mode"). `answer.lines` hold only the answer, not the way in.
+
 ## Labs
 
 A lab (spec §4.4) is graded on the final device state, never on the keystrokes, so any valid way

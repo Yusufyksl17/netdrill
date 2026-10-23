@@ -13,6 +13,13 @@ export interface GradeInput {
   /** Where the learner starts, e.g. SW1 in global configuration. */
   start: CliState;
   answer: CommandAnswer;
+  /**
+   * Lines the model answer types before `answer.lines` to get from `start` to the answer's mode
+   * (`enable`, `configure terminal`, `interface f0/5`). They are shown but not required: the
+   * answer's lines must run in the right place, and lines that only move between modes are
+   * harmless (D-CMD-01).
+   */
+  prefix?: string[];
   /** Hint, `?` or Tab was used (spec §3.4). */
   assisted?: boolean;
 }
@@ -57,6 +64,13 @@ function keyOf(line: SessionLine, answer: CommandAnswer): string {
 
 function isExitOrEnd(line: SessionLine): boolean {
   return line.navigation === 'exit' || line.navigation === 'end';
+}
+
+/** A line that only moves between modes: `enable`, `configure terminal`, `interface …`, `end`. */
+function onlyMoves(line: SessionLine): boolean {
+  if (line.navigation === 'exit' || line.navigation === 'end') return true;
+  if (line.navigation) return false;
+  return line.before.mode !== line.after.mode || line.before.context !== line.after.context;
 }
 
 /** `show …` in EXEC mode or `do show …` in a config mode. */
@@ -227,8 +241,9 @@ export function grade(input: GradeInput, opts: SessionOptions): GradeResult {
   const session = runSession(input.input, start, opts);
   const normalizedInput = session.lines.map((l) => l.parsed?.normalized ?? l.text);
   const lineMisconceptions = new Set(session.lines.flatMap((l) => l.misconceptionIds));
+  const prefix = input.prefix ?? [];
   const alternatives = [answer.lines, ...(answer.alternatives ?? [])].map((lines) =>
-    parseExpected(lines, start, opts),
+    parseExpected([...prefix, ...lines], start, opts),
   );
   const expected = alternatives[0]!.map((l) => l.parsed?.normalized ?? l.text);
   const assisted = input.assisted ?? false;
@@ -255,13 +270,16 @@ export function grade(input: GradeInput, opts: SessionOptions): GradeResult {
     // exit/end are optional when navigation is allowed, and when the answer ends in a show
     // command (leaving config mode first is as good as `do show …`, spec §5.4). An answer made
     // only of navigation lines (e.g. `end`) still needs them.
-    const navOptional = allowNav || alt.some(isShowLine);
-    const onlyNav = alt.every(isExitOrEnd);
+    const own = alt.slice(prefix.length);
+    const navOptional = allowNav || own.some(isShowLine);
+    const onlyNav = own.every(isExitOrEnd);
     const required = keyed(alt, answer).filter(
-      (k) => onlyNav || !(navOptional && isExitOrEnd(k.line)),
+      (k) => k.index >= prefix.length && (onlyNav || !(navOptional && isExitOrEnd(k.line))),
     );
     const tolerated = (k: Keyed) =>
-      (navOptional && isExitOrEnd(k.line)) || (allowNav && isShowLine(k.line));
+      (navOptional && isExitOrEnd(k.line)) ||
+      (allowNav && isShowLine(k.line)) ||
+      (prefix.length > 0 && onlyMoves(k.line));
     const c = compare(user, required, answer, tolerated, session.lines, alt);
     if (!best || c.score > best.score || (c.outcome === 'correct' && best.outcome !== 'correct')) {
       best = c;

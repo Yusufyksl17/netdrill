@@ -1,15 +1,19 @@
-import { isIosContext, startState, type CliContext } from '@/core/content';
-import { defaultGrammar, prompt, runSession, type DeviceModel } from '@/core/engine';
+import { commandStart, isIosContext, startState, type CliContext } from '@/core/content';
+import { defaultGrammar, prompt, runSession, type CliState, type DeviceModel } from '@/core/engine';
 
 /**
  * The prompt in front of each line, as IOS would show it after the lines before it ran.
  * `prompts[lines.length]` is the prompt for the next line. Lines that fail leave the prompt as
  * it was; no error is shown (answers are only graded on Check).
  */
-export function promptsFor(lines: string[], context: CliContext | undefined): string[] {
+export function promptsFor(
+  lines: string[],
+  context: CliContext | undefined,
+  from?: CliState,
+): string[] {
   if (!context) return lines.map(() => '').concat('');
   if (!isIosContext(context)) return lines.map(() => context.prompt).concat(context.prompt);
-  const start = startState(context);
+  const start = from ?? startState(context);
   if (lines.length === 0) return [prompt(start)];
   const session = runSession(lines.join('\n'), start, {
     grammar: defaultGrammar(),
@@ -20,6 +24,11 @@ export function promptsFor(lines: string[], context: CliContext | undefined): st
   while (out.length < lines.length) out.push(prompt(session.final));
   out.push(prompt(session.final));
   return out;
+}
+
+/** Prompts of a `type-command` terminal, which starts in user EXEC (D-CMD-01). */
+export function commandPrompts(lines: string[], context: CliContext | undefined): string[] {
+  return promptsFor(lines, context, isIosContext(context) ? commandStart(context) : undefined);
 }
 
 /**

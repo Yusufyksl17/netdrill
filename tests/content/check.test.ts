@@ -106,6 +106,38 @@ describe('content check', () => {
     expect(warnings).not.toMatch(/vlans\.vlan\]: (no question|command atom)/);
   });
 
+  it('needs the way into a sub-mode for a typing question that starts at SW1>', () => {
+    const accessAtom = atom('access', {
+      kind: 'config',
+      mode: 'config-if',
+      syntax: 'switchport mode access',
+      example: 'switchport mode access',
+    });
+    const sub = (context: Record<string, unknown>) =>
+      typeQ({
+        id: 'vlans.access.type.001',
+        atoms: ['vlans.access'],
+        params: undefined,
+        stem: 'Make Fa0/1 an access port',
+        context: {
+          device: 'SW1',
+          mode: 'config-if',
+          prompt: 'SW1(config-if)#',
+          model: 'c2960',
+          ...context,
+        },
+        answer: { lines: ['switchport mode access'], order: 'strict' },
+      });
+    expect(errors(run([vlanAtom, accessAtom], [sub({})])).join('\n')).toMatch(
+      /context needs "enter"/,
+    );
+    expect(errors(run([vlanAtom, accessAtom], [sub({ enter: ['vlan 5'] })])).join('\n')).toMatch(
+      /path to the answer ends in config-vlan/,
+    );
+    const ok = errors(run([vlanAtom, accessAtom], [sub({ enter: ['interface f0/1'] })]));
+    expect(ok.filter((e) => e.includes('vlans.access.type.001'))).toEqual([]);
+  });
+
   it('reports schema errors with the item id', () => {
     const r = run([vlanAtom], [typeQ({ level: 9 })]);
     expect(errors(r).some((e) => e.includes('[vlans.vlan.type.001]') && e.includes('level'))).toBe(

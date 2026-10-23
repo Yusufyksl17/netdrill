@@ -1,11 +1,10 @@
 import type { CompiledGrammar } from '../engine/grammar';
 import { defaultGrammar } from '../engine/defaultGrammar';
 import { grade as gradeCommand } from '../engine/matcher';
-import { ALL_MODES } from '../engine/modes';
+import { ALL_MODES, isConfigMode, linesToConfig } from '../engine/modes';
 import { runSession, type SessionOptions } from '../engine/normalize';
 import type { CliState, DeviceModel, GradeResult, IosMode } from '../engine/types';
 import type { StoredOutput } from '../diagnose/investigate';
-import { linesToConfig } from '../engine/modes';
 import { LAB_START_MODE, replayLab, taskResults, type LabSpec } from '../sim/lab';
 import type { CliContext, Question, QuestionOf, SubItem, Topology } from './schema';
 
@@ -76,6 +75,26 @@ export function isIosContext(context?: CliContext): context is CliContext & { mo
 
 export function startState(context: CliContext & { mode: IosMode }): CliState {
   return { hostname: context.device, mode: context.mode };
+}
+
+/** Where a `type-command` terminal starts: user EXEC unless the question says otherwise. */
+export function commandStart(context: CliContext & { mode: IosMode }): CliState {
+  return { hostname: context.device, mode: (context.from as IosMode | undefined) ?? 'user-exec' };
+}
+
+/**
+ * Lines that take a `type-command` learner from `commandStart` to the answer's mode, e.g.
+ * `enable`, `configure terminal`, `interface f0/5`. The model answer shows them; grading only
+ * needs the answer's lines to run in the right place (spec §5.5), so these are not required as
+ * such (a show command also runs in user EXEC, where `enable` is not needed).
+ */
+export function pathLines(context: CliContext & { mode: IosMode }): string[] {
+  const from = commandStart(context).mode;
+  const to = context.mode;
+  if (from === to || to === 'user-exec') return [];
+  if (to === 'priv-exec') return from === 'user-exec' ? ['enable'] : [];
+  if (isConfigMode(from)) return from === 'global' ? [...(context.enter ?? [])] : [];
+  return [...linesToConfig(from), ...(to === 'global' ? [] : (context.enter ?? []))];
 }
 
 function sessionOptions(context: CliContext, opts: GradeOptions): SessionOptions {
@@ -223,7 +242,13 @@ function gradeTypeCommand(
     throw new Error(`${q.id}: host shell questions are not gradable yet`);
   }
   const command = gradeCommand(
-    { input, start: startState(q.context), answer: q.answer, assisted },
+    {
+      input,
+      start: commandStart(q.context),
+      prefix: pathLines(q.context),
+      answer: q.answer,
+      assisted,
+    },
     sessionOptions(q.context, opts),
   );
   return { outcome: command.outcome, command };
@@ -363,7 +388,12 @@ export function canonicalResponse(q: QuestionOf<GradableType>): Response {
     case 'order-lines':
       return { type: 'order-lines', lines: [...q.lines] };
     case 'type-command':
-      return { type: 'type-command', input: q.answer.lines.join('\n') };
+      return {
+        type: 'type-command',
+        input: [...(isIosContext(q.context) ? pathLines(q.context) : []), ...q.answer.lines].join(
+          '\n',
+        ),
+      };
     case 'exhibit':
     case 'investigate':
       return {

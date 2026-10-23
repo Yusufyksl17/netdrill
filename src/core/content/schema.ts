@@ -152,9 +152,18 @@ export const ParamNameSchema = z
 
 export const CliContextSchema = z.strictObject({
   device: z.string().min(1),
+  /** The mode the answer's commands run in; `prompt` is that mode's prompt. */
   mode: z.union([IosModeSchema, HostShellSchema]),
   prompt: z.string().min(1),
   model: DeviceModelSchema.optional(),
+  /**
+   * `type-command`: where the terminal starts. Default user EXEC (`R1>`), so the learner types
+   * the way into `mode` as on the exam (Joseph, D-CMD-01). Set it to `mode` for questions about
+   * a mode itself ("without leaving global configuration …", `exit`, `end`).
+   */
+  from: IosModeSchema.optional(),
+  /** `type-command` in a sub-mode: the lines, from global configuration, that enter it. */
+  enter: z.array(z.string().min(1)).min(1).optional(),
 });
 
 const OptionSchema = z.strictObject({ id: z.string().min(1), text: z.string().min(1) });

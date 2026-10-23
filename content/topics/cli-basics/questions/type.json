@@ -116,7 +116,8 @@
       "device": "SW1",
       "mode": "global",
       "prompt": "SW1(config)#",
-      "model": "c2960"
+      "model": "c2960",
+      "from": "global"
     },
     "answer": {
       "lines": ["do show running-config"],
@@ -148,7 +149,8 @@
       "device": "SW1",
       "mode": "config-if",
       "prompt": "SW1(config-if)#",
-      "model": "c2960"
+      "model": "c2960",
+      "from": "config-if"
     },
     "answer": {
       "lines": ["end"],
@@ -318,7 +320,8 @@
       "device": "SW1",
       "mode": "priv-exec",
       "prompt": "SW1#",
-      "model": "c2960"
+      "model": "c2960",
+      "from": "priv-exec"
     },
     "answer": {
       "lines": ["disable"],
@@ -349,7 +352,8 @@
       "device": "SW1",
       "mode": "config-if",
       "prompt": "SW1(config-if)#",
-      "model": "c2960"
+      "model": "c2960",
+      "from": "config-if"
     },
     "answer": {
       "lines": ["exit"],

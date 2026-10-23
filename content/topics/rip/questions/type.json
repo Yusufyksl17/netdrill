@@ -56,7 +56,7 @@
   },
   {
     "id": "rip.auto-summary.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "rip",
     "atoms": ["rip.auto-summary"],
@@ -69,7 +69,8 @@
       "device": "R1",
       "mode": "config-router-rip",
       "prompt": "R1(config-router)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["router rip"]
     },
     "answer": {
       "lines": ["no auto-summary"],
@@ -82,7 +83,7 @@
   },
   {
     "id": "rip.network.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "rip",
     "atoms": ["rip.network"],
@@ -93,12 +94,13 @@
     "params": {
       "o3": { "kind": "int", "min": 1, "max": 254 }
     },
-    "stem": "Enable RIP on R1's LAN interface 192.168.{o3}.1/24.",
+    "stem": "R1 already runs RIP. Enable it on R1's LAN interface 192.168.{o3}.1/24.",
     "context": {
       "device": "R1",
       "mode": "config-router-rip",
       "prompt": "R1(config-router)#",
-      "model": "isr4321"
+      "model": "isr4321",
+      "enter": ["router rip"]
     },
     "answer": {
       "lines": ["network 192.168.{o3}.0"],
@@ -111,7 +113,7 @@
   },
   {
     "id": "rip.passive-interface.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "rip",
     "atoms": ["rip.passive-interface"],
@@ -127,7 +129,8 @@
       "device": "R1",
       "mode": "config-router-rip",
       "prompt": "R1(config-router)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["router rip"]
     },
     "answer": {
       "lines": ["passive-interface {intf}"],
@@ -140,7 +143,7 @@
   },
   {
     "id": "rip.default-information.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "rip",
     "atoms": ["rip.default-information"],
@@ -153,7 +156,8 @@
       "device": "R1",
       "mode": "config-router-rip",
       "prompt": "R1(config-router)#",
-      "model": "isr4321"
+      "model": "isr4321",
+      "enter": ["router rip"]
     },
     "answer": {
       "lines": ["default-information originate"],
@@ -200,7 +204,8 @@
       "device": "R1",
       "mode": "config-router-rip",
       "prompt": "R1(config-router)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "from": "config-router-rip"
     },
     "answer": {
       "lines": ["do show ip route rip"],

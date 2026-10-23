@@ -1,7 +1,7 @@
 [
   {
     "id": "interfaces-ipv4.ip-address.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "interfaces-ipv4",
     "atoms": ["interfaces-ipv4.ip-address"],
@@ -14,12 +14,13 @@
       "ip": { "kind": "derived", "of": "net", "expr": "firstHost" },
       "mask": { "kind": "derived", "of": "net", "expr": "mask" }
     },
-    "stem": "Give this interface the address {ip}/30.",
+    "stem": "Give G0/0 on R1 the address {ip}/30.",
     "context": {
       "device": "R1",
       "mode": "config-if",
       "prompt": "R1(config-if)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
     },
     "answer": { "lines": ["ip address {ip} {mask}"], "order": "strict" },
     "explanation": {
@@ -91,7 +92,7 @@
   },
   {
     "id": "interfaces-ipv4.shutdown.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "interfaces-ipv4",
     "atoms": ["interfaces-ipv4.shutdown"],
@@ -99,12 +100,13 @@
     "skill": "config",
     "difficulty": 1,
     "examRefs": [{ "version": "v1.1", "code": "1.6" }],
-    "stem": "This router interface shows 'administratively down'. Enable it.",
+    "stem": "G0/1 on R1 shows 'administratively down'. Enable it.",
     "context": {
       "device": "R1",
       "mode": "config-if",
       "prompt": "R1(config-if)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["interface g0/1"]
     },
     "answer": { "lines": ["no shutdown"], "order": "strict" },
     "explanation": {
@@ -138,7 +140,7 @@
   },
   {
     "id": "interfaces-ipv4.description.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "interfaces-ipv4",
     "atoms": ["interfaces-ipv4.description"],
@@ -149,12 +151,13 @@
     "params": {
       "peer": { "kind": "choice", "values": ["TO-R2", "TO-SW1", "TO-ISP", "LINK-TO-CORE"] }
     },
-    "stem": "Label this interface {peer}.",
+    "stem": "Label G0/0 on R1 {peer}.",
     "context": {
       "device": "R1",
       "mode": "config-if",
       "prompt": "R1(config-if)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
     },
     "answer": { "lines": ["description {peer}"], "order": "strict", "nameCase": "insensitive" },
     "explanation": {
@@ -164,7 +167,7 @@
   },
   {
     "id": "interfaces-ipv4.speed.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "interfaces-ipv4",
     "atoms": ["interfaces-ipv4.speed", "interfaces-ipv4.duplex"],
@@ -176,12 +179,13 @@
       "spd": { "kind": "choice", "values": ["10", "100"] },
       "dpx": { "kind": "choice", "values": ["full", "half"] }
     },
-    "stem": "Fix this switch port at {spd} Mbit/s, {dpx} duplex.",
+    "stem": "Fix Fa0/3 on SW1 at {spd} Mbit/s, {dpx} duplex.",
     "context": {
       "device": "SW1",
       "mode": "config-if",
       "prompt": "SW1(config-if)#",
-      "model": "c2960"
+      "model": "c2960",
+      "enter": ["interface f0/3"]
     },
     "answer": { "lines": ["speed {spd}", "duplex {dpx}"], "order": "any" },
     "explanation": {
@@ -192,7 +196,7 @@
   },
   {
     "id": "interfaces-ipv4.duplex.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "interfaces-ipv4",
     "atoms": ["interfaces-ipv4.duplex", "interfaces-ipv4.speed"],
@@ -205,7 +209,8 @@
       "device": "R1",
       "mode": "config-if",
       "prompt": "R1(config-if)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["interface g0/1"]
     },
     "answer": {
       "lines": ["speed auto", "duplex auto"],
@@ -301,7 +306,7 @@
   },
   {
     "id": "interfaces-ipv4.clock-rate.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "interfaces-ipv4",
     "atoms": ["interfaces-ipv4.clock-rate"],
@@ -309,12 +314,13 @@
     "skill": "config",
     "difficulty": 2,
     "examRefs": [{ "version": "v1.1", "code": "1.6" }],
-    "stem": "'show controllers' says this serial interface has the DCE cable end. Provide a 64000 bit/s clock.",
+    "stem": "'show controllers' says S0/0/0 on R1 has the DCE cable end. Provide a 64000 bit/s clock.",
     "context": {
       "device": "R1",
       "mode": "config-if",
       "prompt": "R1(config-if)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["interface s0/0/0"]
     },
     "answer": { "lines": ["clock rate 64000"], "order": "strict" },
     "explanation": {
@@ -324,7 +330,7 @@
   },
   {
     "id": "interfaces-ipv4.mdix.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "interfaces-ipv4",
     "atoms": ["interfaces-ipv4.mdix"],
@@ -332,12 +338,13 @@
     "skill": "config",
     "difficulty": 2,
     "examRefs": [{ "version": "v1.1", "code": "1.4" }],
-    "stem": "Turn on Auto MDI-X on this switch port.",
+    "stem": "Turn on Auto MDI-X on Fa0/4 of SW1.",
     "context": {
       "device": "SW1",
       "mode": "config-if",
       "prompt": "SW1(config-if)#",
-      "model": "c2960"
+      "model": "c2960",
+      "enter": ["interface f0/4"]
     },
     "answer": { "lines": ["mdix auto"], "order": "strict" },
     "explanation": {
@@ -378,7 +385,8 @@
       "device": "R1",
       "mode": "config-if",
       "prompt": "R1(config-if)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "from": "config-if"
     },
     "answer": { "lines": ["do show ip interface brief"], "order": "strict" },
     "explanation": {

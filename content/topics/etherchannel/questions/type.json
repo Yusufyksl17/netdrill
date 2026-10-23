@@ -1,7 +1,7 @@
 [
   {
     "id": "etherchannel.channel-group-lacp.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "etherchannel",
     "atoms": ["etherchannel.channel-group-lacp"],
@@ -14,7 +14,7 @@
         "code": "2.4"
       }
     ],
-    "stem": "Bundle these ports into Port-channel {grp} with LACP, starting the negotiation.",
+    "stem": "Bundle Fa0/1 and Fa0/2 on SW1 into Port-channel {grp} with LACP, starting the negotiation. Use one interface range.",
     "params": {
       "grp": {
         "kind": "int",
@@ -26,7 +26,8 @@
       "device": "SW1",
       "mode": "config-if-range",
       "prompt": "SW1(config-if-range)#",
-      "model": "c2960"
+      "model": "c2960",
+      "enter": ["interface range f0/1 - 2"]
     },
     "answer": {
       "lines": ["channel-group {grp} mode active"],
@@ -39,7 +40,7 @@
   },
   {
     "id": "etherchannel.channel-group-lacp.type.002",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "etherchannel",
     "atoms": ["etherchannel.channel-group-lacp", "etherchannel.mode-matrix"],
@@ -52,7 +53,7 @@
         "code": "2.4"
       }
     ],
-    "stem": "SW1's side of the link uses LACP active. Bundle SW2's ports into Port-channel {grp} so they only answer LACP.",
+    "stem": "SW1's side of the link uses LACP active. Bundle Fa0/1 and Fa0/2 on SW2 into Port-channel {grp} so they only answer LACP. Use one interface range.",
     "params": {
       "grp": {
         "kind": "int",
@@ -64,7 +65,8 @@
       "device": "SW2",
       "mode": "config-if-range",
       "prompt": "SW2(config-if-range)#",
-      "model": "c2960"
+      "model": "c2960",
+      "enter": ["interface range f0/1 - 2"]
     },
     "answer": {
       "lines": ["channel-group {grp} mode passive"],
@@ -133,7 +135,7 @@
   },
   {
     "id": "etherchannel.channel-group-on.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "etherchannel",
     "atoms": ["etherchannel.channel-group-on"],
@@ -146,7 +148,7 @@
         "code": "2.4"
       }
     ],
-    "stem": "Bundle these ports into Port-channel {grp} statically, with no negotiation protocol.",
+    "stem": "Bundle Fa0/1 and Fa0/2 on SW1 into Port-channel {grp} statically, with no negotiation protocol. Use one interface range.",
     "params": {
       "grp": {
         "kind": "int",
@@ -158,7 +160,8 @@
       "device": "SW1",
       "mode": "config-if-range",
       "prompt": "SW1(config-if-range)#",
-      "model": "c3560"
+      "model": "c3560",
+      "enter": ["interface range f0/1 - 2"]
     },
     "answer": {
       "lines": ["channel-group {grp} mode on"],
@@ -248,7 +251,7 @@
   },
   {
     "id": "etherchannel.channel-protocol.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "etherchannel",
     "atoms": ["etherchannel.channel-protocol"],
@@ -261,12 +264,13 @@
         "code": "2.4"
       }
     ],
-    "stem": "Restrict this port to LACP.",
+    "stem": "Restrict Fa0/1 on SW1 to LACP.",
     "context": {
       "device": "SW1",
       "mode": "config-if",
       "prompt": "SW1(config-if)#",
-      "model": "c2960"
+      "model": "c2960",
+      "enter": ["interface f0/1"]
     },
     "answer": {
       "lines": ["channel-protocol lacp"],
@@ -280,7 +284,7 @@
   },
   {
     "id": "etherchannel.no-switchport.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "etherchannel",
     "atoms": ["etherchannel.no-switchport", "etherchannel.channel-group-lacp"],
@@ -293,7 +297,7 @@
         "code": "2.4"
       }
     ],
-    "stem": "On this 3560, make the selected ports routed ports and bundle them into LACP Port-channel {grp}, starting the negotiation.",
+    "stem": "On SW1 (a 3560), make G0/1 and G0/2 routed ports and bundle them into LACP Port-channel {grp}, starting the negotiation. Use one interface range.",
     "params": {
       "grp": {
         "kind": "int",
@@ -305,7 +309,8 @@
       "device": "SW1",
       "mode": "config-if-range",
       "prompt": "SW1(config-if-range)#",
-      "model": "c3560"
+      "model": "c3560",
+      "enter": ["interface range g0/1 - 2"]
     },
     "answer": {
       "lines": ["no switchport", "channel-group {grp} mode active"],

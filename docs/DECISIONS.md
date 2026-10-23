@@ -2,6 +2,28 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-23 — Commands questions start at `R1>`
+
+**D-CMD-01 · Typing questions start in user EXEC, like the labs and the exam.**
+Joseph: starting at the right prompt let him type a correct command without noticing where he
+was, and the exam starts at `R1>`. Every `type-command` terminal now starts at `R1>`/`SW1>`; the
+learner types `enable`, `configure terminal` and, for a sub-mode, the line that enters it.
+
+- Schema (additive): `context.from` (start mode, default user EXEC) and `context.enter` (lines
+  from global configuration that reach the sub-mode). 50 questions that said "this port" or ran
+  inside a routing process now name the interface or process (rev bumped), e.g. "Make Fa0/7 on
+  SW1 a static access port …" with `enter: ["interface f0/7"]`.
+- Grading still compares where each answer line runs (spec §5.5). The way in is shown in the
+  model answer but not required line by line: lines that only move between modes are harmless,
+  and a show command that works in user EXEC needs no `enable`, as on a real router.
+- Questions about a mode itself keep their start (`from`): `exit`, `end`, "without leaving
+  configuration mode … `do show`", "From privileged EXEC …", `disable`.
+- Tokens mode (Assemble, phone) types the way in for the learner and the chips build the
+  command, so a beginner's puzzle stays about the new command.
+- `content:check` fails a sub-mode question without `enter` or `from`, and checks that the way in
+  parses and ends in the answer's mode.
+- Fill-in and ordering questions keep their prompt: they show lines in one mode, not a terminal.
+
 ## 2026-10-23 — Phase 7: config labs
 
 **D-P7-01 · One router configuration mode per routing protocol.**

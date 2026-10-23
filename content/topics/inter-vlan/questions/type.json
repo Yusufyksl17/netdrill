@@ -102,7 +102,7 @@
   },
   {
     "id": "inter-vlan.roas-encapsulation.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "inter-vlan",
     "atoms": ["inter-vlan.roas-encapsulation"],
@@ -111,12 +111,13 @@
     "difficulty": 1,
     "examRefs": [{ "version": "v1.1", "code": "2.1" }],
     "params": { "vid": { "kind": "vlanId", "min": 2, "max": 999 } },
-    "stem": "Make this subinterface handle 802.1Q-tagged frames of VLAN {vid}.",
+    "stem": "Make subinterface G0/0.{vid} on R1 handle 802.1Q-tagged frames of VLAN {vid}.",
     "context": {
       "device": "R1",
       "mode": "config-subif",
       "prompt": "R1(config-subif)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["interface g0/0.{vid}"]
     },
     "answer": { "lines": ["encapsulation dot1q {vid}"], "order": "strict" },
     "explanation": {
@@ -126,7 +127,7 @@
   },
   {
     "id": "inter-vlan.roas-native.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "inter-vlan",
     "atoms": ["inter-vlan.roas-native"],
@@ -135,12 +136,13 @@
     "difficulty": 3,
     "examRefs": [{ "version": "v1.1", "code": "2.1" }],
     "params": { "nat": { "kind": "choice", "values": ["99", "999", "100", "500"] } },
-    "stem": "The switch trunk uses native VLAN {nat}. Make this subinterface the router's interface for that native VLAN.",
+    "stem": "The switch trunk uses native VLAN {nat}. Make subinterface G0/0.{nat} on R1 the router's interface for that native VLAN.",
     "context": {
       "device": "R1",
       "mode": "config-subif",
       "prompt": "R1(config-subif)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["interface g0/0.{nat}"]
     },
     "answer": { "lines": ["encapsulation dot1q {nat} native"], "order": "strict" },
     "hint": { "en": "Same command as for a tagged VLAN, plus one keyword." },

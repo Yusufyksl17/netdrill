@@ -49,7 +49,7 @@
   },
   {
     "id": "vlans.access-vlan.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "vlans",
     "atoms": ["vlans.mode-access", "vlans.access-vlan"],
@@ -69,12 +69,13 @@
         "max": 999
       }
     },
-    "stem": "Make this port a static access port in VLAN {vid}.",
+    "stem": "Make Fa0/7 on SW1 a static access port in VLAN {vid}.",
     "context": {
       "device": "SW1",
       "mode": "config-if",
       "prompt": "SW1(config-if)#",
-      "model": "c2960"
+      "model": "c2960",
+      "enter": ["interface f0/7"]
     },
     "answer": {
       "lines": ["switchport mode access", "switchport access vlan {vid}"],
@@ -137,7 +138,7 @@
   },
   {
     "id": "vlans.voice-vlan.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "vlans",
     "atoms": ["vlans.mode-access", "vlans.access-vlan", "vlans.voice-vlan"],
@@ -165,12 +166,13 @@
     "paramConstraints": {
       "distinct": [["data", "voice"]]
     },
-    "stem": "An IP phone with a PC behind it connects to this port. Make it a static access port with data VLAN {data} and voice VLAN {voice}.",
+    "stem": "An IP phone with a PC behind it connects to Fa0/8 on SW1. Make it a static access port with data VLAN {data} and voice VLAN {voice}.",
     "context": {
       "device": "SW1",
       "mode": "config-if",
       "prompt": "SW1(config-if)#",
-      "model": "c2960"
+      "model": "c2960",
+      "enter": ["interface f0/8"]
     },
     "answer": {
       "lines": [

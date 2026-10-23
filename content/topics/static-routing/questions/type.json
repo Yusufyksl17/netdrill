@@ -289,7 +289,13 @@
     "difficulty": 2,
     "examRefs": [{ "version": "v1.1", "code": "3.3" }],
     "stem": "You just added a default route. Without leaving global configuration, view the full routing table.",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr4321" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr4321",
+      "from": "global"
+    },
     "answer": {
       "lines": ["do show ip route"],
       "order": "strict"

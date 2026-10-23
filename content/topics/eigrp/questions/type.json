@@ -50,7 +50,7 @@
   },
   {
     "id": "eigrp.network.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "eigrp",
     "atoms": ["eigrp.network"],
@@ -73,12 +73,13 @@
         "expr": "wildcard"
       }
     },
-    "stem": "Enable EIGRP on R1's LAN interface in {net}/24 only.",
+    "stem": "In EIGRP AS 100 on R1, enable EIGRP on the LAN interface in {net}/24 only.",
     "context": {
       "device": "R1",
       "mode": "config-router-eigrp",
       "prompt": "R1(config-router)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["router eigrp 100"]
     },
     "answer": {
       "lines": ["network {net} {wc}"],
@@ -92,7 +93,7 @@
   },
   {
     "id": "eigrp.router-id.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "eigrp",
     "atoms": ["eigrp.router-id"],
@@ -105,12 +106,13 @@
         "values": ["1.1.1.1", "3.3.3.3", "10.255.0.1", "192.0.2.1"]
       }
     },
-    "stem": "Set R1's EIGRP router ID to {rid}.",
+    "stem": "Set the router ID of EIGRP AS 100 on R1 to {rid}.",
     "context": {
       "device": "R1",
       "mode": "config-router-eigrp",
       "prompt": "R1(config-router)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["router eigrp 100"]
     },
     "answer": {
       "lines": ["eigrp router-id {rid}"],
@@ -123,19 +125,20 @@
   },
   {
     "id": "eigrp.no-auto-summary.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "eigrp",
     "atoms": ["eigrp.no-auto-summary"],
     "level": 3,
     "skill": "config",
     "difficulty": 1,
-    "stem": "Make sure EIGRP does not summarise subnets at classful boundaries.",
+    "stem": "Make sure EIGRP AS 100 on R1 does not summarise subnets at classful boundaries.",
     "context": {
       "device": "R1",
       "mode": "config-router-eigrp",
       "prompt": "R1(config-router)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["router eigrp 100"]
     },
     "answer": {
       "lines": ["no auto-summary"],
@@ -148,7 +151,7 @@
   },
   {
     "id": "eigrp.passive-interface.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "eigrp",
     "atoms": ["eigrp.passive-interface"],
@@ -161,12 +164,13 @@
         "values": ["GigabitEthernet0/1", "GigabitEthernet0/2"]
       }
     },
-    "stem": "Stop EIGRP hellos on {intf}, a LAN with only PCs.",
+    "stem": "In EIGRP AS 100 on R1, stop hellos on {intf}, a LAN with only PCs.",
     "context": {
       "device": "R1",
       "mode": "config-router-eigrp",
       "prompt": "R1(config-router)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["router eigrp 100"]
     },
     "answer": {
       "lines": ["passive-interface {intf}"],
@@ -179,7 +183,7 @@
   },
   {
     "id": "eigrp.variance.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "eigrp",
     "atoms": ["eigrp.variance"],
@@ -193,12 +197,13 @@
         "max": 5
       }
     },
-    "stem": "Allow unequal-cost load balancing over feasible successors with a metric up to {v} times the best one.",
+    "stem": "In EIGRP AS 100 on R1, allow unequal-cost load balancing over feasible successors with a metric up to {v} times the best one.",
     "context": {
       "device": "R1",
       "mode": "config-router-eigrp",
       "prompt": "R1(config-router)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["router eigrp 100"]
     },
     "answer": {
       "lines": ["variance {v}"],

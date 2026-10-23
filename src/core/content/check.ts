@@ -5,7 +5,7 @@ import { generatedShow } from '../sim/show';
 import { checkTopology } from '../diagnose/topology';
 import { compileGrammar, type CompiledGrammar } from '../engine/grammar';
 import { DETECTED_MISCONCEPTIONS } from '../engine/misconceptions';
-import { prompt } from '../engine/modes';
+import { isSubConfigMode, prompt } from '../engine/modes';
 import { runSession } from '../engine/normalize';
 import { resolveLine } from '../engine/resolve';
 import type { DeviceModel } from '../engine/types';
@@ -17,6 +17,8 @@ import {
   labSpec,
   solutionLines,
   startState,
+  commandStart,
+  pathLines,
   type GradableType,
 } from './grade';
 import type { ContentBundle, ContentIssue } from './loader';
@@ -510,6 +512,25 @@ function checkVariant(
     if (bad) return `${label}: line "${bad.text}" does not parse: ${bad.error!.message}`;
   }
 
+  // A typing question starts at `R1>` (D-CMD-01): the way into its mode must work.
+  if (v.type === 'type-command' && isIosContext(v.context)) {
+    const ctx = v.context;
+    const start = commandStart(ctx);
+    if (isSubConfigMode(ctx.mode) && start.mode !== ctx.mode && !ctx.enter) {
+      return `${label}: context needs "enter" (the lines that reach ${ctx.mode}) or "from": "${ctx.mode}"`;
+    }
+    const path = pathLines(ctx);
+    const session = runSession(path.join('\n'), start, {
+      grammar,
+      model: ctx.model as DeviceModel,
+    });
+    const bad = session.lines.find((l) => l.error);
+    if (bad) return `${label}: path line "${bad.text}" does not parse: ${bad.error!.message}`;
+    if (session.final.mode !== ctx.mode) {
+      return `${label}: the path to the answer ends in ${session.final.mode}, not ${ctx.mode}`;
+    }
+  }
+
   if (v.type === 'config-lab' || v.type === 'troubleshoot-lab') {
     const problem = checkLab(v, grammar, topologies.get(v.topologyId));
     if (problem) return `${label}: ${problem}`;
@@ -518,8 +539,9 @@ function checkVariant(
   try {
     const responses = [canonicalResponse(v)];
     if (v.type === 'type-command') {
+      const path = isIosContext(v.context) ? pathLines(v.context) : [];
       for (const alt of v.answer.alternatives ?? [])
-        responses.push({ type: 'type-command', input: alt.join('\n') });
+        responses.push({ type: 'type-command', input: [...path, ...alt].join('\n') });
     }
     for (const response of responses) {
       const result = gradeQuestion(v, response, { grammar, topologies });

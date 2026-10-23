@@ -2,9 +2,12 @@ import { useId, useMemo, useState } from 'react';
 import {
   canonicalResponse,
   checkContent,
+  commandStart,
   gradeQuestion,
   isGradable,
+  isIosContext,
   makeVariant,
+  pathLines,
   type CheckReport,
   type ContentBundle,
   type ContentIssue,
@@ -13,6 +16,7 @@ import {
   type QuestionResult,
 } from '@/core/content';
 import { Button } from '@/components/ui/button';
+import { prompt } from '@/core/engine';
 import { loadBundledContent } from '@/data/content';
 import { cn } from '@/lib/utils';
 
@@ -96,7 +100,7 @@ function AnswerView({ q }: { q: Question }) {
     case 'type-command':
       return (
         <div className="space-y-2 text-sm">
-          <Mono lines={q.answer.lines} />
+          <Mono lines={[...pathOf(q), ...q.answer.lines]} />
           <p className="text-muted">
             Order: {q.answer.order}
             {q.answer.alternatives && (
@@ -146,12 +150,18 @@ function AnswerView({ q }: { q: Question }) {
   }
 }
 
+/** The way from the terminal's start into the answer's mode (D-CMD-01). */
+function pathOf(q: QuestionOf<'type-command'>): string[] {
+  return isIosContext(q.context) ? pathLines(q.context) : [];
+}
+
 function TryCommand({ q }: { q: QuestionOf<'type-command'> }) {
   const id = useId();
   const [input, setInput] = useState('');
   // Graded only when the learner asks for it, never while they are still typing.
   const [result, setResult] = useState<QuestionResult>();
-  const multiLine = q.answer.lines.length > 1;
+  const lineCount = pathOf(q).length + q.answer.lines.length;
+  const multiLine = lineCount > 1;
 
   function check() {
     if (input.trim() === '') return;
@@ -164,7 +174,9 @@ function TryCommand({ q }: { q: QuestionOf<'type-command'> }) {
         Your answer
       </label>
       <div className="rounded-md bg-term-bg p-3 font-mono text-sm text-[#e6edf3]">
-        <span className="text-term-prompt">{q.context?.prompt}</span>
+        <span className="text-term-prompt">
+          {isIosContext(q.context) ? prompt(commandStart(q.context)) : q.context?.prompt}
+        </span>
         <textarea
           id={id}
           value={input}
@@ -179,7 +191,7 @@ function TryCommand({ q }: { q: QuestionOf<'type-command'> }) {
               check();
             }
           }}
-          rows={Math.max(1, q.answer.lines.length)}
+          rows={Math.max(1, lineCount)}
           autoCapitalize="off"
           autoCorrect="off"
           spellCheck={false}

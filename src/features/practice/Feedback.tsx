@@ -1,13 +1,13 @@
 import { ChevronDown, Flame } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
-import type { QuestionResult } from '@/core/content';
+import { isIosContext, pathLines, type QuestionResult } from '@/core/content';
 import { ERROR_FEEDBACK } from '@/core/engine';
 import { RichText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
 import { practiceContent, type PracticeQuestion } from '@/data/practice';
 import { cn } from '@/lib/utils';
-import { promptsFor } from './cli';
+import { commandPrompts, promptsFor } from './cli';
 import { PromptLine, TerminalBox } from './ui';
 
 const HEADLINES = {
@@ -33,11 +33,19 @@ interface FeedbackProps {
   onContinue: () => void;
 }
 
+/** Prompts for lines of this question: a typing question's terminal starts in user EXEC. */
+function promptsOf(q: PracticeQuestion, lines: string[]): string[] {
+  return q.type === 'type-command'
+    ? commandPrompts(lines, q.context)
+    : promptsFor(lines, q.context);
+}
+
 /** Correct answer of a question, as terminal lines (only for answers that are commands). */
 function answerLines(q: PracticeQuestion, dontKnow: boolean): string[] | undefined {
   switch (q.type) {
     case 'type-command':
-      return q.answer.lines;
+      // From the terminal's start (`R1>`), with the way into the mode (D-CMD-01).
+      return [...(isIosContext(q.context) ? pathLines(q.context) : []), ...q.answer.lines];
     case 'order-lines':
       // Shown in the question itself after a Check; nothing was placed after "I don't know".
       return dontKnow ? q.lines : undefined;
@@ -64,7 +72,7 @@ function IosError({
   if (!msg) return null;
   const lines = typed.split('\n').filter((l) => l.trim() !== '');
   const line = lines[msg.line] ?? '';
-  const prompt = promptsFor(lines, q.context)[msg.line] ?? '';
+  const prompt = promptsOf(q, lines)[msg.line] ?? '';
   return (
     <TerminalBox className="text-sm leading-6">
       <PromptLine prompt={prompt}>{line}</PromptLine>
@@ -179,7 +187,7 @@ export function Feedback({
             <p className="text-sm font-medium text-success">Correct answer</p>
             <TerminalBox className="text-sm leading-6">
               {lines.map((l, i) => (
-                <PromptLine key={i} prompt={promptsFor(lines, q.context)[i] ?? ''}>
+                <PromptLine key={i} prompt={promptsOf(q, lines)[i] ?? ''}>
                   {l}
                 </PromptLine>
               ))}
@@ -191,7 +199,7 @@ export function Feedback({
             <p className="text-sm text-muted">Full form</p>
             <TerminalBox className="text-sm leading-6">
               {fullForm.map((l, i) => (
-                <PromptLine key={i} prompt={promptsFor(fullForm, q.context)[i] ?? ''}>
+                <PromptLine key={i} prompt={promptsOf(q, fullForm)[i] ?? ''}>
                   {l}
                 </PromptLine>
               ))}

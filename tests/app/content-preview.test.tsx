@@ -30,9 +30,9 @@ describe('content preview', () => {
     const card = screen.getByText('trunking.mode-trunk.type.001').closest('li')!;
     const box = within(card).getByRole('textbox');
     // Nothing is graded while typing.
-    await userEvent.type(box, 'sw');
+    await userEvent.type(box, 'en{enter}conf t{enter}int g0/1{enter}sw');
     expect(within(card).getByRole('status')).toHaveTextContent('');
-    await userEvent.type(box, ' mo tr{enter}');
+    await userEvent.type(box, ' mo tr{Control>}{enter}{/Control}');
     expect(within(card).getByRole('status')).toHaveTextContent('Correct');
     // Editing the answer clears the old result.
     await userEvent.type(box, 'x');

@@ -29,6 +29,8 @@ export {
   labSpec,
   solutionLines,
   startState,
+  commandStart,
+  pathLines,
   GRADABLE_TYPES,
   type LabQuestion,
   type GradableType,

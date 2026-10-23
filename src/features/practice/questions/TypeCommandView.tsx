@@ -1,13 +1,13 @@
 import { Delete, Keyboard, Puzzle } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { isIosContext, startState, type QuestionOf } from '@/core/content';
+import { commandStart, isIosContext, pathLines, type QuestionOf } from '@/core/content';
 import { completeLine, defaultGrammar, helpAt, runSession, type DeviceModel } from '@/core/engine';
 import { buildChips, chipsToInput, NEWLINE, type Chip } from '@/core/practice/tokens';
 import { keySound, warmKeySound } from '@/app/keySound';
 import { prefersTokens, useSettings } from '@/app/settings';
 import { practiceContent } from '@/data/practice';
 import { cn } from '@/lib/utils';
-import { promptsFor } from '../cli';
+import { commandPrompts } from '../cli';
 import { PromptLine, TerminalBox } from '../ui';
 import type { QuestionViewProps } from './types';
 
@@ -86,8 +86,10 @@ function Terminal({
   const [assisted, setAssisted] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const checked = result !== undefined;
-  const multi = q.answer.lines.length > 1;
-  const prompts = promptsFor(done, q.context);
+  // From `R1>` most answers take several lines (enable, configure terminal …, D-CMD-01).
+  const multi =
+    (isIosContext(q.context) ? pathLines(q.context).length : 0) + q.answer.lines.length > 1;
+  const prompts = commandPrompts(done, q.context);
   const here = prompts[done.length] ?? q.context?.prompt ?? '';
 
   useEffect(() => {
@@ -97,7 +99,7 @@ function Terminal({
   /** Grammar options at the current line (mode after the lines already entered). */
   function resolveOpts() {
     if (!isIosContext(q.context)) return undefined;
-    const session = runSession(done.join('\n'), startState(q.context), {
+    const session = runSession(done.join('\n'), commandStart(q.context), {
       grammar: defaultGrammar(),
       model: q.context.model as DeviceModel | undefined,
     });
@@ -262,9 +264,11 @@ function TokenBuilder({ question: q, seed, result, onDraft }: QuestionViewProps<
   );
   const [chosen, setChosen] = useState<Chip[]>([]);
   const checked = result !== undefined;
+  // The way into the answer's mode is typed for you; the chips build the command (D-CMD-01).
+  const path = useMemo(() => (isIosContext(q.context) ? pathLines(q.context) : []), [q]);
   const text = chipsToInput(chosen);
-  const lines = text === '' ? [] : text.split('\n');
-  const prompts = promptsFor(lines, q.context);
+  const lines = [...path, ...(text === '' ? [] : text.split('\n'))];
+  const prompts = commandPrompts(lines, q.context);
   const endsWithBreak = chosen.at(-1)?.text === NEWLINE;
 
   function update(next: Chip[]) {
@@ -273,7 +277,11 @@ function TokenBuilder({ question: q, seed, result, onDraft }: QuestionViewProps<
     onDraft(
       input === ''
         ? undefined
-        : { response: { type: 'type-command', input }, answerMode: 'tokens', assisted: false },
+        : {
+            response: { type: 'type-command', input: [...path, input].join('\n') },
+            answerMode: 'tokens',
+            assisted: false,
+          },
     );
   }
 
@@ -284,13 +292,12 @@ function TokenBuilder({ question: q, seed, result, onDraft }: QuestionViewProps<
           checked && (result.outcome === 'correct' ? 'ring-2 ring-success' : 'ring-2 ring-danger'),
         )}
       >
-        {lines.length === 0 && <PromptLine prompt={prompts[0] ?? ''} />}
         {lines.map((line, i) => (
           <PromptLine key={i} prompt={prompts[i] ?? ''}>
             {line}
           </PromptLine>
         ))}
-        {endsWithBreak && <PromptLine prompt={prompts[lines.length] ?? ''} />}
+        {(text === '' || endsWithBreak) && <PromptLine prompt={prompts[lines.length] ?? ''} />}
       </TerminalBox>
       {!checked && (
         <div className="space-y-3">

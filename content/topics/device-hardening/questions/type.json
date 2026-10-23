@@ -63,7 +63,8 @@
       "device": "Router",
       "mode": "priv-exec",
       "prompt": "Router#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "from": "priv-exec"
     },
     "answer": {
       "lines": ["configure terminal", "hostname {name}"],
@@ -310,7 +311,7 @@
   },
   {
     "id": "device-hardening.exec-timeout.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "device-hardening",
     "atoms": ["device-hardening.exec-timeout", "device-hardening.logging-synchronous"],
@@ -330,12 +331,13 @@
         "max": 15
       }
     },
-    "stem": "On this line, log out sessions idle for {min} minutes and stop log messages from breaking your typing.",
+    "stem": "On R1's console line, log out sessions idle for {min} minutes and stop log messages from breaking your typing.",
     "context": {
       "device": "R1",
       "mode": "config-line",
       "prompt": "R1(config-line)#",
-      "model": "isr2911"
+      "model": "isr2911",
+      "enter": ["line console 0"]
     },
     "answer": {
       "lines": ["exec-timeout {min} 0", "logging synchronous"],
