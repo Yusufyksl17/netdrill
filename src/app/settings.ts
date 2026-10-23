@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { DAILY_GOAL, NEW_PER_DAY } from '@/core/srs/config';
 import type { SoundPack } from '@/app/keySound';
 
-/** Learner settings kept on this device (Phase 6 syncs them). */
+/** Learner settings kept on this device; the learning ones also sync to the account (D-P6-04). */
 export interface Settings {
   /** Answer mode for typed commands (spec §7.3). */
   answerMode: 'auto' | 'type' | 'tokens';
@@ -40,6 +40,22 @@ const DEFAULTS: Settings = {
   keyVolume: 0.6,
 };
 
+/**
+ * Settings that follow the learner across devices (spec §8.6, last write wins). Answer mode,
+ * sound and theme stay per device: a phone and a PC want different ones.
+ */
+export const SYNCED_SETTINGS = [
+  'dailyGoal',
+  'newPerDay',
+  'examDate',
+  'studiedTopics',
+  'onboarded',
+  'cliHelp',
+] as const satisfies readonly (keyof Settings)[];
+export type SyncedSettings = Pick<Settings, (typeof SYNCED_SETTINGS)[number]>;
+
+const UPDATED_KEY = 'netdrill.settings.updatedAt';
+
 let current: Settings = read();
 const listeners = new Set<() => void>();
 
@@ -57,9 +73,53 @@ export function getSettings(): Settings {
 }
 
 export function updateSettings(patch: Partial<Settings>): void {
-  current = { ...current, ...patch };
+  const changed = SYNCED_SETTINGS.some(
+    (k) => k in patch && JSON.stringify(patch[k]) !== JSON.stringify(current[k]),
+  );
+  write({ ...current, ...patch }, changed ? new Date().toISOString() : undefined);
+}
+
+/** When a synced setting last changed on this device (ISO), or `''` if never. */
+export function settingsUpdatedAt(): string {
+  try {
+    return localStorage.getItem(UPDATED_KEY) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+/** The synced part of the settings, as stored in the account. */
+export function syncedSettings(s: Settings = current): SyncedSettings {
+  return Object.fromEntries(SYNCED_SETTINGS.map((k) => [k, s[k]])) as SyncedSettings;
+}
+
+/**
+ * Apply settings that came from the account. Unknown keys and values of the wrong type are
+ * ignored, so an older or newer app version cannot break this one.
+ */
+export function applyRemoteSettings(remote: Record<string, unknown>, updatedAt: string): void {
+  const patch: Partial<Record<keyof Settings, unknown>> = {};
+  for (const k of SYNCED_SETTINGS) {
+    const value = remote[k];
+    const fallback = DEFAULTS[k];
+    const ok = Array.isArray(fallback)
+      ? Array.isArray(value) && value.every((v) => typeof v === 'string')
+      : typeof value === typeof fallback;
+    if (ok) patch[k] = value;
+  }
+  write({ ...current, ...(patch as Partial<Settings>) }, updatedAt);
+}
+
+export function subscribeSettings(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function write(next: Settings, updatedAt?: string) {
+  current = next;
   try {
     localStorage.setItem(KEY, JSON.stringify(current));
+    if (updatedAt) localStorage.setItem(UPDATED_KEY, updatedAt);
   } catch {
     // Storage can be unavailable (private mode); the setting still applies for this visit.
   }
@@ -67,14 +127,7 @@ export function updateSettings(patch: Partial<Settings>): void {
 }
 
 export function useSettings(): Settings {
-  return useSyncExternalStore(
-    (l) => {
-      listeners.add(l);
-      return () => listeners.delete(l);
-    },
-    getSettings,
-    getSettings,
-  );
+  return useSyncExternalStore(subscribeSettings, getSettings, getSettings);
 }
 
 /** Spec §7.3 "Auto": touch-only devices start in Tokens, everything else in Type. */

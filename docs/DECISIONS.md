@@ -2,6 +2,67 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-23 — Phase 6: accounts and sync
+
+**D-P6-01 · The public Supabase URL and key live in `.env.production`.**
+Spec §8.8 puts `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in Vercel's settings. Both are
+public by design (they ship inside the JavaScript, and RLS protects the rows), so they are
+committed in `.env.production` instead. Production and preview builds get them without a Vercel
+step for Joseph. Without them the app builds as guest-only ("Sign-in is not set up yet") and the
+Supabase library is left out of the bundle. No secret key exists in the client or the repo.
+
+**D-P6-02 · Account deletion is a SQL function, not an Edge Function.**
+Spec §8.5 calls an Edge Function with the service-role key. `public.delete_my_account()` (in
+`supabase/migrations/0001_init.sql`) is a `security definer` function that deletes
+`auth.users` where `id = auth.uid()`; attempts and settings go with it (`on delete cascade`).
+Same result, one setup step less, and the service-role key is not needed anywhere. Only signed-in
+users can execute it, and only on themselves. Progress on the device stays and counts as a
+guest's again (unsynced).
+
+**D-P6-03 · Pull uses a small RPC with a two-minute overlap.**
+PostgREST has no tuple comparison, so `public.pull_attempts(after_created, after_id, max_rows)`
+returns rows after the `(created_at, id)` cursor (RLS still applies, `security invoker`). The
+cursor is the server's own timestamp string (microseconds kept). Each pull starts two minutes
+before the cursor: `created_at` is set when a transaction starts, so a slow insert from another
+device could otherwise commit behind the cursor and never arrive. Rows already on the device are
+skipped by id.
+
+**D-P6-04 · Which settings sync.**
+Synced (last write wins): daily goal, new per day, exam date, studied topics, onboarding done,
+Tab/`?` help. Per device: answer mode (phone vs PC), keyboard sound, volume and pack, and theme.
+
+**D-P6-05 · One device, more than one account.**
+The device remembers which account it last synced with. When a different account signs in, all
+progress on the device is marked unsynced and joins that account (the spec's guest merge), and
+on a device's first sign-in the account's settings replace the device's.
+
+**D-P6-06 · Sync waits while a practice session runs.**
+"I guessed" can still change the last answer after it is saved, and the server's attempts are
+immutable. Sync is held during a session and runs when it ends (spec §8.6 "after each
+session"), plus on sign-in, app focus, coming back online, every 2 minutes, a few seconds after
+a synced setting changes, and "Sync now".
+
+**D-P6-07 · Import and erase next to "Download my data".**
+The spec asks for export; its risk table (§12) also mentions import as the fallback if the free
+Supabase project is paused. "Import data" adds the answers from an export file (duplicates by id
+are skipped; settings are not applied). "Erase progress on this device" (signed out only, after
+a confirmation) completes the privacy page's "how to delete it".
+
+**D-P6-09 · Sign-in works with the default email's link as well as a code.**
+Spec §8.5 wants a 6-digit code in the email. Supabase now lets a project edit its email
+templates only after setting up custom SMTP; the default email has a "Sign in" link and no code.
+So the app accepts both: opening the link returns to the site with the session in the URL hash,
+which `src/app/authLink.ts` takes out of the address bar before the router starts and Profile
+finishes the sign-in (an expired link shows a plain message). The code box stays: once custom
+SMTP is set up (needed anyway for an installed PWA in Phase 8, or for addresses outside the
+Supabase team, since the default sender only mails team members) a template with
+`{{ .Token }}` turns on codes with no app change. The link signs in the browser it opens in.
+
+**D-P6-08 · The migration grants table access explicitly.**
+Since 2026 new Supabase tables are no longer exposed to the Data API automatically, so the
+migration grants `authenticated` exactly what the app uses (attempts: select, insert; settings:
+select, insert, update) and nothing to `anon`. The script can be run again safely.
+
 ## 2026-10-18 — Keyboard sound
 
 **D-KS-01 · Mechanical keyboard sound from real CC0 recordings.**

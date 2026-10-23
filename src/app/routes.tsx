@@ -26,6 +26,9 @@ const SessionPage = lazyPage(() =>
 const LibraryPage = lazyPage(() =>
   import('@/features/library/LibraryPage').then((m) => m.LibraryPage),
 );
+const PrivacyPage = lazyPage(() =>
+  import('@/features/privacy/PrivacyPage').then((m) => m.PrivacyPage),
+);
 const AtomPage = lazyPage(() => import('@/features/library/AtomPage').then((m) => m.AtomPage));
 
 export const routes: RouteObject[] = [
@@ -47,6 +50,7 @@ export const routes: RouteObject[] = [
           { path: 'library', element: <LibraryPage /> },
           { path: 'library/:atomId', element: <AtomPage /> },
           { path: 'profile', element: <ProfilePage /> },
+          { path: 'privacy', element: <PrivacyPage /> },
           {
             path: 'playground',
             element: <LazyPlaygroundPage />,

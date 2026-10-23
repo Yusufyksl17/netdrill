@@ -16,6 +16,7 @@ import {
 } from '@/app/keySound';
 
 const StatsSection = lazyPage(() => import('./StatsSection').then((m) => m.StatsSection));
+const AccountSection = lazyPage(() => import('./AccountSection').then((m) => m.AccountSection));
 
 const PACKS: { value: SoundPack; label: string; note: string }[] = [
   { value: 'deep', label: 'Deep', note: 'deep, thocky' },
@@ -48,17 +49,15 @@ export function ProfilePage() {
   }
 
   return (
-    <PagePlaceholder
-      title="Profile"
-      description="Stats, settings, account and sync."
-      phase="Phase 6 (account + sync)"
-    >
+    <PagePlaceholder title="Profile" description="Stats, settings, account and sync.">
       <section aria-labelledby="stats-title" className="space-y-3">
         <h2 id="stats-title" className="text-lg font-semibold">
           Stats
         </h2>
         <StatsSection />
       </section>
+
+      <AccountSection />
 
       <section aria-labelledby="learning-title" className="space-y-3">
         <h2 id="learning-title" className="text-lg font-semibold">

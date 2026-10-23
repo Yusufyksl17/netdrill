@@ -83,9 +83,38 @@ Joseph's check and this file updated.
   - [x] Tests: stored outputs, filters, topology helpers, Wave 1 coverage (987 tests)
   - [x] Joseph's check (below), PC and phone: passed 2026-10-18
   - [ ] Packet Tracer checks V-100 … V-204 in `docs/VERIFY.md`; not blocking Phase 6
-- [ ] **P6 Accounts + sync**
+- [ ] **P6 Accounts + sync** — progress made on phone appears on PC after sign-in; deleting the
+      account removes all rows
+  - [x] `supabase/migrations/0001_init.sql`: attempts + user_settings with RLS, grants,
+        `pull_attempts` and `delete_my_account` functions (D-P6-02, D-P6-03, D-P6-08)
+  - [x] Sync engine (`src/data/sync.ts`): batched insert-only push, cursor pull with overlap,
+        settings last-write-wins, guest merge; runtime and triggers in `src/data/account.ts`
+  - [x] Email sign-in (link, or code once custom SMTP exists, D-P6-09), Sync now, sign out, delete account (Profile → Account and sync)
+  - [x] Download my data, Import data, Erase progress on this device (Profile → Your data)
+  - [x] Privacy page (`/privacy`)
+  - [x] Tests: sync with a fake server (idempotent push, paging, late rows, union of two devices,
+        settings), export/import, sign-in → sync → delete with a mocked client (1020 tests)
+  - [x] Joseph's Supabase project (EU, Frankfurt) set up; URL + publishable key in `.env.production`
+  - [ ] Joseph's check (below), phone and PC
 - [ ] **P7 Config labs**
 - [ ] **P8 v1.0 release**
+
+## Joseph's check — Phase 6
+
+On https://netdrill.vercel.app, phone and PC:
+
+1. PC: Profile → Account and sync → type your email (the one your Supabase account uses) →
+   **Send sign-in email**. Open the email in the same browser and click **Sign in**. NetDrill
+   opens on Profile with "Signed in as …" and "Synced just now".
+2. Phone: sign in with the same email. Your PC answers appear (Home ring, Stats, topic rings).
+3. Phone: answer 5 questions. PC: switch to the tab (or press **Sync now**): the 5 answers are
+   there.
+4. Change the daily goal on PC; on the phone it changes after a sync.
+5. Profile → **Download my data** saves a `netdrill-data-….json` file.
+6. Profile → Privacy link opens the privacy page.
+7. Last (only when you are done testing): **Delete account** → **Delete for good**. You are
+   signed out; the progress on the device stays. Signing in again starts an empty account that
+   gets this device's progress.
 
 ## Joseph's check — Phase 0
 

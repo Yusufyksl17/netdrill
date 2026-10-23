@@ -63,12 +63,17 @@ export async function recordAttempt(
   try {
     const id = crypto.randomUUID();
     await db.attempts.add({ ...attempt, id, synced: 0 });
-    for (const l of listeners) l();
+    notifyAttemptsChanged();
     return id;
   } catch (e) {
     console.warn('Could not save the attempt', e);
     return undefined;
   }
+}
+
+/** Tell open pages to reload the attempt log (after a sync, an import or an erase). */
+export function notifyAttemptsChanged(): void {
+  for (const l of listeners) l();
 }
 
 export async function listAttempts(): Promise<Attempt[]> {

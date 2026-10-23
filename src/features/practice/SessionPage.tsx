@@ -21,6 +21,7 @@ import {
 import { rateAnswer } from '@/core/srs/rating';
 import { RichText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
+import { pauseSync } from '@/data/account';
 import { db, recordAttempt } from '@/data/db';
 import {
   reviewCandidates,
@@ -240,6 +241,14 @@ function Player({ title, exitTo, learning, build, emptyText, onRestart }: Player
     .filter((id) => !learned.has(id) && startMastery.get(id)?.started === false)
     .map((id) => content.atoms.get(id))
     .find((a) => a?.syntax !== undefined);
+
+  // Sync waits while the session runs ("I guessed" may still change the last answer) and
+  // runs when it ends (spec §8.6).
+  useEffect(() => {
+    if (done) return;
+    pauseSync(true);
+    return () => pauseSync(false);
+  }, [done]);
 
   // The answer time of each question starts when it is shown.
   useEffect(() => {

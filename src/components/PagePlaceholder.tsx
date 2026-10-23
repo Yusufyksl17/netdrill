@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 interface PagePlaceholderProps {
   title: string;
   description: string;
-  phase: string;
+  /** The phase that builds the rest of the page; omit when the page is complete. */
+  phase?: string;
   children?: ReactNode;
 }
 
@@ -17,9 +18,11 @@ export function PagePlaceholder({ title, description, phase, children }: PagePla
         </h1>
         <p className="text-muted">{description}</p>
       </header>
-      <div className="rounded-lg border border-dashed bg-surface p-5 text-sm text-muted">
-        Coming in {phase}.
-      </div>
+      {phase && (
+        <div className="rounded-lg border border-dashed bg-surface p-5 text-sm text-muted">
+          Coming in {phase}.
+        </div>
+      )}
       {children}
     </section>
   );
