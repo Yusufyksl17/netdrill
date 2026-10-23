@@ -227,6 +227,11 @@ function Terminal({
   useEffect(() => {
     const el = screen.current;
     if (el) el.scrollTop = el.scrollHeight;
+    // Keep the command line in view as the output grows (Joseph): the page scrolls with it, and
+    // the input's scroll margin keeps it above the sticky Check bar.
+    if (Object.keys(logs).length > 0 || help) {
+      input.current?.scrollIntoView?.({ block: 'nearest' });
+    }
   }, [logs, device, help]);
 
   useEffect(() => {
@@ -396,7 +401,7 @@ function Terminal({
                 spellCheck={false}
                 enterKeyHint="go"
                 aria-label={`Command on ${device}`}
-                className="min-w-0 flex-1 bg-transparent text-[#e6edf3] caret-term-prompt outline-none"
+                className="min-w-0 flex-1 scroll-mb-32 bg-transparent text-[#e6edf3] caret-term-prompt outline-none"
               />
             </div>
           )}
