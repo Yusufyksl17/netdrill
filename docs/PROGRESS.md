@@ -83,19 +83,20 @@ Joseph's check and this file updated.
   - [x] Tests: stored outputs, filters, topology helpers, Wave 1 coverage (987 tests)
   - [x] Joseph's check (below), PC and phone: passed 2026-10-18
   - [ ] Packet Tracer checks V-100 … V-204 in `docs/VERIFY.md`; not blocking Phase 6
-- [ ] **P6 Accounts + sync** — progress made on phone appears on PC after sign-in; deleting the
-      account removes all rows
+- [x] **P6 Accounts + sync** — progress made on phone appears on PC after sign-in; deleting the
+      account removes all rows (done 2026-10-23)
   - [x] `supabase/migrations/0001_init.sql`: attempts + user_settings with RLS, grants,
         `pull_attempts` and `delete_my_account` functions (D-P6-02, D-P6-03, D-P6-08)
   - [x] Sync engine (`src/data/sync.ts`): batched insert-only push, cursor pull with overlap,
         settings last-write-wins, guest merge; runtime and triggers in `src/data/account.ts`
-  - [x] Email sign-in (link, or code once custom SMTP exists, D-P6-09), Sync now, sign out, delete account (Profile → Account and sync)
+  - [x] Email sign-in (link, or code once custom SMTP exists, D-P6-09), Sync now, sign out,
+        delete account (Profile → Account and sync)
   - [x] Download my data, Import data, Erase progress on this device (Profile → Your data)
   - [x] Privacy page (`/privacy`)
   - [x] Tests: sync with a fake server (idempotent push, paging, late rows, union of two devices,
-        settings), export/import, sign-in → sync → delete with a mocked client (1020 tests)
+        settings), export/import, sign-in → sync → delete with a mocked client, sign-in link (1022 tests)
   - [x] Joseph's Supabase project (EU, Frankfurt) set up; URL + publishable key in `.env.production`
-  - [ ] Joseph's check (below), phone and PC
+  - [x] Joseph's check (below), phone and PC: passed 2026-10-23
 - [ ] **P7 Config labs**
 - [ ] **P8 v1.0 release**
 
@@ -359,3 +360,16 @@ Open https://netdrill.vercel.app on PC and on phone.
 - Queued: an animation pilot (OSPF DR/BDR, step by step) after the test pass, as Joseph asked.
 - Next: Phase 6 (accounts + sync) when Joseph writes "Faz 6 başla". It needs a free Supabase
   account from him.
+
+### 2026-10-23 (Phase 6)
+
+- Joseph resumed after a week's pause. Phase 6 built in PR #21: Supabase migration with RLS,
+  sync engine, sign-in, Download/Import my data, delete account, privacy page (D-P6-01 …
+  D-P6-09). Joseph created the Supabase project (EU, Frankfurt) and ran the migration.
+- Supabase now locks email templates unless custom SMTP is set up, so sign-in uses the default
+  email's link (D-P6-09). Custom SMTP (for codes, and for the installed PWA) is left for Phase 8.
+- Joseph's check: signed in on PC and phone by email link, progress matched on both after a
+  sync; Delete account left the `attempts` table and Users list empty while progress stayed on
+  the device. **Phase 6 is done.**
+- Next: Phase 7 (config labs) when Joseph writes "Faz 7 başla". Still queued: the animation
+  pilot (OSPF DR/BDR election).

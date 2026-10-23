@@ -253,7 +253,8 @@ export function friendly(e: unknown): string {
   if (err?.code === 'otp_expired' || /token has expired|otp/i.test(msg))
     return 'That code is wrong or has expired. Check the latest email or ask for a new code.';
   if (err?.status === 429 || /rate limit/i.test(msg))
-    return 'Too many codes were asked for. Wait a few minutes, then try again.';
+    // The free Supabase email sender allows only a few sign-in emails per hour.
+    return 'Too many sign-in emails in a short time (the free email service sends only a few per hour). Try again in about an hour; your progress is safe on this device.';
   if (/email/i.test(msg) && /valid|format/i.test(msg)) return 'That email address looks wrong.';
   if (err?.name === 'AuthRetryableFetchError' || /fetch|network|load failed/i.test(msg))
     return 'The sync server could not be reached. Your progress is safe on this device.';
