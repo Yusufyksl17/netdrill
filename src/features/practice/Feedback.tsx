@@ -29,6 +29,10 @@ interface FeedbackProps {
   guessed: boolean;
   /** The learner pressed "I don't know": show the answer kindly, nothing was wrong. */
   dontKnow?: boolean;
+  /** Exam review: the question was skipped or time ran out. Shown like "I don't know". */
+  unanswered?: boolean;
+  /** Label of the button that moves on. */
+  continueLabel?: string;
   onGuessed?: (guessed: boolean) => void;
   onContinue: () => void;
 }
@@ -97,15 +101,22 @@ export function Feedback({
   combo,
   seed,
   guessed,
-  dontKnow = false,
+  dontKnow: gaveUp = false,
+  unanswered = false,
+  continueLabel = 'Continue',
   onGuessed,
   onContinue,
 }: FeedbackProps) {
+  const dontKnow = gaveUp || unanswered;
   const [open, setOpen] = useState(false);
   const content = practiceContent();
   const { outcome } = result;
   const options = HEADLINES[outcome];
-  const headline = dontKnow ? 'Here’s the answer' : options[seed % options.length]!;
+  const headline = unanswered
+    ? 'Not answered'
+    : dontKnow
+      ? 'Here’s the answer'
+      : options[seed % options.length]!;
 
   const command = result.command;
   const misconception = command?.misconceptionIds
@@ -161,7 +172,7 @@ export function Feedback({
           )}
         </div>
 
-        {dontKnow && (
+        {gaveUp && (
           <p className="text-sm text-muted">Saved to Review → Don’t know. It comes back soon.</p>
         )}
         {dontKnow && q.type === 'match' && (
@@ -287,7 +298,7 @@ export function Feedback({
             onClick={onContinue}
             className="ml-auto h-12 min-w-36 rounded-xl text-base font-semibold"
           >
-            Continue
+            {continueLabel}
           </Button>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { countSessionDone } from '@/app/pwa';
 import { CircleHelp, Lightbulb, RotateCcw, Sparkles, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
@@ -44,22 +45,9 @@ import { MatchView } from './questions/MatchView';
 import { OrderLinesView } from './questions/OrderLinesView';
 import { TypeCommandView } from './questions/TypeCommandView';
 import type { Draft, QuestionViewProps } from './questions/types';
+import { dontKnowResult, TYPE_LABEL } from './questionMeta';
 import { SessionSummary, type SessionLogEntry } from './SessionSummary';
 import { ProgressBar, PromptLine, TerminalBox } from './ui';
-
-/** Short instruction above each question type. */
-const TYPE_LABEL: Record<PracticeQuestion['type'], string> = {
-  mcq: 'Choose one',
-  'multi-select': 'Choose all that apply',
-  match: 'Match the pairs',
-  'fill-blank': 'Fill the blank',
-  'order-lines': 'Put the lines in order',
-  'type-command': 'Type the command',
-  exhibit: 'Read the output',
-  investigate: 'Investigate',
-  'config-lab': 'Lab',
-  'troubleshoot-lab': 'Fix the network',
-};
 
 const isLab = (q: PracticeQuestion) => q.type === 'config-lab' || q.type === 'troubleshoot-lab';
 
@@ -71,29 +59,7 @@ function defaultMode(q: PracticeQuestion): AnswerMode {
   return 'choice';
 }
 
-/**
- * "I don't know": an incorrect result with every part wrong, so each question screen shows its
- * right answer as it does after a wrong Check.
- */
-function dontKnowResult(q: PracticeQuestion): QuestionResult {
-  const keys =
-    q.type === 'fill-blank'
-      ? Object.keys(q.blanks)
-      : q.type === 'exhibit' || q.type === 'investigate'
-        ? q.items.map((i) => i.id)
-        : q.type === 'config-lab' || q.type === 'troubleshoot-lab'
-          ? [
-              ...q.tasks.map((t) => t.id),
-              ...(q.type === 'troubleshoot-lab' && q.rootCause ? [q.rootCause.id] : []),
-            ]
-          : [];
-  return {
-    outcome: 'incorrect',
-    parts: keys.length > 0 ? Object.fromEntries(keys.map((k) => [k, 'incorrect'])) : undefined,
-  };
-}
-
-function QuestionView(props: QuestionViewProps) {
+export function QuestionView(props: QuestionViewProps) {
   const q = props.question;
   switch (q.type) {
     case 'mcq':
@@ -304,6 +270,12 @@ function Player({ title, exitTo, learning, build, emptyText, banner, onRestart }
     pauseSync(true);
     return () => pauseSync(false);
   }, [done]);
+
+  // The install card waits for the second finished session (spec §8.7).
+  const answered = log.length > 0;
+  useEffect(() => {
+    if (done && answered) countSessionDone();
+  }, [done, answered]);
 
   // The answer time of each question starts when it is shown.
   useEffect(() => {

@@ -1,5 +1,6 @@
 import { CalendarCheck, Dumbbell, Flame, Snowflake } from 'lucide-react';
 import { Link, Navigate } from 'react-router';
+import { InstallCard } from '@/app/layout/Pwa';
 import { useSettings } from '@/app/settings';
 import { basicStats } from '@/core/stats/stats';
 import { Button } from '@/components/ui/button';
@@ -85,6 +86,8 @@ export function HomePage() {
           </Link>
         </Button>
       )}
+
+      <InstallCard />
 
       {weak.length > 0 && (
         <div className="space-y-2">

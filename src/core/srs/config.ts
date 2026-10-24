@@ -118,3 +118,21 @@ export const MASTERED_LEVEL: Level = 3;
 
 /** Topic exam weights for domain readiness (spec §6.3). */
 export const EXAM_WEIGHT = { core: 1.0, supporting: 0.6, extra: 0.2 } as const;
+
+/**
+ * Exam mode (spec §7.2): 20 items in 30 minutes. Labs and investigate scenarios take several
+ * minutes each, and the match game shows right and wrong pairs while it is played, so the exam
+ * uses the other quick types (D-P8-04).
+ */
+export const EXAM = {
+  length: 20,
+  minutes: 30,
+  types: [
+    'mcq',
+    'multi-select',
+    'fill-blank',
+    'order-lines',
+    'type-command',
+    'exhibit',
+  ] as readonly string[],
+} as const;

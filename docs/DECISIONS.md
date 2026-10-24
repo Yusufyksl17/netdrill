@@ -2,6 +2,46 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-24 — Phase 8: PWA, sign-in, animations
+
+**D-P8-01 · PWA with vite-plugin-pwa, everything precached.**
+`vite-plugin-pwa` 2.0.0 (`generateSW`, `registerType: "prompt"`), as spec §8.1/§8.7 name it.
+The whole build is precached (about 2.6 MB, content packs and keyboard sounds included) instead
+of runtime-caching content packs: the app has one content chunk, and a learner who goes offline
+must find every topic there, not only the ones already opened. The worker checks for a new
+version on load and every hour; the toast's Reload switches over. A tab from a first visit has
+no worker in control yet, so Reload simply reloads. The install card waits for the second
+finished session (counted on the device), shows the browser's prompt on Android/desktop and a
+"Share → Add to Home Screen" explainer on iPhone/iPad, and stays hidden after "Not now".
+
+**D-P8-02 · Sign-in stays the email link; no custom SMTP for now (Joseph).**
+Without a domain the only free, reliable sender would be a separate Gmail account. Joseph chose
+to keep the default email link until a domain exists. Consequence: on Android the installed app
+shares Chrome's storage and the link signs it in; on iPhone the link opens Safari, whose storage
+is separate, so an installed app there stays a guest. The sign-in form says so in the installed
+app on iPhone.
+
+**D-P8-04 · Exam mode: quick types, studied topics, answers count.**
+Review → Exam mode: 20 questions, 30 minutes, no going back, no hint or "I don't know", no
+feedback until the end, then a score, a per-topic list and a review of every question with the
+learner's own answer and its marks (spec §7.2). Choices the spec leaves open:
+
+- Question types: mcq, multi-select, fill-blank, order-lines, type-command and exhibit. Labs and
+  investigate scenarios take minutes each; the match game shows right and wrong pairs while it
+  is played, which would be feedback during the exam.
+- Scope: the topics chosen in onboarding/Profile ("Topics I studied"), or all topics. Topics
+  tagged `extra` (RIP, EIGRP configuration) are left out; they are not exam objectives.
+- Topics take turns, so every topic in scope is asked before one is asked twice.
+- Answers are saved as normal attempts (unassisted unless Tab or `?` was used), so they feed
+  spaced repetition and Mistakes. Skipped and timed-out questions are not saved; they count as
+  wrong in the score.
+- "Skip" exists so a learner is never stuck; the real exam has no skip, but a blind guess there
+  is the same as a skip here.
+
+**D-P8-03 · The animation pilot (OSPF DR/BDR election) moves to Phase 9 (Joseph).**
+Phase 8 is already the largest phase; the pilot becomes the first job of Phase 9 so it gets its
+own feedback round.
+
 ## 2026-10-24 — The same question back to back (Joseph's bug report)
 
 **D-QA-07 · A session asks one template at most three times, never close to itself.**

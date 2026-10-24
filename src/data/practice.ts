@@ -106,3 +106,23 @@ export function practiceContent(): PracticeContent {
   };
   return cached;
 }
+
+/**
+ * Questions an exam may ask (spec §7.2, D-P8-04): the quick question types, from the given
+ * topics (all when empty). Topics tagged `extra` (RIP, EIGRP config) are not exam objectives.
+ */
+export function examQuestions(
+  content: PracticeContent,
+  topicIds: readonly string[],
+  types: readonly string[],
+): PracticeQuestion[] {
+  const inScope = new Set(
+    content.topics
+      .filter((t) => t.examWeight !== 'extra')
+      .filter((t) => topicIds.length === 0 || topicIds.includes(t.id))
+      .map((t) => t.id),
+  );
+  return [...content.questions.values()].filter(
+    (q) => inScope.has(q.topicId) && types.includes(q.type),
+  );
+}

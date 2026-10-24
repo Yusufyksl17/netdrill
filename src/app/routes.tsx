@@ -16,6 +16,7 @@ const WelcomePage = lazyPage(() =>
 const ReviewSessionPage = lazyPage(() =>
   import('@/features/practice/SessionPage').then((m) => m.ReviewSessionPage),
 );
+const ExamPage = lazyPage(() => import('@/features/review/ExamPage').then((m) => m.ExamPage));
 const PracticePage = lazyPage(() =>
   import('@/features/practice/PracticePage').then((m) => m.PracticePage),
 );
@@ -43,6 +44,7 @@ export const routes: RouteObject[] = [
       { path: 'session/:topicId', element: <SessionPage /> },
       { path: 'scenario/:scenarioId', element: <ScenarioSessionPage /> },
       { path: 'review/session', element: <ReviewSessionPage /> },
+      { path: 'review/exam', element: <ExamPage /> },
       { path: 'welcome', element: <WelcomePage /> },
       {
         element: <AppLayout />,

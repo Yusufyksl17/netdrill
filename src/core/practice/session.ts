@@ -260,3 +260,34 @@ export function buildMistakes(
 export function buildScenario(steps: readonly string[], seed: number): SessionItem[] {
   return steps.map((id) => ({ questionId: id, variant: hashString(`${seed}:${id}`) % 10_000 }));
 }
+
+export interface ExamCandidate {
+  id: string;
+  type: string;
+  topicId: string;
+}
+
+/**
+ * Exam mode (spec §7.2): a mixed set across topics. Topics take turns so every topic in scope
+ * is asked before one is asked twice; then interleaved like Daily Review.
+ */
+export function buildExam(
+  candidates: ExamCandidate[],
+  opts: { length: number; seed: number },
+): SessionItem[] {
+  const rng = createRng(opts.seed);
+  const byTopic = new Map<string, ExamCandidate[]>();
+  for (const c of shuffle(candidates, rng)) {
+    byTopic.set(c.topicId, [...(byTopic.get(c.topicId) ?? []), c]);
+  }
+  const queues = shuffle([...byTopic.values()], rng);
+  const picked: ExamCandidate[] = [];
+  for (let i = 0; picked.length < opts.length && queues.some((q) => q.length > 0); i++) {
+    const next = queues[i % queues.length]!.shift();
+    if (next) picked.push(next);
+  }
+  return interleave(shuffle(picked, rng)).map((c) => ({
+    questionId: c.id,
+    variant: hashString(`${opts.seed}:${c.id}`) % 10_000,
+  }));
+}

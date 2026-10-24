@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router';
 import { NAV_ITEMS } from '@/app/navigation';
 import { cn } from '@/lib/utils';
+import { OfflineBadge, UpdateToast } from './Pwa';
 
 /**
  * App shell: sidebar on desktop, bottom tab bar on phone (spec §7.1).
@@ -19,6 +20,9 @@ export function AppLayout() {
         <div className="flex h-16 items-center gap-2 px-5">
           <img src="/favicon.svg" alt="" className="size-7" />
           <span className="text-lg font-semibold tracking-tight">NetDrill</span>
+        </div>
+        <div className="px-5 pb-2">
+          <OfflineBadge />
         </div>
         <nav aria-label="Main" className="flex flex-col gap-1 px-3">
           {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
@@ -46,6 +50,9 @@ export function AppLayout() {
         <header className="flex h-14 items-center gap-2 border-b px-4 md:hidden">
           <img src="/favicon.svg" alt="" className="size-6" />
           <span className="font-semibold tracking-tight">NetDrill</span>
+          <span className="ml-auto">
+            <OfflineBadge />
+          </span>
         </header>
 
         <main
@@ -55,6 +62,8 @@ export function AppLayout() {
           <Outlet />
         </main>
       </div>
+
+      <UpdateToast />
 
       <nav
         aria-label="Main"

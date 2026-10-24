@@ -114,7 +114,15 @@ Joseph's check and this file updated.
   - [x] Tests: simulator, lab grading, lab content checks, lab screen (1146 tests)
   - [x] Joseph's check (below), PC and phone: passed 2026-10-23
   - [ ] Packet Tracer checks V-300 … V-315 in `docs/VERIFY.md`; not blocking
-- [ ] **P8 v1.0 release**
+- [ ] **P8 v1.0 release** — release checklist (spec §11) complete
+  - [x] PWA: install (manifest, icons, install card after the 2nd session, iPhone explainer),
+        offline after the first load, offline chip in the header, "New version available"
+        toast (D-P8-01)
+  - [x] Exam mode: 20 items / 30 min, no going back, score and full review at the end (D-P8-04)
+  - [ ] Wave 2 content: fhrp, ipv6, acl, cdp-lldp, ntp, dns, dhcp, snmp, syslog, ssh, nat
+  - [ ] Wave 3 content: port-security, dhcp-snooping, dai, host-os
+  - [ ] Accessibility pass, Lighthouse budgets
+  - [ ] README with screenshots and demo GIF; `v1.0.0` tag and release notes
 
 ## Joseph's check — Phase 7
 
@@ -450,3 +458,24 @@ Open https://netdrill.vercel.app on PC and on phone.
   template at most three times per session, spread apart; small topics give shorter sessions.
 - Joseph saw a question that needs `router ospf 1` before the one that teaches it. Fixed for all
   topics (D-QA-08): path commands are taught first, by order and by a Learn card.
+
+### 2026-10-24 (Phase 8: PWA)
+
+- Joseph said go for Phase 8. Plan: PWA, Exam mode, Wave 2 content in a few PRs, Wave 3, then
+  polish, README and the `v1.0.0` tag, one PR after another.
+- Joseph's decisions: sign-in stays the email link (no custom SMTP for now, D-P8-02); the
+  animation pilot (OSPF DR/BDR election) is the first job of Phase 9 (D-P8-03).
+- PWA (D-P8-01): NetDrill installs as an app and practice works offline after the first visit.
+- Joseph's check (PWA): on the Android phone in Chrome, finish two sessions, then Home shows
+  **Install NetDrill**; after installing, open it from the home screen, turn on airplane mode:
+  practice still works and the header says **Offline**. After the next deploy the app shows
+  **New version available → Reload**.
+
+### 2026-10-24 (Phase 8: Exam mode)
+
+- Review → **Exam mode** (D-P8-04): 20 questions in 30 minutes from the studied topics (or all),
+  no going back and no feedback until the end; then the score, a per-topic list and a review of
+  every answer.
+- Joseph's check (Exam mode): Review → Exam mode → Start exam. Answer a few, skip a few; the
+  clock counts down. At the end the score and topics show; **Review answers** walks through each
+  question with the right answer.

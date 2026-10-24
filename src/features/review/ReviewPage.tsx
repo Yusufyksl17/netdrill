@@ -1,7 +1,7 @@
 import { CalendarCheck, CircleHelp, RotateCcw, Timer } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { ACTIVITIES } from '@/core/srs/config';
+import { ACTIVITIES, EXAM } from '@/core/srs/config';
 import { Button } from '@/components/ui/button';
 import { newItems, useLearning } from '@/data/learning';
 import { practiceContent } from '@/data/practice';
@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 
 type Filter = 'all' | 'commands';
 
-/** Review (spec §7.1): Daily Review, the Mistakes queue, and Exam mode later. */
+/** Review (spec §7.1): Daily Review, the Mistakes queue, Don't know and Exam mode. */
 export function ReviewPage() {
   const learning = useLearning();
   const [filter, setFilter] = useState<Filter>('all');
@@ -92,13 +92,12 @@ export function ReviewPage() {
           </ul>
         )}
       </div>
-      <div className="flex items-center gap-4 rounded-2xl border-2 border-dashed p-4 text-muted">
-        <Timer className="size-7 shrink-0" aria-hidden="true" />
-        <span>
-          <span className="block text-lg font-semibold">Exam mode</span>
-          <span className="block text-sm">Coming later</span>
-        </span>
-      </div>
+      <Card
+        to="/review/exam"
+        icon={Timer}
+        title="Exam mode"
+        text={`${EXAM.length} questions · ${EXAM.minutes} minutes · no going back`}
+      />
     </section>
   );
 }

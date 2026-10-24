@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
+import { isIos, isStandalone } from '@/app/pwa';
 import { Button } from '@/components/ui/button';
 import {
   deleteAccount,
@@ -85,6 +86,14 @@ function SignIn() {
       <p className="text-sm text-muted">
         Sign in to keep your progress on phone and PC. No password: we send you an email.
       </p>
+      {/* The email link opens in Safari, which keeps its own storage apart from an installed
+          app on iPhone (D-P8-02). */}
+      {isStandalone() && isIos() && (
+        <p className="text-sm text-warning">
+          On iPhone the installed app can't open the email's link. Sign in on netdrill.vercel.app in
+          Safari to sync there; this app keeps your progress on this phone.
+        </p>
+      )}
       {sentTo === undefined ? (
         <form onSubmit={send} className="flex flex-wrap gap-2">
           <input
