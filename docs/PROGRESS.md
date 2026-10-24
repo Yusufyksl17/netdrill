@@ -66,7 +66,7 @@ Joseph's check and this file updated.
   - [x] Onboarding (`/welcome`, 3 screens) and L0 Learn card for new commands
   - [x] End-of-session "Level up!" and reviews due tomorrow; Stats: due forecast, mastery by topic
   - [x] Tests (scheduler, mastery, streak, review builder, learning state, screens): 643 tests
-  - [ ] Joseph's check (below), PC and phone
+  - [x] Joseph's check (below), PC and phone: passed 2026-10-17
 - [x] **P5 Topology + diagnose** — Joseph solves an investigate scenario by typing show
       commands on PC and by menu on phone
   - [x] SVG topology renderer (`src/features/topology/TopologyView.tsx`): device glyphs, interface
@@ -114,7 +114,8 @@ Joseph's check and this file updated.
   - [x] Tests: simulator, lab grading, lab content checks, lab screen (1146 tests)
   - [x] Joseph's check (below), PC and phone: passed 2026-10-23
   - [ ] Packet Tracer checks V-300 … V-315 in `docs/VERIFY.md`; not blocking
-- [ ] **P8 v1.0 release** — release checklist (spec §11) complete
+- [x] **P8 v1.0 release** — release checklist (spec §11) complete (done 2026-10-24); Packet
+      Tracer checks stay open in `docs/VERIFY.md`
   - [x] PWA: install (manifest, icons, install card after the 2nd session, iPhone explainer),
         offline after the first load, offline chip in the header, "New version available"
         toast (D-P8-01)
@@ -126,7 +127,8 @@ Joseph's check and this file updated.
   - [x] Accessibility pass: axe-core on every screen, no violations (D-P8-09)
   - [x] Lighthouse: first visit 94 / 100 / 100; per-topic content packs left for Phase 9 (D-P8-10)
   - [x] README with screenshots and demo GIF; CHANGELOG with the v1.0.0 notes
-  - [ ] Joseph's check (below), then the `v1.0.0` tag and GitHub Release
+  - [x] Joseph's check (below): passed 2026-10-24
+  - [x] `v1.0.0` tag and GitHub Release, notes from `CHANGELOG.md`
 
 ## Joseph's check — Phase 7
 
@@ -509,6 +511,13 @@ Open https://netdrill.vercel.app on PC and on phone.
   approach, features by level and an architecture diagram. `CHANGELOG.md` holds the v1.0.0 notes;
   the version is 1.0.0.
 
+### 2026-10-24 (v1.0.0)
+
+- Joseph's Phase 8 check passed. GitHub reviewed: CI green on main, no open PRs or issues,
+  description and website set, README images and licences in place. Joseph created the
+  `v1.0.0` tag and GitHub Release from the Releases page (the cloud session cannot push
+  tags). The Phase 4 check box, passed on 2026-10-17, is now ticked too.
+
 ## Joseph's check — Phase 8
 
 On https://netdrill.vercel.app (Ctrl+Shift+R first):
@@ -520,3 +529,6 @@ On https://netdrill.vercel.app (Ctrl+Shift+R first):
 3. Review → **Exam mode** → Start exam: finish it and open **Review answers**.
 4. Profile → Theme → Light: text and buttons are easy to read.
 5. GitHub: the repository page shows the new README with pictures and the moving demo.
+
+Passed 2026-10-24: Joseph checked the live site and found no problems. **Phase 8 done; v1.0.0
+tagged.** The Packet Tracer checks in `docs/VERIFY.md` stay open and are tracked there.
