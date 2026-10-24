@@ -1,0 +1,221 @@
+[
+  {
+    "id": "dns.name-server.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dns",
+    "atoms": ["dns.name-server"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "params": {
+      "srv": {
+        "kind": "choice",
+        "values": ["8.8.8.8", "1.1.1.1", "9.9.9.9", "208.67.222.222"]
+      }
+    },
+    "stem": "Make SW1 send its DNS queries to {srv}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["ip name-server {srv}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ip name-server names the DNS server."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.name-server.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dns",
+    "atoms": ["dns.name-server"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "params": {
+      "srv": {
+        "kind": "choice",
+        "values": ["8.8.8.8", "1.1.1.1", "9.9.9.9", "208.67.222.222"]
+      },
+      "srv2": {
+        "kind": "choice",
+        "values": ["8.8.4.4", "1.0.0.1", "149.112.112.112"]
+      }
+    },
+    "stem": "Give R1 two DNS servers on one line: {srv} first, then {srv2}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip name-server {srv} {srv2}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Several servers can be listed on one line, in the order they are tried."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.ip-host.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dns",
+    "atoms": ["dns.ip-host"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      },
+      "name": {
+        "kind": "choice",
+        "values": ["R2", "R3", "CORE1", "EDGE1"]
+      }
+    },
+    "stem": "Make R1 resolve {name} to {ip} locally.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip host {name} {ip}"],
+      "order": "strict",
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "ip host <name> <address> is a static entry."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.dns-server.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dns",
+    "atoms": ["dns.dns-server"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "Make R1 answer DNS queries from the hosts on its LANs.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip dns server"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ip dns server turns on the router's own DNS service."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.show-hosts.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dns",
+    "atoms": ["dns.show-hosts"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "Show R1's DNS servers and its host table.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show hosts"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show hosts lists the name servers and the static (perm) and learned (temp) entries."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.lookup-typo.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dns",
+    "atoms": ["device-hardening.no-domain-lookup"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "Turn domain lookup back on for R1.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip domain-lookup"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ip domain-lookup is the default; it is often turned off in labs."
+    },
+    "status": "review"
+  }
+]

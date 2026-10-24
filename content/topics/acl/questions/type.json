@@ -1,0 +1,719 @@
+[
+  {
+    "id": "acl.standard-numbered.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.standard-numbered", "acl.wildcard"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "int",
+        "min": 1,
+        "max": 99
+      },
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "192.168.0.0/16"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "network"
+      }
+    },
+    "stem": "In standard ACL {n}, permit the network {net}/24.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["access-list {n} permit {net} 0.0.0.255"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Network plus wildcard mask."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "acl.standard-numbered.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.standard-numbered", "acl.wildcard"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "int",
+        "min": 1,
+        "max": 99
+      },
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 27,
+        "pool": "192.168.0.0/16"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "network"
+      },
+      "wc": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "wildcard"
+      }
+    },
+    "stem": "In standard ACL {n}, permit the subnet {net}/27.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["access-list {n} permit {net} {wc}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The wildcard for this prefix is the inverse of its mask."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "acl.standard-numbered.type.003",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.standard-numbered"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "int",
+        "min": 1,
+        "max": 99
+      },
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "192.168.0.0/16"
+      },
+      "pc": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      }
+    },
+    "stem": "In standard ACL {n}, deny the host {pc}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["access-list {n} deny host {pc}"],
+      "order": "strict",
+      "alternatives": [["access-list {n} deny {pc} 0.0.0.0"], ["access-list {n} deny {pc}"]]
+    },
+    "explanation": {
+      "en": "host matches one address."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.standard-numbered.type.004",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.standard-numbered", "acl.processing"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "int",
+        "min": 1,
+        "max": 99
+      }
+    },
+    "stem": "End standard ACL {n} with a line that allows every other source.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["access-list {n} permit any"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "permit any overrides the implicit deny at the end."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.extended-numbered.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.extended-numbered"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "int",
+        "min": 100,
+        "max": 199
+      },
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "192.168.0.0/16"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "network"
+      },
+      "srv": {
+        "kind": "choice",
+        "values": ["10.0.0.80", "10.1.1.10", "172.16.5.20", "10.20.0.8"]
+      }
+    },
+    "stem": "In ACL {n}, permit HTTP from {net}/24 to the server {srv}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["access-list {n} permit tcp {net} 0.0.0.255 host {srv} eq www"],
+      "order": "strict",
+      "alternatives": [["access-list {n} permit tcp {net} 0.0.0.255 host {srv} eq 80"]]
+    },
+    "explanation": {
+      "en": "tcp, source, destination, eq www (80)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.extended-numbered.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.extended-numbered"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "int",
+        "min": 100,
+        "max": 199
+      }
+    },
+    "stem": "In ACL {n}, deny ping (ICMP) from any source to any destination.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["access-list {n} deny icmp any any"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "icmp any any matches every ICMP packet."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.extended-numbered.type.003",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.extended-numbered"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "int",
+        "min": 100,
+        "max": 199
+      },
+      "srv": {
+        "kind": "choice",
+        "values": ["10.0.0.80", "10.1.1.10", "172.16.5.20", "10.20.0.8"]
+      }
+    },
+    "stem": "In ACL {n}, permit DNS queries (UDP 53) from anywhere to {srv}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["access-list {n} permit udp any host {srv} eq domain"],
+      "order": "strict",
+      "alternatives": [["access-list {n} permit udp any host {srv} eq 53"]]
+    },
+    "explanation": {
+      "en": "DNS queries use UDP port 53, named domain."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.extended-numbered.type.004",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.extended-numbered", "acl.processing"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "int",
+        "min": 100,
+        "max": 199
+      }
+    },
+    "stem": "Add a last line to ACL {n} that permits all other IP traffic.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["access-list {n} permit ip any any"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "permit ip any any keeps the implicit deny from blocking the rest."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.named-standard.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.named-standard"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Create the named standard ACL MGMT on R1.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip access-list standard MGMT"],
+      "order": "strict",
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "The prompt becomes R1(config-std-nacl)#."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.named-extended.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.named-extended"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Create the named extended ACL WEB on R1.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip access-list extended WEB"],
+      "order": "strict",
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "The prompt becomes R1(config-ext-nacl)#."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.named-entry.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.named-entry"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "192.168.0.0/16"
+      },
+      "pc": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      }
+    },
+    "stem": "In the named standard ACL MGMT, add line 15 that denies the host {pc}.",
+    "context": {
+      "device": "R1",
+      "mode": "config-std-nacl",
+      "prompt": "R1(config-std-nacl)#",
+      "model": "isr2911",
+      "enter": ["ip access-list standard MGMT"]
+    },
+    "answer": {
+      "lines": ["15 deny host {pc}"],
+      "order": "strict",
+      "alternatives": [["15 deny {pc}"], ["15 deny {pc} 0.0.0.0"]]
+    },
+    "explanation": {
+      "en": "The sequence number places the line between 10 and 20."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.named-entry.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.named-entry"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "In the named standard ACL MGMT, delete line 30.",
+    "context": {
+      "device": "R1",
+      "mode": "config-std-nacl",
+      "prompt": "R1(config-std-nacl)#",
+      "model": "isr2911",
+      "enter": ["ip access-list standard MGMT"]
+    },
+    "answer": {
+      "lines": ["no 30"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "no <seq> removes one line."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.named-entry.type.003",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.named-extended", "acl.named-entry"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "srv": {
+        "kind": "choice",
+        "values": ["10.0.0.80", "10.1.1.10", "172.16.5.20", "10.20.0.8"]
+      }
+    },
+    "stem": "In the named extended ACL WEB, permit HTTP from any source to {srv}.",
+    "context": {
+      "device": "R1",
+      "mode": "config-ext-nacl",
+      "prompt": "R1(config-ext-nacl)#",
+      "model": "isr2911",
+      "enter": ["ip access-list extended WEB"]
+    },
+    "answer": {
+      "lines": ["permit tcp any host {srv} eq www"],
+      "order": "strict",
+      "alternatives": [["permit tcp any host {srv} eq 80"]]
+    },
+    "explanation": {
+      "en": "Same line as in a numbered ACL, without \"access-list <n>\"."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.access-group.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.access-group"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "int",
+        "min": 100,
+        "max": 199
+      }
+    },
+    "stem": "Filter packets arriving on G0/0 of R1 with ACL {n}.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "answer": {
+      "lines": ["ip access-group {n} in"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "in = packets entering the interface."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.access-group.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.access-group"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Filter packets leaving G0/1 of R1 with the named ACL MGMT.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/1"]
+    },
+    "answer": {
+      "lines": ["ip access-group MGMT out"],
+      "order": "strict",
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "Named ACLs are applied by name."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.remark.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.remark"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Add the remark \"Block guest Wi-Fi\" to ACL 10.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["access-list 10 remark Block guest Wi-Fi"],
+      "order": "strict",
+      "nameCase": "insensitive"
+    },
+    "explanation": {
+      "en": "A remark documents the ACL and matches nothing."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.show-access-lists.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.show-access-lists"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Show every ACL on R1 with its match counters.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show access-lists"],
+      "order": "strict",
+      "alternatives": [["show ip access-lists"]]
+    },
+    "explanation": {
+      "en": "show access-lists lists every ACL and the matches per line."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.show-access-lists.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "acl",
+    "atoms": ["acl.show-access-lists"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "int",
+        "min": 100,
+        "max": 199
+      }
+    },
+    "stem": "Show only ACL {n} on R1.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show access-lists {n}"],
+      "order": "strict",
+      "alternatives": [["show ip access-lists {n}"]]
+    },
+    "explanation": {
+      "en": "Add the number or name to see one ACL."
+    },
+    "status": "review"
+  }
+]

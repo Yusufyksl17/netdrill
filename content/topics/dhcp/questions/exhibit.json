@@ -1,0 +1,122 @@
+[
+  {
+    "id": "dhcp.show-binding.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.show-binding", "dhcp.excluded-address", "dhcp.lease"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip dhcp binding",
+        "source": "authored",
+        "lines": [
+          "Bindings from all pools not associated with VRF:",
+          "IP address          Client-ID/              Lease expiration        Type",
+          "                    Hardware address/",
+          "                    User name",
+          "192.168.10.11       0100.5079.6668.01       Oct 25 2026 02:14 PM    Automatic",
+          "192.168.10.12       0100.0c29.4b1a.7e       Oct 25 2026 02:20 PM    Automatic",
+          "192.168.10.13       0100.e0f7.2c31.9a       Oct 25 2026 03:02 PM    Automatic"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "How many clients have an address from R1?",
+        "options": [
+          {
+            "id": "a",
+            "text": "3"
+          },
+          {
+            "id": "b",
+            "text": "1"
+          },
+          {
+            "id": "c",
+            "text": "10"
+          },
+          {
+            "id": "d",
+            "text": "254"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "The first client got .11. What most likely explains this?",
+        "options": [
+          {
+            "id": "a",
+            "text": "192.168.10.1 to .10 are excluded"
+          },
+          {
+            "id": "b",
+            "text": "The pool network is 192.168.10.11"
+          },
+          {
+            "id": "c",
+            "text": "The lease is 11 days"
+          },
+          {
+            "id": "d",
+            "text": "The gateway is .11"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "Leases were given out on Oct 24 at about the same times. What is the lease time?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1 day"
+          },
+          {
+            "id": "b",
+            "text": "8 hours"
+          },
+          {
+            "id": "c",
+            "text": "Infinite"
+          },
+          {
+            "id": "d",
+            "text": "7 days"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "The server starts at the lowest free address that is not excluded."
+    },
+    "explanation": {
+      "en": "Three bindings, starting at .11 because the first ten addresses are excluded; each expires one day after it was given, the default lease."
+    },
+    "status": "review"
+  }
+]

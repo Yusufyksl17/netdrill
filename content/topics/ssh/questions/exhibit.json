@@ -1,0 +1,190 @@
+[
+  {
+    "id": "ssh.show-ip-ssh.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "ssh",
+    "atoms": ["ssh.show-ip-ssh", "ssh.ip-ssh-version", "ssh.crypto-key"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip ssh",
+        "source": "authored",
+        "lines": [
+          "SSH Enabled - version 1.99",
+          "Authentication timeout: 120 secs; Authentication retries: 3"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which SSH versions does R1 accept?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Version 1 and version 2"
+          },
+          {
+            "id": "b",
+            "text": "Only version 2"
+          },
+          {
+            "id": "c",
+            "text": "Only version 1"
+          },
+          {
+            "id": "d",
+            "text": "None: SSH is off"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "short-answer",
+        "stem": "Which command makes R1 accept only version 2?",
+        "accept": ["ip ssh version 2"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "What does \"SSH Enabled\" tell you about R1?",
+        "options": [
+          {
+            "id": "a",
+            "text": "An RSA key exists"
+          },
+          {
+            "id": "b",
+            "text": "Telnet is refused on the VTY lines"
+          },
+          {
+            "id": "c",
+            "text": "At least one SSH session is open"
+          },
+          {
+            "id": "d",
+            "text": "A local user is configured"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "1.99 is not a release number."
+    },
+    "explanation": {
+      "en": "1.99 means both versions are accepted, and ip ssh version 2 limits it to version 2. SSH shows as enabled only once an RSA key exists; it says nothing about the VTY lines or users."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.show-ssh.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "ssh",
+    "atoms": ["ssh.show-ssh"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show ssh",
+        "source": "authored",
+        "lines": [
+          "Connection Version Mode Encryption  Hmac         State                 Username",
+          "0          2.0     IN   aes256-cbc  hmac-sha1    Session started       netops",
+          "0          2.0     OUT  aes256-cbc  hmac-sha1    Session started       netops",
+          "%No SSHv1 server connections running."
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "Which user is connected to SW1?",
+        "accept": ["netops"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Which SSH version does the session use?",
+        "options": [
+          {
+            "id": "a",
+            "text": "2.0"
+          },
+          {
+            "id": "b",
+            "text": "1.99"
+          },
+          {
+            "id": "c",
+            "text": "1.5"
+          },
+          {
+            "id": "d",
+            "text": "It cannot be told"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "How many people are logged in to SW1 by SSH?",
+        "options": [
+          {
+            "id": "a",
+            "text": "One"
+          },
+          {
+            "id": "b",
+            "text": "Two"
+          },
+          {
+            "id": "c",
+            "text": "None"
+          },
+          {
+            "id": "d",
+            "text": "Three"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "IN and OUT are two directions of the same connection."
+    },
+    "explanation": {
+      "en": "show ssh lists one session as two rows, one per direction (IN and OUT). The single session is netops using SSH 2.0."
+    },
+    "status": "review"
+  }
+]

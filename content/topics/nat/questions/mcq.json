@@ -1,0 +1,364 @@
+[
+  {
+    "id": "nat.terms.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "nat",
+    "atoms": ["nat.terms"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "PC1 (192.168.1.10) is translated to 203.0.113.5 to reach a web server. What is 192.168.1.10 called?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inside local"
+      },
+      {
+        "id": "b",
+        "text": "Inside global"
+      },
+      {
+        "id": "c",
+        "text": "Outside local"
+      },
+      {
+        "id": "d",
+        "text": "Outside global"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Inside local is the inside host's own (private) address; inside global is the public address it uses outside."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.terms.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "nat",
+    "atoms": ["nat.terms"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "In the same translation, what is 203.0.113.5 called?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inside global"
+      },
+      {
+        "id": "b",
+        "text": "Inside local"
+      },
+      {
+        "id": "c",
+        "text": "Outside global"
+      },
+      {
+        "id": "d",
+        "text": "Outside local"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The public address that represents the inside host is the inside global address."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.private-ranges.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "nat",
+    "atoms": ["nat.private-ranges"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Which address is private (RFC 1918)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "172.20.4.1"
+      },
+      {
+        "id": "b",
+        "text": "172.32.4.1"
+      },
+      {
+        "id": "c",
+        "text": "11.0.0.1"
+      },
+      {
+        "id": "d",
+        "text": "192.169.1.1"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Private: 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) and 192.168.0.0/16. 172.32 is outside the /12."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.pat.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "nat",
+    "atoms": ["nat.pat", "nat.pat-ports"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "An office of 50 PCs reaches the Internet through one public address. Which NAT type is used?",
+    "options": [
+      {
+        "id": "a",
+        "text": "PAT (overload)"
+      },
+      {
+        "id": "b",
+        "text": "Static NAT"
+      },
+      {
+        "id": "c",
+        "text": "Dynamic NAT"
+      },
+      {
+        "id": "d",
+        "text": "No NAT is needed"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Only PAT lets many hosts share one public address, by using different ports."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.static.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "nat",
+    "atoms": ["nat.static"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Which NAT type lets Internet users reach an inside web server at a fixed public address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Static NAT"
+      },
+      {
+        "id": "b",
+        "text": "PAT on the outside interface"
+      },
+      {
+        "id": "c",
+        "text": "Dynamic NAT"
+      },
+      {
+        "id": "d",
+        "text": "A NAT pool with overload"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Static NAT is a permanent one-to-one mapping that works in both directions; dynamic entries exist only after an inside host starts a connection."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.inside-outside.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "nat",
+    "atoms": ["nat.inside-outside"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "R1's G0/0 faces the LAN and G0/1 the ISP. Which is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "G0/0: ip nat inside, G0/1: ip nat outside"
+      },
+      {
+        "id": "b",
+        "text": "G0/0: ip nat outside, G0/1: ip nat inside"
+      },
+      {
+        "id": "c",
+        "text": "Both: ip nat inside"
+      },
+      {
+        "id": "d",
+        "text": "Only G0/1 needs a NAT command"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The LAN side is inside, the ISP side outside. Both are needed."
+    },
+    "misconceptions": ["M-NAT-INSIDE-OUTSIDE-SWAP"],
+    "status": "review"
+  },
+  {
+    "id": "nat.dynamic.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "nat",
+    "atoms": ["nat.dynamic", "nat.pat"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Dynamic NAT uses a pool of 5 public addresses. What happens when a sixth inside host starts a connection while five are in use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is not translated until an address is free"
+      },
+      {
+        "id": "b",
+        "text": "It shares an address using ports"
+      },
+      {
+        "id": "c",
+        "text": "It uses the interface address"
+      },
+      {
+        "id": "d",
+        "text": "The oldest translation is dropped"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Without overload, each host needs its own pool address. Adding overload would let them share."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.dynamic.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "nat",
+    "atoms": ["nat.dynamic"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "NAT has \"ip nat inside source list 1 pool PUBLIC\", but access-list 1 permits 10.0.0.0 0.0.0.255 while the LAN is 192.168.1.0/24. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "LAN traffic is not translated"
+      },
+      {
+        "id": "b",
+        "text": "Everything is translated anyway"
+      },
+      {
+        "id": "c",
+        "text": "Only the first host is translated"
+      },
+      {
+        "id": "d",
+        "text": "The router refuses the NAT command"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The ACL picks which inside local addresses are translated. It must match the LAN."
+    },
+    "misconceptions": ["M-NAT-ACL-MISMATCH"],
+    "status": "review"
+  },
+  {
+    "id": "nat.show-statistics.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "nat",
+    "atoms": ["nat.show-statistics", "nat.inside-outside"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Which command shows which interfaces are marked inside and outside, and the hit and miss counts?",
+    "options": [
+      {
+        "id": "a",
+        "text": "show ip nat statistics"
+      },
+      {
+        "id": "b",
+        "text": "show ip nat translations"
+      },
+      {
+        "id": "c",
+        "text": "show ip interface brief"
+      },
+      {
+        "id": "d",
+        "text": "show running-config | include pool"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "show ip nat statistics lists the inside and outside interfaces and the counters."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "host-os.ipconfig.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "host-os",
+    "atoms": ["host-os.ipconfig"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Which two values does plain \"ipconfig\" show for an adapter? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "Default gateway"
+      },
+      {
+        "id": "b",
+        "text": "Subnet mask"
+      },
+      {
+        "id": "c",
+        "text": "DNS servers"
+      },
+      {
+        "id": "d",
+        "text": "MAC address"
+      },
+      {
+        "id": "e",
+        "text": "DHCP lease time"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "ipconfig shows address, mask and gateway; DNS, MAC and lease need /all."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.traceroute.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "host-os",
+    "atoms": ["host-os.traceroute", "host-os.ifconfig", "host-os.netstat-rn"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Which two commands work on a Mac? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "netstat -rn"
+      },
+      {
+        "id": "b",
+        "text": "ifconfig"
+      },
+      {
+        "id": "c",
+        "text": "ipconfig /all"
+      },
+      {
+        "id": "d",
+        "text": "tracert"
+      },
+      {
+        "id": "e",
+        "text": "route print"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "macOS uses Unix tools: ifconfig, netstat -rn, traceroute, arp -a."
+    },
+    "status": "review"
+  }
+]

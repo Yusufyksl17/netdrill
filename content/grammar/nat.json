@@ -1,0 +1,57 @@
+{
+  "id": "nat",
+  "modes": {
+    "config-if": [
+      {
+        "pattern": "ip nat {inside|outside}",
+        "atom": "nat.inside-outside",
+        "negatable": true,
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      }
+    ],
+    "config-subif": [
+      {
+        "pattern": "ip nat {inside|outside}",
+        "atom": "nat.inside-outside",
+        "negatable": true
+      }
+    ],
+    "global": [
+      {
+        "pattern": "ip nat inside source static <ipv4> <ipv4>",
+        "atom": "nat.static",
+        "negatable": true
+      },
+      {
+        "pattern": "ip nat pool <word> <ipv4> <ipv4> {netmask <mask>|prefix-length <number:1-32>}",
+        "atom": "nat.pool",
+        "negatable": true,
+        "noPattern": "ip nat pool <word>"
+      },
+      {
+        "pattern": "ip nat inside source list <word> pool <word>",
+        "atom": "nat.dynamic",
+        "negatable": true
+      },
+      {
+        "pattern": "ip nat inside source list <word> {interface <interface>|pool <word>} overload",
+        "atom": "nat.pat",
+        "negatable": true
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "show ip nat translations [verbose]",
+        "atom": "nat.show-translations"
+      },
+      {
+        "pattern": "show ip nat statistics",
+        "atom": "nat.show-statistics"
+      },
+      {
+        "pattern": "clear ip nat translation *",
+        "atom": "nat.clear"
+      }
+    ]
+  }
+}

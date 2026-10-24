@@ -1,0 +1,107 @@
+{
+  "id": "dhcp",
+  "modes": {
+    "global": [
+      {
+        "pattern": "ip dhcp excluded-address <ipv4> [<ipv4>]",
+        "atom": "dhcp.excluded-address",
+        "negatable": true
+      },
+      {
+        "pattern": "ip dhcp pool <word>",
+        "enters": "dhcp-config",
+        "atom": "dhcp.pool",
+        "negatable": true,
+        "noPattern": "ip dhcp pool <word>"
+      }
+    ],
+    "dhcp-config": [
+      {
+        "pattern": "network <ipv4> <mask>",
+        "atom": "dhcp.network",
+        "negatable": true,
+        "noPattern": "network [<ipv4> <mask>]"
+      },
+      {
+        "pattern": "default-router <ipv4> [<ipv4>]",
+        "atom": "dhcp.default-router",
+        "negatable": true,
+        "noPattern": "default-router [<ipv4> [<ipv4>]]"
+      },
+      {
+        "pattern": "dns-server <ipv4> [<ipv4>]",
+        "atom": "dhcp.dns-server",
+        "negatable": true,
+        "noPattern": "dns-server [<ipv4> [<ipv4>]]"
+      },
+      {
+        "pattern": "domain-name <word>",
+        "atom": "dhcp.domain-name",
+        "negatable": true,
+        "noPattern": "domain-name [<word>]"
+      },
+      {
+        "pattern": "lease {<number:0-365> [<number:0-23> [<number:0-59>]]|infinite}",
+        "atom": "dhcp.lease",
+        "negatable": true,
+        "noPattern": "lease"
+      }
+    ],
+    "config-if": [
+      {
+        "pattern": "ip helper-address <ipv4>",
+        "atom": "dhcp.helper-address",
+        "negatable": true,
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      },
+      {
+        "pattern": "ip address dhcp",
+        "atom": "dhcp.ip-address-dhcp",
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      }
+    ],
+    "config-subif": [
+      {
+        "pattern": "ip helper-address <ipv4>",
+        "atom": "dhcp.helper-address",
+        "negatable": true
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "show ip dhcp binding",
+        "atom": "dhcp.show-binding"
+      },
+      {
+        "pattern": "show ip dhcp pool [<word>]",
+        "atom": "dhcp.show-pool"
+      },
+      {
+        "pattern": "show ip dhcp conflict",
+        "atom": "dhcp.show-conflict"
+      },
+      {
+        "pattern": "show ip dhcp server statistics",
+        "atom": "dhcp.show-pool"
+      }
+    ]
+  },
+  "siblings": {
+    "dhcp-config": [
+      "bootfile",
+      "client-identifier",
+      "default-router",
+      "dns-server",
+      "domain-name",
+      "exit",
+      "hardware-address",
+      "host",
+      "lease",
+      "netbios-name-server",
+      "network",
+      "next-server",
+      "no",
+      "option"
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+[
+  {
+    "id": "cdp-lldp.cdp-enable.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.cdp-enable"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Stop CDP on G0/0 of R1 only; leave it on elsewhere.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "template": ["no cdp {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["enable"],
+        "choices": ["enable", "run", "shutdown"]
+      }
+    },
+    "explanation": {
+      "en": "\"no cdp enable\" works per interface; \"no cdp run\" would stop CDP everywhere."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.lldp-run.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.lldp-run"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Turn LLDP on for the whole of SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["lldp {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["run"],
+        "choices": ["run", "enable", "start"]
+      }
+    },
+    "explanation": {
+      "en": "lldp run is the global switch, like cdp run. Verify with show lldp."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.lldp-tx-rx.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.lldp-tx-rx"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "On G0/0 of R1, keep receiving LLDP but stop advertising.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "template": ["no lldp {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["transmit"],
+        "choices": ["transmit", "receive", "run", "enable"]
+      }
+    },
+    "explanation": {
+      "en": "LLDP sending and receiving are separate: \"no lldp transmit\" stops advertising only."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.cdp-timers.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.cdp-timers"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Make SW1 send CDP every 30 seconds and keep neighbors for 90 seconds.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["cdp {{1}} 30", "cdp {{2}} 90"],
+    "blanks": {
+      "1": {
+        "accept": ["timer"],
+        "choices": ["timer", "holdtime", "interval"]
+      },
+      "2": {
+        "accept": ["holdtime"],
+        "choices": ["holdtime", "timer", "dead"]
+      }
+    },
+    "explanation": {
+      "en": "timer is how often CDP sends; holdtime how long a silent neighbor is kept."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "syslog.logging-host.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "syslog",
+    "atoms": ["syslog.logging-host"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      }
+    },
+    "stem": "Send R1's log messages to the syslog server {ip}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["logging {{1}} {ip}"],
+    "blanks": {
+      "1": {
+        "accept": ["host"],
+        "choices": ["host", "trap", "server", "buffered"]
+      }
+    },
+    "explanation": {
+      "en": "logging host names the syslog server."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.logging-trap.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "syslog",
+    "atoms": ["syslog.logging-trap"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Send only levels 0 to 4 to the syslog server.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["logging trap {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["warnings"],
+        "choices": ["warnings", "errors", "notifications", "informational"]
+      }
+    },
+    "explanation": {
+      "en": "warnings is level 4, so 0–4 are sent."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.service-timestamps.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "syslog",
+    "atoms": ["syslog.service-timestamps"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Stamp every log message with the date and time to the millisecond.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["service timestamps log {{1}} msec"],
+    "blanks": {
+      "1": {
+        "accept": ["datetime"],
+        "choices": ["datetime", "uptime", "clock"]
+      }
+    },
+    "explanation": {
+      "en": "datetime uses the clock; uptime would show time since boot instead."
+    },
+    "status": "review"
+  }
+]

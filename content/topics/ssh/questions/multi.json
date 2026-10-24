@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ssh.key-requirements.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "ssh",
+    "atoms": ["ssh.key-requirements", "ssh.domain-name", "device-hardening.hostname"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Which two must be configured before \"crypto key generate rsa\" works? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "A hostname other than Router"
+      },
+      {
+        "id": "b",
+        "text": "A domain name"
+      },
+      {
+        "id": "c",
+        "text": "A local username"
+      },
+      {
+        "id": "d",
+        "text": "ip ssh version 2"
+      },
+      {
+        "id": "e",
+        "text": "transport input ssh on the VTY lines"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "Needed to log in, not to generate the key."
+      },
+      "d": {
+        "en": "Set after the key exists."
+      },
+      "e": {
+        "en": "Needed to accept SSH, not to generate the key."
+      }
+    },
+    "explanation": {
+      "en": "The key is named hostname.domain, so it needs a non-default hostname and a domain name. Users, the version and the VTY lines matter later, for logging in."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.key-requirements.multi.002",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "ssh",
+    "atoms": ["device-hardening.login-local", "device-hardening.transport-input"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Which two lines under line vty 0 15 make the VTY lines check the local user database and accept only SSH? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "login local"
+      },
+      {
+        "id": "b",
+        "text": "transport input ssh"
+      },
+      {
+        "id": "c",
+        "text": "login"
+      },
+      {
+        "id": "d",
+        "text": "transport input all"
+      },
+      {
+        "id": "e",
+        "text": "password Cl1mb!ng"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "login checks the line password, not the local users."
+      },
+      "d": {
+        "en": "all accepts Telnet too."
+      },
+      "e": {
+        "en": "A line password is ignored with login local."
+      }
+    },
+    "explanation": {
+      "en": "login local checks username and password against the local users; transport input ssh refuses Telnet."
+    },
+    "status": "review"
+  }
+]

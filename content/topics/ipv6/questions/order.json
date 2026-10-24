@@ -1,0 +1,43 @@
+[
+  {
+    "id": "ipv6.unicast-routing.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.unicast-routing", "ipv6.ipv6-address"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "choice",
+        "values": ["1", "2", "3", "a", "10", "20"]
+      }
+    },
+    "stem": "From global configuration, turn on IPv6 routing on R1 and give G0/0 the address 2001:db8:{n}::1/64.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": ["ipv6 unicast-routing", "interface g0/0", "ipv6 address 2001:db8:{n}::1/64"],
+    "blocks": [[0], [1, 2]],
+    "blockOrder": "any",
+    "distractors": ["ip routing", "ipv6 address 2001:db8:{n}::1 255.255.255.0"],
+    "explanation": {
+      "en": "IPv6 routing is a global command; the address goes in interface mode."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,118 @@
+[
+  {
+    "id": "snmp.messages.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "snmp",
+    "atoms": ["snmp.messages"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "Match each SNMP message with what it does.",
+    "pairs": [
+      {
+        "left": "Get",
+        "right": "Reads a value"
+      },
+      {
+        "left": "Set",
+        "right": "Changes a value"
+      },
+      {
+        "left": "Trap",
+        "right": "Alert, not acknowledged"
+      },
+      {
+        "left": "Inform",
+        "right": "Alert, acknowledged"
+      }
+    ],
+    "extraRight": ["Encrypts a value"],
+    "explanation": {
+      "en": "Get/GetNext/GetBulk read, Set writes, Trap and Inform are alerts."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.community.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "snmp",
+    "atoms": ["snmp.community", "snmp.location-contact", "snmp.snmp-host", "snmp.enable-traps"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "Match each command with what it does.",
+    "pairs": [
+      {
+        "left": "snmp-server community N3tM0n ro",
+        "right": "Lets managers read with that string"
+      },
+      {
+        "left": "snmp-server location Istanbul-HQ",
+        "right": "Sets sysLocation"
+      },
+      {
+        "left": "snmp-server host 10.0.0.5 version 2c N3tM0n",
+        "right": "Names the trap receiver"
+      },
+      {
+        "left": "snmp-server enable traps",
+        "right": "Turns traps on"
+      }
+    ],
+    "extraRight": ["Creates an SNMPv3 user"],
+    "explanation": {
+      "en": "A community lets managers poll; host and enable traps send alerts to the manager."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.versions.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "snmp",
+    "atoms": ["snmp.versions"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "Match each SNMPv3 security level with what it provides.",
+    "pairs": [
+      {
+        "left": "noAuthNoPriv",
+        "right": "User name only"
+      },
+      {
+        "left": "authNoPriv",
+        "right": "Authentication, no encryption"
+      },
+      {
+        "left": "authPriv",
+        "right": "Authentication and encryption"
+      }
+    ],
+    "extraRight": ["Encryption without authentication"],
+    "explanation": {
+      "en": "auth = the message is proven to come from the user; priv = the message is encrypted."
+    },
+    "status": "review"
+  }
+]

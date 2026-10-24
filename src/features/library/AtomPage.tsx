@@ -6,7 +6,7 @@ import { RichText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
 import { useLearning } from '@/data/learning';
 import { practiceContent } from '@/data/practice';
-import { exampleHost } from '@/features/practice/cli';
+import { exampleHost, hostPrompt } from '@/features/practice/cli';
 import { MasteryBreakdown } from '@/features/practice/Mastery';
 import { PromptLine, TerminalBox } from '@/features/practice/ui';
 
@@ -30,7 +30,7 @@ export function AtomPage() {
   const isIos = atom.mode !== undefined && !atom.mode.startsWith('host-');
   const promptText = isIos
     ? prompt({ hostname: exampleHost(atom, topic?.domain), mode: atom.mode as IosMode })
-    : '';
+    : hostPrompt(atom.mode);
   const practice = (content.byTopic.get(atom.topicId) ?? []).filter((q) =>
     q.atoms.includes(atom.id),
   ).length;

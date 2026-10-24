@@ -1,0 +1,100 @@
+[
+  {
+    "id": "dhcp.excluded-address.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.excluded-address", "dhcp.pool", "dhcp.network"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "Which two commands are entered in global configuration mode, not in the pool? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "ip dhcp excluded-address 192.168.10.1 192.168.10.10"
+      },
+      {
+        "id": "b",
+        "text": "ip dhcp pool LAN10"
+      },
+      {
+        "id": "c",
+        "text": "network 192.168.10.0 255.255.255.0"
+      },
+      {
+        "id": "d",
+        "text": "default-router 192.168.10.1"
+      },
+      {
+        "id": "e",
+        "text": "lease 2"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "Exclusions and the pool itself are global; network, default-router and lease are pool settings."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp.dora.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.dora"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "Which two DHCP messages does the client send? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "Discover"
+      },
+      {
+        "id": "b",
+        "text": "Request"
+      },
+      {
+        "id": "c",
+        "text": "Offer"
+      },
+      {
+        "id": "d",
+        "text": "Ack"
+      },
+      {
+        "id": "e",
+        "text": "Nak"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "The client sends Discover and Request; the server sends Offer and Ack (or Nak)."
+    },
+    "status": "review"
+  }
+]

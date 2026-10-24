@@ -1,0 +1,53 @@
+{
+  "id": "fhrp",
+  "modes": {
+    "config-if": [
+      {
+        "pattern": "standby [<number:0-4095>] ip [<ipv4>]",
+        "atom": "fhrp.standby-ip",
+        "negatable": true,
+        "noPattern": "standby [<number:0-4095>] ip [<ipv4>]",
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      },
+      {
+        "pattern": "standby [<number:0-4095>] priority <number:0-255>",
+        "atom": "fhrp.standby-priority",
+        "negatable": true,
+        "noPattern": "standby [<number:0-4095>] priority [<number:0-255>]",
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      },
+      {
+        "pattern": "standby [<number:0-4095>] preempt",
+        "atom": "fhrp.standby-preempt",
+        "negatable": true,
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      },
+      {
+        "pattern": "standby version {1|2}",
+        "atom": "fhrp.standby-version",
+        "negatable": true,
+        "noPattern": "standby version [{1|2}]",
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      },
+      {
+        "pattern": "standby [<number:0-4095>] timers <number:1-254> <number:1-255>",
+        "atom": "fhrp.standby-timers",
+        "negatable": true,
+        "noPattern": "standby [<number:0-4095>] timers",
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "show standby brief",
+        "atom": "fhrp.show-standby-brief",
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show standby [<interface> [<number:0-4095>]]",
+        "atom": "fhrp.show-standby",
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      }
+    ]
+  }
+}

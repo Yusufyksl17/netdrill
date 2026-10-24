@@ -1,0 +1,30 @@
+{
+  "id": "dns",
+  "modes": {
+    "global": [
+      {
+        "pattern": "ip name-server <ipv4> [<ipv4> [<ipv4>]]",
+        "atom": "dns.name-server",
+        "negatable": true,
+        "noPattern": "ip name-server [<ipv4> [<ipv4> [<ipv4>]]]"
+      },
+      {
+        "pattern": "ip host <word> <ipv4>",
+        "atom": "dns.ip-host",
+        "negatable": true,
+        "noPattern": "ip host <word> [<ipv4>]"
+      },
+      {
+        "pattern": "ip dns server",
+        "atom": "dns.dns-server",
+        "negatable": true
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "show hosts",
+        "atom": "dns.show-hosts"
+      }
+    ]
+  }
+}

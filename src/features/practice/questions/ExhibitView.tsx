@@ -1,6 +1,7 @@
 import type { Exhibit, QuestionOf } from '@/core/content';
 import { practiceContent } from '@/data/practice';
 import { TopologyView } from '../../topology/TopologyView';
+import { hostPrompt } from '../cli';
 import { TerminalBox } from '../ui';
 import { SubItems } from './SubItems';
 import type { QuestionViewProps } from './types';
@@ -19,7 +20,9 @@ export function ExhibitPanel({ exhibit }: { exhibit: Exhibit }) {
   }
   const title =
     exhibit.kind === 'cli-output'
-      ? `${exhibit.device}# ${exhibit.command}`
+      ? exhibit.shell
+        ? `${exhibit.device}  ${hostPrompt(exhibit.shell)} ${exhibit.command}`
+        : `${exhibit.device}# ${exhibit.command}`
       : `${exhibit.device} configuration`;
   return (
     <TerminalBox className="max-h-[28rem] overflow-y-auto p-0 text-[13px] leading-6">

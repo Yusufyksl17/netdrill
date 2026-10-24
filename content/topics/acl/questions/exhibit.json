@@ -1,0 +1,194 @@
+[
+  {
+    "id": "acl.show-access-lists.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "acl",
+    "atoms": ["acl.show-access-lists", "acl.processing", "acl.wildcard"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show access-lists",
+        "source": "authored",
+        "lines": [
+          "Standard IP access list 10",
+          "    10 permit 192.168.10.0, wildcard bits 0.0.0.255 (24 matches)",
+          "    20 deny   any (3 matches)",
+          "Extended IP access list 110",
+          "    10 deny tcp 192.168.20.0 0.0.0.255 host 10.0.0.80 eq www (15 matches)",
+          "    20 permit ip any any (230 matches)"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Can 192.168.20.5 open a web page on 10.0.0.80 through the interface using ACL 110?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No, line 10 denies it"
+          },
+          {
+            "id": "b",
+            "text": "Yes, line 20 permits it"
+          },
+          {
+            "id": "c",
+            "text": "Yes, standard ACLs do not check ports"
+          },
+          {
+            "id": "d",
+            "text": "It depends on ACL 10"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Can 192.168.20.5 ping 10.0.0.80 through the same interface?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Yes, line 20 permits it"
+          },
+          {
+            "id": "b",
+            "text": "No, line 10 denies it"
+          },
+          {
+            "id": "c",
+            "text": "No, the implicit deny blocks it"
+          },
+          {
+            "id": "d",
+            "text": "Only if ACL 10 permits it"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "At which sequence number would you insert a line between 10 and 20 in ACL 10?",
+        "accept": ["15", "11", "12", "13", "14", "16", "17", "18", "19"]
+      },
+      {
+        "id": "i4",
+        "type": "mcq",
+        "stem": "Without line 20 of ACL 10, what would happen to traffic from 172.16.0.5?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Still denied, by the implicit deny"
+          },
+          {
+            "id": "b",
+            "text": "Permitted"
+          },
+          {
+            "id": "c",
+            "text": "Logged and permitted"
+          },
+          {
+            "id": "d",
+            "text": "Sent to the CPU"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "First match wins; read each line's protocol and port."
+    },
+    "explanation": {
+      "en": "Line 10 of ACL 110 only matches TCP port 80, so ping falls through to permit ip any any. Line 20 of ACL 10 only makes the implicit deny visible and counted."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.access-group.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "acl",
+    "atoms": ["acl.access-group", "interfaces-ipv4.show-ip-interface"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip interface g0/1",
+        "source": "authored",
+        "lines": [
+          "GigabitEthernet0/1 is up, line protocol is up",
+          "  Internet address is 10.0.0.1/24",
+          "  Broadcast address is 255.255.255.255",
+          "  MTU is 1500 bytes",
+          "  Helper address is not set",
+          "  Outgoing access list is 10",
+          "  Inbound  access list is not set"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which packets does ACL 10 filter on G0/1?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Packets leaving R1 through G0/1"
+          },
+          {
+            "id": "b",
+            "text": "Packets arriving on G0/1"
+          },
+          {
+            "id": "c",
+            "text": "Both directions"
+          },
+          {
+            "id": "d",
+            "text": "None: it is not applied"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "short-answer",
+        "stem": "Which interface command applied it?",
+        "accept": ["ip access-group 10 out"]
+      }
+    ],
+    "explanation": {
+      "en": "\"Outgoing access list is 10\" comes from ip access-group 10 out on G0/1."
+    },
+    "status": "review"
+  }
+]

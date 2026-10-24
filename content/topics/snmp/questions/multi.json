@@ -1,0 +1,92 @@
+[
+  {
+    "id": "snmp.messages.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "snmp",
+    "atoms": ["snmp.messages"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "Which two messages are sent by the agent without being asked? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "Trap"
+      },
+      {
+        "id": "b",
+        "text": "Inform"
+      },
+      {
+        "id": "c",
+        "text": "Get"
+      },
+      {
+        "id": "d",
+        "text": "Set"
+      },
+      {
+        "id": "e",
+        "text": "GetBulk"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "Traps and Informs are alerts from the agent; Get, Set and GetBulk are requests from the manager."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.versions.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "snmp",
+    "atoms": ["snmp.versions"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "Which two are true of SNMPv2c? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "It uses community strings sent in clear text"
+      },
+      {
+        "id": "b",
+        "text": "It added GetBulk and Inform"
+      },
+      {
+        "id": "c",
+        "text": "It encrypts messages"
+      },
+      {
+        "id": "d",
+        "text": "It uses users with passwords"
+      },
+      {
+        "id": "e",
+        "text": "It cannot send traps"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "v2c keeps v1's plain-text communities and adds GetBulk and Inform. Users, authentication and encryption are v3."
+    },
+    "status": "review"
+  }
+]

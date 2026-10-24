@@ -1,0 +1,171 @@
+[
+  {
+    "id": "dai.enable",
+    "topicId": "dai",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip arp inspection vlan <vlan-list>",
+    "example": "ip arp inspection vlan 10",
+    "title": "Turn on Dynamic ARP Inspection",
+    "purpose": {
+      "en": "Checks ARP packets on untrusted ports in the listed VLANs against the DHCP snooping binding table and drops those that lie."
+    },
+    "gotchas": [
+      {
+        "en": "DAI needs DHCP snooping bindings (or an ARP ACL for static hosts): without them, valid ARP from untrusted ports is dropped too."
+      }
+    ],
+    "verifyWith": ["dai.show-dai"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "dai.trust",
+    "topicId": "dai",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "ip arp inspection trust",
+    "example": "ip arp inspection trust",
+    "title": "Trust a port for DAI",
+    "purpose": {
+      "en": "ARP on a trusted port is not checked. Trust uplinks to other switches and routers."
+    },
+    "defaults": {
+      "en": "Every port is untrusted."
+    },
+    "verifyWith": ["dai.show-dai-interfaces"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "dai.limit-rate",
+    "topicId": "dai",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "ip arp inspection limit rate <pps>",
+    "example": "ip arp inspection limit rate 20",
+    "title": "Limit ARP packets on a port",
+    "purpose": {
+      "en": "Sets how many ARP packets per second an untrusted port may receive before it is err-disabled."
+    },
+    "defaults": {
+      "en": "15 packets per second on untrusted ports; no limit on trusted ports."
+    },
+    "verifyWith": ["dai.show-dai-interfaces"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "dai.validate",
+    "topicId": "dai",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip arp inspection validate {src-mac|dst-mac|ip} …",
+    "example": "ip arp inspection validate src-mac dst-mac ip",
+    "title": "Add extra ARP checks",
+    "purpose": {
+      "en": "Also checks that the MAC and IP addresses inside the ARP packet match the Ethernet header or are valid."
+    },
+    "anatomy": [
+      {
+        "token": "src-mac",
+        "meaning": {
+          "en": "Sender MAC in the ARP body = source MAC of the frame"
+        }
+      },
+      {
+        "token": "dst-mac",
+        "meaning": {
+          "en": "Target MAC in an ARP reply = destination MAC of the frame"
+        }
+      },
+      {
+        "token": "ip",
+        "meaning": {
+          "en": "Drop invalid IPs such as 0.0.0.0, broadcast or multicast"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "Give all wanted checks in one line: a new validate line replaces the previous one."
+      }
+    ],
+    "verifyWith": ["dai.show-dai"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "dai.show-dai",
+    "topicId": "dai",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip arp inspection [vlan <vlan-list>]",
+    "example": "show ip arp inspection vlan 10",
+    "title": "Show DAI per VLAN",
+    "purpose": {
+      "en": "Shows the DAI state, validation checks and drop counters for the VLANs."
+    },
+    "lookFor": {
+      "en": "Configuration Enabled / Operation Active per VLAN; Forwarded and Dropped counters; DHCP Drops."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "dai.show-dai-interfaces",
+    "topicId": "dai",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip arp inspection interfaces",
+    "example": "show ip arp inspection interfaces",
+    "title": "Show DAI per port",
+    "purpose": {
+      "en": "Shows each port's trust state and ARP rate limit."
+    },
+    "lookFor": {
+      "en": "Trust State Trusted / Untrusted; Rate (pps) 15 on untrusted ports by default, None on trusted ports."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "dai.purpose",
+    "topicId": "dai",
+    "kind": "fact",
+    "title": "What DAI stops",
+    "purpose": {
+      "en": "ARP spoofing (ARP poisoning): an attacker sends ARP replies claiming the gateway's IP with its own MAC, so traffic flows through it (man-in-the-middle). DAI checks the sender MAC and IP of each ARP packet on untrusted ports against the DHCP snooping bindings."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  }
+]

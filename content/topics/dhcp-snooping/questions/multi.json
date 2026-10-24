@@ -1,0 +1,92 @@
+[
+  {
+    "id": "dhcp-snooping.purpose.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.purpose", "dhcp-snooping.trust"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Which two messages are dropped when they arrive on an untrusted port? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "DHCPOFFER"
+      },
+      {
+        "id": "b",
+        "text": "DHCPACK"
+      },
+      {
+        "id": "c",
+        "text": "DHCPDISCOVER"
+      },
+      {
+        "id": "d",
+        "text": "DHCPREQUEST"
+      },
+      {
+        "id": "e",
+        "text": "ARP request"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "OFFER and ACK come from servers. DISCOVER and REQUEST come from clients and are allowed (and checked)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.enable.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.enable", "dhcp-snooping.vlan", "dhcp-snooping.trust"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Which two global commands are needed to snoop VLAN 20? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "ip dhcp snooping"
+      },
+      {
+        "id": "b",
+        "text": "ip dhcp snooping vlan 20"
+      },
+      {
+        "id": "c",
+        "text": "ip dhcp snooping trust"
+      },
+      {
+        "id": "d",
+        "text": "service dhcp"
+      },
+      {
+        "id": "e",
+        "text": "ip dhcp pool 20"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "The feature switch and the VLAN list. trust is an interface command."
+    },
+    "status": "review"
+  }
+]

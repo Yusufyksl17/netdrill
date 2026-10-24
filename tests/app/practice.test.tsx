@@ -237,7 +237,12 @@ describe('practice flow', () => {
     expect(
       await screen.findByRole('link', { name: /VLANs and access ports/ }, { timeout: 5000 }),
     ).toHaveAttribute('href', '/practice/vlans');
-    expect(screen.getByText(/more topics coming/)).toBeInTheDocument();
+    // Every topic has questions since Phase 8, so nothing is listed as coming.
+    expect(screen.getByRole('link', { name: /Windows\/macOS\/Linux IP commands/ })).toHaveAttribute(
+      'href',
+      '/practice/host-os',
+    );
+    expect(screen.queryByText(/more topics coming/)).not.toBeInTheDocument();
   });
 
   it('lists scenario sets on a topic and shows the problem above each step', async () => {

@@ -1,0 +1,410 @@
+[
+  {
+    "id": "host-os.ipconfig-all.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "host-os",
+    "atoms": ["host-os.ipconfig-all", "host-os.ipconfig"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Which Windows command shows the PC's MAC address and DNS servers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ipconfig /all"
+      },
+      {
+        "id": "b",
+        "text": "ipconfig"
+      },
+      {
+        "id": "c",
+        "text": "arp -a"
+      },
+      {
+        "id": "d",
+        "text": "route print"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Plain ipconfig shows only the address, mask and gateway."
+      },
+      "c": {
+        "en": "arp -a shows other hosts' MACs."
+      }
+    },
+    "explanation": {
+      "en": "ipconfig /all adds Physical Address (MAC), DHCP and DNS details to the plain ipconfig output."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.apipa.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "host-os",
+    "atoms": ["host-os.apipa", "host-os.release-renew"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "A Windows PC shows IPv4 address 169.254.33.7. What does it mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It asked for a DHCP address and got no answer"
+      },
+      {
+        "id": "b",
+        "text": "It has a static address"
+      },
+      {
+        "id": "c",
+        "text": "It is a public address"
+      },
+      {
+        "id": "d",
+        "text": "The DNS server is down"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "169.254.0.0/16 is APIPA: the PC gave itself a link-local address because no DHCP server answered."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.release-renew.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "host-os",
+    "atoms": ["host-os.release-renew"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Which command asks the DHCP server for a new lease on Windows?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ipconfig /renew"
+      },
+      {
+        "id": "b",
+        "text": "ipconfig /release"
+      },
+      {
+        "id": "c",
+        "text": "ipconfig /flushdns"
+      },
+      {
+        "id": "d",
+        "text": "ipconfig /all"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "/release gives the address back; /renew requests one."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.tracert.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "host-os",
+    "atoms": ["host-os.tracert", "host-os.traceroute"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "How is the path trace command spelled on Windows?",
+    "options": [
+      {
+        "id": "a",
+        "text": "tracert"
+      },
+      {
+        "id": "b",
+        "text": "traceroute"
+      },
+      {
+        "id": "c",
+        "text": "trace"
+      },
+      {
+        "id": "d",
+        "text": "tracepath"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Windows: tracert. Linux, macOS and Cisco IOS: traceroute."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.dns-cache.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "host-os",
+    "atoms": ["host-os.dns-cache"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "A website moved to a new IP. A Windows PC still goes to the old one. Which command clears its cached answer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ipconfig /flushdns"
+      },
+      {
+        "id": "b",
+        "text": "ipconfig /release"
+      },
+      {
+        "id": "c",
+        "text": "arp -d"
+      },
+      {
+        "id": "d",
+        "text": "nslookup /clear"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "ipconfig /flushdns empties the DNS resolver cache, so the next lookup asks the server again."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.ip-route.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "host-os",
+    "atoms": ["host-os.ip-route"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Which Linux command shows the default gateway?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ip route"
+      },
+      {
+        "id": "b",
+        "text": "ip neigh"
+      },
+      {
+        "id": "c",
+        "text": "cat /etc/resolv.conf"
+      },
+      {
+        "id": "d",
+        "text": "ip link"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The \"default via …\" line of ip route is the gateway."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.resolv-conf.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "host-os",
+    "atoms": ["host-os.resolv-conf"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Where does a Linux host keep the DNS servers it uses?",
+    "options": [
+      {
+        "id": "a",
+        "text": "/etc/resolv.conf"
+      },
+      {
+        "id": "b",
+        "text": "/etc/hosts"
+      },
+      {
+        "id": "c",
+        "text": "/etc/network"
+      },
+      {
+        "id": "d",
+        "text": "/etc/dns.conf"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Each nameserver line in /etc/resolv.conf is a DNS server. /etc/hosts holds static name-to-address entries."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.ping.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "host-os",
+    "atoms": ["host-os.ping"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "How many echo requests does \"ping 10.0.0.1\" send on Windows?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "5"
+      },
+      {
+        "id": "c",
+        "text": "It keeps going until Ctrl+C"
+      },
+      {
+        "id": "d",
+        "text": "1"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Windows sends 4 by default (-t keeps going). Linux and macOS keep pinging until Ctrl+C; a Cisco router sends 5."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.check-order.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "host-os",
+    "atoms": ["host-os.check-order", "host-os.ipconfig"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "PC1 has 192.168.1.20/24 and gateway 192.168.2.1. It can reach hosts in its own subnet but nothing else. What is wrong?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The gateway is not in PC1's subnet"
+      },
+      {
+        "id": "b",
+        "text": "The mask is too long"
+      },
+      {
+        "id": "c",
+        "text": "DNS is missing"
+      },
+      {
+        "id": "d",
+        "text": "The PC has an APIPA address"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The default gateway must be in the host's own subnet (here 192.168.1.0/24), or the host cannot reach it."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.arp-a.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "host-os",
+    "atoms": ["host-os.arp-a"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Which command lists the MAC addresses a Windows PC has learned for other IP addresses?",
+    "options": [
+      {
+        "id": "a",
+        "text": "arp -a"
+      },
+      {
+        "id": "b",
+        "text": "ipconfig /all"
+      },
+      {
+        "id": "c",
+        "text": "getmac"
+      },
+      {
+        "id": "d",
+        "text": "route print"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "arp -a shows the ARP cache. ipconfig /all shows the PC's own MAC."
+    },
+    "status": "review"
+  }
+]

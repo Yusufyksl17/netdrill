@@ -1,0 +1,60 @@
+[
+  {
+    "id": "cdp-lldp.lldp-run.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.lldp-run", "cdp-lldp.lldp-tx-rx"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Put the commands in order: turn LLDP on for R1, then make G0/0 listen without advertising.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": ["lldp run", "interface g0/0", "no lldp transmit"],
+    "distractors": ["no lldp receive", "cdp enable"],
+    "explanation": {
+      "en": "lldp run is global; the per-direction control is an interface command."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.cdp-enable.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.cdp-run", "cdp-lldp.cdp-enable"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Put the commands in order: keep CDP running on SW1 but stop it on Fa0/1, which faces a guest area.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "lines": ["cdp run", "interface f0/1", "no cdp enable"],
+    "distractors": ["no cdp run"],
+    "explanation": {
+      "en": "cdp run keeps CDP on globally; no cdp enable switches it off on one port."
+    },
+    "status": "review"
+  }
+]

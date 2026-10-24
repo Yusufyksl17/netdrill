@@ -1,0 +1,81 @@
+[
+  {
+    "id": "dhcp-snooping.vlan.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.enable", "dhcp-snooping.vlan"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "params": {
+      "v": {
+        "kind": "choice",
+        "values": ["10", "20", "30", "100"]
+      }
+    },
+    "stem": "Turn on DHCP snooping for VLAN {v}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["ip dhcp {{1}}", "ip dhcp snooping {{2}} {v}"],
+    "blanks": {
+      "1": {
+        "accept": ["snooping"],
+        "choices": ["snooping", "pool", "relay"]
+      },
+      "2": {
+        "accept": ["vlan"],
+        "choices": ["vlan", "interface", "trust"]
+      }
+    },
+    "explanation": {
+      "en": "The feature switch, then the VLAN."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.trust.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.trust"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "G0/1 leads to the real DHCP server. Let its offers through.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface g0/1"]
+    },
+    "template": ["ip dhcp snooping {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["trust"],
+        "choices": ["trust", "allow", "permit", "server"]
+      }
+    },
+    "explanation": {
+      "en": "Trust the server-side port."
+    },
+    "status": "review"
+  }
+]

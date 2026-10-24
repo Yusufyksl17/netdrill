@@ -1,0 +1,306 @@
+[
+  {
+    "id": "acl.standard-numbered",
+    "topicId": "acl",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "access-list <1-99> {permit|deny} {<source> <wildcard>|host <ip>|any}",
+    "example": "access-list 10 permit 192.168.10.0 0.0.0.255",
+    "title": "Create a numbered standard ACL entry",
+    "purpose": {
+      "en": "Adds a permit or deny line to a standard ACL. Standard ACLs match the source address only."
+    },
+    "anatomy": [
+      {
+        "token": "10",
+        "meaning": {
+          "en": "ACL number: 1–99 (or 1300–1999) = standard"
+        }
+      },
+      {
+        "token": "192.168.10.0 0.0.0.255",
+        "meaning": {
+          "en": "Source network and wildcard mask"
+        }
+      },
+      {
+        "token": "host 10.0.0.5",
+        "meaning": {
+          "en": "One address (same as 10.0.0.5 0.0.0.0)"
+        }
+      },
+      {
+        "token": "any",
+        "meaning": {
+          "en": "Every address (0.0.0.0 255.255.255.255)"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "New lines are added at the end. Every ACL ends with an invisible deny any."
+      }
+    ],
+    "verifyWith": ["acl.show-access-lists"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ]
+  },
+  {
+    "id": "acl.extended-numbered",
+    "topicId": "acl",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "access-list <100-199> {permit|deny} <protocol> <source> <destination> [eq <port>]",
+    "example": "access-list 110 deny tcp 192.168.20.0 0.0.0.255 host 10.0.0.80 eq www",
+    "title": "Create a numbered extended ACL entry",
+    "purpose": {
+      "en": "Adds a line to an extended ACL, which can match protocol, source, destination and port."
+    },
+    "anatomy": [
+      {
+        "token": "110",
+        "meaning": {
+          "en": "ACL number: 100–199 (or 2000–2699) = extended"
+        }
+      },
+      {
+        "token": "tcp",
+        "meaning": {
+          "en": "Protocol: ip, tcp, udp, icmp …"
+        }
+      },
+      {
+        "token": "192.168.20.0 0.0.0.255",
+        "meaning": {
+          "en": "Source"
+        }
+      },
+      {
+        "token": "host 10.0.0.80",
+        "meaning": {
+          "en": "Destination"
+        }
+      },
+      {
+        "token": "eq www",
+        "meaning": {
+          "en": "Destination port 80 (only with tcp or udp)"
+        }
+      }
+    ],
+    "verifyWith": ["acl.show-access-lists"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ]
+  },
+  {
+    "id": "acl.named-standard",
+    "topicId": "acl",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip access-list standard <name>",
+    "example": "ip access-list standard MGMT",
+    "title": "Create a named standard ACL",
+    "purpose": {
+      "en": "Creates a standard ACL with a name and enters its mode, where lines can be added, numbered and removed one by one."
+    },
+    "verifyWith": ["acl.show-access-lists"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ]
+  },
+  {
+    "id": "acl.named-extended",
+    "topicId": "acl",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip access-list extended <name>",
+    "example": "ip access-list extended WEB-ONLY",
+    "title": "Create a named extended ACL",
+    "purpose": {
+      "en": "Creates an extended ACL with a name and enters its mode."
+    },
+    "verifyWith": ["acl.show-access-lists"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ]
+  },
+  {
+    "id": "acl.named-entry",
+    "topicId": "acl",
+    "kind": "config",
+    "mode": "config-std-nacl",
+    "syntax": "[<seq>] {permit|deny} … · no <seq>",
+    "example": "15 deny host 192.168.10.66",
+    "title": "Add or remove a line in a named ACL",
+    "purpose": {
+      "en": "In a named ACL's mode, a line can start with a sequence number to place it; \"no <seq>\" deletes one line."
+    },
+    "anatomy": [
+      {
+        "token": "15",
+        "meaning": {
+          "en": "Sequence number: lines are kept in this order (10, 20, 30 … by default)"
+        }
+      }
+    ],
+    "verifyWith": ["acl.show-access-lists"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ]
+  },
+  {
+    "id": "acl.access-group",
+    "topicId": "acl",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "ip access-group {<number>|<name>} {in|out}",
+    "example": "ip access-group 10 out",
+    "title": "Apply an ACL to an interface",
+    "purpose": {
+      "en": "Filters packets entering (in) or leaving (out) the interface with the ACL."
+    },
+    "anatomy": [
+      {
+        "token": "in",
+        "meaning": {
+          "en": "Packets arriving on this interface, before routing"
+        }
+      },
+      {
+        "token": "out",
+        "meaning": {
+          "en": "Packets leaving through it, after routing"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "One ACL per interface, per direction, per protocol (IPv4)."
+      }
+    ],
+    "verifyWith": ["interfaces-ipv4.show-ip-interface"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ]
+  },
+  {
+    "id": "acl.remark",
+    "topicId": "acl",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "access-list <number> remark <text>",
+    "example": "access-list 10 remark Admin PCs only",
+    "title": "Add a comment to an ACL",
+    "purpose": {
+      "en": "Adds a remark line that documents the ACL; it does not match anything."
+    },
+    "verifyWith": ["acl.show-access-lists"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ]
+  },
+  {
+    "id": "acl.show-access-lists",
+    "topicId": "acl",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show access-lists [<number|name>]",
+    "example": "show access-lists",
+    "title": "Show the ACLs",
+    "purpose": {
+      "en": "Lists every ACL with its lines, sequence numbers and how many packets each line matched."
+    },
+    "lookFor": {
+      "en": "\"Standard/Extended IP access list …\", each line with its sequence number and \"(N matches)\"."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ]
+  },
+  {
+    "id": "acl.wildcard",
+    "topicId": "acl",
+    "kind": "fact",
+    "title": "Wildcard masks",
+    "purpose": {
+      "en": "In a wildcard mask, 0 bits must match and 1 bits are ignored. It is the inverse of the subnet mask: /24 → 0.0.0.255, /26 → 0.0.0.63, /30 → 0.0.0.3."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ]
+  },
+  {
+    "id": "acl.processing",
+    "topicId": "acl",
+    "kind": "fact",
+    "title": "How an ACL is read",
+    "purpose": {
+      "en": "Lines are checked top-down; the first line that matches decides and the rest are skipped. A packet that matches nothing hits the implicit deny any at the end."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ]
+  },
+  {
+    "id": "acl.placement",
+    "topicId": "acl",
+    "kind": "fact",
+    "title": "Where to place an ACL",
+    "purpose": {
+      "en": "Standard ACLs (source only) go close to the destination, so they do not block too much. Extended ACLs go close to the source, so unwanted traffic is dropped early."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ]
+  },
+  {
+    "id": "acl.numbers",
+    "topicId": "acl",
+    "kind": "fact",
+    "title": "ACL number ranges",
+    "purpose": {
+      "en": "Standard: 1–99 and 1300–1999. Extended: 100–199 and 2000–2699."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ]
+  }
+]

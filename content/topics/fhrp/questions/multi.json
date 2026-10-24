@@ -1,0 +1,92 @@
+[
+  {
+    "id": "fhrp.hsrp-facts.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.hsrp-facts", "fhrp.standby-preempt"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "Which two statements about HSRP are true? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "Preempt is off by default"
+      },
+      {
+        "id": "b",
+        "text": "Only the active router forwards traffic for the group"
+      },
+      {
+        "id": "c",
+        "text": "It is an open standard"
+      },
+      {
+        "id": "d",
+        "text": "The lowest priority becomes active"
+      },
+      {
+        "id": "e",
+        "text": "Version 1 supports IPv6"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "HSRP is Cisco proprietary, highest priority wins, and IPv6 needs version 2."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.vrrp-glbp.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.vrrp-glbp", "fhrp.hsrp-facts"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "Which two are Cisco proprietary? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "HSRP"
+      },
+      {
+        "id": "b",
+        "text": "GLBP"
+      },
+      {
+        "id": "c",
+        "text": "VRRP"
+      },
+      {
+        "id": "d",
+        "text": "OSPF"
+      },
+      {
+        "id": "e",
+        "text": "LLDP"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "VRRP, OSPF and LLDP are open standards."
+    },
+    "status": "review"
+  }
+]

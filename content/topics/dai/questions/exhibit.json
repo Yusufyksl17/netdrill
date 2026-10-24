@@ -1,0 +1,95 @@
+[
+  {
+    "id": "dai.show-dai-interfaces.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "dai",
+    "atoms": ["dai.show-dai-interfaces", "dai.trust", "dai.limit-rate"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show ip arp inspection interfaces",
+        "source": "authored",
+        "lines": [
+          " Interface        Trust State     Rate (pps)    Burst Interval",
+          " ---------------  -----------     ----------    --------------",
+          " Fa0/1            Untrusted               15                 1",
+          " Fa0/2            Untrusted               30                 1",
+          " Gi0/1            Trusted               None               N/A"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "Which port is trusted? (for example fa0/1)",
+        "accept": ["gi0/1", "g0/1", "gigabitethernet0/1"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Which port has a rate limit set by hand?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fa0/2"
+          },
+          {
+            "id": "b",
+            "text": "Fa0/1"
+          },
+          {
+            "id": "c",
+            "text": "Gi0/1"
+          },
+          {
+            "id": "d",
+            "text": "None"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "A PC on Fa0/1 sends 40 ARP packets per second. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fa0/1 is err-disabled"
+          },
+          {
+            "id": "b",
+            "text": "The extra packets are queued"
+          },
+          {
+            "id": "c",
+            "text": "Nothing, it is untrusted"
+          },
+          {
+            "id": "d",
+            "text": "Gi0/1 is err-disabled"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "explanation": {
+      "en": "Gi0/1 is trusted (no limit). Fa0/1 has the default 15 pps and Fa0/2 a configured 30; going over the limit err-disables the port."
+    },
+    "status": "review"
+  }
+]

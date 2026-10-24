@@ -1,0 +1,78 @@
+[
+  {
+    "id": "ntp.ntp-server.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-server", "ntp.ntp-master", "ntp.ntp-peer", "ntp.ntp-update-calendar"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Match each command with what it does.",
+    "pairs": [
+      {
+        "left": "ntp server 10.0.0.1",
+        "right": "Sync this clock to 10.0.0.1"
+      },
+      {
+        "left": "ntp master",
+        "right": "Serve time from the local clock"
+      },
+      {
+        "left": "ntp peer 10.0.0.2",
+        "right": "Sync with 10.0.0.2 in either direction"
+      },
+      {
+        "left": "ntp update-calendar",
+        "right": "Copy NTP time to the hardware calendar"
+      }
+    ],
+    "extraRight": ["Set the clock by hand"],
+    "explanation": {
+      "en": "server = client of; master = authoritative source; peer = symmetric; update-calendar = keep the hardware clock right."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.show-ntp-associations.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "ntp",
+    "atoms": ["ntp.show-ntp-associations", "ntp.show-ntp-status", "ntp.show-clock"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Match each command with the question it answers.",
+    "pairs": [
+      {
+        "left": "show ntp associations",
+        "right": "Which server is this clock synced to?"
+      },
+      {
+        "left": "show ntp status",
+        "right": "Is the clock synchronized, and at what stratum?"
+      },
+      {
+        "left": "show clock detail",
+        "right": "What time is it, and where does it come from?"
+      }
+    ],
+    "extraRight": ["Which hosts got an address from DHCP?"],
+    "explanation": {
+      "en": "associations lists servers (the * is the selected one), status is the summary, show clock the time itself."
+    },
+    "status": "review"
+  }
+]

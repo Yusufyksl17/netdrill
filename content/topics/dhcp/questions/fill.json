@@ -1,0 +1,192 @@
+[
+  {
+    "id": "dhcp.pool.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.pool", "dhcp.network", "dhcp.default-router"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "192.168.0.0/16"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "network"
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "mask"
+      },
+      "gw": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "firstHost"
+      },
+      "p": {
+        "kind": "choice",
+        "values": ["LAN10", "USERS", "SALES", "OFFICE"]
+      }
+    },
+    "stem": "Create the pool {p} for {net}/24 with the gateway {gw}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["ip dhcp {{1}} {p}", "network {net} {mask}", "{{2}} {gw}"],
+    "blanks": {
+      "1": {
+        "accept": ["pool"],
+        "choices": ["pool", "excluded-address", "server"]
+      },
+      "2": {
+        "accept": ["default-router"],
+        "choices": ["default-router", "ip default-gateway", "gateway"]
+      }
+    },
+    "explanation": {
+      "en": "ip dhcp pool enters pool mode; default-router is the gateway option."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp.excluded-address.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.excluded-address"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "Keep 192.168.10.1 to 192.168.10.10 out of every pool.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["ip dhcp {{1}} 192.168.10.1 192.168.10.10"],
+    "blanks": {
+      "1": {
+        "accept": ["excluded-address"],
+        "choices": ["excluded-address", "pool", "exclude"]
+      }
+    },
+    "explanation": {
+      "en": "ip dhcp excluded-address takes the first and last address of the range."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp.helper-address.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.helper-address"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "params": {
+      "srv": {
+        "kind": "choice",
+        "values": ["10.0.0.10", "10.1.1.5", "172.16.0.20", "10.10.10.2"]
+      }
+    },
+    "stem": "Relay the DHCP requests from the PCs behind G0/0 to the server {srv}.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "template": ["ip {{1}} {srv}"],
+    "blanks": {
+      "1": {
+        "accept": ["helper-address"],
+        "choices": ["helper-address", "dhcp-server", "default-gateway"]
+      }
+    },
+    "explanation": {
+      "en": "ip helper-address on the client-facing interface forwards their broadcasts to the server."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp.lease.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.lease"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "In the pool, set the lease to 2 days 12 hours.",
+    "context": {
+      "device": "R1",
+      "mode": "dhcp-config",
+      "prompt": "R1(dhcp-config)#",
+      "model": "isr2911",
+      "enter": ["ip dhcp pool LAN10"]
+    },
+    "template": ["{{1}} 2 12"],
+    "blanks": {
+      "1": {
+        "accept": ["lease"],
+        "choices": ["lease", "timeout", "expire"]
+      }
+    },
+    "explanation": {
+      "en": "lease days hours minutes."
+    },
+    "status": "review"
+  }
+]

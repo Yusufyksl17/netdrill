@@ -1,0 +1,118 @@
+[
+  {
+    "id": "ssh.crypto-key.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "ssh",
+    "atoms": [
+      "ssh.crypto-key",
+      "ssh.ip-ssh-version",
+      "device-hardening.login-local",
+      "device-hardening.transport-input"
+    ],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "R1 already has a hostname, a domain name and a local user. Put the rest of the SSH setup in order: the key, version 2 only, then the VTY lines.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": [
+      "crypto key generate rsa modulus 2048",
+      "ip ssh version 2",
+      "line vty 0 15",
+      "login local",
+      "transport input ssh"
+    ],
+    "distractors": ["transport input telnet", "ip access-group 10 in"],
+    "explanation": {
+      "en": "The key turns SSH on; version 2 is set next; the VTY lines then decide how users log in and that only SSH is accepted."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.domain-name.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "ssh",
+    "atoms": ["ssh.domain-name", "ssh.crypto-key", "device-hardening.username"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "params": {
+      "dom": {
+        "kind": "choice",
+        "values": ["netdrill.local", "lab.local", "example.com", "corp.local"]
+      },
+      "user": {
+        "kind": "choice",
+        "values": ["admin", "netops", "joseph", "support"]
+      },
+      "pw": {
+        "kind": "choice",
+        "values": ["Cl1mb!ng", "N3tDr1ll", "S3cur3Vty", "Tr4ck5ide"]
+      }
+    },
+    "stem": "Put the commands in order to give R1 a domain name and an RSA key, then create the local user {user}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": [
+      "ip domain-name {dom}",
+      "crypto key generate rsa modulus 2048",
+      "username {user} secret {pw}"
+    ],
+    "distractors": ["ip name-server {dom}"],
+    "explanation": {
+      "en": "The domain must exist before the key is generated. The user can be created at any time, but SSH logins need it."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.access-class.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "ssh",
+    "atoms": ["ssh.access-class", "device-hardening.line-vty"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "ACL 10 permits the admin subnet. Put the commands in order to apply it to all 16 VTY lines of R1.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": ["line vty 0 15", "access-class 10 in"],
+    "distractors": ["ip access-group 10 in", "access-class 10 out"],
+    "explanation": {
+      "en": "access-class is a line command, so enter the VTY lines first."
+    },
+    "status": "review"
+  }
+]

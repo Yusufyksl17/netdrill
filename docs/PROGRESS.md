@@ -119,8 +119,10 @@ Joseph's check and this file updated.
         offline after the first load, offline chip in the header, "New version available"
         toast (D-P8-01)
   - [x] Exam mode: 20 items / 30 min, no going back, score and full review at the end (D-P8-04)
-  - [ ] Wave 2 content: fhrp, ipv6, acl, cdp-lldp, ntp, dns, dhcp, snmp, syslog, ssh, nat
-  - [ ] Wave 3 content: port-security, dhcp-snooping, dai, host-os
+  - [x] Wave 2 content: fhrp, ipv6, acl, cdp-lldp, ntp, dns, dhcp, snmp, syslog, ssh, nat
+        (D-P8-05)
+  - [x] Wave 3 content: port-security, dhcp-snooping, dai, host-os (D-P8-05, D-P8-08)
+  - [ ] Packet Tracer checks V-400 … V-424 in `docs/VERIFY.md`
   - [ ] Accessibility pass, Lighthouse budgets
   - [ ] README with screenshots and demo GIF; `v1.0.0` tag and release notes
 
@@ -479,3 +481,16 @@ Open https://netdrill.vercel.app on PC and on phone.
 - Joseph's check (Exam mode): Review → Exam mode → Start exam. Answer a few, skip a few; the
   clock counts down. At the end the score and topics show; **Review answers** walks through each
   question with the right answer.
+
+### 2026-10-24 (Phase 8: Wave 2 and Wave 3 content)
+
+- 15 new topics (D-P8-05): ssh 34 templates, cdp-lldp 31, ntp 31, dns 21, syslog 26, snmp 21,
+  dhcp 33, acl 46, nat 29, ipv6 38, fhrp 29, port-security 29, dhcp-snooping 22, dai 18,
+  host-os 36. 175 atoms and 444 templates in all, every topic with Learn cards, Commands, Quiz and exhibits.
+- Each topic played through in Commands, Quiz and Diagnose with no errors on a phone-sized
+  screen. 25 new Packet Tracer checks (V-400 … V-424).
+- PC commands (host-os) are typed at `C:\>`, `$` or `%` and graded by exact words (D-P8-08).
+- Joseph's check (content): Practice → **NAT**, **ACLs**, **IPv6**, **Port security** and **PC commands** (type `ipconfig /all` at `C:\>`): each has
+  Learn cards, and Commands and Quiz sessions run to the end. Exam mode → All topics now asks
+  questions from the new topics too.
+- Next: the accessibility pass, Lighthouse, README and `v1.0.0`.

@@ -1,0 +1,375 @@
+[
+  {
+    "id": "dhcp.excluded-address",
+    "topicId": "dhcp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip dhcp excluded-address <first-ip> [<last-ip>]",
+    "example": "ip dhcp excluded-address 192.168.10.1 192.168.10.10",
+    "title": "Keep addresses out of DHCP",
+    "purpose": {
+      "en": "Stops the DHCP server from handing out an address or a range, e.g. the gateway and static servers."
+    },
+    "anatomy": [
+      {
+        "token": "192.168.10.1 192.168.10.10",
+        "meaning": {
+          "en": "First and last address of the excluded range"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "It is a global command, not a pool command."
+      }
+    ],
+    "verifyWith": ["dhcp.show-pool"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.pool",
+    "topicId": "dhcp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip dhcp pool <name>",
+    "example": "ip dhcp pool LAN10",
+    "title": "Create a DHCP pool",
+    "purpose": {
+      "en": "Creates (or enters) a named DHCP pool and moves to DHCP pool configuration mode."
+    },
+    "verifyWith": ["dhcp.show-pool"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.network",
+    "topicId": "dhcp",
+    "kind": "config",
+    "mode": "dhcp-config",
+    "syntax": "network <network> <mask>",
+    "example": "network 192.168.10.0 255.255.255.0",
+    "title": "Set the pool's subnet",
+    "purpose": {
+      "en": "Tells the pool which subnet it hands addresses from."
+    },
+    "verifyWith": ["dhcp.show-pool"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.default-router",
+    "topicId": "dhcp",
+    "kind": "config",
+    "mode": "dhcp-config",
+    "syntax": "default-router <ip-address>",
+    "example": "default-router 192.168.10.1",
+    "title": "Give clients a default gateway",
+    "purpose": {
+      "en": "Sets the default gateway (option 3) that clients receive."
+    },
+    "gotchas": [
+      {
+        "en": "Exclude the gateway address too, or it may be handed to a client."
+      }
+    ],
+    "verifyWith": ["dhcp.show-binding"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.dns-server",
+    "topicId": "dhcp",
+    "kind": "config",
+    "mode": "dhcp-config",
+    "syntax": "dns-server <ip-address> [<ip-address>]",
+    "example": "dns-server 8.8.8.8",
+    "title": "Give clients a DNS server",
+    "purpose": {
+      "en": "Sets the DNS server address(es) clients receive."
+    },
+    "verifyWith": ["dhcp.show-pool"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.domain-name",
+    "topicId": "dhcp",
+    "kind": "config",
+    "mode": "dhcp-config",
+    "syntax": "domain-name <domain>",
+    "example": "domain-name netdrill.local",
+    "title": "Give clients a domain name",
+    "purpose": {
+      "en": "Sets the DNS domain clients receive."
+    },
+    "verifyWith": ["dhcp.show-pool"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.lease",
+    "topicId": "dhcp",
+    "kind": "config",
+    "mode": "dhcp-config",
+    "syntax": "lease {<days> [<hours> [<minutes>]]|infinite}",
+    "example": "lease 0 8",
+    "title": "Set the lease time",
+    "purpose": {
+      "en": "Sets how long a client may keep its address: days, then optional hours and minutes, or infinite."
+    },
+    "anatomy": [
+      {
+        "token": "0 8",
+        "meaning": {
+          "en": "0 days 8 hours"
+        }
+      }
+    ],
+    "defaults": {
+      "en": "1 day."
+    },
+    "verifyWith": ["dhcp.show-binding"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.helper-address",
+    "topicId": "dhcp",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "ip helper-address <server-ip>",
+    "example": "ip helper-address 10.0.0.10",
+    "title": "Relay DHCP to a server in another subnet",
+    "purpose": {
+      "en": "Makes the router forward DHCP broadcasts it receives on this interface, as unicasts, to the DHCP server."
+    },
+    "gotchas": [
+      {
+        "en": "Configure it on the interface that faces the clients, not the one toward the server."
+      }
+    ],
+    "verifyWith": ["interfaces-ipv4.show-ip-interface"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.ip-address-dhcp",
+    "topicId": "dhcp",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "ip address dhcp",
+    "example": "ip address dhcp",
+    "title": "Get an interface address from DHCP",
+    "purpose": {
+      "en": "Makes the interface a DHCP client, e.g. a router's Internet link that gets its address from the ISP."
+    },
+    "verifyWith": ["interfaces-ipv4.show-ip-interface-brief"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.show-binding",
+    "topicId": "dhcp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip dhcp binding",
+    "example": "show ip dhcp binding",
+    "title": "Show the addresses handed out",
+    "purpose": {
+      "en": "Lists each leased address with the client's ID or MAC address and when the lease ends."
+    },
+    "lookFor": {
+      "en": "One row per client: IP address, client ID/hardware address, lease expiration, type (Automatic)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.show-pool",
+    "topicId": "dhcp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip dhcp pool [<name>]",
+    "example": "show ip dhcp pool",
+    "title": "Show the DHCP pools",
+    "purpose": {
+      "en": "Shows each pool's subnet, how many addresses it has and how many are leased."
+    },
+    "lookFor": {
+      "en": "\"Total addresses\", \"Leased addresses\" and the current index (next address to offer)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.show-conflict",
+    "topicId": "dhcp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip dhcp conflict",
+    "example": "show ip dhcp conflict",
+    "title": "Show DHCP address conflicts",
+    "purpose": {
+      "en": "Lists addresses the server found already in use (by ping or gratuitous ARP) and so did not hand out."
+    },
+    "lookFor": {
+      "en": "Addresses with a detection method (Ping, Gratuitous ARP); usually a static address missing from the exclusions."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.dora",
+    "topicId": "dhcp",
+    "kind": "fact",
+    "title": "DORA",
+    "purpose": {
+      "en": "Discover (client broadcast) → Offer (server) → Request (client broadcast) → Ack (server). Discover and Request are broadcasts because the client has no address yet."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.ports",
+    "topicId": "dhcp",
+    "kind": "fact",
+    "title": "DHCP ports",
+    "purpose": {
+      "en": "The DHCP server listens on UDP 67; the client on UDP 68."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  },
+  {
+    "id": "dhcp.relay",
+    "topicId": "dhcp",
+    "kind": "fact",
+    "title": "Why a relay agent is needed",
+    "purpose": {
+      "en": "Routers do not forward broadcasts, so a Discover never leaves the client's subnet. A relay (ip helper-address) on the client-facing interface forwards it to the server as a unicast."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ]
+  }
+]

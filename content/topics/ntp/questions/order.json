@@ -1,0 +1,45 @@
+[
+  {
+    "id": "ntp.ntp-server.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-source", "ntp.ntp-server", "ntp.ntp-update-calendar"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "firstHost"
+      }
+    },
+    "stem": "Put the commands in order: R2 should sync to {ip}, send NTP from Loopback0, and keep its hardware calendar right.",
+    "context": {
+      "device": "R2",
+      "mode": "global",
+      "prompt": "R2(config)#",
+      "model": "isr2911"
+    },
+    "lines": ["ntp source loopback0", "ntp server {ip}", "ntp update-calendar"],
+    "blocks": [[0], [1], [2]],
+    "blockOrder": "any",
+    "distractors": ["ntp master", "clock set {ip}"],
+    "explanation": {
+      "en": "All three are global commands; any order works on a router, but this is the usual one."
+    },
+    "status": "review"
+  }
+]

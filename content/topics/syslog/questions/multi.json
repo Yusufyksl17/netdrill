@@ -1,0 +1,92 @@
+[
+  {
+    "id": "syslog.severity-levels.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "syslog",
+    "atoms": ["syslog.severity-levels", "syslog.logging-trap"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "R1 has \"logging trap errors\". Which two messages are sent to the server? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "%SYS-2-MALLOCFAIL"
+      },
+      {
+        "id": "b",
+        "text": "%LINK-3-UPDOWN"
+      },
+      {
+        "id": "c",
+        "text": "%LINEPROTO-5-UPDOWN"
+      },
+      {
+        "id": "d",
+        "text": "%SYS-5-CONFIG_I"
+      },
+      {
+        "id": "e",
+        "text": "%SEC-6-IPACCESSLOGP"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "errors is level 3, so levels 0 to 3 are sent: severity 2 and 3 yes, 5 and 6 no."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.logging-host.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "syslog",
+    "atoms": ["syslog.logging-host", "syslog.logging-trap"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Which two commands send R1's messages of level 0 to 5 to the server 10.0.0.5? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "logging host 10.0.0.5"
+      },
+      {
+        "id": "b",
+        "text": "logging trap notifications"
+      },
+      {
+        "id": "c",
+        "text": "logging trap informational"
+      },
+      {
+        "id": "d",
+        "text": "logging buffered 10.0.0.5"
+      },
+      {
+        "id": "e",
+        "text": "logging console notifications"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "logging host names the server; logging trap notifications (5) sends 0–5. informational would add level 6."
+    },
+    "status": "review"
+  }
+]

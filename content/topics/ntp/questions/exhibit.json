@@ -1,0 +1,206 @@
+[
+  {
+    "id": "ntp.show-ntp-associations.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "ntp",
+    "atoms": ["ntp.show-ntp-associations", "ntp.stratum"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R2",
+        "command": "show ntp associations",
+        "source": "authored",
+        "lines": [
+          "  address         ref clock       st   when   poll reach  delay  offset   disp",
+          "*~10.0.0.1        127.127.1.1      8     12     64   377  1.204   0.051  0.143",
+          " ~10.0.0.2        .INIT.          16      -     64     0  0.000   0.000 15937.",
+          " * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "Which server is R2 synchronized to?",
+        "accept": ["10.0.0.1"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "What is R2's own stratum?",
+        "options": [
+          {
+            "id": "a",
+            "text": "9"
+          },
+          {
+            "id": "b",
+            "text": "8"
+          },
+          {
+            "id": "c",
+            "text": "16"
+          },
+          {
+            "id": "d",
+            "text": "1"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "What is true of 10.0.0.2?",
+        "options": [
+          {
+            "id": "a",
+            "text": "R2 has never heard from it"
+          },
+          {
+            "id": "b",
+            "text": "It is R2's backup and in sync"
+          },
+          {
+            "id": "c",
+            "text": "It is a stratum 1 server"
+          },
+          {
+            "id": "d",
+            "text": "It is R2's peer"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i4",
+        "type": "mcq",
+        "stem": "Which command made 10.0.0.1 a stratum 8 source?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ntp master"
+          },
+          {
+            "id": "b",
+            "text": "ntp server"
+          },
+          {
+            "id": "c",
+            "text": "ntp peer"
+          },
+          {
+            "id": "d",
+            "text": "ntp source"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "The * marks the server in use; a client adds 1 to its stratum."
+    },
+    "explanation": {
+      "en": "The * marks the selected server (10.0.0.1, stratum 8), so R2 is stratum 9. 10.0.0.2 shows reach 0 and stratum 16: no answers yet. Stratum 8 from the local clock (127.127.1.1) is the ntp master default."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.show-ntp-status.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "ntp",
+    "atoms": ["ntp.show-ntp-status", "ntp.show-clock"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show ntp status",
+        "source": "authored",
+        "lines": [
+          "Clock is unsynchronized, stratum 16, no reference clock",
+          "nominal freq is 119.2092 Hz, actual freq is 119.2092 Hz, precision is 2**17",
+          "reference time is 00000000.00000000 (00:00:00.000 UTC Mon Jan 1 1900)"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Is SW1's clock following an NTP server?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No"
+          },
+          {
+            "id": "b",
+            "text": "Yes, at stratum 16"
+          },
+          {
+            "id": "c",
+            "text": "Yes, as a peer"
+          },
+          {
+            "id": "d",
+            "text": "It cannot be told"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Which command shows whether SW1 is even trying to reach a server?",
+        "options": [
+          {
+            "id": "a",
+            "text": "show ntp associations"
+          },
+          {
+            "id": "b",
+            "text": "show clock"
+          },
+          {
+            "id": "c",
+            "text": "show logging"
+          },
+          {
+            "id": "d",
+            "text": "show ip ssh"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "explanation": {
+      "en": "\"Clock is unsynchronized, stratum 16\" means no server has been accepted. show ntp associations lists the configured servers and their reachability."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,88 @@
+[
+  {
+    "id": "dhcp.pool.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "dhcp",
+    "atoms": [
+      "dhcp.excluded-address",
+      "dhcp.pool",
+      "dhcp.network",
+      "dhcp.default-router",
+      "dhcp.dns-server"
+    ],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "Put the commands in order: exclude the first ten addresses of 192.168.10.0/24, then build the pool LAN10 with gateway .1 and DNS 8.8.8.8.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": [
+      "ip dhcp excluded-address 192.168.10.1 192.168.10.10",
+      "ip dhcp pool LAN10",
+      "network 192.168.10.0 255.255.255.0",
+      "default-router 192.168.10.1",
+      "dns-server 8.8.8.8"
+    ],
+    "blocks": [[0], [1, 2, 3, 4]],
+    "distractors": ["ip helper-address 8.8.8.8"],
+    "explanation": {
+      "en": "Exclude first so no excluded address is ever offered; then the pool and its options."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp.helper-address.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.helper-address", "dhcp.relay"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "params": {
+      "srv": {
+        "kind": "choice",
+        "values": ["10.0.0.10", "10.1.1.5", "172.16.0.20", "10.10.10.2"]
+      }
+    },
+    "stem": "R1's G0/1 is the gateway for the PCs; G0/0 faces the DHCP server {srv}. Put the commands in order to make R1 a relay.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": ["interface g0/1", "ip helper-address {srv}"],
+    "distractors": ["interface g0/0"],
+    "explanation": {
+      "en": "The relay goes on the interface that receives the clients' broadcasts: G0/1."
+    },
+    "misconceptions": ["M-HELPER-WRONG-INTERFACE"],
+    "status": "review"
+  }
+]

@@ -1,0 +1,523 @@
+[
+  {
+    "id": "host-os.ipconfig.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.ipconfig"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Show PC1's IP address, mask and default gateway.",
+    "context": {
+      "device": "PC1",
+      "mode": "host-windows",
+      "prompt": "C:\\>",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["ipconfig"],
+      "order": "strict",
+      "alternatives": [["ipconfig /all"]]
+    },
+    "explanation": {
+      "en": "Plain ipconfig is enough for address, mask and gateway."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.ipconfig-all.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.ipconfig-all"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Show PC1's MAC address and DNS servers.",
+    "context": {
+      "device": "PC1",
+      "mode": "host-windows",
+      "prompt": "C:\\>",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["ipconfig /all"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "/all adds MAC, DHCP and DNS details."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.release-renew.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.release-renew"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Ask a DHCP server for a new lease for PC1.",
+    "context": {
+      "device": "PC1",
+      "mode": "host-windows",
+      "prompt": "C:\\>",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["ipconfig /renew"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ipconfig /renew requests an address."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.dns-cache.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.dns-cache"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Clear PC1's DNS cache.",
+    "context": {
+      "device": "PC1",
+      "mode": "host-windows",
+      "prompt": "C:\\>",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["ipconfig /flushdns"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "flushdns empties the cache."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.arp-a.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.arp-a"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Show PC1's ARP cache.",
+    "context": {
+      "device": "PC1",
+      "mode": "host-windows",
+      "prompt": "C:\\>",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["arp -a"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "arp -a lists IP-to-MAC mappings."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.route-print.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.route-print"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Show PC1's routing table.",
+    "context": {
+      "device": "PC1",
+      "mode": "host-windows",
+      "prompt": "C:\\>",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["route print"],
+      "order": "strict",
+      "alternatives": [["netstat -r"]]
+    },
+    "explanation": {
+      "en": "route print, or netstat -r."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.tracert.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.tracert"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "params": {
+      "ip": {
+        "kind": "choice",
+        "values": ["10.0.0.1", "192.168.1.1", "172.16.0.10", "8.8.8.8"]
+      }
+    },
+    "stem": "From PC1, show every router on the path to {ip}.",
+    "context": {
+      "device": "PC1",
+      "mode": "host-windows",
+      "prompt": "C:\\>",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["tracert {ip}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Windows spells it tracert."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.nslookup.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.nslookup"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "From PC1, ask DNS for the address of www.cisco.com.",
+    "context": {
+      "device": "PC1",
+      "mode": "host-windows",
+      "prompt": "C:\\>",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["nslookup www.cisco.com"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "nslookup <name>."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.ping.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.ping"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "params": {
+      "ip": {
+        "kind": "choice",
+        "values": ["10.0.0.1", "192.168.1.1", "172.16.0.10", "8.8.8.8"]
+      }
+    },
+    "stem": "From PC1, ping {ip} without stopping until you press Ctrl+C.",
+    "context": {
+      "device": "PC1",
+      "mode": "host-windows",
+      "prompt": "C:\\>",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["ping -t {ip}"],
+      "order": "strict",
+      "alternatives": [["ping {ip} -t"]]
+    },
+    "explanation": {
+      "en": "-t keeps pinging."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.ip-address.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.ip-address"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "On PC2 (Linux), show its IP addresses.",
+    "context": {
+      "device": "PC2",
+      "mode": "host-linux",
+      "prompt": "$",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["ip address"],
+      "order": "strict",
+      "alternatives": [["ip addr"], ["ip a"], ["ip addr show"], ["ip address show"]]
+    },
+    "explanation": {
+      "en": "ip address, or the short forms ip addr and ip a."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.ip-route.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.ip-route"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "On PC2 (Linux), show the routing table.",
+    "context": {
+      "device": "PC2",
+      "mode": "host-linux",
+      "prompt": "$",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["ip route"],
+      "order": "strict",
+      "alternatives": [["ip r"], ["ip route show"]]
+    },
+    "explanation": {
+      "en": "ip route (or ip r)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.ip-neigh.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.ip-neigh"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "On PC2 (Linux), show the ARP/NDP neighbor cache.",
+    "context": {
+      "device": "PC2",
+      "mode": "host-linux",
+      "prompt": "$",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["ip neigh"],
+      "order": "strict",
+      "alternatives": [["ip neighbor"], ["ip neighbour"], ["ip n"], ["ip neigh show"]]
+    },
+    "explanation": {
+      "en": "ip neigh (or ip n)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.traceroute.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.traceroute"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "params": {
+      "ip": {
+        "kind": "choice",
+        "values": ["10.0.0.1", "192.168.1.1", "172.16.0.10", "8.8.8.8"]
+      }
+    },
+    "stem": "On PC2 (Linux), trace the path to {ip}.",
+    "context": {
+      "device": "PC2",
+      "mode": "host-linux",
+      "prompt": "$",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["traceroute {ip}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Linux spells it traceroute."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.resolv-conf.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.resolv-conf"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "On PC2 (Linux), print the file that lists its DNS servers.",
+    "context": {
+      "device": "PC2",
+      "mode": "host-linux",
+      "prompt": "$",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["cat /etc/resolv.conf"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The nameserver lines are the DNS servers."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.ifconfig.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.ifconfig"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "On MAC1 (macOS), show the interfaces and their addresses.",
+    "context": {
+      "device": "MAC1",
+      "mode": "host-macos",
+      "prompt": "%",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["ifconfig"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "macOS still uses ifconfig."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.netstat-rn.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "host-os",
+    "atoms": ["host-os.netstat-rn"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "On MAC1 (macOS), show the routing table with numeric addresses.",
+    "context": {
+      "device": "MAC1",
+      "mode": "host-macos",
+      "prompt": "%",
+      "model": "host"
+    },
+    "answer": {
+      "lines": ["netstat -rn"],
+      "order": "strict",
+      "alternatives": [["netstat -nr"]]
+    },
+    "explanation": {
+      "en": "netstat -rn: r = routes, n = numbers."
+    },
+    "status": "review"
+  }
+]

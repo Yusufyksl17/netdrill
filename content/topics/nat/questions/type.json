@@ -1,0 +1,321 @@
+[
+  {
+    "id": "nat.inside-outside.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "nat",
+    "atoms": ["nat.inside-outside"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "G0/1 of R1 faces the ISP. Mark it for NAT.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/1"]
+    },
+    "answer": {
+      "lines": ["ip nat outside"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The Internet side is outside."
+    },
+    "misconceptions": ["M-NAT-INSIDE-OUTSIDE-SWAP"],
+    "status": "review"
+  },
+  {
+    "id": "nat.static.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "nat",
+    "atoms": ["nat.static"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "192.168.0.0/16"
+      },
+      "host": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      },
+      "pub": {
+        "kind": "choice",
+        "values": ["203.0.113.10", "203.0.113.25", "198.51.100.40", "198.51.100.7"]
+      }
+    },
+    "stem": "Map the inside server {host} to the public address {pub} permanently.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip nat inside source static {host} {pub}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "inside local first, then inside global."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.pool.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "nat",
+    "atoms": ["nat.pool"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "params": {
+      "p": {
+        "kind": "choice",
+        "values": ["PUBLIC", "NATPOOL", "ISP", "OUTSIDE"]
+      }
+    },
+    "stem": "Create the NAT pool {p} of 203.0.113.10 to 203.0.113.14 with mask 255.255.255.248.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip nat pool {p} 203.0.113.10 203.0.113.14 netmask 255.255.255.248"],
+      "order": "strict",
+      "alternatives": [["ip nat pool {p} 203.0.113.10 203.0.113.14 prefix-length 29"]],
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "Name, first, last, netmask."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.dynamic.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "nat",
+    "atoms": ["nat.dynamic"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "params": {
+      "p": {
+        "kind": "choice",
+        "values": ["PUBLIC", "NATPOOL", "ISP", "OUTSIDE"]
+      }
+    },
+    "stem": "Translate the hosts permitted by ACL 1 to addresses from the pool {p}, one address per host.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip nat inside source list 1 pool {p}"],
+      "order": "strict",
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "list selects the hosts, pool gives the addresses; no overload."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.pat.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "nat",
+    "atoms": ["nat.pat"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Let all hosts permitted by ACL 1 share the address of G0/1 to reach the Internet.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip nat inside source list 1 interface g0/1 overload"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "interface … overload is PAT on the outside interface's address."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.pat.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "nat",
+    "atoms": ["nat.pat"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "params": {
+      "p": {
+        "kind": "choice",
+        "values": ["PUBLIC", "NATPOOL", "ISP", "OUTSIDE"]
+      }
+    },
+    "stem": "Let the hosts permitted by ACL 1 share the addresses of the pool {p}, by port.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip nat inside source list 1 pool {p} overload"],
+      "order": "strict",
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "overload on a pool is PAT across the pool addresses."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.show-translations.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "nat",
+    "atoms": ["nat.show-translations"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Show R1's current NAT translations.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip nat translations"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "One row per translation."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.show-statistics.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "nat",
+    "atoms": ["nat.show-statistics"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Show R1's NAT interfaces and hit counters.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip nat statistics"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Check the inside and outside interfaces here first when NAT fails."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.clear.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "nat",
+    "atoms": ["nat.clear"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Delete all dynamic NAT translations on R1.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["clear ip nat translation *"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Static entries stay; dynamic ones are rebuilt by new traffic."
+    },
+    "status": "review"
+  }
+]

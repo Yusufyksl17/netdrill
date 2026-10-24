@@ -1,0 +1,280 @@
+[
+  {
+    "id": "dns.dns-facts.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dns",
+    "atoms": ["dns.dns-facts"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "Which port do normal DNS queries use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "UDP 53"
+      },
+      {
+        "id": "b",
+        "text": "TCP 23"
+      },
+      {
+        "id": "c",
+        "text": "UDP 67"
+      },
+      {
+        "id": "d",
+        "text": "UDP 123"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "TCP 23 is Telnet."
+      },
+      "c": {
+        "en": "UDP 67 is the DHCP server."
+      },
+      "d": {
+        "en": "UDP 123 is NTP."
+      }
+    },
+    "explanation": {
+      "en": "DNS queries go to UDP 53 (TCP 53 for large answers). 67 is DHCP, 123 is NTP."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.record-types.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dns",
+    "atoms": ["dns.record-types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "Which DNS record holds an IPv6 address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AAAA"
+      },
+      {
+        "id": "b",
+        "text": "A"
+      },
+      {
+        "id": "c",
+        "text": "PTR"
+      },
+      {
+        "id": "d",
+        "text": "MX"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "A holds an IPv4 address."
+      },
+      "c": {
+        "en": "PTR maps an address back to a name."
+      },
+      "d": {
+        "en": "MX names the mail server."
+      }
+    },
+    "explanation": {
+      "en": "AAAA is the IPv6 record; A is IPv4."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.lookup-typo.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dns",
+    "atoms": ["dns.lookup-typo", "device-hardening.no-domain-lookup"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "You type \"shwo run\" at R1# and the router shows \"Translating \"shwo\"...domain server (255.255.255.255)\" and waits. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It took the unknown word as a host name and is trying to resolve it with DNS"
+      },
+      {
+        "id": "b",
+        "text": "It is downloading a missing command"
+      },
+      {
+        "id": "c",
+        "text": "Its DNS server is wrong"
+      },
+      {
+        "id": "d",
+        "text": "The running configuration is corrupted"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "c": {
+        "en": "With no DNS server set, IOS broadcasts the query (255.255.255.255)."
+      }
+    },
+    "explanation": {
+      "en": "With domain lookup on, an unknown single word is treated as a host to Telnet to. no ip domain-lookup stops the lookup."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.ip-host.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dns",
+    "atoms": ["dns.ip-host", "dns.name-server"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "What is the difference between \"ip host R2 10.0.12.2\" and \"ip name-server 10.0.12.2\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ip host maps one name locally; ip name-server names a DNS server to query"
+      },
+      {
+        "id": "b",
+        "text": "They do the same thing"
+      },
+      {
+        "id": "c",
+        "text": "ip host makes R2 a DNS server"
+      },
+      {
+        "id": "d",
+        "text": "ip name-server adds a static entry for R2"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "ip host is a local, static entry; ip name-server points to a server that answers queries for any name."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.name-server.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dns",
+    "atoms": ["dns.name-server", "device-hardening.no-domain-lookup"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "R1 has \"ip name-server 8.8.8.8\" but \"ping www.example.com\" says \"% Unrecognized host or address\". Which setting is the likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "no ip domain-lookup is configured"
+      },
+      {
+        "id": "b",
+        "text": "ip dns server is missing"
+      },
+      {
+        "id": "c",
+        "text": "ip domain-name is missing"
+      },
+      {
+        "id": "d",
+        "text": "ip host is missing"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "ip dns server is for answering queries, not asking."
+      },
+      "c": {
+        "en": "A domain name is not needed to resolve a full name."
+      },
+      "d": {
+        "en": "A static entry is only for one name."
+      }
+    },
+    "explanation": {
+      "en": "Lookups need ip domain-lookup. Many lab configs turn it off to stop the typo delay, and then names never resolve."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.record-types.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dns",
+    "atoms": ["dns.record-types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "Which record type is used for a reverse lookup (address to name)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "PTR"
+      },
+      {
+        "id": "b",
+        "text": "CNAME"
+      },
+      {
+        "id": "c",
+        "text": "NS"
+      },
+      {
+        "id": "d",
+        "text": "A"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "PTR records map an IP address back to a name."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "dhcp-snooping.enable.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.enable", "dhcp-snooping.vlan", "dhcp-snooping.trust"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "params": {
+      "v": {
+        "kind": "choice",
+        "values": ["10", "20", "30", "100"]
+      }
+    },
+    "stem": "From global configuration, turn on DHCP snooping for VLAN {v} and trust G0/1 toward the server.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "lines": [
+      "ip dhcp snooping",
+      "ip dhcp snooping vlan {v}",
+      "interface g0/1",
+      "ip dhcp snooping trust"
+    ],
+    "blocks": [
+      [0, 1],
+      [2, 3]
+    ],
+    "distractors": ["ip dhcp snooping trust vlan {v}"],
+    "explanation": {
+      "en": "Two global lines, then the trust inside the uplink interface."
+    },
+    "status": "review"
+  }
+]

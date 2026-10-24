@@ -1,0 +1,130 @@
+[
+  {
+    "id": "dhcp.dora.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.dora"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "Match each DHCP message with who sends it and why.",
+    "pairs": [
+      {
+        "left": "Discover",
+        "right": "Client: is there a server?"
+      },
+      {
+        "left": "Offer",
+        "right": "Server: you can have this address"
+      },
+      {
+        "left": "Request",
+        "right": "Client: I take that offer"
+      },
+      {
+        "left": "Ack",
+        "right": "Server: confirmed, it is yours"
+      }
+    ],
+    "extraRight": ["Relay: forward to the server"],
+    "explanation": {
+      "en": "Discover and Request come from the client; Offer and Ack from the server."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp.network.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.network", "dhcp.default-router", "dhcp.dns-server", "dhcp.lease"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "Match each pool command with what clients get.",
+    "pairs": [
+      {
+        "left": "network 192.168.10.0 255.255.255.0",
+        "right": "An address from 192.168.10.0/24"
+      },
+      {
+        "left": "default-router 192.168.10.1",
+        "right": "Their default gateway"
+      },
+      {
+        "left": "dns-server 8.8.8.8",
+        "right": "Their DNS server"
+      },
+      {
+        "left": "lease 0 8",
+        "right": "Their address for 8 hours"
+      }
+    ],
+    "extraRight": ["Their VLAN"],
+    "explanation": {
+      "en": "Each pool command fills in one part of the client's settings."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp.show-binding.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.show-binding", "dhcp.show-pool", "dhcp.show-conflict"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "Match each command with what it shows.",
+    "pairs": [
+      {
+        "left": "show ip dhcp binding",
+        "right": "Which client got which address"
+      },
+      {
+        "left": "show ip dhcp pool",
+        "right": "How many addresses are leased"
+      },
+      {
+        "left": "show ip dhcp conflict",
+        "right": "Addresses found already in use"
+      }
+    ],
+    "extraRight": ["The helper address of an interface"],
+    "explanation": {
+      "en": "binding = leases, pool = usage, conflict = addresses the server skipped."
+    },
+    "status": "review"
+  }
+]

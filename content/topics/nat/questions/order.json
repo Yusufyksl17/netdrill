@@ -1,0 +1,96 @@
+[
+  {
+    "id": "nat.pat.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "nat",
+    "atoms": ["nat.inside-outside", "nat.pat"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Put the commands in order to set up PAT on R1: LAN on G0/0, ISP on G0/1, ACL 1 already written.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": [
+      "interface g0/0",
+      "ip nat inside",
+      "interface g0/1",
+      "ip nat outside",
+      "exit",
+      "ip nat inside source list 1 interface g0/1 overload"
+    ],
+    "blocks": [
+      [0, 1],
+      [2, 3],
+      [4, 5]
+    ],
+    "blockOrder": "any",
+    "distractors": ["ip nat inside source static 192.168.1.0 g0/1"],
+    "explanation": {
+      "en": "Each interface gets its role; the translation rule is a global command."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.static.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "nat",
+    "atoms": ["nat.inside-outside", "nat.static"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "192.168.0.0/16"
+      },
+      "host": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      },
+      "pub": {
+        "kind": "choice",
+        "values": ["203.0.113.10", "203.0.113.25", "198.51.100.40", "198.51.100.7"]
+      }
+    },
+    "stem": "Put the commands in order: publish the web server {host} as {pub}; G0/0 is the LAN side, G0/1 the ISP side.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": [
+      "ip nat inside source static {host} {pub}",
+      "interface g0/0",
+      "ip nat inside",
+      "interface g0/1",
+      "ip nat outside"
+    ],
+    "blocks": [[0], [1, 2], [3, 4]],
+    "blockOrder": "any",
+    "explanation": {
+      "en": "The mapping is global; the interface roles go under each interface."
+    },
+    "status": "review"
+  }
+]

@@ -34,7 +34,7 @@ import {
 } from '@/data/learning';
 import { practiceContent, type PracticeQuestion } from '@/data/practice';
 import { cn } from '@/lib/utils';
-import { exampleHost } from './cli';
+import { exampleHost, hostPrompt } from './cli';
 import { Feedback } from './Feedback';
 import { ChoiceView } from './questions/ChoiceView';
 import { ExhibitView } from './questions/ExhibitView';
@@ -577,7 +577,7 @@ function LearnCard({ atom, onDone }: { atom: CommandAtom; onDone: () => void }) 
         ),
         mode: atom.mode as IosMode,
       })
-    : '';
+    : hostPrompt(atom.mode);
   return (
     <>
       <main className="mx-auto w-full max-w-2xl flex-1 space-y-5 px-4 pt-4 pb-8">

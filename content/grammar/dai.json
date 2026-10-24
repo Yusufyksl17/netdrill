@@ -1,0 +1,47 @@
+{
+  "id": "dai",
+  "modes": {
+    "global": [
+      {
+        "pattern": "ip arp inspection vlan <vlan-list>",
+        "atom": "dai.enable",
+        "negatable": true,
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "ip arp inspection validate {src-mac|dst-mac|ip} [{src-mac|dst-mac|ip}] [{src-mac|dst-mac|ip}]",
+        "atom": "dai.validate",
+        "negatable": true,
+        "noPattern": "ip arp inspection validate [{src-mac|dst-mac|ip}] [{src-mac|dst-mac|ip}] [{src-mac|dst-mac|ip}]",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ],
+    "config-if": [
+      {
+        "pattern": "ip arp inspection trust",
+        "atom": "dai.trust",
+        "negatable": true,
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "ip arp inspection limit rate {<number:0-2048>|none}",
+        "atom": "dai.limit-rate",
+        "negatable": true,
+        "noPattern": "ip arp inspection limit rate",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "show ip arp inspection [vlan <vlan-list>]",
+        "atom": "dai.show-dai",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show ip arp inspection interfaces [<interface>]",
+        "atom": "dai.show-dai-interfaces",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ]
+  }
+}

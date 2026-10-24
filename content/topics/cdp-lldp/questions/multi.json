@@ -1,0 +1,103 @@
+[
+  {
+    "id": "cdp-lldp.cdp-facts.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.cdp-facts", "cdp-lldp.lldp-facts"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Which two statements about CDP are true? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "It is Cisco-proprietary"
+      },
+      {
+        "id": "b",
+        "text": "It is on by default on Cisco devices"
+      },
+      {
+        "id": "c",
+        "text": "It is defined in IEEE 802.1AB"
+      },
+      {
+        "id": "d",
+        "text": "It needs IP addresses to find neighbors"
+      },
+      {
+        "id": "e",
+        "text": "It is off by default on Cisco devices"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "That is LLDP."
+      },
+      "d": {
+        "en": "CDP is Layer 2 and works without IP."
+      },
+      "e": {
+        "en": "That is LLDP."
+      }
+    },
+    "explanation": {
+      "en": "CDP is Cisco's own Layer 2 protocol and runs by default. LLDP is the IEEE 802.1AB one and is off by default."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.show-cdp-neighbors.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.show-cdp-neighbors", "cdp-lldp.show-cdp-entry"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Which two can \"show cdp neighbors detail\" tell you that plain \"show cdp neighbors\" cannot? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "The neighbor's IP address"
+      },
+      {
+        "id": "b",
+        "text": "The neighbor's IOS version"
+      },
+      {
+        "id": "c",
+        "text": "The neighbor's port ID"
+      },
+      {
+        "id": "d",
+        "text": "The neighbor's platform"
+      },
+      {
+        "id": "e",
+        "text": "The neighbor's device ID"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "The short form already has device ID, ports, platform and capability; detail adds the addresses and the software version."
+    },
+    "status": "review"
+  }
+]

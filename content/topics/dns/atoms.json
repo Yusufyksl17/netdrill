@@ -1,0 +1,138 @@
+[
+  {
+    "id": "dns.name-server",
+    "topicId": "dns",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip name-server <ip-address> [<ip-address> …]",
+    "example": "ip name-server 8.8.8.8",
+    "title": "Tell IOS which DNS server to ask",
+    "purpose": {
+      "en": "Sets the DNS server(s) the device queries to turn names into addresses, e.g. for ping www.example.com."
+    },
+    "anatomy": [
+      {
+        "token": "8.8.8.8",
+        "meaning": {
+          "en": "DNS server; up to six can be listed"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "Lookups also need ip domain-lookup, which is on by default."
+      }
+    ],
+    "verifyWith": ["dns.show-hosts"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ]
+  },
+  {
+    "id": "dns.ip-host",
+    "topicId": "dns",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip host <name> <ip-address>",
+    "example": "ip host R2 10.0.12.2",
+    "title": "Add a static host name",
+    "purpose": {
+      "en": "Maps a name to an address locally, without asking a DNS server, like a hosts file."
+    },
+    "verifyWith": ["dns.show-hosts"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ]
+  },
+  {
+    "id": "dns.dns-server",
+    "topicId": "dns",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip dns server",
+    "example": "ip dns server",
+    "title": "Make the router answer DNS queries",
+    "purpose": {
+      "en": "Turns on the router's own DNS server, so hosts can use it as their DNS server for its static entries."
+    },
+    "verifyWith": ["dns.show-hosts"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ]
+  },
+  {
+    "id": "dns.show-hosts",
+    "topicId": "dns",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show hosts",
+    "example": "show hosts",
+    "title": "Show the host table",
+    "purpose": {
+      "en": "Lists the default domain, the DNS servers and the name-to-address entries, static and learned."
+    },
+    "lookFor": {
+      "en": "\"Name servers are …\"; perm = configured with ip host, temp = learned from DNS."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ]
+  },
+  {
+    "id": "dns.dns-facts",
+    "topicId": "dns",
+    "kind": "fact",
+    "title": "DNS port and job",
+    "purpose": {
+      "en": "DNS turns names into IP addresses. Queries use UDP port 53; TCP 53 is used for large answers and zone transfers."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ]
+  },
+  {
+    "id": "dns.record-types",
+    "topicId": "dns",
+    "kind": "fact",
+    "title": "DNS record types",
+    "purpose": {
+      "en": "A = IPv4 address, AAAA = IPv6 address, CNAME = alias to another name, MX = mail server, NS = name server of a zone, PTR = address to name (reverse lookup)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ]
+  },
+  {
+    "id": "dns.lookup-typo",
+    "topicId": "dns",
+    "kind": "fact",
+    "title": "Why a typo makes the router hang",
+    "purpose": {
+      "en": "With domain lookup on, a mistyped word at an EXEC prompt is taken as a host name, and the router tries to resolve it (\"Translating ... domain server (255.255.255.255)\"). no ip domain-lookup stops this."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ]
+  }
+]

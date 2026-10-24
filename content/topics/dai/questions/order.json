@@ -1,0 +1,39 @@
+[
+  {
+    "id": "dai.enable.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "dai",
+    "atoms": ["dai.enable", "dai.trust"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "params": {
+      "v": {
+        "kind": "choice",
+        "values": ["10", "20", "30", "100"]
+      }
+    },
+    "stem": "From global configuration, turn on DAI for VLAN {v} and trust the uplink G0/1.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "lines": ["ip arp inspection vlan {v}", "interface g0/1", "ip arp inspection trust"],
+    "blocks": [[0], [1, 2]],
+    "blockOrder": "any",
+    "distractors": ["ip arp inspection", "arp inspection trust"],
+    "explanation": {
+      "en": "The VLAN line is global; trust goes inside the interface."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,117 @@
+[
+  {
+    "id": "fhrp.standby-ip.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.standby-ip"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "params": {
+      "g": {
+        "kind": "choice",
+        "values": ["1", "10", "20", "50"]
+      }
+    },
+    "stem": "Put G0/0 of R1 in HSRP group {g} with virtual IP 192.168.1.1.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "template": ["standby {g} {{1}} 192.168.1.1"],
+    "blanks": {
+      "1": {
+        "accept": ["ip"],
+        "choices": ["ip", "address", "virtual", "gateway"]
+      }
+    },
+    "explanation": {
+      "en": "standby <group> ip <virtual-ip>."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.standby-priority.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.standby-priority", "fhrp.standby-preempt"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "Make R1 the preferred active router of group 1, and let it take the role back after a reload.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "template": ["standby 1 {{1}} 110", "standby 1 {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["priority"],
+        "choices": ["priority", "cost", "weight"]
+      },
+      "2": {
+        "accept": ["preempt"],
+        "choices": ["preempt", "track", "active"]
+      }
+    },
+    "explanation": {
+      "en": "A priority above 100 makes R1 preferred, and preempt lets it take over again."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.standby-version.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.standby-version"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "Switch G0/0 of R1 to HSRP version 2.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "template": ["standby {{1}} 2"],
+    "blanks": {
+      "1": {
+        "accept": ["version"],
+        "choices": ["version", "mode", "type"]
+      }
+    },
+    "explanation": {
+      "en": "standby version 2, on both routers."
+    },
+    "status": "review"
+  }
+]

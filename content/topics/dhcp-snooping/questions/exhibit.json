@@ -1,0 +1,169 @@
+[
+  {
+    "id": "dhcp-snooping.show-snooping.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.show-snooping", "dhcp-snooping.trust", "dhcp-snooping.limit-rate"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show ip dhcp snooping",
+        "source": "authored",
+        "lines": [
+          "Switch DHCP snooping is enabled",
+          "DHCP snooping is configured on following VLANs:",
+          "10",
+          "DHCP snooping is operational on following VLANs:",
+          "10",
+          "Insertion of option 82 is enabled",
+          "Interface                  Trusted    Allow option    Rate limit (pps)",
+          "-----------------------    -------    ------------    ----------------",
+          "GigabitEthernet0/1         yes        yes             unlimited",
+          "FastEthernet0/5            no         no              10"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "Which port leads toward the DHCP server? (for example f0/1)",
+        "accept": ["g0/1", "gi0/1", "gigabitethernet0/1"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "A PC on F0/5 runs a DHCP server. What happens to its offers?",
+        "options": [
+          {
+            "id": "a",
+            "text": "They are dropped"
+          },
+          {
+            "id": "b",
+            "text": "They reach the other PCs"
+          },
+          {
+            "id": "c",
+            "text": "F0/5 becomes trusted"
+          },
+          {
+            "id": "d",
+            "text": "They are rate-limited only"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "Is snooping active in VLAN 20?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No"
+          },
+          {
+            "id": "b",
+            "text": "Yes"
+          },
+          {
+            "id": "c",
+            "text": "Only on G0/1"
+          },
+          {
+            "id": "d",
+            "text": "Only for clients"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "explanation": {
+      "en": "Only the trusted G0/1 may carry server messages, so offers from F0/5 are dropped. Only VLAN 10 is listed."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.show-binding.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.show-binding"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show ip dhcp snooping binding",
+        "source": "authored",
+        "lines": [
+          "MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface",
+          "------------------  ---------------  ----------  -------------  ----  --------------------",
+          "00:50:79:66:68:01   192.168.10.11    86250       dhcp-snooping   10    FastEthernet0/1",
+          "00:50:79:66:68:02   192.168.10.12    86190       dhcp-snooping   10    FastEthernet0/2",
+          "Total number of bindings: 2"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "Which IP address does the PC on F0/2 have?",
+        "accept": ["192.168.10.12"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "The PC on F0/1 sends an ARP reply saying it is 192.168.10.12. With DAI on, what happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It is dropped: the binding says F0/1 is 192.168.10.11"
+          },
+          {
+            "id": "b",
+            "text": "It is forwarded"
+          },
+          {
+            "id": "c",
+            "text": "F0/2 is err-disabled"
+          },
+          {
+            "id": "d",
+            "text": "The binding is updated"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "explanation": {
+      "en": "The binding table pairs each MAC and port with its leased IP. DAI drops ARP that does not match it."
+    },
+    "status": "review"
+  }
+]

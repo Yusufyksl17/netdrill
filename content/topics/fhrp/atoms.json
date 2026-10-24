@@ -1,0 +1,223 @@
+[
+  {
+    "id": "fhrp.standby-ip",
+    "topicId": "fhrp",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "standby [<group>] ip [<virtual-ip>]",
+    "example": "standby 1 ip 192.168.1.1",
+    "title": "Join an HSRP group with a virtual IP",
+    "purpose": {
+      "en": "Puts the interface in HSRP group <group> and sets the virtual IP that hosts use as their default gateway."
+    },
+    "anatomy": [
+      {
+        "token": "1",
+        "meaning": {
+          "en": "Group number; the same on both routers"
+        }
+      },
+      {
+        "token": "192.168.1.1",
+        "meaning": {
+          "en": "Virtual gateway address, not on any real interface"
+        }
+      }
+    ],
+    "defaults": {
+      "en": "Group 0 when no number is given."
+    },
+    "gotchas": [
+      {
+        "en": "The virtual IP must be in the interface's subnet but different from both routers' real addresses."
+      }
+    ],
+    "verifyWith": ["fhrp.show-standby-brief", "fhrp.show-standby"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ]
+  },
+  {
+    "id": "fhrp.standby-priority",
+    "topicId": "fhrp",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "standby [<group>] priority <0-255>",
+    "example": "standby 1 priority 110",
+    "title": "Set the HSRP priority",
+    "purpose": {
+      "en": "The router with the highest priority becomes active. On a tie, the highest interface IP wins."
+    },
+    "defaults": {
+      "en": "Priority 100."
+    },
+    "verifyWith": ["fhrp.show-standby-brief"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ]
+  },
+  {
+    "id": "fhrp.standby-preempt",
+    "topicId": "fhrp",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "standby [<group>] preempt",
+    "example": "standby 1 preempt",
+    "title": "Let a better router take over",
+    "purpose": {
+      "en": "Lets a router with a higher priority take the active role back from the current active router."
+    },
+    "defaults": {
+      "en": "Off: without preempt, the active router keeps its role even when a higher-priority router comes up."
+    },
+    "verifyWith": ["fhrp.show-standby-brief"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ]
+  },
+  {
+    "id": "fhrp.standby-version",
+    "topicId": "fhrp",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "standby version {1|2}",
+    "example": "standby version 2",
+    "title": "Choose the HSRP version",
+    "purpose": {
+      "en": "Version 2 allows group numbers up to 4095, supports IPv6 and uses multicast 224.0.0.102 instead of 224.0.0.2."
+    },
+    "defaults": {
+      "en": "Version 1."
+    },
+    "gotchas": [
+      {
+        "en": "Both routers must run the same version."
+      }
+    ],
+    "verifyWith": ["fhrp.show-standby"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ]
+  },
+  {
+    "id": "fhrp.standby-timers",
+    "topicId": "fhrp",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "standby [<group>] timers <hello> <hold>",
+    "example": "standby 1 timers 1 4",
+    "title": "Change the HSRP timers",
+    "purpose": {
+      "en": "Sets how often hellos are sent and how long to wait before the peer is declared down."
+    },
+    "defaults": {
+      "en": "Hello 3 seconds, hold 10 seconds."
+    },
+    "verifyWith": ["fhrp.show-standby"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ]
+  },
+  {
+    "id": "fhrp.show-standby-brief",
+    "topicId": "fhrp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show standby brief",
+    "example": "show standby brief",
+    "title": "Show HSRP in one line per group",
+    "purpose": {
+      "en": "Shows each HSRP group: priority, preempt, state, the active and standby routers and the virtual IP."
+    },
+    "lookFor": {
+      "en": "State Active or Standby; \"local\" = this router; P = preempt configured; the Virtual IP column."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ]
+  },
+  {
+    "id": "fhrp.show-standby",
+    "topicId": "fhrp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show standby [<interface> [<group>]]",
+    "example": "show standby",
+    "title": "Show the HSRP details",
+    "purpose": {
+      "en": "Shows the state, virtual IP and MAC, timers, preemption and the other router for every group."
+    },
+    "lookFor": {
+      "en": "\"State is Active\", \"Virtual IP address is …\", \"Active virtual MAC address is 0000.0c07.acXX\", \"Preemption enabled\"."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ]
+  },
+  {
+    "id": "fhrp.fhrp-purpose",
+    "topicId": "fhrp",
+    "kind": "fact",
+    "title": "Why a first hop redundancy protocol",
+    "purpose": {
+      "en": "Hosts have one default gateway. An FHRP lets two or more routers share a virtual IP and MAC, so when the active router fails another takes over and hosts keep the same gateway setting."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ]
+  },
+  {
+    "id": "fhrp.hsrp-facts",
+    "topicId": "fhrp",
+    "kind": "fact",
+    "title": "HSRP facts",
+    "purpose": {
+      "en": "Cisco proprietary. One active router forwards, one standby waits, others listen. Default priority 100, preempt off, hello 3 s, hold 10 s. Version 1 sends to 224.0.0.2 with virtual MAC 0000.0c07.acXX (XX = group in hex); version 2 sends to 224.0.0.102 with 0000.0c9f.fXXX. UDP port 1985."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ]
+  },
+  {
+    "id": "fhrp.vrrp-glbp",
+    "topicId": "fhrp",
+    "kind": "fact",
+    "title": "VRRP and GLBP",
+    "purpose": {
+      "en": "VRRP is the open standard (RFC 5798): one master and backups, preempt on by default, virtual MAC 0000.5e00.01XX, multicast 224.0.0.18. GLBP is Cisco proprietary and load-balances: one AVG answers ARP with the virtual MACs of up to four AVFs that all forward."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ]
+  }
+]

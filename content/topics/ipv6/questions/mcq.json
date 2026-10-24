@@ -1,0 +1,615 @@
+[
+  {
+    "id": "ipv6.address-types.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.address-types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Which prefix do link-local addresses use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "FE80::/10"
+      },
+      {
+        "id": "b",
+        "text": "FF00::/8"
+      },
+      {
+        "id": "c",
+        "text": "2000::/3"
+      },
+      {
+        "id": "d",
+        "text": "FC00::/7"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "FF00::/8 is multicast."
+      },
+      "c": {
+        "en": "2000::/3 is global unicast."
+      },
+      "d": {
+        "en": "FC00::/7 is unique local."
+      }
+    },
+    "explanation": {
+      "en": "Link-local is FE80::/10. FF00::/8 is multicast, 2000::/3 global unicast, FC00::/7 unique local."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.address-types.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.address-types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Which address is a global unicast address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2001:db8:a::1"
+      },
+      {
+        "id": "b",
+        "text": "fe80::1"
+      },
+      {
+        "id": "c",
+        "text": "fd00:1::1"
+      },
+      {
+        "id": "d",
+        "text": "ff02::2"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Global unicast addresses start with 2 or 3 (2000::/3). FE80 is link-local, FD is unique local, FF is multicast."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.address-types.mcq.003",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.address-types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "A packet goes to FF02::2. Who receives it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "All IPv6 routers on the link"
+      },
+      {
+        "id": "b",
+        "text": "All IPv6 nodes on the link"
+      },
+      {
+        "id": "c",
+        "text": "Every device in the network"
+      },
+      {
+        "id": "d",
+        "text": "Only the default gateway"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "That is FF02::1."
+      },
+      "c": {
+        "en": "FF02:: groups stay on the local link."
+      }
+    },
+    "explanation": {
+      "en": "FF02::2 is the all-routers multicast group on the local link; FF02::1 is all nodes."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.address-types.mcq.004",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.address-types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "IPv4 uses broadcast to reach every host on a link. What does IPv6 use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The all-nodes multicast FF02::1"
+      },
+      {
+        "id": "b",
+        "text": "FFFF:FFFF::"
+      },
+      {
+        "id": "c",
+        "text": "The broadcast address of the /64"
+      },
+      {
+        "id": "d",
+        "text": "Anycast to ::"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "IPv6 has no broadcast at all. FF02::1 (all nodes) is the closest thing."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.abbreviation.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.abbreviation"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "What is the shortest valid form of 2001:0db8:0000:0000:0000:ff00:0042:8329?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2001:db8::ff00:42:8329"
+      },
+      {
+        "id": "b",
+        "text": "2001:db8:0:0:0:ff00:42:8329"
+      },
+      {
+        "id": "c",
+        "text": "2001:db8::ff00::42:8329"
+      },
+      {
+        "id": "d",
+        "text": "2001:db8:ff00:42:8329"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Valid, but the zero groups can still become ::."
+      },
+      "c": {
+        "en": ":: may appear only once."
+      },
+      "d": {
+        "en": "Without :: the address no longer has 8 groups."
+      }
+    },
+    "explanation": {
+      "en": "Drop the leading zeros, then replace the run of zero groups with ::."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.abbreviation.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.abbreviation"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Why is 2001:db8::1::5 not a valid address?",
+    "options": [
+      {
+        "id": "a",
+        "text": ":: is used twice, so the zeros cannot be counted"
+      },
+      {
+        "id": "b",
+        "text": "It has too many groups"
+      },
+      {
+        "id": "c",
+        "text": "db8 must be written 0db8"
+      },
+      {
+        "id": "d",
+        "text": "It ends with a single digit"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "With two ::, nobody can tell how many zero groups each one stands for. Only one is allowed."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.eui-64-process.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.eui-64-process", "ipv6.eui-64"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "G0/0 has MAC 0050.56aa.bb01 and \"ipv6 address 2001:db8:1::/64 eui-64\". What is its global address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2001:db8:1:0:250:56ff:feaa:bb01"
+      },
+      {
+        "id": "b",
+        "text": "2001:db8:1:0:50:56ff:feaa:bb01"
+      },
+      {
+        "id": "c",
+        "text": "2001:db8:1::50:56aa:bb01"
+      },
+      {
+        "id": "d",
+        "text": "2001:db8:1:0:250:56aa:fffe:bb01"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "The 7th bit was not flipped."
+      },
+      "c": {
+        "en": "FFFE goes in the middle."
+      },
+      "d": {
+        "en": "FFFE goes between the two MAC halves."
+      }
+    },
+    "explanation": {
+      "en": "Split the MAC, insert FFFE (0050:56ff:feaa:bb01), then flip the 7th bit: 00 becomes 02, so 0250, written 250."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.eui-64-process.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.eui-64-process"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "What does EUI-64 insert into the middle of the MAC address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "FFFE"
+      },
+      {
+        "id": "b",
+        "text": "FFFF"
+      },
+      {
+        "id": "c",
+        "text": "0000"
+      },
+      {
+        "id": "d",
+        "text": "FE80"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The 48-bit MAC is split into two 24-bit halves with FFFE between them, giving 64 bits."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.unicast-routing.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.unicast-routing"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "R1 has IPv6 addresses on G0/0 and G0/1, but PCs on the two LANs cannot reach each other over IPv6. IPv4 works. What is most likely missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ipv6 unicast-routing"
+      },
+      {
+        "id": "b",
+        "text": "ipv6 enable"
+      },
+      {
+        "id": "c",
+        "text": "ip routing"
+      },
+      {
+        "id": "d",
+        "text": "ipv6 address autoconfig"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "A router does not route IPv6 until ipv6 unicast-routing is configured. It also sends no Router Advertisements, so SLAAC hosts get no prefix."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.ndp-slaac.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.ndp-slaac"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "In IPv6, what replaces ARP?",
+    "options": [
+      {
+        "id": "a",
+        "text": "NDP Neighbor Solicitation and Advertisement"
+      },
+      {
+        "id": "b",
+        "text": "DHCPv6"
+      },
+      {
+        "id": "c",
+        "text": "Router Advertisements"
+      },
+      {
+        "id": "d",
+        "text": "Inverse ARP"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "NDP, part of ICMPv6, finds a neighbor's MAC with NS/NA messages."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.ndp-slaac.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.ndp-slaac"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "With SLAAC, where does a host get its /64 prefix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "From a Router Advertisement"
+      },
+      {
+        "id": "b",
+        "text": "From a DHCPv4 server"
+      },
+      {
+        "id": "c",
+        "text": "From its MAC address"
+      },
+      {
+        "id": "d",
+        "text": "From DNS"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The router's RA carries the prefix; the host makes the interface ID itself (EUI-64 or random)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.link-local.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.link-local", "ipv6.ipv6-route"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Why is \"ipv6 route 2001:db8:3::/64 fe80::2\" without an exit interface a problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Every link uses FE80::/10, so the router cannot tell which link FE80::2 is on"
+      },
+      {
+        "id": "b",
+        "text": "Link-local addresses cannot be next hops"
+      },
+      {
+        "id": "c",
+        "text": "Static routes need an AD"
+      },
+      {
+        "id": "d",
+        "text": "FE80::2 is a multicast address"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "A link-local next hop is only unique per link, so IOS needs the exit interface too: ipv6 route 2001:db8:3::/64 g0/1 fe80::2."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.solicited-node.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.solicited-node"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "An interface has address 2001:db8::12:3456. Which solicited-node group does it join?",
+    "options": [
+      {
+        "id": "a",
+        "text": "FF02::1:FF12:3456"
+      },
+      {
+        "id": "b",
+        "text": "FF02::1:FF00:0012"
+      },
+      {
+        "id": "c",
+        "text": "FF02::12:3456"
+      },
+      {
+        "id": "d",
+        "text": "FF02::1"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Solicited-node = FF02::1:FF + the last 24 bits of the address (12:3456)."
+    },
+    "status": "review"
+  }
+]

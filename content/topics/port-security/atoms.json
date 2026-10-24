@@ -1,0 +1,268 @@
+[
+  {
+    "id": "port-security.enable",
+    "topicId": "port-security",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport port-security",
+    "example": "switchport port-security",
+    "title": "Turn on port security",
+    "purpose": {
+      "en": "Limits which and how many MAC addresses may send frames into this port."
+    },
+    "defaults": {
+      "en": "When turned on: maximum 1 address, violation mode shutdown, sticky off."
+    },
+    "gotchas": [
+      {
+        "en": "The port must be set to access (or trunk) mode first: on a dynamic port IOS rejects the command."
+      },
+      {
+        "en": "Without this line the other port-security commands are saved but do nothing."
+      }
+    ],
+    "verifyWith": ["port-security.show-port-security-interface"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "port-security.maximum",
+    "topicId": "port-security",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport port-security maximum <number>",
+    "example": "switchport port-security maximum 2",
+    "title": "Set how many MAC addresses are allowed",
+    "purpose": {
+      "en": "Sets how many secure MAC addresses the port accepts before a violation."
+    },
+    "defaults": {
+      "en": "1."
+    },
+    "verifyWith": ["port-security.show-port-security-interface"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "port-security.mac-address",
+    "topicId": "port-security",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport port-security mac-address <mac>",
+    "example": "switchport port-security mac-address 0050.7966.6801",
+    "title": "Allow a specific MAC address",
+    "purpose": {
+      "en": "Adds a static secure MAC address that is always allowed on the port."
+    },
+    "verifyWith": ["port-security.show-port-security-address"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "port-security.sticky",
+    "topicId": "port-security",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport port-security mac-address sticky",
+    "example": "switchport port-security mac-address sticky",
+    "title": "Learn MAC addresses and keep them",
+    "purpose": {
+      "en": "Learns the MAC addresses seen on the port (up to the maximum) and writes them into the running configuration as secure addresses."
+    },
+    "gotchas": [
+      {
+        "en": "Sticky addresses go into the running-config only: save with copy running-config startup-config or they are lost after a reload."
+      }
+    ],
+    "verifyWith": ["port-security.show-port-security-address"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "port-security.violation",
+    "topicId": "port-security",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport port-security violation {protect|restrict|shutdown}",
+    "example": "switchport port-security violation restrict",
+    "title": "Choose what happens on a violation",
+    "purpose": {
+      "en": "Sets the action when a frame comes from a MAC address that is not allowed: protect, restrict or shutdown."
+    },
+    "anatomy": [
+      {
+        "token": "protect",
+        "meaning": {
+          "en": "Drop the frames silently: no log, no counter"
+        }
+      },
+      {
+        "token": "restrict",
+        "meaning": {
+          "en": "Drop the frames, log a message and count the violation"
+        }
+      },
+      {
+        "token": "shutdown",
+        "meaning": {
+          "en": "Put the port in err-disabled state, log and count (default)"
+        }
+      }
+    ],
+    "defaults": {
+      "en": "shutdown."
+    },
+    "verifyWith": ["port-security.show-port-security-interface"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "port-security.aging",
+    "topicId": "port-security",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "switchport port-security aging {time <minutes>|type {absolute|inactivity}}",
+    "example": "switchport port-security aging time 10",
+    "title": "Age out secure addresses",
+    "purpose": {
+      "en": "Removes dynamically learned secure addresses after a time, so a new device can use the port."
+    },
+    "anatomy": [
+      {
+        "token": "absolute",
+        "meaning": {
+          "en": "Remove the address after the time, whatever happens (default type)"
+        }
+      },
+      {
+        "token": "inactivity",
+        "meaning": {
+          "en": "Remove it only after it has been silent for the time"
+        }
+      }
+    ],
+    "defaults": {
+      "en": "Aging time 0 (off)."
+    },
+    "verifyWith": ["port-security.show-port-security-interface"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "port-security.recover",
+    "topicId": "port-security",
+    "kind": "fact",
+    "title": "Bringing back an err-disabled port",
+    "purpose": {
+      "en": "A port shut down by a violation stays err-disabled until you remove the cause and enter shutdown then no shutdown on it, or until errdisable recovery cause psecure-violation brings it back automatically."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "port-security.why",
+    "topicId": "port-security",
+    "kind": "fact",
+    "title": "What port security protects against",
+    "purpose": {
+      "en": "It stops unknown devices from using a switch port and limits MAC flooding attacks, where an attacker fills the MAC table with fake addresses so the switch floods frames to every port."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "port-security.show-port-security-interface",
+    "topicId": "port-security",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show port-security interface <interface>",
+    "example": "show port-security interface f0/1",
+    "title": "Show port security on one port",
+    "purpose": {
+      "en": "Shows the mode, status, maximum and current address counts, the last source address and the violation count of one port."
+    },
+    "lookFor": {
+      "en": "Port Status: Secure-up or Secure-shutdown; Violation Mode; Maximum and Total MAC Addresses; Security Violation Count; Last Source Address."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "port-security.show-port-security",
+    "topicId": "port-security",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show port-security",
+    "example": "show port-security",
+    "title": "Show port security on all ports",
+    "purpose": {
+      "en": "One line per secured port: maximum and current addresses, violation count and action."
+    },
+    "lookFor": {
+      "en": "MaxSecureAddr, CurrentAddr, SecurityViolation, Security Action."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  },
+  {
+    "id": "port-security.show-port-security-address",
+    "topicId": "port-security",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show port-security address",
+    "example": "show port-security address",
+    "title": "Show the secure MAC addresses",
+    "purpose": {
+      "en": "Lists every secure MAC address with its VLAN, type (SecureConfigured, SecureSticky, SecureDynamic) and port."
+    },
+    "lookFor": {
+      "en": "Type column: SecureSticky = learned with sticky; SecureConfigured = typed by hand."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ]
+  }
+]

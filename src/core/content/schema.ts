@@ -216,6 +216,8 @@ export const ExhibitSchema = z.discriminatedUnion('kind', [
     id: z.string().min(1),
     kind: z.literal('cli-output'),
     device: z.string().min(1),
+    /** A host shell command (spec A.28) instead of an IOS `show` command. */
+    shell: HostShellSchema.optional(),
     command: z.string().min(1),
     lines: z.array(z.string()),
     source: SourceSchema,

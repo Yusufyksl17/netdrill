@@ -1,0 +1,193 @@
+[
+  {
+    "id": "fhrp.show-standby-brief.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.show-standby-brief", "fhrp.standby-priority", "fhrp.standby-preempt"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R2",
+        "command": "show standby brief",
+        "source": "authored",
+        "lines": [
+          "                     P indicates configured to preempt.",
+          "                     |",
+          "Interface   Grp  Pri P State   Active          Standby         Virtual IP",
+          "Gi0/0       1    90    Standby 192.168.1.2     local           192.168.1.1"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which address do the PCs use as their gateway?",
+        "options": [
+          {
+            "id": "a",
+            "text": "192.168.1.1"
+          },
+          {
+            "id": "b",
+            "text": "192.168.1.2"
+          },
+          {
+            "id": "c",
+            "text": "R2's G0/0 address"
+          },
+          {
+            "id": "d",
+            "text": "0000.0c07.ac01"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "short-answer",
+        "stem": "What is the IP of the active router?",
+        "accept": ["192.168.1.2"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "Will R2 take over if its priority is raised above the active router's?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No, preempt is not configured on R2"
+          },
+          {
+            "id": "b",
+            "text": "Yes, always"
+          },
+          {
+            "id": "c",
+            "text": "Only with HSRP version 2"
+          },
+          {
+            "id": "d",
+            "text": "Only if the timers change"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "explanation": {
+      "en": "The Virtual IP is the gateway. 192.168.1.2 is active and R2 is standby with priority 90; with no P in the column, R2 has no preempt and would not take over."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.show-standby.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.show-standby", "fhrp.hsrp-facts"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show standby",
+        "source": "authored",
+        "lines": [
+          "GigabitEthernet0/0 - Group 10",
+          "  State is Active",
+          "    2 state changes, last state change 00:10:22",
+          "  Virtual IP address is 10.10.10.1",
+          "  Active virtual MAC address is 0000.0c07.ac0a",
+          "    Local virtual MAC address is 0000.0c07.ac0a (v1 default)",
+          "  Hello time 3 sec, hold time 10 sec",
+          "  Preemption enabled",
+          "  Active router is local",
+          "  Standby router is 10.10.10.3, priority 100 (expires in 9.312 sec)",
+          "  Priority 110 (configured 110)"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which HSRP version is running?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1"
+          },
+          {
+            "id": "b",
+            "text": "2"
+          },
+          {
+            "id": "c",
+            "text": "It cannot be told"
+          },
+          {
+            "id": "d",
+            "text": "VRRP"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Why does group 10 use the MAC ending in 0a?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0a is 10 in hex"
+          },
+          {
+            "id": "b",
+            "text": "It is random"
+          },
+          {
+            "id": "c",
+            "text": "It is R1's MAC"
+          },
+          {
+            "id": "d",
+            "text": "Version 2 adds 0a"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "What is R1's HSRP priority?",
+        "accept": ["110"]
+      }
+    ],
+    "explanation": {
+      "en": "\"v1 default\" and the 0000.0c07.acXX format show version 1; XX is the group in hex (0a = 10). R1 has priority 110 and is active."
+    },
+    "status": "review"
+  }
+]

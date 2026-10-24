@@ -1,0 +1,37 @@
+[
+  {
+    "id": "fhrp.standby-ip.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.standby-ip", "fhrp.standby-priority", "fhrp.standby-preempt"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "From global configuration, make R1 the active HSRP router for 192.168.1.0/24 (group 1, virtual IP 192.168.1.1) with preempt.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": [
+      "interface g0/0",
+      "standby 1 ip 192.168.1.1",
+      "standby 1 priority 110",
+      "standby 1 preempt"
+    ],
+    "blocks": [[0], [1], [2], [3]],
+    "distractors": ["standby 1 priority 90", "ip default-gateway 192.168.1.1"],
+    "explanation": {
+      "en": "Enter the interface first, then the virtual IP, the priority and preempt (the usual order)."
+    },
+    "status": "review"
+  }
+]

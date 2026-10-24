@@ -1,0 +1,52 @@
+{
+  "id": "dhcp-snooping",
+  "modes": {
+    "global": [
+      {
+        "pattern": "ip dhcp snooping",
+        "atom": "dhcp-snooping.enable",
+        "negatable": true,
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "ip dhcp snooping vlan <vlan-list>",
+        "atom": "dhcp-snooping.vlan",
+        "negatable": true,
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "ip dhcp snooping information option",
+        "atom": "dhcp-snooping.option82",
+        "negatable": true,
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ],
+    "config-if": [
+      {
+        "pattern": "ip dhcp snooping trust",
+        "atom": "dhcp-snooping.trust",
+        "negatable": true,
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "ip dhcp snooping limit rate <number:1-2048>",
+        "atom": "dhcp-snooping.limit-rate",
+        "negatable": true,
+        "noPattern": "ip dhcp snooping limit rate",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "show ip dhcp snooping",
+        "atom": "dhcp-snooping.show-snooping",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show ip dhcp snooping binding",
+        "atom": "dhcp-snooping.show-binding",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ]
+  }
+}

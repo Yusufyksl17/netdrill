@@ -1,0 +1,63 @@
+{
+  "id": "ipv6",
+  "modes": {
+    "global": [
+      {
+        "pattern": "ipv6 unicast-routing",
+        "atom": "ipv6.unicast-routing",
+        "negatable": true,
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      },
+      {
+        "pattern": "ipv6 route <ipv6-prefix> {<ipv6>|<interface> [<ipv6>]} [<number:1-254>]",
+        "atom": "ipv6.ipv6-route",
+        "negatable": true,
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      }
+    ],
+    "config-if": [
+      {
+        "pattern": "ipv6 address <ipv6-prefix> [eui-64]",
+        "atom": "ipv6.ipv6-address",
+        "negatable": true,
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      },
+      {
+        "pattern": "ipv6 address <ipv6> link-local",
+        "atom": "ipv6.link-local",
+        "negatable": true,
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      },
+      {
+        "pattern": "ipv6 address autoconfig [default]",
+        "atom": "ipv6.autoconfig",
+        "negatable": true,
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      },
+      {
+        "pattern": "ipv6 enable",
+        "atom": "ipv6.ipv6-enable",
+        "negatable": true,
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "show ipv6 interface brief",
+        "atom": "ipv6.show-ipv6-interface-brief"
+      },
+      {
+        "pattern": "show ipv6 interface [<interface>]",
+        "atom": "ipv6.show-ipv6-interface"
+      },
+      {
+        "pattern": "show ipv6 route",
+        "atom": "ipv6.show-ipv6-route"
+      },
+      {
+        "pattern": "show ipv6 neighbors",
+        "atom": "ipv6.show-ipv6-neighbors"
+      }
+    ]
+  }
+}

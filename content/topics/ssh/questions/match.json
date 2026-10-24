@@ -1,0 +1,132 @@
+[
+  {
+    "id": "ssh.show-ip-ssh.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "ssh",
+    "atoms": [
+      "ssh.show-ip-ssh",
+      "ssh.show-ssh",
+      "ssh.show-crypto-key",
+      "device-hardening.show-run-lines"
+    ],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Match each command with what it shows.",
+    "pairs": [
+      {
+        "left": "show ip ssh",
+        "right": "Whether the SSH server is on, and its version"
+      },
+      {
+        "left": "show ssh",
+        "right": "The SSH sessions open right now"
+      },
+      {
+        "left": "show crypto key mypubkey rsa",
+        "right": "The RSA public key"
+      },
+      {
+        "left": "show running-config | section line vty",
+        "right": "The VTY line settings"
+      }
+    ],
+    "extraRight": ["The SSH users that are allowed to log in"],
+    "explanation": {
+      "en": "show ip ssh is the server status, show ssh the sessions, and the key itself is under show crypto key mypubkey rsa."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.crypto-key.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "ssh",
+    "atoms": [
+      "ssh.domain-name",
+      "ssh.crypto-key",
+      "ssh.ip-ssh-version",
+      "device-hardening.transport-input"
+    ],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Match each command with its job in an SSH setup.",
+    "pairs": [
+      {
+        "left": "ip domain-name netdrill.local",
+        "right": "Names the domain the key is built for"
+      },
+      {
+        "left": "crypto key generate rsa modulus 2048",
+        "right": "Creates the keys and turns SSH on"
+      },
+      {
+        "left": "ip ssh version 2",
+        "right": "Refuses the old version 1"
+      },
+      {
+        "left": "transport input ssh",
+        "right": "Lets only SSH in on the VTY lines"
+      }
+    ],
+    "extraRight": ["Encrypts the passwords in the configuration"],
+    "explanation": {
+      "en": "The domain name and the key come first; then the version and the VTY lines decide who may connect and how."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.ports.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "ssh",
+    "atoms": ["ssh.ports"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Match each protocol with its port.",
+    "pairs": [
+      {
+        "left": "SSH",
+        "right": "TCP 22"
+      },
+      {
+        "left": "Telnet",
+        "right": "TCP 23"
+      },
+      {
+        "left": "HTTPS",
+        "right": "TCP 443"
+      },
+      {
+        "left": "HTTP",
+        "right": "TCP 80"
+      }
+    ],
+    "extraRight": ["UDP 22"],
+    "explanation": {
+      "en": "SSH replaces Telnet for device management: same job, TCP 22 instead of 23, and encrypted."
+    },
+    "status": "review"
+  }
+]

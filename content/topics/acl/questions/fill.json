@@ -1,0 +1,277 @@
+[
+  {
+    "id": "acl.standard-numbered.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "acl",
+    "atoms": ["acl.standard-numbered", "acl.wildcard"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 26,
+        "pool": "192.168.0.0/16"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "network"
+      },
+      "wc": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "wildcard"
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "mask"
+      }
+    },
+    "stem": "Permit the subnet {net}/26 in standard ACL 10.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["access-list 10 permit {net} {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["{wc}"],
+        "choices": ["{wc}", "{mask}", "0.0.0.255", "0.0.0.0"]
+      }
+    },
+    "explanation": {
+      "en": "The wildcard is the inverse of the mask."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "acl.standard-numbered.fill.002",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "acl",
+    "atoms": ["acl.standard-numbered"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "192.168.0.0/16"
+      },
+      "pc": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      }
+    },
+    "stem": "In standard ACL 10, deny the one host {pc}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["access-list 10 deny {{1}} {pc}"],
+    "blanks": {
+      "1": {
+        "accept": ["host"],
+        "choices": ["host", "any", "ip"]
+      }
+    },
+    "explanation": {
+      "en": "host <address> matches exactly one address."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.extended-numbered.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "acl",
+    "atoms": ["acl.extended-numbered"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "srv": {
+        "kind": "choice",
+        "values": ["10.0.0.80", "10.1.1.10", "172.16.5.20", "10.20.0.8"]
+      }
+    },
+    "stem": "In ACL 110, deny web traffic (HTTP) from any source to the server {srv}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["access-list 110 deny {{1}} any host {srv} eq {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["tcp"],
+        "choices": ["tcp", "udp", "ip", "icmp"]
+      },
+      "2": {
+        "accept": ["www"],
+        "choices": ["www", "domain", "telnet", "ftp"]
+      }
+    },
+    "explanation": {
+      "en": "HTTP is TCP port 80, called www in IOS."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.access-group.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "acl",
+    "atoms": ["acl.access-group"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Apply ACL 10 to packets leaving G0/1.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/1"]
+    },
+    "template": ["ip {{1}} 10 {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["access-group"],
+        "choices": ["access-group", "access-class", "access-list"]
+      },
+      "2": {
+        "accept": ["out"],
+        "choices": ["out", "in"]
+      }
+    },
+    "explanation": {
+      "en": "ip access-group on interfaces; access-class is for VTY lines."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.named-entry.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "acl",
+    "atoms": ["acl.named-standard", "acl.named-entry"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "In the named standard ACL MGMT, remove line 20.",
+    "context": {
+      "device": "R1",
+      "mode": "config-std-nacl",
+      "prompt": "R1(config-std-nacl)#",
+      "model": "isr2911",
+      "enter": ["ip access-list standard MGMT"]
+    },
+    "template": ["{{1}} 20"],
+    "blanks": {
+      "1": {
+        "accept": ["no"],
+        "choices": ["no", "delete", "remove"]
+      }
+    },
+    "explanation": {
+      "en": "\"no <seq>\" deletes one line of a named ACL."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.processing.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "acl",
+    "atoms": ["acl.processing", "acl.extended-numbered"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "192.168.0.0/16"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "network"
+      }
+    },
+    "stem": "ACL 120 must block Telnet from {net}/24 to anywhere, and allow all other IP traffic.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": [
+      "access-list 120 deny tcp {net} 0.0.0.255 any eq {{1}}",
+      "access-list 120 {{2}} ip any any"
+    ],
+    "blanks": {
+      "1": {
+        "accept": ["telnet"],
+        "choices": ["telnet", "www", "smtp", "domain"]
+      },
+      "2": {
+        "accept": ["permit"],
+        "choices": ["permit", "deny", "remark"]
+      }
+    },
+    "explanation": {
+      "en": "Without the final permit, the implicit deny would block everything else."
+    },
+    "misconceptions": ["M-ACL-IMPLICIT-DENY"],
+    "status": "review"
+  }
+]

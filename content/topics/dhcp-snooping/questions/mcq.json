@@ -1,0 +1,282 @@
+[
+  {
+    "id": "dhcp-snooping.purpose.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.purpose"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Which attack does DHCP snooping stop?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A rogue DHCP server handing out a fake gateway"
+      },
+      {
+        "id": "b",
+        "text": "MAC flooding"
+      },
+      {
+        "id": "c",
+        "text": "Telnet password guessing"
+      },
+      {
+        "id": "d",
+        "text": "VLAN hopping with double tags"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Untrusted ports may not send DHCP server messages, so a rogue server's offers are dropped."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.purpose.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.purpose", "dhcp-snooping.trust"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "A DHCPOFFER arrives on an untrusted port. What does the switch do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Drops it"
+      },
+      {
+        "id": "b",
+        "text": "Forwards it and logs it"
+      },
+      {
+        "id": "c",
+        "text": "Err-disables the port"
+      },
+      {
+        "id": "d",
+        "text": "Adds it to the binding table"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Server messages (OFFER, ACK, NAK) are only allowed in on trusted ports."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.trust.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.trust", "dhcp-snooping.enable", "dhcp-snooping.vlan"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "After enabling DHCP snooping on VLAN 10, no PC gets an address any more. The server is behind G0/1. What is missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ip dhcp snooping trust on G0/1"
+      },
+      {
+        "id": "b",
+        "text": "ip helper-address on G0/1"
+      },
+      {
+        "id": "c",
+        "text": "ip dhcp snooping limit rate on G0/1"
+      },
+      {
+        "id": "d",
+        "text": "spanning-tree portfast"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "All ports start untrusted, so the real server's offers are dropped until its port is trusted."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.enable.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.enable", "dhcp-snooping.vlan"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Only \"ip dhcp snooping vlan 10\" is configured. Is DHCP snooping working in VLAN 10?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No, ip dhcp snooping must also be entered"
+      },
+      {
+        "id": "b",
+        "text": "Yes"
+      },
+      {
+        "id": "c",
+        "text": "Only on trunk ports"
+      },
+      {
+        "id": "d",
+        "text": "Only after a reload"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The global ip dhcp snooping turns the feature on; the VLAN line chooses where it acts. Both are needed."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.limit-rate.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.limit-rate"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "An attacker on F0/5 sends thousands of DHCP DISCOVERs with fake MACs. Which snooping feature stops it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ip dhcp snooping limit rate on F0/5"
+      },
+      {
+        "id": "b",
+        "text": "ip dhcp snooping trust on F0/5"
+      },
+      {
+        "id": "c",
+        "text": "no ip dhcp snooping information option"
+      },
+      {
+        "id": "d",
+        "text": "show ip dhcp snooping binding"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "A rate limit err-disables the port when it receives more DHCP packets per second than allowed, stopping starvation."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.show-binding.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.show-binding", "dhcp-snooping.purpose"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Which other feature relies on the DHCP snooping binding table?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Dynamic ARP Inspection"
+      },
+      {
+        "id": "b",
+        "text": "Port security sticky"
+      },
+      {
+        "id": "c",
+        "text": "STP"
+      },
+      {
+        "id": "d",
+        "text": "CDP"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "DAI (and IP Source Guard) compare traffic with the MAC-to-IP bindings that snooping learned."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.option82.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.option82"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Snooping is configured correctly, but the IOS router acting as DHCP server ignores the requests. Which switch command often fixes this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "no ip dhcp snooping information option"
+      },
+      {
+        "id": "b",
+        "text": "ip dhcp snooping trust on every port"
+      },
+      {
+        "id": "c",
+        "text": "no ip dhcp snooping"
+      },
+      {
+        "id": "d",
+        "text": "ip dhcp snooping limit rate 100"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The switch adds option 82 by default; the IOS server drops such requests coming without a relay. Turning the insertion off is the usual fix."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "nat.static.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "nat",
+    "atoms": ["nat.static", "nat.inside-outside"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Which two are needed for static NAT of 192.168.1.50 to 203.0.113.20? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "ip nat inside source static 192.168.1.50 203.0.113.20"
+      },
+      {
+        "id": "b",
+        "text": "ip nat inside / ip nat outside on the right interfaces"
+      },
+      {
+        "id": "c",
+        "text": "An ACL permitting 192.168.1.50"
+      },
+      {
+        "id": "d",
+        "text": "A NAT pool"
+      },
+      {
+        "id": "e",
+        "text": "The overload keyword"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "Static NAT needs only the mapping and the interface roles. ACLs and pools are for dynamic NAT and PAT."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.pat.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "nat",
+    "atoms": ["nat.pat", "nat.dynamic"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Which two commands are needed (besides ip nat inside/outside) for PAT on the address of G0/1? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "access-list 1 permit 192.168.1.0 0.0.0.255"
+      },
+      {
+        "id": "b",
+        "text": "ip nat inside source list 1 interface g0/1 overload"
+      },
+      {
+        "id": "c",
+        "text": "ip nat pool PUBLIC 203.0.113.5 203.0.113.5 netmask 255.255.255.0"
+      },
+      {
+        "id": "d",
+        "text": "ip nat inside source static 192.168.1.0 203.0.113.5"
+      },
+      {
+        "id": "e",
+        "text": "ip nat outside source list 1"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "The ACL selects the inside hosts; the overload line shares G0/1's address. No pool is needed."
+    },
+    "status": "review"
+  }
+]

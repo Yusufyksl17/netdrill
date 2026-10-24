@@ -1,0 +1,126 @@
+[
+  {
+    "id": "port-security.enable.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "port-security",
+    "atoms": ["port-security.enable"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "params": {
+      "i": {
+        "kind": "choice",
+        "values": ["f0/1", "f0/2", "f0/5", "f0/10"]
+      }
+    },
+    "stem": "Turn on port security on {i}, which is already an access port.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface {i}"]
+    },
+    "template": ["switchport {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["port-security"],
+        "choices": ["port-security", "protected", "mode secure", "block"]
+      }
+    },
+    "explanation": {
+      "en": "switchport port-security turns the feature on."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.maximum.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "port-security",
+    "atoms": ["port-security.maximum", "port-security.sticky"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "params": {
+      "m": {
+        "kind": "choice",
+        "values": ["2", "3", "4", "5"]
+      }
+    },
+    "stem": "Allow up to {m} MAC addresses on F0/1 and learn them with sticky.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface f0/1"]
+    },
+    "template": [
+      "switchport port-security {{1}} {m}",
+      "switchport port-security mac-address {{2}}"
+    ],
+    "blanks": {
+      "1": {
+        "accept": ["maximum"],
+        "choices": ["maximum", "limit", "count"]
+      },
+      "2": {
+        "accept": ["sticky"],
+        "choices": ["sticky", "dynamic", "learn"]
+      }
+    },
+    "explanation": {
+      "en": "maximum sets the count; sticky learns and keeps the addresses."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.violation.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "port-security",
+    "atoms": ["port-security.violation"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "On F0/1, drop frames from unknown MACs and log them, but keep the port up.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface f0/1"]
+    },
+    "template": ["switchport port-security violation {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["restrict"],
+        "choices": ["restrict", "protect", "shutdown"]
+      }
+    },
+    "explanation": {
+      "en": "restrict drops and logs; protect would not log."
+    },
+    "status": "review"
+  }
+]

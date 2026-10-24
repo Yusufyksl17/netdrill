@@ -1,5 +1,6 @@
 import type { CompiledGrammar } from '../engine/grammar';
 import { defaultGrammar } from '../engine/defaultGrammar';
+import { gradeHost, type HostShell } from '../engine/host';
 import { grade as gradeCommand } from '../engine/matcher';
 import { ALL_MODES, isConfigMode, linesToConfig } from '../engine/modes';
 import { runSession, type SessionOptions } from '../engine/normalize';
@@ -238,8 +239,15 @@ function gradeTypeCommand(
   assisted: boolean,
   opts: GradeOptions,
 ): QuestionResult {
+  if (!q.context) throw new Error(`${q.id}: type-command questions need a context`);
   if (!isIosContext(q.context)) {
-    throw new Error(`${q.id}: host shell questions are not gradable yet`);
+    const command = gradeHost({
+      input,
+      shell: q.context.mode as HostShell,
+      answer: q.answer,
+      assisted,
+    });
+    return { outcome: command.outcome, command };
   }
   const command = gradeCommand(
     {

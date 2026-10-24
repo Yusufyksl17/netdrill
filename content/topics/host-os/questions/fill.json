@@ -1,0 +1,108 @@
+[
+  {
+    "id": "host-os.ipconfig-all.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "host-os",
+    "atoms": ["host-os.ipconfig-all"],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Show PC1's MAC address, DHCP server and DNS servers.",
+    "context": {
+      "device": "PC1",
+      "mode": "host-windows",
+      "prompt": "C:\\>",
+      "model": "host"
+    },
+    "template": ["ipconfig {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["/all"],
+        "choices": ["/all", "/renew", "/displaydns", "-a"]
+      }
+    },
+    "explanation": {
+      "en": "ipconfig /all shows every detail."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.release-renew.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "host-os",
+    "atoms": ["host-os.release-renew"],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Give PC1's DHCP address back, then ask for a new one.",
+    "context": {
+      "device": "PC1",
+      "mode": "host-windows",
+      "prompt": "C:\\>",
+      "model": "host"
+    },
+    "template": ["ipconfig {{1}}", "ipconfig {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["/release"],
+        "choices": ["/release", "/renew", "/flushdns"]
+      },
+      "2": {
+        "accept": ["/renew"],
+        "choices": ["/renew", "/release", "/all"]
+      }
+    },
+    "explanation": {
+      "en": "Release first, then renew."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.ip-neigh.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "host-os",
+    "atoms": ["host-os.ip-neigh"],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "On PC2 (Linux), list the MAC addresses learned for its neighbors.",
+    "context": {
+      "device": "PC2",
+      "mode": "host-linux",
+      "prompt": "$",
+      "model": "host"
+    },
+    "template": ["ip {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["neigh"],
+        "choices": ["neigh", "route", "address", "link"]
+      }
+    },
+    "explanation": {
+      "en": "ip neigh is the ARP/NDP cache."
+    },
+    "status": "review"
+  }
+]

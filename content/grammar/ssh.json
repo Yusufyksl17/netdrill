@@ -1,0 +1,55 @@
+{
+  "id": "ssh",
+  "modes": {
+    "global": [
+      {
+        "pattern": "ip domain-name <word>",
+        "atom": "ssh.domain-name",
+        "negatable": true,
+        "noPattern": "ip domain-name [<word>]"
+      },
+      {
+        "pattern": "crypto key generate rsa [general-keys] [modulus <number:360-4096>]",
+        "atom": "ssh.crypto-key"
+      },
+      {
+        "pattern": "ip ssh version {1|2}",
+        "atom": "ssh.ip-ssh-version",
+        "negatable": true,
+        "noPattern": "ip ssh version [{1|2}]"
+      }
+    ],
+    "config-line": [
+      {
+        "pattern": "access-class <word> in",
+        "atom": "ssh.access-class",
+        "negatable": true,
+        "noPattern": "access-class <word> in"
+      }
+    ],
+    "user-exec": [
+      {
+        "pattern": "ssh -l <word> <ipv4>",
+        "atom": "ssh.ssh-client"
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "ssh -l <word> <ipv4>",
+        "atom": "ssh.ssh-client"
+      },
+      {
+        "pattern": "show ip ssh",
+        "atom": "ssh.show-ip-ssh"
+      },
+      {
+        "pattern": "show ssh",
+        "atom": "ssh.show-ssh"
+      },
+      {
+        "pattern": "show crypto key mypubkey rsa",
+        "atom": "ssh.show-crypto-key"
+      }
+    ]
+  }
+}

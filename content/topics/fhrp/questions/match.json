@@ -1,0 +1,83 @@
+[
+  {
+    "id": "fhrp.hsrp-facts.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.hsrp-facts", "fhrp.vrrp-glbp"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "Match each FHRP with a fact about it.",
+    "pairs": [
+      {
+        "left": "HSRP",
+        "right": "Active and standby routers, Cisco"
+      },
+      {
+        "left": "VRRP",
+        "right": "Master and backups, open standard"
+      },
+      {
+        "left": "GLBP",
+        "right": "Several routers forward at once"
+      }
+    ],
+    "extraRight": ["Prevents layer 2 loops"],
+    "explanation": {
+      "en": "HSRP: active/standby; VRRP: master/backup, RFC 5798; GLBP: load balancing."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.standby-ip.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "fhrp",
+    "atoms": [
+      "fhrp.standby-ip",
+      "fhrp.standby-priority",
+      "fhrp.standby-preempt",
+      "fhrp.standby-version"
+    ],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "Match each command with what it does.",
+    "pairs": [
+      {
+        "left": "standby 1 ip 10.1.1.1",
+        "right": "Set the virtual gateway address"
+      },
+      {
+        "left": "standby 1 priority 110",
+        "right": "Make this router preferred"
+      },
+      {
+        "left": "standby 1 preempt",
+        "right": "Take the active role back when better"
+      },
+      {
+        "left": "standby version 2",
+        "right": "Allow groups up to 4095"
+      }
+    ],
+    "extraRight": ["Show the HSRP state"],
+    "explanation": {
+      "en": "ip = virtual address, priority = preference, preempt = take over, version 2 = larger group range and IPv6."
+    },
+    "status": "review"
+  }
+]

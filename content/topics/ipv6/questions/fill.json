@@ -1,0 +1,169 @@
+[
+  {
+    "id": "ipv6.ipv6-address.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.ipv6-address"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "choice",
+        "values": ["1", "2", "3", "a", "10", "20"]
+      }
+    },
+    "stem": "Give G0/0 of R1 the address 2001:db8:{n}::1 in a /64.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "template": ["ipv6 {{1}} 2001:db8:{n}::1/64"],
+    "blanks": {
+      "1": {
+        "accept": ["address"],
+        "choices": ["address", "enable", "route", "unicast-routing"]
+      }
+    },
+    "explanation": {
+      "en": "ipv6 address <address>/<length>."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.eui-64.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.eui-64"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "choice",
+        "values": ["1", "2", "3", "a", "10", "20"]
+      }
+    },
+    "stem": "Give G0/1 an address in 2001:db8:{n}::/64, with the interface ID built from its MAC.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/1"]
+    },
+    "template": ["ipv6 address 2001:db8:{n}::/64 {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["eui-64"],
+        "choices": ["eui-64", "link-local", "autoconfig", "anycast"]
+      }
+    },
+    "explanation": {
+      "en": "eui-64 fills the interface ID from the MAC."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.link-local.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.link-local"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Make FE80::1 the link-local address of G0/0.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "template": ["ipv6 address fe80::1 {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["link-local"],
+        "choices": ["link-local", "eui-64", "local"]
+      }
+    },
+    "explanation": {
+      "en": "The link-local keyword replaces the automatic FE80:: address."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.ipv6-route.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.ipv6-route"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Add an IPv6 default route on R1 via 2001:db8:12::2.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["ipv6 route {{1}} 2001:db8:12::2"],
+    "blanks": {
+      "1": {
+        "accept": ["::/0"],
+        "choices": ["::/0", "::", "0::0/128", "ff00::/8"]
+      }
+    },
+    "explanation": {
+      "en": "::/0 is the IPv6 default route, like 0.0.0.0 0.0.0.0 in IPv4."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "dhcp-snooping.trust.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "dhcp-snooping",
+    "atoms": [
+      "dhcp-snooping.trust",
+      "dhcp-snooping.limit-rate",
+      "dhcp-snooping.vlan",
+      "dhcp-snooping.option82"
+    ],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Match each command with what it does.",
+    "pairs": [
+      {
+        "left": "ip dhcp snooping trust",
+        "right": "Allow DHCP server messages on this port"
+      },
+      {
+        "left": "ip dhcp snooping limit rate 10",
+        "right": "Err-disable the port above 10 DHCP packets/s"
+      },
+      {
+        "left": "ip dhcp snooping vlan 10",
+        "right": "Snoop DHCP in VLAN 10"
+      },
+      {
+        "left": "no ip dhcp snooping information option",
+        "right": "Stop adding option 82"
+      }
+    ],
+    "extraRight": ["Give out addresses"],
+    "explanation": {
+      "en": "trust = server side, limit rate = starvation guard, vlan = where, information option = relay data."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,453 @@
+[
+  {
+    "id": "ssh.ports.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ssh",
+    "atoms": ["ssh.ports"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Which port does an SSH server listen on?",
+    "options": [
+      {
+        "id": "a",
+        "text": "TCP 22"
+      },
+      {
+        "id": "b",
+        "text": "TCP 23"
+      },
+      {
+        "id": "c",
+        "text": "UDP 22"
+      },
+      {
+        "id": "d",
+        "text": "TCP 443"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "TCP 23 is Telnet."
+      },
+      "c": {
+        "en": "SSH needs a reliable stream, so it runs over TCP."
+      },
+      "d": {
+        "en": "TCP 443 is HTTPS."
+      }
+    },
+    "explanation": {
+      "en": "SSH runs over TCP port 22. Telnet is TCP 23; neither uses UDP."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.ports.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ssh",
+    "atoms": ["ssh.ports"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Why is SSH preferred over Telnet for managing a router?",
+    "options": [
+      {
+        "id": "a",
+        "text": "SSH encrypts the whole session, the password included"
+      },
+      {
+        "id": "b",
+        "text": "SSH is faster on slow links"
+      },
+      {
+        "id": "c",
+        "text": "Telnet cannot reach devices in another subnet"
+      },
+      {
+        "id": "d",
+        "text": "SSH does not need a password"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Speed is not the point; both are light."
+      },
+      "c": {
+        "en": "Telnet is routed like any TCP traffic."
+      },
+      "d": {
+        "en": "SSH still authenticates the user."
+      }
+    },
+    "explanation": {
+      "en": "Telnet sends every keystroke, the password included, in clear text; anyone capturing the traffic can read it. SSH encrypts the session."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.key-requirements.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ssh",
+    "atoms": ["ssh.key-requirements", "device-hardening.hostname"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "On a new router, \"crypto key generate rsa\" answers \"% Please define a hostname other than Router.\" What do you do first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Configure hostname R1"
+      },
+      {
+        "id": "b",
+        "text": "Configure ip domain-name netdrill.local"
+      },
+      {
+        "id": "c",
+        "text": "Configure ip ssh version 2"
+      },
+      {
+        "id": "d",
+        "text": "Configure username admin secret Cl1mb!ng"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Needed too, but this message is about the hostname."
+      },
+      "c": {
+        "en": "The version is set after the key exists."
+      },
+      "d": {
+        "en": "Users are not part of the key."
+      }
+    },
+    "explanation": {
+      "en": "The key is named hostname.domain, so IOS refuses while the name is still the default. Set a hostname; a domain name is needed too, but this message asks for the hostname."
+    },
+    "misconceptions": ["M-SSH-NO-DOMAIN"],
+    "status": "review"
+  },
+  {
+    "id": "ssh.domain-name.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ssh",
+    "atoms": ["ssh.domain-name", "ssh.key-requirements"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "R1 already has its hostname, but \"crypto key generate rsa\" answers \"% Please define a domain-name first.\" Which command fixes it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ip domain-name netdrill.local"
+      },
+      {
+        "id": "b",
+        "text": "ip name-server 8.8.8.8"
+      },
+      {
+        "id": "c",
+        "text": "ip host R1 10.0.0.1"
+      },
+      {
+        "id": "d",
+        "text": "hostname R1.netdrill.local"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "This tells IOS which DNS server to ask; it is not the domain name."
+      },
+      "c": {
+        "en": "This is a static host entry."
+      },
+      "d": {
+        "en": "The hostname must not contain the domain; set the domain separately."
+      }
+    },
+    "explanation": {
+      "en": "The RSA key needs a domain name: ip domain-name sets it. Then generate the key again."
+    },
+    "misconceptions": ["M-SSH-NO-DOMAIN"],
+    "status": "review"
+  },
+  {
+    "id": "ssh.ip-ssh-version.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ssh",
+    "atoms": ["ssh.ip-ssh-version", "ssh.show-ip-ssh"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "show ip ssh on R1 says \"SSH Enabled - version 1.99\". What does 1.99 mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "R1 accepts both SSH version 1 and version 2"
+      },
+      {
+        "id": "b",
+        "text": "R1 runs an old SSH release that must be upgraded"
+      },
+      {
+        "id": "c",
+        "text": "R1 accepts only SSH version 1"
+      },
+      {
+        "id": "d",
+        "text": "SSH is enabled but has no RSA key"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "1.99 is not a software release; it means \"1 or 2\"."
+      },
+      "c": {
+        "en": "Version 1 only would show 1.5 (or 1.0)."
+      },
+      "d": {
+        "en": "Without a key, SSH shows as Disabled."
+      }
+    },
+    "explanation": {
+      "en": "1.99 means the server speaks version 1 and version 2. ip ssh version 2 turns version 1 off."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.crypto-key.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ssh",
+    "atoms": ["ssh.crypto-key", "ssh.ip-ssh-version"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Which is the smallest RSA modulus that allows SSH version 2?",
+    "options": [
+      {
+        "id": "a",
+        "text": "768 bits"
+      },
+      {
+        "id": "b",
+        "text": "512 bits"
+      },
+      {
+        "id": "c",
+        "text": "360 bits"
+      },
+      {
+        "id": "d",
+        "text": "4096 bits"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "512 is the interactive default, and it is too short for version 2."
+      },
+      "c": {
+        "en": "360 is the smallest key IOS can make, far too short."
+      },
+      "d": {
+        "en": "4096 works but is not the minimum."
+      }
+    },
+    "explanation": {
+      "en": "SSH version 2 needs a key of at least 768 bits; 2048 is the usual choice. The interactive default of 512 is too short."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.key-requirements.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ssh",
+    "atoms": ["ssh.key-requirements", "device-hardening.login-local"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "R1 has an RSA key, and its VTY lines have login local and transport input ssh, but no username is configured. What happens when you try to connect by SSH?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The login fails: there is no local user to check against"
+      },
+      {
+        "id": "b",
+        "text": "You log in without a password"
+      },
+      {
+        "id": "c",
+        "text": "R1 uses the enable secret as the login password"
+      },
+      {
+        "id": "d",
+        "text": "R1 falls back to Telnet"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "login local never lets anyone in without credentials."
+      },
+      "c": {
+        "en": "The enable secret protects privileged EXEC, not the login."
+      },
+      "d": {
+        "en": "transport input ssh refuses Telnet; there is no fallback."
+      }
+    },
+    "explanation": {
+      "en": "login local checks the local user database. With no username in it, no credentials can match, so nobody can log in."
+    },
+    "misconceptions": ["M-LOGIN-LOCAL-NO-USER"],
+    "status": "review"
+  },
+  {
+    "id": "ssh.access-class.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ssh",
+    "atoms": ["ssh.access-class"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "What does \"access-class 10 in\" under line vty 0 15 do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Allows VTY sessions only from sources permitted by ACL 10"
+      },
+      {
+        "id": "b",
+        "text": "Filters all traffic entering the router with ACL 10"
+      },
+      {
+        "id": "c",
+        "text": "Allows only 10 VTY sessions at once"
+      },
+      {
+        "id": "d",
+        "text": "Moves VTY users to privilege level 10"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Interface traffic is filtered with ip access-group, not on a line."
+      },
+      "c": {
+        "en": "The number is an ACL, not a session count."
+      },
+      "d": {
+        "en": "Privilege is set on the user or line."
+      }
+    },
+    "explanation": {
+      "en": "access-class applies a standard ACL to the VTY lines: only permitted source addresses may open a session. It does not filter traffic passing through the router."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.ports.mcq.003",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ssh",
+    "atoms": ["device-hardening.transport-input", "ssh.ports"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "After \"transport input ssh\" on the VTY lines, what happens to a Telnet connection attempt?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is refused"
+      },
+      {
+        "id": "b",
+        "text": "It is accepted but not encrypted"
+      },
+      {
+        "id": "c",
+        "text": "It is upgraded to SSH"
+      },
+      {
+        "id": "d",
+        "text": "It works only from the console"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "transport input ssh lets only SSH in on those lines; Telnet is refused."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,363 @@
+[
+  {
+    "id": "ntp.ntp-facts.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-facts"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Which transport and port does NTP use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "UDP 123"
+      },
+      {
+        "id": "b",
+        "text": "TCP 123"
+      },
+      {
+        "id": "c",
+        "text": "UDP 161"
+      },
+      {
+        "id": "d",
+        "text": "UDP 514"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "NTP uses UDP."
+      },
+      "c": {
+        "en": "UDP 161 is SNMP."
+      },
+      "d": {
+        "en": "UDP 514 is syslog."
+      }
+    },
+    "explanation": {
+      "en": "NTP runs over UDP port 123. 161 is SNMP and 514 is syslog."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.stratum.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ntp",
+    "atoms": ["ntp.stratum", "ntp.ntp-server"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "R2 synchronizes to R1, which is at stratum 3. What is R2's stratum?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "3"
+      },
+      {
+        "id": "c",
+        "text": "2"
+      },
+      {
+        "id": "d",
+        "text": "16"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "The client never has the same stratum as its server."
+      },
+      "c": {
+        "en": "Lower numbers are closer to the reference."
+      },
+      "d": {
+        "en": "16 means unsynchronized."
+      }
+    },
+    "explanation": {
+      "en": "A client is one step further from the reference clock than its server: 3 + 1 = 4."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.stratum.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ntp",
+    "atoms": ["ntp.stratum"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "What does stratum 16 mean for an NTP device?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is not synchronized"
+      },
+      {
+        "id": "b",
+        "text": "It is the most accurate clock"
+      },
+      {
+        "id": "c",
+        "text": "It has 16 clients"
+      },
+      {
+        "id": "d",
+        "text": "It uses NTP version 16"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Usable strata are 1 to 15. 16 is how NTP marks a clock that is not synchronized."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.ntp-master.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-master", "ntp.stratum"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "A lab has no Internet. Which command makes R1 the network's time source from its own clock?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ntp master"
+      },
+      {
+        "id": "b",
+        "text": "ntp server 127.0.0.1"
+      },
+      {
+        "id": "c",
+        "text": "ntp peer R1"
+      },
+      {
+        "id": "d",
+        "text": "clock set"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "ntp server makes R1 a client."
+      },
+      "c": {
+        "en": "ntp peer needs an address, and it is symmetric mode."
+      },
+      "d": {
+        "en": "clock set only sets R1's own clock."
+      }
+    },
+    "explanation": {
+      "en": "ntp master makes R1 an authoritative server from its local clock (stratum 8 by default). Clients then point at R1 with ntp server."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.ntp-facts.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-facts"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Why do all routers and switches in a network need the same, correct time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So log messages from different devices can be lined up"
+      },
+      {
+        "id": "b",
+        "text": "So OSPF neighbors can form"
+      },
+      {
+        "id": "c",
+        "text": "So STP can choose the root bridge"
+      },
+      {
+        "id": "d",
+        "text": "So DHCP can hand out addresses"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Matching clocks make events in syslog and debug output comparable across devices; certificates and time-based ACLs need the right time too."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.clock-set.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ntp",
+    "atoms": ["ntp.clock-set"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "In which mode is \"clock set\" entered?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Privileged EXEC"
+      },
+      {
+        "id": "b",
+        "text": "Global configuration"
+      },
+      {
+        "id": "c",
+        "text": "Interface configuration"
+      },
+      {
+        "id": "d",
+        "text": "User EXEC"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Global configuration has clock timezone, not clock set."
+      },
+      "d": {
+        "en": "User EXEC cannot change the clock."
+      }
+    },
+    "explanation": {
+      "en": "clock set is an EXEC command (R1#). The time zone, by contrast, is set in global configuration."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.ntp-source.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-source"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Why is \"ntp source loopback0\" often configured?",
+    "options": [
+      {
+        "id": "a",
+        "text": "NTP packets then always come from an address that stays up"
+      },
+      {
+        "id": "b",
+        "text": "It makes the loopback the NTP server"
+      },
+      {
+        "id": "c",
+        "text": "It turns NTP on for the loopback only"
+      },
+      {
+        "id": "d",
+        "text": "It authenticates NTP"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "A loopback never goes down while the router runs, so servers and ACLs can expect one fixed source address."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.ntp-auth.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-auth"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "R2 has \"ntp authentication-key 1 md5 N3tDr1ll\" and \"ntp trusted-key 1\". What else is needed so it accepts only signed time from 10.0.0.1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ntp authenticate, and ntp server 10.0.0.1 key 1"
+      },
+      {
+        "id": "b",
+        "text": "Only ntp master"
+      },
+      {
+        "id": "c",
+        "text": "Only ntp update-calendar"
+      },
+      {
+        "id": "d",
+        "text": "ntp source loopback0"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "ntp authenticate turns checking on, and the server line names the key the server signs with."
+    },
+    "status": "review"
+  }
+]

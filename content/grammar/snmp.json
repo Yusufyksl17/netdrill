@@ -1,0 +1,42 @@
+{
+  "id": "snmp",
+  "modes": {
+    "global": [
+      {
+        "pattern": "snmp-server community <word> {ro|rw} [<word>]",
+        "atom": "snmp.community",
+        "negatable": true,
+        "noPattern": "snmp-server community <word>"
+      },
+      {
+        "pattern": "snmp-server location <line>",
+        "atom": "snmp.location-contact",
+        "negatable": true,
+        "noPattern": "snmp-server location"
+      },
+      {
+        "pattern": "snmp-server contact <line>",
+        "atom": "snmp.location-contact",
+        "negatable": true,
+        "noPattern": "snmp-server contact"
+      },
+      {
+        "pattern": "snmp-server host <ipv4> [version {1|2c}] <word>",
+        "atom": "snmp.snmp-host",
+        "negatable": true,
+        "noPattern": "snmp-server host <ipv4> [<word>]"
+      },
+      {
+        "pattern": "snmp-server enable traps",
+        "atom": "snmp.enable-traps",
+        "negatable": true
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "show snmp",
+        "atom": "snmp.show-snmp"
+      }
+    ]
+  }
+}

@@ -1,0 +1,330 @@
+[
+  {
+    "id": "port-security.why.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "port-security",
+    "atoms": ["port-security.why"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Which attack does port security help stop?",
+    "options": [
+      {
+        "id": "a",
+        "text": "MAC address flooding"
+      },
+      {
+        "id": "b",
+        "text": "DHCP starvation by a rogue server"
+      },
+      {
+        "id": "c",
+        "text": "Brute-force SSH logins"
+      },
+      {
+        "id": "d",
+        "text": "Routing loops"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Limiting the MAC addresses per port stops an attacker from filling the MAC address table."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.enable.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "port-security",
+    "atoms": ["port-security.enable"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "An engineer types \"switchport port-security\" on F0/3 and IOS rejects it: the port is a dynamic port. What is missing first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "switchport mode access"
+      },
+      {
+        "id": "b",
+        "text": "no shutdown"
+      },
+      {
+        "id": "c",
+        "text": "switchport port-security maximum 1"
+      },
+      {
+        "id": "d",
+        "text": "spanning-tree portfast"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Port security needs a port that is statically access (or trunk). The default dynamic mode is rejected."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.enable.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "port-security",
+    "atoms": ["port-security.enable", "port-security.maximum", "port-security.violation"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Only \"switchport port-security\" is configured on a port. What are the maximum and the violation mode?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1 address, shutdown"
+      },
+      {
+        "id": "b",
+        "text": "1 address, restrict"
+      },
+      {
+        "id": "c",
+        "text": "132 addresses, shutdown"
+      },
+      {
+        "id": "d",
+        "text": "Unlimited, protect"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The defaults are a maximum of 1 secure address and violation mode shutdown."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.violation.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "port-security",
+    "atoms": ["port-security.violation"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Which violation mode drops the bad frames and logs a message, but keeps the port up?",
+    "options": [
+      {
+        "id": "a",
+        "text": "restrict"
+      },
+      {
+        "id": "b",
+        "text": "protect"
+      },
+      {
+        "id": "c",
+        "text": "shutdown"
+      },
+      {
+        "id": "d",
+        "text": "err-disable"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "protect sends no log message and does not count."
+      },
+      "c": {
+        "en": "shutdown takes the port down."
+      }
+    },
+    "explanation": {
+      "en": "restrict drops, logs and counts. protect drops silently. shutdown err-disables the port."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.violation.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "port-security",
+    "atoms": ["port-security.violation"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Which violation mode does NOT increase the security violation counter?",
+    "options": [
+      {
+        "id": "a",
+        "text": "protect"
+      },
+      {
+        "id": "b",
+        "text": "restrict"
+      },
+      {
+        "id": "c",
+        "text": "shutdown"
+      },
+      {
+        "id": "d",
+        "text": "All three increase it"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "protect drops the frames silently; restrict and shutdown both count the violation."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.sticky.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "port-security",
+    "atoms": ["port-security.sticky"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Sticky learning is on and the switch has learned the PC's MAC. The switch reloads without a save. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The sticky address is lost and is learned again"
+      },
+      {
+        "id": "b",
+        "text": "The address is kept in NVRAM automatically"
+      },
+      {
+        "id": "c",
+        "text": "The port is err-disabled"
+      },
+      {
+        "id": "d",
+        "text": "Port security turns off"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Sticky addresses are written to the running-config. Save to startup-config to keep them after a reload."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.recover.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "port-security",
+    "atoms": ["port-security.recover"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "A port is err-disabled after a port security violation. How do you bring it back by hand?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Remove the cause, then shutdown and no shutdown on the port"
+      },
+      {
+        "id": "b",
+        "text": "no switchport port-security, nothing else"
+      },
+      {
+        "id": "c",
+        "text": "clear mac address-table"
+      },
+      {
+        "id": "d",
+        "text": "reload the switch only"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "An err-disabled port stays down until shutdown / no shutdown (or errdisable recovery) after the cause is removed."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.aging.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "port-security",
+    "atoms": ["port-security.aging"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "What does \"switchport port-security aging type inactivity\" change?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Secure addresses are removed only after being silent for the aging time"
+      },
+      {
+        "id": "b",
+        "text": "Addresses never age out"
+      },
+      {
+        "id": "c",
+        "text": "Addresses are removed after the time no matter what"
+      },
+      {
+        "id": "d",
+        "text": "Sticky addresses become static"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "inactivity ages an address out only when it has sent nothing for the aging time; absolute removes it when the time runs out."
+    },
+    "status": "review"
+  }
+]

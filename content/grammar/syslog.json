@@ -1,0 +1,72 @@
+{
+  "id": "syslog",
+  "modes": {
+    "global": [
+      {
+        "pattern": "logging host <ipv4>",
+        "atom": "syslog.logging-host",
+        "negatable": true
+      },
+      {
+        "pattern": "logging <ipv4>",
+        "atom": "syslog.logging-host",
+        "negatable": true
+      },
+      {
+        "pattern": "logging trap {<number:0-7>|emergencies|alerts|critical|errors|warnings|notifications|informational|debugging}",
+        "atom": "syslog.logging-trap",
+        "negatable": true,
+        "noPattern": "logging trap [{<number:0-7>|emergencies|alerts|critical|errors|warnings|notifications|informational|debugging}]"
+      },
+      {
+        "pattern": "logging console {<number:0-7>|emergencies|alerts|critical|errors|warnings|notifications|informational|debugging}",
+        "atom": "syslog.logging-console",
+        "negatable": true,
+        "noPattern": "logging console [{<number:0-7>|emergencies|alerts|critical|errors|warnings|notifications|informational|debugging}]"
+      },
+      {
+        "pattern": "logging buffered [<number:4096-2147483647>] [{emergencies|alerts|critical|errors|warnings|notifications|informational|debugging}]",
+        "atom": "syslog.logging-buffered",
+        "negatable": true,
+        "noPattern": "logging buffered"
+      },
+      {
+        "pattern": "logging monitor {<number:0-7>|emergencies|alerts|critical|errors|warnings|notifications|informational|debugging}",
+        "atom": "syslog.logging-monitor",
+        "negatable": true,
+        "noPattern": "logging monitor [{<number:0-7>|emergencies|alerts|critical|errors|warnings|notifications|informational|debugging}]"
+      },
+      {
+        "pattern": "service timestamps log datetime [msec]",
+        "atom": "syslog.service-timestamps",
+        "negatable": true,
+        "noPattern": "service timestamps log"
+      },
+      {
+        "pattern": "service timestamps debug datetime [msec]",
+        "atom": "syslog.service-timestamps",
+        "negatable": true,
+        "noPattern": "service timestamps debug"
+      },
+      {
+        "pattern": "service sequence-numbers",
+        "atom": "syslog.service-sequence",
+        "negatable": true
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "terminal monitor",
+        "atom": "syslog.terminal-monitor"
+      },
+      {
+        "pattern": "terminal no monitor",
+        "atom": "syslog.terminal-monitor"
+      },
+      {
+        "pattern": "show logging",
+        "atom": "syslog.show-logging"
+      }
+    ]
+  }
+}

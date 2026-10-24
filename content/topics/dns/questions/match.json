@@ -1,0 +1,82 @@
+[
+  {
+    "id": "dns.record-types.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "dns",
+    "atoms": ["dns.record-types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "Match each DNS record with what it holds.",
+    "pairs": [
+      {
+        "left": "A",
+        "right": "An IPv4 address"
+      },
+      {
+        "left": "AAAA",
+        "right": "An IPv6 address"
+      },
+      {
+        "left": "CNAME",
+        "right": "Another name (an alias)"
+      },
+      {
+        "left": "MX",
+        "right": "The mail server of a domain"
+      }
+    ],
+    "extraRight": ["The DHCP server of a subnet"],
+    "explanation": {
+      "en": "A and AAAA give addresses, CNAME an alias, MX the mail server."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.name-server.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "dns",
+    "atoms": ["dns.name-server", "dns.ip-host", "dns.dns-server", "ssh.domain-name"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "Match each command with what it does.",
+    "pairs": [
+      {
+        "left": "ip name-server 8.8.8.8",
+        "right": "Ask 8.8.8.8 to resolve names"
+      },
+      {
+        "left": "ip host R2 10.0.12.2",
+        "right": "Resolve R2 without asking a server"
+      },
+      {
+        "left": "ip dns server",
+        "right": "Answer DNS queries from hosts"
+      },
+      {
+        "left": "ip domain-name netdrill.local",
+        "right": "Add a domain to short names"
+      }
+    ],
+    "extraRight": ["Stop resolving mistyped commands"],
+    "explanation": {
+      "en": "A client needs name-server (and lookup on); a static entry needs no server; ip dns server makes the router a server."
+    },
+    "status": "review"
+  }
+]

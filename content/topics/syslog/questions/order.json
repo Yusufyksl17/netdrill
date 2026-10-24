@@ -1,0 +1,49 @@
+[
+  {
+    "id": "syslog.logging-host.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "syslog",
+    "atoms": ["syslog.service-timestamps", "syslog.logging-host", "syslog.logging-trap"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      }
+    },
+    "stem": "Put the commands in order: timestamp messages, send them to {ip}, and only send levels 0 to 6.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": [
+      "service timestamps log datetime msec",
+      "logging host {ip}",
+      "logging trap informational"
+    ],
+    "blocks": [[0], [1], [2]],
+    "blockOrder": "any",
+    "distractors": ["logging trap debugging"],
+    "explanation": {
+      "en": "The three global commands can go in any order."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,103 @@
+[
+  {
+    "id": "ntp.stratum.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "ntp",
+    "atoms": ["ntp.stratum", "ntp.show-ntp-associations"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Which two statements about NTP stratum are true? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "A lower stratum is closer to the reference clock"
+      },
+      {
+        "id": "b",
+        "text": "A client's stratum is its server's + 1"
+      },
+      {
+        "id": "c",
+        "text": "Stratum 0 means unsynchronized"
+      },
+      {
+        "id": "d",
+        "text": "The default stratum of ntp master is 1"
+      },
+      {
+        "id": "e",
+        "text": "Stratum depends on the link speed"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "c": {
+        "en": "16 means unsynchronized."
+      },
+      "d": {
+        "en": "The default is 8."
+      },
+      "e": {
+        "en": "It counts hops, not bandwidth."
+      }
+    },
+    "explanation": {
+      "en": "Stratum counts hops from the reference clock; 16 is unsynchronized; ntp master defaults to 8."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.ntp-auth.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-auth"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Which two commands are part of NTP authentication on a client? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "ntp authenticate"
+      },
+      {
+        "id": "b",
+        "text": "ntp trusted-key 1"
+      },
+      {
+        "id": "c",
+        "text": "ntp master 3"
+      },
+      {
+        "id": "d",
+        "text": "ntp update-calendar"
+      },
+      {
+        "id": "e",
+        "text": "ntp peer 10.0.0.2"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "Authentication needs a key (ntp authentication-key), trust in it (ntp trusted-key) and checking turned on (ntp authenticate)."
+    },
+    "status": "review"
+  }
+]

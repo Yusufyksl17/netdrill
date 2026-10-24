@@ -1,6 +1,5 @@
 import {
   isGradable,
-  isIosContext,
   pathAtoms,
   type CommandAtom,
   type GradableType,
@@ -52,7 +51,6 @@ export interface PracticeContent {
 
 function isPracticeQuestion(q: QuestionOf<GradableType>): q is PracticeQuestion {
   if (!(PRACTICE_TYPES as readonly string[]).includes(q.type)) return false;
-  if (q.type === 'type-command' && !isIosContext(q.context)) return false;
   return true;
 }
 

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "dns.name-server.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "dns",
+    "atoms": ["device-hardening.no-domain-lookup", "ssh.domain-name", "dns.name-server"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "params": {
+      "srv": {
+        "kind": "choice",
+        "values": ["8.8.8.8", "1.1.1.1", "9.9.9.9", "208.67.222.222"]
+      }
+    },
+    "stem": "Put the commands in order to make R1 resolve names: turn lookup on, set the domain netdrill.local, then the DNS server {srv}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": ["ip domain-lookup", "ip domain-name netdrill.local", "ip name-server {srv}"],
+    "blocks": [[0], [1], [2]],
+    "blockOrder": "any",
+    "distractors": ["no ip domain-lookup", "ip dns server"],
+    "explanation": {
+      "en": "The three global commands work in any order; together they make R1 a DNS client."
+    },
+    "status": "review"
+  }
+]

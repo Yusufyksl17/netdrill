@@ -1,0 +1,310 @@
+[
+  {
+    "id": "fhrp.standby-ip.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.standby-ip"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "params": {
+      "g": {
+        "kind": "choice",
+        "values": ["1", "10", "20", "50"]
+      }
+    },
+    "stem": "Put G0/0 of R1 in HSRP group {g} with virtual IP 192.168.1.1.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "answer": {
+      "lines": ["standby {g} ip 192.168.1.1"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "standby <group> ip <virtual-ip>."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.standby-ip.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.standby-ip"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "R2 is the second router in HSRP group 1. Join G0/0 to the group; R2 can learn the virtual IP from R1.",
+    "context": {
+      "device": "R2",
+      "mode": "config-if",
+      "prompt": "R2(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "answer": {
+      "lines": ["standby 1 ip"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "With no address, the router learns the virtual IP from the active router's hellos."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.standby-priority.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.standby-priority"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "params": {
+      "p": {
+        "kind": "choice",
+        "values": ["105", "110", "120", "150"]
+      }
+    },
+    "stem": "Set R1's HSRP priority for group 1 to {p}.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "answer": {
+      "lines": ["standby 1 priority {p}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "standby <group> priority <value>."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.standby-preempt.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.standby-preempt"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "Let R1 take back the active role of HSRP group 1 when it has the higher priority.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "answer": {
+      "lines": ["standby 1 preempt"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Preempt is off by default."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.standby-version.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.standby-version"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "Switch G0/0 of R2 to HSRP version 2.",
+    "context": {
+      "device": "R2",
+      "mode": "config-if",
+      "prompt": "R2(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "answer": {
+      "lines": ["standby version 2"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "standby version 2 allows groups up to 4095 and IPv6."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.standby-timers.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.standby-timers"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "On R1, set the hello time of HSRP group 1 to 1 second and the hold time to 4 seconds.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "answer": {
+      "lines": ["standby 1 timers 1 4"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "standby <group> timers <hello> <hold>."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.standby-ip.type.003",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.standby-ip", "fhrp.standby-priority", "fhrp.standby-preempt"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "params": {
+      "g": {
+        "kind": "choice",
+        "values": ["1", "10", "20", "50"]
+      },
+      "p": {
+        "kind": "choice",
+        "values": ["105", "110", "120", "150"]
+      }
+    },
+    "stem": "Make R1 the active HSRP router of group {g} with virtual IP 192.168.1.1: priority {p} and preempt.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "answer": {
+      "lines": ["standby {g} ip 192.168.1.1", "standby {g} priority {p}", "standby {g} preempt"],
+      "order": "any"
+    },
+    "explanation": {
+      "en": "Virtual IP, a priority above 100 and preempt."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.show-standby-brief.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.show-standby-brief"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "Show the HSRP state of R1 in one line per group.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show standby brief"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show standby brief: state, active, standby and virtual IP."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.show-standby.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.show-standby"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      }
+    ],
+    "stem": "Show the full HSRP details on R1, including the virtual MAC address.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show standby"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show standby lists timers, virtual MAC and preemption."
+    },
+    "status": "review"
+  }
+]

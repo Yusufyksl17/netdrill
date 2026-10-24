@@ -1,0 +1,97 @@
+[
+  {
+    "id": "acl.processing.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "acl",
+    "atoms": ["acl.processing"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Which two statements about ACL processing are true? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "Lines are checked from top to bottom"
+      },
+      {
+        "id": "b",
+        "text": "Every ACL ends with an implicit deny any"
+      },
+      {
+        "id": "c",
+        "text": "All lines are checked and the most specific wins"
+      },
+      {
+        "id": "d",
+        "text": "An empty ACL applied to an interface blocks everything"
+      },
+      {
+        "id": "e",
+        "text": "Standard ACLs end with permit any"
+      }
+    ],
+    "correct": ["a", "b"],
+    "optionFeedback": {
+      "d": {
+        "en": "IOS treats an applied, empty (undefined) ACL as permit all."
+      }
+    },
+    "explanation": {
+      "en": "Top-down, first match; an invisible deny any closes every ACL. An applied ACL that does not exist (or is empty) permits everything on Cisco IOS."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.extended-numbered.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "acl",
+    "atoms": ["acl.extended-numbered"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Which two can an extended ACL match that a standard ACL cannot? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "The destination address"
+      },
+      {
+        "id": "b",
+        "text": "The TCP or UDP port"
+      },
+      {
+        "id": "c",
+        "text": "The source address"
+      },
+      {
+        "id": "d",
+        "text": "The incoming interface"
+      },
+      {
+        "id": "e",
+        "text": "The VLAN"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "Both match the source; only extended ACLs add the protocol, destination and ports."
+    },
+    "status": "review"
+  }
+]

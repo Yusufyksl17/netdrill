@@ -1,0 +1,203 @@
+[
+  {
+    "id": "dai.enable.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dai",
+    "atoms": ["dai.enable"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "params": {
+      "v": {
+        "kind": "choice",
+        "values": ["10", "20", "30", "100"]
+      }
+    },
+    "stem": "Turn on Dynamic ARP Inspection on SW1 for VLAN {v}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["ip arp inspection vlan {v}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "DAI is enabled per VLAN."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dai.trust.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dai",
+    "atoms": ["dai.trust"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Make G0/1, the uplink of SW1, trusted for DAI.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface g0/1"]
+    },
+    "answer": {
+      "lines": ["ip arp inspection trust"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ARP on trusted ports is not inspected."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dai.limit-rate.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dai",
+    "atoms": ["dai.limit-rate"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Allow up to 25 ARP packets per second on F0/3 of SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface f0/3"]
+    },
+    "answer": {
+      "lines": ["ip arp inspection limit rate 25"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "limit rate <pps> on the untrusted port."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dai.validate.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dai",
+    "atoms": ["dai.validate"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Make DAI on SW1 also check the source MAC, destination MAC and IP addresses of ARP packets.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["ip arp inspection validate src-mac dst-mac ip"],
+      "order": "strict",
+      "alternatives": [
+        ["ip arp inspection validate src-mac ip dst-mac"],
+        ["ip arp inspection validate dst-mac src-mac ip"],
+        ["ip arp inspection validate dst-mac ip src-mac"],
+        ["ip arp inspection validate ip src-mac dst-mac"],
+        ["ip arp inspection validate ip dst-mac src-mac"]
+      ]
+    },
+    "explanation": {
+      "en": "All three checks in one line."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dai.show-dai.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dai",
+    "atoms": ["dai.show-dai"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Show the DAI state and drop counters for VLAN 10 on SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show ip arp inspection vlan 10"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ip arp inspection vlan <list>."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dai.show-dai-interfaces.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dai",
+    "atoms": ["dai.show-dai-interfaces"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Show which ports of SW1 are DAI trusted and their ARP rate limits.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show ip arp inspection interfaces"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ip arp inspection interfaces lists trust and rate per port."
+    },
+    "status": "review"
+  }
+]

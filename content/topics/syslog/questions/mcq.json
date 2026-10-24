@@ -1,0 +1,338 @@
+[
+  {
+    "id": "syslog.severity-levels.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "syslog",
+    "atoms": ["syslog.severity-levels"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Which syslog severity level is \"warnings\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "3"
+      },
+      {
+        "id": "c",
+        "text": "5"
+      },
+      {
+        "id": "d",
+        "text": "6"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The levels go 0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.severity-levels.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "syslog",
+    "atoms": ["syslog.severity-levels"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Which syslog level is the most severe?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0 emergencies"
+      },
+      {
+        "id": "b",
+        "text": "7 debugging"
+      },
+      {
+        "id": "c",
+        "text": "1 alerts"
+      },
+      {
+        "id": "d",
+        "text": "4 warnings"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Lower numbers are more severe: 0 means the system is unusable."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.logging-trap.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "syslog",
+    "atoms": ["syslog.logging-trap", "syslog.severity-levels"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "R1 has \"logging trap warnings\". Which messages reach the syslog server?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Levels 0 to 4"
+      },
+      {
+        "id": "b",
+        "text": "Only level 4"
+      },
+      {
+        "id": "c",
+        "text": "Levels 4 to 7"
+      },
+      {
+        "id": "d",
+        "text": "Every level"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "c": {
+        "en": "That is the wrong direction: higher numbers are less severe."
+      }
+    },
+    "explanation": {
+      "en": "A level includes itself and everything more severe: warnings (4) sends 0, 1, 2, 3 and 4."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.message-format.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "syslog",
+    "atoms": ["syslog.message-format", "syslog.severity-levels"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "What is the severity of \"%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5, notifications"
+      },
+      {
+        "id": "b",
+        "text": "5, warnings"
+      },
+      {
+        "id": "c",
+        "text": "UPDOWN"
+      },
+      {
+        "id": "d",
+        "text": "LINEPROTO"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The number between the facility and the mnemonic is the severity: 5 = notifications. LINEPROTO is the facility, UPDOWN the mnemonic."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.syslog-facts.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "syslog",
+    "atoms": ["syslog.syslog-facts"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Which port does a syslog server listen on?",
+    "options": [
+      {
+        "id": "a",
+        "text": "UDP 514"
+      },
+      {
+        "id": "b",
+        "text": "TCP 514"
+      },
+      {
+        "id": "c",
+        "text": "UDP 162"
+      },
+      {
+        "id": "d",
+        "text": "UDP 69"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Syslog uses UDP 514. 162 is SNMP traps, 69 is TFTP."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.terminal-monitor.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "syslog",
+    "atoms": ["syslog.terminal-monitor", "syslog.logging-monitor"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "You are connected to R1 by SSH and do not see the log messages you see on the console. What do you type?",
+    "options": [
+      {
+        "id": "a",
+        "text": "terminal monitor"
+      },
+      {
+        "id": "b",
+        "text": "logging console debugging"
+      },
+      {
+        "id": "c",
+        "text": "logging synchronous"
+      },
+      {
+        "id": "d",
+        "text": "show logging"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "This changes the console, not your session."
+      },
+      "c": {
+        "en": "This stops messages from breaking your typing."
+      },
+      "d": {
+        "en": "This shows the buffer once, not new messages live."
+      }
+    },
+    "explanation": {
+      "en": "Log messages go to the console by default. terminal monitor shows them in your VTY session."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.service-timestamps.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "syslog",
+    "atoms": ["syslog.service-timestamps"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Why add \"service timestamps log datetime msec\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So each message shows when it happened, to the millisecond"
+      },
+      {
+        "id": "b",
+        "text": "So messages are numbered"
+      },
+      {
+        "id": "c",
+        "text": "So messages are sent to the server"
+      },
+      {
+        "id": "d",
+        "text": "So old messages are deleted"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Timestamps let you order events across devices; with NTP the times also match between devices."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.logging-buffered.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "syslog",
+    "atoms": ["syslog.logging-buffered", "syslog.show-logging"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Which command keeps log messages in RAM so you can read them later with show logging?",
+    "options": [
+      {
+        "id": "a",
+        "text": "logging buffered"
+      },
+      {
+        "id": "b",
+        "text": "logging host"
+      },
+      {
+        "id": "c",
+        "text": "logging trap"
+      },
+      {
+        "id": "d",
+        "text": "logging console"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "logging buffered stores messages in memory. They are lost on reload, unlike a syslog server."
+    },
+    "status": "review"
+  }
+]

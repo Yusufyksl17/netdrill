@@ -1,0 +1,77 @@
+[
+  {
+    "id": "dai.enable.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "dai",
+    "atoms": ["dai.enable"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "params": {
+      "v": {
+        "kind": "choice",
+        "values": ["10", "20", "30", "100"]
+      }
+    },
+    "stem": "Turn on DAI for VLAN {v}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "template": ["ip arp {{1}} vlan {v}"],
+    "blanks": {
+      "1": {
+        "accept": ["inspection"],
+        "choices": ["inspection", "snooping", "guard", "trust"]
+      }
+    },
+    "explanation": {
+      "en": "ip arp inspection vlan <list>."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dai.trust.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "dai",
+    "atoms": ["dai.trust"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "G0/1 is the uplink to the distribution switch. Stop DAI from checking ARP there.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface g0/1"]
+    },
+    "template": ["ip arp inspection {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["trust"],
+        "choices": ["trust", "permit", "allow"]
+      }
+    },
+    "explanation": {
+      "en": "Trust the uplink."
+    },
+    "status": "review"
+  }
+]

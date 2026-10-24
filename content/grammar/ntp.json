@@ -1,0 +1,74 @@
+{
+  "id": "ntp",
+  "modes": {
+    "global": [
+      {
+        "pattern": "ntp server <ipv4> [prefer] [key <number:1-4294967295>]",
+        "atom": "ntp.ntp-server",
+        "negatable": true,
+        "noPattern": "ntp server <ipv4>"
+      },
+      {
+        "pattern": "ntp master [<number:1-15>]",
+        "atom": "ntp.ntp-master",
+        "negatable": true
+      },
+      {
+        "pattern": "ntp peer <ipv4>",
+        "atom": "ntp.ntp-peer",
+        "negatable": true
+      },
+      {
+        "pattern": "ntp source <interface>",
+        "atom": "ntp.ntp-source",
+        "negatable": true,
+        "noPattern": "ntp source [<interface>]"
+      },
+      {
+        "pattern": "ntp update-calendar",
+        "atom": "ntp.ntp-update-calendar",
+        "negatable": true
+      },
+      {
+        "pattern": "ntp authenticate",
+        "atom": "ntp.ntp-auth",
+        "negatable": true
+      },
+      {
+        "pattern": "ntp authentication-key <number:1-4294967295> md5 <password>",
+        "atom": "ntp.ntp-auth",
+        "negatable": true,
+        "noPattern": "ntp authentication-key <number:1-4294967295>"
+      },
+      {
+        "pattern": "ntp trusted-key <number:1-4294967295>",
+        "atom": "ntp.ntp-auth",
+        "negatable": true
+      },
+      {
+        "pattern": "clock timezone <word> <word> [<number:0-59>]",
+        "atom": "ntp.clock-timezone",
+        "negatable": true,
+        "noPattern": "clock timezone"
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "clock set <word> {<number:1-31> <word>|<word> <number:1-31>} <number:1993-2035>",
+        "atom": "ntp.clock-set"
+      },
+      {
+        "pattern": "show ntp associations [detail]",
+        "atom": "ntp.show-ntp-associations"
+      },
+      {
+        "pattern": "show ntp status",
+        "atom": "ntp.show-ntp-status"
+      },
+      {
+        "pattern": "show clock [detail]",
+        "atom": "ntp.show-clock"
+      }
+    ]
+  }
+}

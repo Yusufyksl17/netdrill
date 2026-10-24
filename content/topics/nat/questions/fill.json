@@ -1,0 +1,169 @@
+[
+  {
+    "id": "nat.inside-outside.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "nat",
+    "atoms": ["nat.inside-outside"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "G0/0 of R1 faces the LAN. Mark it for NAT.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "template": ["ip nat {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["inside"],
+        "choices": ["inside", "outside", "enable"]
+      }
+    },
+    "explanation": {
+      "en": "The LAN side is inside."
+    },
+    "misconceptions": ["M-NAT-INSIDE-OUTSIDE-SWAP"],
+    "status": "review"
+  },
+  {
+    "id": "nat.static.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "nat",
+    "atoms": ["nat.static"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "192.168.0.0/16"
+      },
+      "host": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      },
+      "pub": {
+        "kind": "choice",
+        "values": ["203.0.113.10", "203.0.113.25", "198.51.100.40", "198.51.100.7"]
+      }
+    },
+    "stem": "Map the server {host} permanently to {pub}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["ip nat inside source {{1}} {host} {pub}"],
+    "blanks": {
+      "1": {
+        "accept": ["static"],
+        "choices": ["static", "list", "pool"]
+      }
+    },
+    "explanation": {
+      "en": "static creates the one-to-one mapping."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.pat.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "nat",
+    "atoms": ["nat.pat"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Let the hosts permitted by ACL 1 share the address of G0/1.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["ip nat inside source list 1 interface g0/1 {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["overload"],
+        "choices": ["overload", "static", "pool"]
+      }
+    },
+    "explanation": {
+      "en": "overload turns the mapping into PAT."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.pool.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "nat",
+    "atoms": ["nat.pool", "nat.dynamic"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "params": {
+      "p": {
+        "kind": "choice",
+        "values": ["PUBLIC", "NATPOOL", "ISP", "OUTSIDE"]
+      }
+    },
+    "stem": "Create the pool {p} of 203.0.113.10–203.0.113.20 (/24) and use it for ACL 1 without overload.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": [
+      "ip nat pool {p} 203.0.113.10 203.0.113.20 {{1}} 255.255.255.0",
+      "ip nat inside source list 1 {{2}} {p}"
+    ],
+    "blanks": {
+      "1": {
+        "accept": ["netmask"],
+        "choices": ["netmask", "mask", "prefix-length"]
+      },
+      "2": {
+        "accept": ["pool"],
+        "choices": ["pool", "interface", "static"]
+      }
+    },
+    "explanation": {
+      "en": "The pool needs a netmask (or prefix-length); then list + pool makes dynamic NAT."
+    },
+    "status": "review"
+  }
+]

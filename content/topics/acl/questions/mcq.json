@@ -1,0 +1,509 @@
+[
+  {
+    "id": "acl.wildcard.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "acl",
+    "atoms": ["acl.wildcard"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "What is the wildcard mask for a /24 network?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0.0.0.255"
+      },
+      {
+        "id": "b",
+        "text": "255.255.255.0"
+      },
+      {
+        "id": "c",
+        "text": "0.0.0.0"
+      },
+      {
+        "id": "d",
+        "text": "255.255.255.255"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "That is the subnet mask; ACLs use the inverse."
+      },
+      "c": {
+        "en": "0.0.0.0 matches one host."
+      },
+      "d": {
+        "en": "That matches any address."
+      }
+    },
+    "explanation": {
+      "en": "The wildcard is the inverse of the subnet mask: 255.255.255.0 → 0.0.0.255."
+    },
+    "misconceptions": ["M-MASK-AS-WILDCARD"],
+    "status": "review"
+  },
+  {
+    "id": "acl.wildcard.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "acl",
+    "atoms": ["acl.wildcard"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Which wildcard mask matches the subnet 192.168.10.64/26?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0.0.0.63"
+      },
+      {
+        "id": "b",
+        "text": "0.0.0.64"
+      },
+      {
+        "id": "c",
+        "text": "255.255.255.192"
+      },
+      {
+        "id": "d",
+        "text": "0.0.0.127"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "64 is the block size, not the wildcard."
+      },
+      "c": {
+        "en": "That is the subnet mask."
+      },
+      "d": {
+        "en": "0.0.0.127 is a /25."
+      }
+    },
+    "explanation": {
+      "en": "/26 = 255.255.255.192; 255 − 192 = 63, so the wildcard is 0.0.0.63."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.wildcard.mcq.003",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "acl",
+    "atoms": ["acl.wildcard"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "What does the wildcard 0.0.0.0 match?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Exactly one address"
+      },
+      {
+        "id": "b",
+        "text": "Every address"
+      },
+      {
+        "id": "c",
+        "text": "Every host in a /24"
+      },
+      {
+        "id": "d",
+        "text": "Nothing"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "All bits must match, so only one address: the same as the host keyword."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.processing.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "acl",
+    "atoms": ["acl.processing"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "An ACL has three lines and a packet matches line 2. What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Line 2's action is applied and line 3 is never checked"
+      },
+      {
+        "id": "b",
+        "text": "Line 3 is checked too, and the last match wins"
+      },
+      {
+        "id": "c",
+        "text": "The packet is denied because it did not match line 1"
+      },
+      {
+        "id": "d",
+        "text": "The router logs the packet and forwards it"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "ACLs are read top-down and stop at the first match."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.processing.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "acl",
+    "atoms": ["acl.processing"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "An ACL contains only \"access-list 10 deny host 192.168.1.5\". What does it do to traffic from 192.168.1.6?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Drops it: the implicit deny any matches it"
+      },
+      {
+        "id": "b",
+        "text": "Permits it: only .5 is denied"
+      },
+      {
+        "id": "c",
+        "text": "Permits it after logging"
+      },
+      {
+        "id": "d",
+        "text": "The ACL is ignored because it has no permit"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Every ACL ends with an invisible deny any. An ACL with only deny lines blocks everything."
+    },
+    "misconceptions": ["M-ACL-IMPLICIT-DENY"],
+    "status": "review"
+  },
+  {
+    "id": "acl.placement.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "acl",
+    "atoms": ["acl.placement"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Where should a standard ACL usually be placed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Close to the destination"
+      },
+      {
+        "id": "b",
+        "text": "Close to the source"
+      },
+      {
+        "id": "c",
+        "text": "On every router in the path"
+      },
+      {
+        "id": "d",
+        "text": "Only on switch ports"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "A standard ACL only sees the source. Near the source it would block that source from everywhere, not only from the protected destination."
+    },
+    "misconceptions": ["M-ACL-PLACEMENT"],
+    "status": "review"
+  },
+  {
+    "id": "acl.placement.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "acl",
+    "atoms": ["acl.placement"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Where should an extended ACL usually be placed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Close to the source"
+      },
+      {
+        "id": "b",
+        "text": "Close to the destination"
+      },
+      {
+        "id": "c",
+        "text": "On the core router only"
+      },
+      {
+        "id": "d",
+        "text": "On the interface toward the Internet only"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "An extended ACL can match the exact destination and port, so it can drop unwanted traffic as early as possible."
+    },
+    "misconceptions": ["M-ACL-PLACEMENT"],
+    "status": "review"
+  },
+  {
+    "id": "acl.numbers.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "acl",
+    "atoms": ["acl.numbers"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Which ACL number is an extended ACL?",
+    "options": [
+      {
+        "id": "a",
+        "text": "110"
+      },
+      {
+        "id": "b",
+        "text": "10"
+      },
+      {
+        "id": "c",
+        "text": "99"
+      },
+      {
+        "id": "d",
+        "text": "1350"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "100–199 and 2000–2699 are extended; 1–99 and 1300–1999 are standard."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.access-group.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "acl",
+    "atoms": ["acl.access-group", "acl.processing"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "R1 routes from G0/0 (LAN) to G0/1 (WAN). Which direction on G0/1 filters packets from the LAN to the WAN?",
+    "options": [
+      {
+        "id": "a",
+        "text": "out"
+      },
+      {
+        "id": "b",
+        "text": "in"
+      },
+      {
+        "id": "c",
+        "text": "both"
+      },
+      {
+        "id": "d",
+        "text": "Neither: it must go on G0/0"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Packets from the LAN leave R1 through G0/1, so they are outbound on G0/1 (or inbound on G0/0)."
+    },
+    "misconceptions": ["M-ACL-DIRECTION"],
+    "status": "review"
+  },
+  {
+    "id": "acl.standard-numbered.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "acl",
+    "atoms": ["acl.standard-numbered"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "What can a standard ACL match on?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only the source IP address"
+      },
+      {
+        "id": "b",
+        "text": "Source and destination addresses"
+      },
+      {
+        "id": "c",
+        "text": "Source address and port"
+      },
+      {
+        "id": "d",
+        "text": "The protocol and the source"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Standard ACLs look only at the source address. Use an extended ACL for destination, protocol or port."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.named-entry.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "acl",
+    "atoms": ["acl.named-entry", "acl.named-standard"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "A named ACL has lines 10 and 20. You type \"15 deny host 192.168.1.66\". Where does the line go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Between 10 and 20"
+      },
+      {
+        "id": "b",
+        "text": "At the end"
+      },
+      {
+        "id": "c",
+        "text": "At the top"
+      },
+      {
+        "id": "d",
+        "text": "It replaces line 10"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Lines are kept in sequence-number order, so 15 goes between 10 and 20. This is the easy way to insert a line."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.access-group.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "acl",
+    "atoms": ["acl.access-group"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "G0/0 already has \"ip access-group 10 in\". You add \"ip access-group 20 in\". What happens?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ACL 20 replaces ACL 10 inbound"
+      },
+      {
+        "id": "b",
+        "text": "Both ACLs are checked"
+      },
+      {
+        "id": "c",
+        "text": "IOS rejects the second command"
+      },
+      {
+        "id": "d",
+        "text": "ACL 20 is applied outbound"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Only one IPv4 ACL per interface per direction: the new one replaces the old one."
+    },
+    "status": "review"
+  }
+]

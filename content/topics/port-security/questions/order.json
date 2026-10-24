@@ -1,0 +1,50 @@
+[
+  {
+    "id": "port-security.enable.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "port-security",
+    "atoms": [
+      "port-security.enable",
+      "port-security.maximum",
+      "port-security.sticky",
+      "port-security.violation"
+    ],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "choice",
+        "values": ["2", "4", "7", "12"]
+      }
+    },
+    "stem": "From global configuration, secure F0/{n}: access port, port security on, up to 2 addresses learned with sticky, restrict mode.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "lines": [
+      "interface f0/{n}",
+      "switchport mode access",
+      "switchport port-security",
+      "switchport port-security maximum 2",
+      "switchport port-security mac-address sticky",
+      "switchport port-security violation restrict"
+    ],
+    "blocks": [[0], [1], [2, 3, 4, 5]],
+    "distractors": ["switchport mode dynamic auto"],
+    "explanation": {
+      "en": "Enter the interface, make it an access port, turn port security on, then set its options (the usual order)."
+    },
+    "status": "review"
+  }
+]

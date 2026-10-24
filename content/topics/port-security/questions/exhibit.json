@@ -1,0 +1,247 @@
+[
+  {
+    "id": "port-security.show-port-security-interface.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "port-security",
+    "atoms": [
+      "port-security.show-port-security-interface",
+      "port-security.violation",
+      "port-security.recover",
+      "port-security.sticky"
+    ],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show port-security interface f0/1",
+        "source": "authored",
+        "lines": [
+          "Port Security              : Enabled",
+          "Port Status                : Secure-shutdown",
+          "Violation Mode             : Shutdown",
+          "Aging Time                 : 0 mins",
+          "Aging Type                 : Absolute",
+          "SecureStatic Address Aging : Disabled",
+          "Maximum MAC Addresses      : 1",
+          "Total MAC Addresses        : 1",
+          "Configured MAC Addresses   : 0",
+          "Sticky MAC Addresses       : 1",
+          "Last Source Address:Vlan   : 0050.7966.6802:10",
+          "Security Violation Count   : 1"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "What state is F0/1 in?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Err-disabled"
+          },
+          {
+            "id": "b",
+            "text": "Up and forwarding"
+          },
+          {
+            "id": "c",
+            "text": "Administratively down"
+          },
+          {
+            "id": "d",
+            "text": "Blocking (STP)"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "short-answer",
+        "stem": "Which MAC address caused the violation?",
+        "accept": ["0050.7966.6802"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "How was the allowed address learned?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sticky"
+          },
+          {
+            "id": "b",
+            "text": "Typed by hand"
+          },
+          {
+            "id": "c",
+            "text": "From DHCP"
+          },
+          {
+            "id": "d",
+            "text": "From CDP"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i4",
+        "type": "mcq",
+        "stem": "What brings the port back after the cause is removed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "shutdown, then no shutdown"
+          },
+          {
+            "id": "b",
+            "text": "switchport port-security maximum 2 only"
+          },
+          {
+            "id": "c",
+            "text": "clear port-security"
+          },
+          {
+            "id": "d",
+            "text": "show port-security"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "Secure-shutdown means the shutdown action has fired."
+    },
+    "explanation": {
+      "en": "Secure-shutdown = err-disabled by a violation. The last source address is the one that broke the rule (the maximum is 1 and one sticky address is already learned). shutdown / no shutdown recovers the port."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.show-port-security.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "port-security",
+    "atoms": ["port-security.show-port-security", "port-security.violation"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show port-security",
+        "source": "authored",
+        "lines": [
+          "Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action",
+          "                (Count)       (Count)          (Count)",
+          "---------------------------------------------------------------------------",
+          "      Fa0/1              2            2                 0         Shutdown",
+          "      Fa0/2              1            1                14         Restrict",
+          "      Fa0/3              1            0                 0          Protect",
+          "---------------------------------------------------------------------------"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Which port has been dropping unknown frames and logging them?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fa0/2"
+          },
+          {
+            "id": "b",
+            "text": "Fa0/1"
+          },
+          {
+            "id": "c",
+            "text": "Fa0/3"
+          },
+          {
+            "id": "d",
+            "text": "None"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "A third PC is plugged into the hub on Fa0/1. What happens?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fa0/1 is err-disabled"
+          },
+          {
+            "id": "b",
+            "text": "The PC works"
+          },
+          {
+            "id": "c",
+            "text": "Its frames are dropped silently"
+          },
+          {
+            "id": "d",
+            "text": "The maximum grows to 3"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "Would you see violations counted on Fa0/3?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No, protect does not count them"
+          },
+          {
+            "id": "b",
+            "text": "Yes, like restrict"
+          },
+          {
+            "id": "c",
+            "text": "Only after a reload"
+          },
+          {
+            "id": "d",
+            "text": "Only with sticky"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "explanation": {
+      "en": "Fa0/2 (restrict) counted 14 violations. Fa0/1 is full (2 of 2) in shutdown mode, so a third MAC err-disables it. protect never increases the counter."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ipv6.address-types.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.address-types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Match each prefix with its address type.",
+    "pairs": [
+      {
+        "left": "2000::/3",
+        "right": "Global unicast"
+      },
+      {
+        "left": "FE80::/10",
+        "right": "Link-local"
+      },
+      {
+        "left": "FC00::/7",
+        "right": "Unique local"
+      },
+      {
+        "left": "FF00::/8",
+        "right": "Multicast"
+      }
+    ],
+    "extraRight": ["Broadcast"],
+    "explanation": {
+      "en": "2/3 = global, FE80 = link-local, FC/FD = unique local, FF = multicast."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.ipv6-address.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.ipv6-address", "ipv6.eui-64", "ipv6.link-local", "ipv6.autoconfig"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Match each interface command with what it does.",
+    "pairs": [
+      {
+        "left": "ipv6 address 2001:db8:1::1/64",
+        "right": "Static global address"
+      },
+      {
+        "left": "ipv6 address 2001:db8:1::/64 eui-64",
+        "right": "Interface ID from the MAC"
+      },
+      {
+        "left": "ipv6 address fe80::1 link-local",
+        "right": "Manual link-local address"
+      },
+      {
+        "left": "ipv6 address autoconfig",
+        "right": "Address from Router Advertisements"
+      }
+    ],
+    "extraRight": ["Turn on IPv6 routing"],
+    "explanation": {
+      "en": "Static, EUI-64, manual link-local and SLAAC."
+    },
+    "status": "review"
+  }
+]

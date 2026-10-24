@@ -1,0 +1,348 @@
+[
+  {
+    "id": "cdp-lldp.cdp-facts.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.cdp-facts", "cdp-lldp.lldp-facts"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "A Cisco switch connects to a server from another vendor. Which protocol can both use to learn about each other?",
+    "options": [
+      {
+        "id": "a",
+        "text": "LLDP"
+      },
+      {
+        "id": "b",
+        "text": "CDP"
+      },
+      {
+        "id": "c",
+        "text": "VTP"
+      },
+      {
+        "id": "d",
+        "text": "DTP"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "CDP is Cisco-proprietary."
+      },
+      "c": {
+        "en": "VTP shares VLANs between Cisco switches."
+      },
+      "d": {
+        "en": "DTP negotiates trunks between Cisco switches."
+      }
+    },
+    "explanation": {
+      "en": "LLDP (IEEE 802.1AB) is vendor-neutral. CDP is Cisco-proprietary."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.lldp-facts.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.lldp-facts", "cdp-lldp.lldp-run"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "On a new Cisco switch, \"show lldp neighbors\" shows nothing although the neighbor runs LLDP. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "LLDP is off by default; lldp run is needed"
+      },
+      {
+        "id": "b",
+        "text": "LLDP works only on trunk ports"
+      },
+      {
+        "id": "c",
+        "text": "LLDP needs an IP address on the port"
+      },
+      {
+        "id": "d",
+        "text": "The neighbor must also run CDP"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "LLDP runs on access ports too."
+      },
+      "c": {
+        "en": "LLDP is Layer 2; no IP is needed."
+      },
+      "d": {
+        "en": "The protocols are independent."
+      }
+    },
+    "explanation": {
+      "en": "Cisco devices ship with CDP on and LLDP off. lldp run turns it on."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.cdp-facts.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.cdp-facts", "cdp-lldp.cdp-timers"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "With default timers, how long does a switch keep a CDP neighbor after its last advertisement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "180 seconds"
+      },
+      {
+        "id": "b",
+        "text": "60 seconds"
+      },
+      {
+        "id": "c",
+        "text": "120 seconds"
+      },
+      {
+        "id": "d",
+        "text": "30 seconds"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "60 s is how often CDP sends."
+      },
+      "c": {
+        "en": "120 s is the LLDP holdtime."
+      },
+      "d": {
+        "en": "30 s is the LLDP timer."
+      }
+    },
+    "explanation": {
+      "en": "CDP sends every 60 seconds and keeps a neighbor for a holdtime of 180 seconds."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.discovery-security.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.discovery-security", "cdp-lldp.cdp-enable"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "R1's G0/1 faces the ISP. Why turn CDP off on that interface only?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CDP would tell the ISP side R1's model, IOS version and addresses"
+      },
+      {
+        "id": "b",
+        "text": "CDP stops routing on the interface"
+      },
+      {
+        "id": "c",
+        "text": "CDP slows the Internet link down"
+      },
+      {
+        "id": "d",
+        "text": "The ISP router would become R1's neighbor in OSPF"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "CDP does not affect routing."
+      },
+      "c": {
+        "en": "CDP traffic is tiny."
+      },
+      "d": {
+        "en": "CDP has nothing to do with OSPF."
+      }
+    },
+    "explanation": {
+      "en": "CDP advertises details an attacker can use. \"no cdp enable\" on G0/1 stops it there while CDP keeps working inside."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.show-cdp-neighbors.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.show-cdp-neighbors", "cdp-lldp.show-cdp-entry"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "\"show cdp neighbors\" lists R2, but you need R2's IP address. Which command shows it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "show cdp neighbors detail"
+      },
+      {
+        "id": "b",
+        "text": "show cdp interface"
+      },
+      {
+        "id": "c",
+        "text": "show cdp"
+      },
+      {
+        "id": "d",
+        "text": "show ip interface brief"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "This lists your own interfaces running CDP."
+      },
+      "c": {
+        "en": "This shows the timers."
+      },
+      "d": {
+        "en": "This shows your own addresses, not R2's."
+      }
+    },
+    "explanation": {
+      "en": "The detail form (or show cdp entry R2) adds the neighbor's IP address and IOS version."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.show-cdp-neighbors.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.show-cdp-neighbors"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "In \"show cdp neighbors\" on SW1, what does the Port ID column show?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The neighbor's interface that connects to SW1"
+      },
+      {
+        "id": "b",
+        "text": "SW1's own interface"
+      },
+      {
+        "id": "c",
+        "text": "The VLAN of the link"
+      },
+      {
+        "id": "d",
+        "text": "The neighbor's management port"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "That is Local Intrfce."
+      },
+      "c": {
+        "en": "CDP does not show the VLAN here."
+      },
+      "d": {
+        "en": "It is the connected port."
+      }
+    },
+    "explanation": {
+      "en": "Local Intrfce is your own port; Port ID is the port on the neighbor. Together they tell you both ends of the cable."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.cdp-run.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.cdp-run", "cdp-lldp.cdp-enable"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "What is the difference between \"no cdp run\" and \"no cdp enable\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "no cdp run stops CDP on the whole device; no cdp enable stops it on one interface"
+      },
+      {
+        "id": "b",
+        "text": "They do the same thing"
+      },
+      {
+        "id": "c",
+        "text": "no cdp enable stops CDP on the whole device; no cdp run on one interface"
+      },
+      {
+        "id": "d",
+        "text": "no cdp run stops only sending; no cdp enable stops only receiving"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "cdp run is the global switch; cdp enable is per interface."
+    },
+    "status": "review"
+  }
+]

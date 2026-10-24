@@ -1,0 +1,426 @@
+[
+  {
+    "id": "ntp.ntp-server.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-server"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "firstHost"
+      }
+    },
+    "stem": "Make R2 synchronize its clock to the NTP server {ip}.",
+    "context": {
+      "device": "R2",
+      "mode": "global",
+      "prompt": "R2(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ntp server {ip}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ntp server makes R2 an NTP client."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.ntp-server.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-server"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "firstHost"
+      }
+    },
+    "stem": "R2 has several NTP servers. Add {ip} as the server R2 should use first.",
+    "context": {
+      "device": "R2",
+      "mode": "global",
+      "prompt": "R2(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ntp server {ip} prefer"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "prefer makes this server the first choice."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.ntp-master.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-master"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "params": {
+      "st": {
+        "kind": "int",
+        "min": 2,
+        "max": 6
+      }
+    },
+    "stem": "Make R1 an authoritative NTP server from its own clock at stratum {st}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ntp master {st}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ntp master <stratum> serves the local time."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.ntp-peer.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-peer"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "firstHost"
+      }
+    },
+    "stem": "Make R1 an NTP peer of {ip}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ntp peer {ip}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ntp peer lets the two devices sync in either direction."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.ntp-source.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-source"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Make R2 send its NTP packets from Loopback0.",
+    "context": {
+      "device": "R2",
+      "mode": "global",
+      "prompt": "R2(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ntp source loopback0"],
+      "order": "strict",
+      "alternatives": [["ntp source loopback 0"]]
+    },
+    "explanation": {
+      "en": "ntp source picks the interface whose address NTP uses."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.ntp-update-calendar.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-update-calendar"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Make R2 copy the NTP time into its hardware calendar.",
+    "context": {
+      "device": "R2",
+      "mode": "global",
+      "prompt": "R2(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ntp update-calendar"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ntp update-calendar keeps the hardware clock right for after a reload."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.ntp-auth.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-auth"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "On R2: create NTP key 1 with MD5 password N3tDr1ll, trust key 1 and turn NTP authentication on.",
+    "context": {
+      "device": "R2",
+      "mode": "global",
+      "prompt": "R2(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ntp authentication-key 1 md5 N3tDr1ll", "ntp trusted-key 1", "ntp authenticate"],
+      "order": "any",
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "The key, the trust and the switch that turns checking on."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.clock-set.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ntp",
+    "atoms": ["ntp.clock-set"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Set the clock of SW1 to 08:00:00 on 1 March 2026.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["clock set 08:00:00 1 Mar 2026"],
+      "order": "strict",
+      "alternatives": [
+        ["clock set 08:00:00 Mar 1 2026"],
+        ["clock set 08:00:00 1 March 2026"],
+        ["clock set 08:00:00 March 1 2026"]
+      ],
+      "nameCase": "insensitive"
+    },
+    "explanation": {
+      "en": "clock set <time> <day> <month> <year>, in privileged EXEC mode."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.clock-timezone.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ntp",
+    "atoms": ["ntp.clock-timezone"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Set R1's time zone to TRT, 3 hours ahead of UTC.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["clock timezone TRT 3"],
+      "order": "strict",
+      "nameCase": "insensitive"
+    },
+    "explanation": {
+      "en": "clock timezone <name> <offset> is a global command."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.show-ntp-associations.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ntp",
+    "atoms": ["ntp.show-ntp-associations"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Show which NTP server R2 is synchronized to.",
+    "context": {
+      "device": "R2",
+      "mode": "priv-exec",
+      "prompt": "R2#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ntp associations"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The server marked * is the one R2 follows."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.show-ntp-status.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ntp",
+    "atoms": ["ntp.show-ntp-status"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Check whether R2's clock is synchronized and at which stratum.",
+    "context": {
+      "device": "R2",
+      "mode": "priv-exec",
+      "prompt": "R2#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ntp status"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ntp status starts with \"Clock is synchronized, stratum …\"."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.show-clock.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ntp",
+    "atoms": ["ntp.show-clock"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Show R2's time and where it comes from.",
+    "context": {
+      "device": "R2",
+      "mode": "priv-exec",
+      "prompt": "R2#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show clock detail"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "detail adds \"Time source is NTP\" (or user configuration)."
+    },
+    "status": "review"
+  }
+]

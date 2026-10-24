@@ -1,0 +1,212 @@
+[
+  {
+    "id": "nat.inside-outside",
+    "topicId": "nat",
+    "kind": "config",
+    "mode": "config-if",
+    "syntax": "ip nat {inside|outside}",
+    "example": "ip nat inside",
+    "title": "Mark the inside and outside interfaces",
+    "purpose": {
+      "en": "Tells NAT which interfaces face the private network (inside) and which face the Internet (outside). Translation happens only between them."
+    },
+    "gotchas": [
+      {
+        "en": "Swapping inside and outside makes every translation fail."
+      }
+    ],
+    "verifyWith": ["nat.show-translations"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ]
+  },
+  {
+    "id": "nat.static",
+    "topicId": "nat",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip nat inside source static <inside-local> <inside-global>",
+    "example": "ip nat inside source static 192.168.1.50 203.0.113.20",
+    "title": "Static NAT",
+    "purpose": {
+      "en": "Maps one private (inside local) address to one public (inside global) address, permanently, in both directions. Used for servers that must be reached from outside."
+    },
+    "verifyWith": ["nat.show-translations"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ]
+  },
+  {
+    "id": "nat.pool",
+    "topicId": "nat",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip nat pool <name> <first-ip> <last-ip> {netmask <mask>|prefix-length <n>}",
+    "example": "ip nat pool PUBLIC 203.0.113.10 203.0.113.20 netmask 255.255.255.0",
+    "title": "Define a NAT pool",
+    "purpose": {
+      "en": "Defines a range of public addresses that dynamic NAT (or PAT) can use."
+    },
+    "verifyWith": ["nat.show-statistics"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ]
+  },
+  {
+    "id": "nat.dynamic",
+    "topicId": "nat",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip nat inside source list <acl> pool <name>",
+    "example": "ip nat inside source list 1 pool PUBLIC",
+    "title": "Dynamic NAT",
+    "purpose": {
+      "en": "Translates the inside addresses an ACL permits to free addresses from a pool, one public address per inside host at a time."
+    },
+    "gotchas": [
+      {
+        "en": "When the pool runs out, further hosts are not translated."
+      }
+    ],
+    "verifyWith": ["nat.show-translations"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ]
+  },
+  {
+    "id": "nat.pat",
+    "topicId": "nat",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip nat inside source list <acl> {interface <interface>|pool <name>} overload",
+    "example": "ip nat inside source list 1 interface g0/1 overload",
+    "title": "PAT (NAT overload)",
+    "purpose": {
+      "en": "Translates many inside hosts to one public address (the outside interface's or a pool's), telling them apart by port numbers."
+    },
+    "verifyWith": ["nat.show-translations"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ]
+  },
+  {
+    "id": "nat.show-translations",
+    "topicId": "nat",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip nat translations [verbose]",
+    "example": "show ip nat translations",
+    "title": "Show the NAT translation table",
+    "purpose": {
+      "en": "Lists the current translations: inside global, inside local, outside local and outside global, with ports for PAT."
+    },
+    "lookFor": {
+      "en": "Static entries show --- for the outside columns; PAT entries show address:port pairs."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ]
+  },
+  {
+    "id": "nat.show-statistics",
+    "topicId": "nat",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip nat statistics",
+    "example": "show ip nat statistics",
+    "title": "Show NAT statistics",
+    "purpose": {
+      "en": "Shows the inside and outside interfaces, the number of translations, hits and misses, and pool usage."
+    },
+    "lookFor": {
+      "en": "\"Outside interfaces:\" / \"Inside interfaces:\" (are they right?), \"Hits\" and \"Misses\", and the pool \"allocated\" count."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ]
+  },
+  {
+    "id": "nat.clear",
+    "topicId": "nat",
+    "kind": "exec",
+    "mode": "priv-exec",
+    "syntax": "clear ip nat translation *",
+    "example": "clear ip nat translation *",
+    "title": "Clear the dynamic translations",
+    "purpose": {
+      "en": "Deletes the dynamic entries in the NAT table (static entries stay), e.g. after changing the NAT configuration."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ]
+  },
+  {
+    "id": "nat.terms",
+    "topicId": "nat",
+    "kind": "fact",
+    "title": "NAT address terms",
+    "purpose": {
+      "en": "Inside local = the host's private address. Inside global = the public address it is translated to. Outside global = the real address of the remote host. Outside local = how the remote host appears inside (usually the same as outside global)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ]
+  },
+  {
+    "id": "nat.private-ranges",
+    "topicId": "nat",
+    "kind": "fact",
+    "title": "Private IPv4 ranges (RFC 1918)",
+    "purpose": {
+      "en": "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are private: not routed on the Internet, so they need NAT to reach it."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ]
+  },
+  {
+    "id": "nat.pat-ports",
+    "topicId": "nat",
+    "kind": "fact",
+    "title": "How PAT tells hosts apart",
+    "purpose": {
+      "en": "PAT gives each inside connection a unique source port on the shared public address, so return traffic can be sent to the right inside host."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ]
+  }
+]

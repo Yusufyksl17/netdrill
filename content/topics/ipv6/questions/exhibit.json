@@ -1,0 +1,235 @@
+[
+  {
+    "id": "ipv6.show-ipv6-interface-brief.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.show-ipv6-interface-brief", "ipv6.eui-64-process", "ipv6.link-local"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ipv6 interface brief",
+        "source": "authored",
+        "lines": [
+          "GigabitEthernet0/0     [up/up]",
+          "    FE80::1",
+          "    2001:DB8:1::1",
+          "GigabitEthernet0/1     [up/up]",
+          "    FE80::250:56FF:FEAA:BB01",
+          "    2001:DB8:2:0:250:56FF:FEAA:BB01",
+          "GigabitEthernet0/2     [administratively down/down]",
+          "    unassigned"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "How was the global address of G0/1 most likely built?",
+        "options": [
+          {
+            "id": "a",
+            "text": "EUI-64"
+          },
+          {
+            "id": "b",
+            "text": "Static, typed in full"
+          },
+          {
+            "id": "c",
+            "text": "DHCPv6"
+          },
+          {
+            "id": "d",
+            "text": "It is link-local"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "What does the link-local address of G0/0 tell you?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It was set by hand with link-local"
+          },
+          {
+            "id": "b",
+            "text": "It was built with EUI-64"
+          },
+          {
+            "id": "c",
+            "text": "IPv6 routing is off"
+          },
+          {
+            "id": "d",
+            "text": "G0/0 has no global address"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "Which interface has no IPv6 configured? (for example g0/1)",
+        "accept": ["g0/2", "gi0/2", "gigabitethernet0/2"]
+      },
+      {
+        "id": "i4",
+        "type": "mcq",
+        "stem": "Which MAC address does G0/1 have?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0050.56aa.bb01"
+          },
+          {
+            "id": "b",
+            "text": "0250.56aa.bb01"
+          },
+          {
+            "id": "c",
+            "text": "0250.56ff.feaa"
+          },
+          {
+            "id": "d",
+            "text": "ffff.feaa.bb01"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "Look for FF:FE in the middle of the interface ID."
+    },
+    "explanation": {
+      "en": "FFFE in the middle of G0/1's interface ID shows EUI-64; undo the bit flip (02 → 00) to get MAC 0050.56aa.bb01. FE80::1 is too short to be automatic, so it was set with link-local. G0/2 is unassigned."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.show-ipv6-route.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.show-ipv6-route", "ipv6.ipv6-route"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ipv6 route",
+        "source": "authored",
+        "lines": [
+          "IPv6 Routing Table - default - 6 entries",
+          "Codes: C - Connected, L - Local, S - Static, O - OSPF Intra",
+          "S   ::/0 [1/0]",
+          "     via 2001:DB8:12::2",
+          "C   2001:DB8:1::/64 [0/0]",
+          "     via GigabitEthernet0/0, directly connected",
+          "L   2001:DB8:1::1/128 [0/0]",
+          "     via GigabitEthernet0/0, receive",
+          "C   2001:DB8:12::/64 [0/0]",
+          "     via GigabitEthernet0/1, directly connected",
+          "L   2001:DB8:12::1/128 [0/0]",
+          "     via GigabitEthernet0/1, receive",
+          "L   FF00::/8 [0/0]",
+          "     via Null0, receive"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Where does R1 send a packet for 2001:db8:99::5?",
+        "options": [
+          {
+            "id": "a",
+            "text": "To 2001:DB8:12::2"
+          },
+          {
+            "id": "b",
+            "text": "Out G0/0"
+          },
+          {
+            "id": "c",
+            "text": "It drops it"
+          },
+          {
+            "id": "d",
+            "text": "To FF00::/8"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "What is 2001:DB8:1::1/128 marked L?",
+        "options": [
+          {
+            "id": "a",
+            "text": "R1's own address on G0/0"
+          },
+          {
+            "id": "b",
+            "text": "A neighbor on G0/0"
+          },
+          {
+            "id": "c",
+            "text": "A static host route"
+          },
+          {
+            "id": "d",
+            "text": "The link-local address"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "Which command created the S route?",
+        "accept": ["ipv6 route ::/0 2001:db8:12::2"]
+      }
+    ],
+    "explanation": {
+      "en": "No specific route matches 2001:db8:99::5, so the default route ::/0 sends it to 2001:DB8:12::2. L routes are the router's own addresses as /128."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,253 @@
+[
+  {
+    "id": "dai.purpose.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dai",
+    "atoms": ["dai.purpose"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Which attack does Dynamic ARP Inspection stop?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ARP spoofing (man-in-the-middle)"
+      },
+      {
+        "id": "b",
+        "text": "A rogue DHCP server"
+      },
+      {
+        "id": "c",
+        "text": "MAC flooding"
+      },
+      {
+        "id": "d",
+        "text": "A broadcast storm"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "That is DHCP snooping."
+      },
+      "c": {
+        "en": "That is port security."
+      },
+      "d": {
+        "en": "That is storm control / STP."
+      }
+    },
+    "explanation": {
+      "en": "DAI drops ARP packets whose MAC-to-IP pairing does not match the binding table."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dai.enable.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dai",
+    "atoms": ["dai.enable", "dai.purpose"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Which table does DAI check ARP packets against?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The DHCP snooping binding table"
+      },
+      {
+        "id": "b",
+        "text": "The MAC address table"
+      },
+      {
+        "id": "c",
+        "text": "The routing table"
+      },
+      {
+        "id": "d",
+        "text": "The CAM table of the router"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "DAI uses the MAC/IP/port bindings that DHCP snooping recorded (or an ARP ACL)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dai.trust.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dai",
+    "atoms": ["dai.trust"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Which ports should normally be DAI trusted?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Uplinks to other switches and routers"
+      },
+      {
+        "id": "b",
+        "text": "All access ports"
+      },
+      {
+        "id": "c",
+        "text": "Ports with PCs that use static IPs"
+      },
+      {
+        "id": "d",
+        "text": "No port"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "ARP coming from other infrastructure devices is checked where it entered the network, so uplinks are trusted."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dai.limit-rate.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dai",
+    "atoms": ["dai.limit-rate"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "What is the default DAI rate limit on an untrusted port?",
+    "options": [
+      {
+        "id": "a",
+        "text": "15 ARP packets per second"
+      },
+      {
+        "id": "b",
+        "text": "100 packets per second"
+      },
+      {
+        "id": "c",
+        "text": "No limit"
+      },
+      {
+        "id": "d",
+        "text": "1 packet per second"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Untrusted ports allow 15 pps by default; above that the port is err-disabled."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dai.enable.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dai",
+    "atoms": ["dai.enable"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "DAI is on for VLAN 10 but DHCP snooping is not. A PC with a correct DHCP address cannot ARP for its gateway. Why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "There are no bindings, so its ARP packets are dropped"
+      },
+      {
+        "id": "b",
+        "text": "DAI needs a reload"
+      },
+      {
+        "id": "c",
+        "text": "The gateway must be trusted"
+      },
+      {
+        "id": "d",
+        "text": "The rate limit is too low"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "With no binding table entry (and no ARP ACL), an untrusted port's ARP cannot be validated and is dropped."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dai.validate.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dai",
+    "atoms": ["dai.validate"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "An engineer types \"ip arp inspection validate src-mac\" and then \"ip arp inspection validate ip\". Which checks are active?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only ip"
+      },
+      {
+        "id": "b",
+        "text": "src-mac and ip"
+      },
+      {
+        "id": "c",
+        "text": "None"
+      },
+      {
+        "id": "d",
+        "text": "All three"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Each validate line replaces the last one; put all checks in one line."
+    },
+    "status": "review"
+  }
+]

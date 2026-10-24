@@ -1,0 +1,145 @@
+[
+  {
+    "id": "ipv6.address-types.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.address-types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Which two prefixes are NOT routed on the Internet? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "FE80::/10"
+      },
+      {
+        "id": "b",
+        "text": "FC00::/7"
+      },
+      {
+        "id": "c",
+        "text": "2000::/3"
+      },
+      {
+        "id": "d",
+        "text": "2001:db8:100::/48"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "Link-local never leaves the link and unique local is private, like 10.0.0.0/8 in IPv4."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.ipv6-address.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.ipv6-address", "ipv6.link-local", "ipv6.show-ipv6-interface-brief"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "G0/0 has only \"ipv6 address 2001:db8:1::1/64\". Which two addresses appear in show ipv6 interface brief? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "A FE80:: link-local address"
+      },
+      {
+        "id": "b",
+        "text": "2001:DB8:1::1"
+      },
+      {
+        "id": "c",
+        "text": "FF02::1"
+      },
+      {
+        "id": "d",
+        "text": "::1"
+      },
+      {
+        "id": "e",
+        "text": "2001:DB8:1::"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "The interface creates its link-local address automatically. Multicast groups are listed only in show ipv6 interface."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.ndp-slaac.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.ndp-slaac"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Which two NDP messages do a host and router use for SLAAC? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "Router Solicitation"
+      },
+      {
+        "id": "b",
+        "text": "Router Advertisement"
+      },
+      {
+        "id": "c",
+        "text": "Neighbor Redirect"
+      },
+      {
+        "id": "d",
+        "text": "DHCPv6 Request"
+      },
+      {
+        "id": "e",
+        "text": "ARP Reply"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "The host asks with an RS and the router answers with an RA carrying the prefix."
+    },
+    "status": "review"
+  }
+]

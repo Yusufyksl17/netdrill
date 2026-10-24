@@ -1,0 +1,302 @@
+[
+  {
+    "id": "syslog.logging-host.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "syslog",
+    "atoms": ["syslog.logging-host"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      }
+    },
+    "stem": "Send SW1's log messages to the syslog server {ip}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["logging host {ip}"],
+      "order": "strict",
+      "alternatives": [["logging {ip}"]]
+    },
+    "explanation": {
+      "en": "logging host <address> adds a syslog server."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.logging-trap.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "syslog",
+    "atoms": ["syslog.logging-trap"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "params": {
+      "lv": {
+        "kind": "choice",
+        "values": ["warnings", "errors", "notifications", "critical"]
+      }
+    },
+    "stem": "Send messages of level {lv} and more severe to the syslog server.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["logging trap {lv}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "logging trap sets the server's level; numbers and names both work."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.logging-console.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "syslog",
+    "atoms": ["syslog.logging-console"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Show only levels 0 to 3 on R1's console.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["logging console errors"],
+      "order": "strict",
+      "alternatives": [["logging console 3"]]
+    },
+    "explanation": {
+      "en": "errors is level 3."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.logging-buffered.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "syslog",
+    "atoms": ["syslog.logging-buffered"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Keep log messages in a 16384-byte buffer in RAM on R1.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["logging buffered 16384"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "logging buffered <size> stores messages for show logging."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.logging-monitor.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "syslog",
+    "atoms": ["syslog.logging-monitor"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Send every level of message to SSH and Telnet sessions on R1.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["logging monitor debugging"],
+      "order": "strict",
+      "alternatives": [["logging monitor 7"]]
+    },
+    "explanation": {
+      "en": "debugging (7) includes every level."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.terminal-monitor.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "syslog",
+    "atoms": ["syslog.terminal-monitor"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "You are on R1 by SSH. Show the log messages in this session.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["terminal monitor"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "terminal monitor copies log messages to your VTY session."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.service-timestamps.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "syslog",
+    "atoms": ["syslog.service-timestamps"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Add the date and time, with milliseconds, to R1's log messages.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["service timestamps log datetime msec"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "service timestamps log datetime msec."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.service-sequence.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "syslog",
+    "atoms": ["syslog.service-sequence"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Number each log message on R1.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["service sequence-numbers"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "service sequence-numbers adds a counter in front of each message."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.show-logging.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "syslog",
+    "atoms": ["syslog.show-logging"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Show R1's logging levels and the messages in its buffer.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show logging"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show logging lists each destination's level and the buffered messages."
+    },
+    "status": "review"
+  }
+]

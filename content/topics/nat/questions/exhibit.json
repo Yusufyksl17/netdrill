@@ -1,0 +1,127 @@
+[
+  {
+    "id": "nat.show-translations.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "nat",
+    "atoms": ["nat.show-translations", "nat.terms", "nat.pat", "nat.static"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip nat translations",
+        "source": "authored",
+        "lines": [
+          "Pro Inside global        Inside local          Outside local         Outside global",
+          "tcp 203.0.113.5:51034    192.168.1.10:51034    198.51.100.7:80       198.51.100.7:80",
+          "tcp 203.0.113.5:1024     192.168.1.11:51034    198.51.100.7:80       198.51.100.7:80",
+          "--- 203.0.113.20         192.168.1.50          ---                   ---"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "Which public address does 192.168.1.11 use?",
+        "accept": ["203.0.113.5"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Which NAT type serves 192.168.1.10 and 192.168.1.11?",
+        "options": [
+          {
+            "id": "a",
+            "text": "PAT"
+          },
+          {
+            "id": "b",
+            "text": "Static NAT"
+          },
+          {
+            "id": "c",
+            "text": "Dynamic NAT without overload"
+          },
+          {
+            "id": "d",
+            "text": "None"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "Why did 192.168.1.11 get port 1024 instead of 51034?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Port 51034 on 203.0.113.5 was already used by 192.168.1.10"
+          },
+          {
+            "id": "b",
+            "text": "The server asked for it"
+          },
+          {
+            "id": "c",
+            "text": "Static NAT changed it"
+          },
+          {
+            "id": "d",
+            "text": "It is random each packet"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i4",
+        "type": "mcq",
+        "stem": "What is the --- line?",
+        "options": [
+          {
+            "id": "a",
+            "text": "A static NAT entry for 192.168.1.50"
+          },
+          {
+            "id": "b",
+            "text": "A failed translation"
+          },
+          {
+            "id": "c",
+            "text": "A pool with no hosts"
+          },
+          {
+            "id": "d",
+            "text": "An outside host"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i5",
+        "type": "short-answer",
+        "stem": "What is the outside global address of the web server?",
+        "accept": ["198.51.100.7"]
+      }
+    ],
+    "hint": {
+      "en": "Inside local = private, inside global = public."
+    },
+    "explanation": {
+      "en": "Two hosts share 203.0.113.5 (PAT), told apart by port: the second gets a new port because 51034 is taken. The --- line is a static mapping, which exists even with no traffic."
+    },
+    "status": "review"
+  }
+]

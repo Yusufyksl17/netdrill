@@ -1,0 +1,127 @@
+[
+  {
+    "id": "syslog.message-format.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "syslog",
+    "atoms": ["syslog.message-format", "syslog.severity-levels", "syslog.logging-trap"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show logging",
+        "source": "authored",
+        "lines": [
+          "Syslog logging: enabled (0 messages dropped, 0 messages rate-limited, 0 flushes, 0 overruns)",
+          "    Console logging: level debugging, 41 messages logged",
+          "    Monitor logging: level debugging, 0 messages logged",
+          "    Buffer logging:  level debugging, 41 messages logged",
+          "    Trap logging: level warnings, 12 message lines logged",
+          "        Logging to 10.0.0.5  (udp port 514)",
+          "",
+          "Log Buffer (16384 bytes):",
+          "000044: *Oct 24 14:02:11.315: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to down",
+          "000045: *Oct 24 14:02:12.317: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "Which address is the syslog server?",
+        "accept": ["10.0.0.5"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Which of the two buffered messages also went to the syslog server?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Only 000044"
+          },
+          {
+            "id": "b",
+            "text": "Only 000045"
+          },
+          {
+            "id": "c",
+            "text": "Both"
+          },
+          {
+            "id": "d",
+            "text": "Neither"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "Which command produced the numbers 000044 and 000045?",
+        "options": [
+          {
+            "id": "a",
+            "text": "service sequence-numbers"
+          },
+          {
+            "id": "b",
+            "text": "service timestamps log datetime msec"
+          },
+          {
+            "id": "c",
+            "text": "logging buffered"
+          },
+          {
+            "id": "d",
+            "text": "logging trap"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i4",
+        "type": "mcq",
+        "stem": "Which facility logged message 000045?",
+        "options": [
+          {
+            "id": "a",
+            "text": "LINEPROTO"
+          },
+          {
+            "id": "b",
+            "text": "UPDOWN"
+          },
+          {
+            "id": "c",
+            "text": "LINK"
+          },
+          {
+            "id": "d",
+            "text": "SYS"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "Find the trap level, then the number in each message."
+    },
+    "explanation": {
+      "en": "Trap logging is warnings (4), so the server gets levels 0–4: %LINK-3 goes, %LINEPROTO-5 does not. The leading numbers come from service sequence-numbers; the facility is the first part after %."
+    },
+    "status": "review"
+  }
+]

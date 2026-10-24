@@ -1,0 +1,74 @@
+[
+  {
+    "id": "host-os.ipconfig-all.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "host-os",
+    "atoms": ["host-os.ipconfig-all", "host-os.ip-address", "host-os.ifconfig"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Match each system with its address command.",
+    "pairs": [
+      {
+        "left": "Windows",
+        "right": "ipconfig /all"
+      },
+      {
+        "left": "Linux",
+        "right": "ip address"
+      },
+      {
+        "left": "macOS",
+        "right": "ifconfig"
+      }
+    ],
+    "extraRight": ["show ip interface brief"],
+    "explanation": {
+      "en": "ipconfig on Windows, ip address on Linux (ifconfig is legacy there), ifconfig on macOS."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.route-print.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "host-os",
+    "atoms": ["host-os.route-print", "host-os.ip-route", "host-os.netstat-rn"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Match each system with its routing table command.",
+    "pairs": [
+      {
+        "left": "Windows",
+        "right": "route print"
+      },
+      {
+        "left": "Linux",
+        "right": "ip route"
+      },
+      {
+        "left": "macOS",
+        "right": "netstat -rn"
+      }
+    ],
+    "extraRight": ["ipconfig /renew"],
+    "explanation": {
+      "en": "All three show the default route to the gateway."
+    },
+    "status": "review"
+  }
+]

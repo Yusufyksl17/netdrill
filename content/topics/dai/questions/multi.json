@@ -1,0 +1,47 @@
+[
+  {
+    "id": "dai.purpose.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "dai",
+    "atoms": ["dai.purpose", "dai.enable"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Which two statements about DAI are true? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "It inspects ARP only on untrusted ports"
+      },
+      {
+        "id": "b",
+        "text": "It uses the DHCP snooping bindings"
+      },
+      {
+        "id": "c",
+        "text": "It checks every IP packet"
+      },
+      {
+        "id": "d",
+        "text": "It replaces port security"
+      },
+      {
+        "id": "e",
+        "text": "It is configured per interface only"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "DAI checks ARP, on untrusted ports, against the bindings; it is enabled per VLAN."
+    },
+    "status": "review"
+  }
+]

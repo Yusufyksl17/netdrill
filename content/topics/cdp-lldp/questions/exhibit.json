@@ -1,0 +1,105 @@
+[
+  {
+    "id": "cdp-lldp.show-cdp-neighbors.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.show-cdp-neighbors", "cdp-lldp.cdp-facts"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show cdp neighbors",
+        "source": "authored",
+        "lines": [
+          "Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge",
+          "                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone",
+          "",
+          "Device ID    Local Intrfce   Holdtme    Capability   Platform    Port ID",
+          "R1           Fas 0/24        142            R S I    CISCO2911   Gig 0/1",
+          "SW2          Gig 0/1         163            S I      2960        Gig 0/2"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "Which interface of R1 is cabled to SW1?",
+        "accept": ["Gig 0/1", "Gi0/1", "G0/1", "GigabitEthernet0/1"]
+      },
+      {
+        "id": "i2",
+        "type": "short-answer",
+        "stem": "Which local interface of SW1 leads to SW2?",
+        "accept": ["Gig 0/1", "Gi0/1", "G0/1", "GigabitEthernet0/1"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "If SW2 stops sending CDP now, about how long until it disappears from this list?",
+        "options": [
+          {
+            "id": "a",
+            "text": "About 163 seconds"
+          },
+          {
+            "id": "b",
+            "text": "60 seconds"
+          },
+          {
+            "id": "c",
+            "text": "180 seconds"
+          },
+          {
+            "id": "d",
+            "text": "Immediately"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i4",
+        "type": "mcq",
+        "stem": "Which command would also show R1's IP address?",
+        "options": [
+          {
+            "id": "a",
+            "text": "show cdp entry R1"
+          },
+          {
+            "id": "b",
+            "text": "show cdp interface"
+          },
+          {
+            "id": "c",
+            "text": "show cdp"
+          },
+          {
+            "id": "d",
+            "text": "show lldp neighbors"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "hint": {
+      "en": "Local Intrfce is this switch; Port ID is the other end."
+    },
+    "explanation": {
+      "en": "Local Intrfce is SW1's port and Port ID is the neighbor's. Holdtme counts down from 180; the entry expires when it reaches 0. show cdp entry R1 (or detail) adds the address."
+    },
+    "status": "review"
+  }
+]

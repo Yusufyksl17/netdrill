@@ -19,7 +19,8 @@ describe('content preview', () => {
     for (const outcome of screen.getAllByText(/^(correct|partial|incorrect)$/)) {
       expect(outcome.textContent).toBe('correct');
     }
-  });
+    // The page grades every item of the first topic; slow under a full parallel run.
+  }, 30_000);
 
   it('switches topics and grades a typed answer', async () => {
     renderAt('/content-preview');

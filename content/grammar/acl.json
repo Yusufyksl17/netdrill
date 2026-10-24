@@ -1,0 +1,126 @@
+{
+  "id": "acl",
+  "modes": {
+    "global": [
+      {
+        "pattern": "access-list <number:1-99> {permit|deny} {<ipv4> [<wildcard>]|host <ipv4>|any}",
+        "atom": "acl.standard-numbered",
+        "negatable": true,
+        "noPattern": "access-list <number:1-99>"
+      },
+      {
+        "pattern": "access-list <number:1300-1999> {permit|deny} {<ipv4> [<wildcard>]|host <ipv4>|any}",
+        "atom": "acl.standard-numbered",
+        "negatable": true,
+        "noPattern": "access-list <number:1300-1999>"
+      },
+      {
+        "pattern": "access-list <number:100-199> {permit|deny} {ip|icmp} {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any}",
+        "atom": "acl.extended-numbered",
+        "negatable": true,
+        "noPattern": "access-list <number:100-199>"
+      },
+      {
+        "pattern": "access-list <number:100-199> {permit|deny} tcp {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any} [eq {<number:0-65535>|www|telnet|ftp|smtp|pop3|domain}]",
+        "atom": "acl.extended-numbered"
+      },
+      {
+        "pattern": "access-list <number:100-199> {permit|deny} udp {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any} [eq {<number:0-65535>|domain|tftp|snmp|ntp|bootps|bootpc}]",
+        "atom": "acl.extended-numbered"
+      },
+      {
+        "pattern": "access-list <number:2000-2699> {permit|deny} {ip|icmp} {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any}",
+        "atom": "acl.extended-numbered",
+        "negatable": true,
+        "noPattern": "access-list <number:2000-2699>"
+      },
+      {
+        "pattern": "access-list <number:2000-2699> {permit|deny} tcp {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any} [eq {<number:0-65535>|www|telnet|ftp|smtp|pop3|domain}]",
+        "atom": "acl.extended-numbered"
+      },
+      {
+        "pattern": "access-list <number:2000-2699> {permit|deny} udp {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any} [eq {<number:0-65535>|domain|tftp|snmp|ntp|bootps|bootpc}]",
+        "atom": "acl.extended-numbered"
+      },
+      {
+        "pattern": "access-list <number:1-2699> remark <line>",
+        "atom": "acl.remark"
+      },
+      {
+        "pattern": "ip access-list standard <word>",
+        "enters": "config-std-nacl",
+        "atom": "acl.named-standard",
+        "negatable": true,
+        "noPattern": "ip access-list standard <word>"
+      },
+      {
+        "pattern": "ip access-list extended <word>",
+        "enters": "config-ext-nacl",
+        "atom": "acl.named-extended",
+        "negatable": true,
+        "noPattern": "ip access-list extended <word>"
+      }
+    ],
+    "config-std-nacl": [
+      {
+        "pattern": "[<number:1-2147483647>] {permit|deny} {<ipv4> [<wildcard>]|host <ipv4>|any}",
+        "atom": "acl.named-entry",
+        "negatable": true,
+        "noPattern": "<number:1-2147483647>"
+      },
+      {
+        "pattern": "remark <line>",
+        "atom": "acl.remark"
+      }
+    ],
+    "config-ext-nacl": [
+      {
+        "pattern": "[<number:1-2147483647>] {permit|deny} {ip|icmp} {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any}",
+        "atom": "acl.named-entry",
+        "negatable": true,
+        "noPattern": "<number:1-2147483647>"
+      },
+      {
+        "pattern": "[<number:1-2147483647>] {permit|deny} tcp {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any} [eq {<number:0-65535>|www|telnet|ftp|smtp|pop3|domain}]",
+        "atom": "acl.named-entry"
+      },
+      {
+        "pattern": "[<number:1-2147483647>] {permit|deny} udp {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any} [eq {<number:0-65535>|domain|tftp|snmp|ntp|bootps|bootpc}]",
+        "atom": "acl.named-entry"
+      },
+      {
+        "pattern": "remark <line>",
+        "atom": "acl.remark"
+      }
+    ],
+    "config-if": [
+      {
+        "pattern": "ip access-group <word> {in|out}",
+        "atom": "acl.access-group",
+        "negatable": true,
+        "models": ["isr2911", "isr4321", "c3560", "c3650"]
+      }
+    ],
+    "config-subif": [
+      {
+        "pattern": "ip access-group <word> {in|out}",
+        "atom": "acl.access-group",
+        "negatable": true
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "show access-lists [<word>]",
+        "atom": "acl.show-access-lists"
+      },
+      {
+        "pattern": "show ip access-lists [<word>]",
+        "atom": "acl.show-access-lists"
+      }
+    ]
+  },
+  "siblings": {
+    "config-std-nacl": ["default", "deny", "exit", "no", "permit", "remark"],
+    "config-ext-nacl": ["default", "deny", "dynamic", "evaluate", "exit", "no", "permit", "remark"]
+  }
+}

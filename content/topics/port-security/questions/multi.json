@@ -1,0 +1,95 @@
+[
+  {
+    "id": "port-security.violation.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "port-security",
+    "atoms": ["port-security.violation"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Which two happen in shutdown violation mode? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "The port goes to err-disabled"
+      },
+      {
+        "id": "b",
+        "text": "The violation counter increases"
+      },
+      {
+        "id": "c",
+        "text": "Only the bad frames are dropped and the port stays up"
+      },
+      {
+        "id": "d",
+        "text": "The MAC address table is cleared"
+      },
+      {
+        "id": "e",
+        "text": "The switch reloads"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "shutdown err-disables the port, logs and counts the violation."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.show-port-security-interface.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "port-security",
+    "atoms": [
+      "port-security.show-port-security-interface",
+      "port-security.show-port-security-address"
+    ],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Which two commands show the secure MAC addresses or their count on F0/1? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "show port-security interface f0/1"
+      },
+      {
+        "id": "b",
+        "text": "show port-security address"
+      },
+      {
+        "id": "c",
+        "text": "show ip interface brief"
+      },
+      {
+        "id": "d",
+        "text": "show vlan brief"
+      },
+      {
+        "id": "e",
+        "text": "show cdp neighbors"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "The interface view shows counts and the last address; the address view lists every secure MAC."
+    },
+    "status": "review"
+  }
+]

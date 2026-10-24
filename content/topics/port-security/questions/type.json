@@ -1,0 +1,369 @@
+[
+  {
+    "id": "port-security.enable.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "port-security",
+    "atoms": ["port-security.enable"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "F0/1 of SW1 is already an access port. Turn on port security.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface f0/1"]
+    },
+    "answer": {
+      "lines": ["switchport port-security"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "switchport port-security turns the feature on."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.enable.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "port-security",
+    "atoms": ["port-security.enable"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "choice",
+        "values": ["3", "6", "8", "15"]
+      }
+    },
+    "stem": "F0/{n} of SW1 is still a dynamic port. Make it an access port and turn on port security.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface f0/{n}"]
+    },
+    "answer": {
+      "lines": ["switchport mode access", "switchport port-security"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Port security needs a static access port first."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.maximum.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "port-security",
+    "atoms": ["port-security.maximum"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "params": {
+      "m": {
+        "kind": "choice",
+        "values": ["2", "3", "4", "5"]
+      }
+    },
+    "stem": "Allow up to {m} secure MAC addresses on F0/1.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface f0/1"]
+    },
+    "answer": {
+      "lines": ["switchport port-security maximum {m}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "maximum sets how many addresses are allowed."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.mac-address.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "port-security",
+    "atoms": ["port-security.mac-address"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Allow only the PC with MAC 0050.7966.6801 on F0/1.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface f0/1"]
+    },
+    "answer": {
+      "lines": ["switchport port-security mac-address 0050.7966.6801"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "A static secure address."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.sticky.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "port-security",
+    "atoms": ["port-security.sticky"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Make F0/1 learn its secure MAC addresses and keep them in the configuration.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface f0/1"]
+    },
+    "answer": {
+      "lines": ["switchport port-security mac-address sticky"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "sticky writes learned addresses to the running-config."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.violation.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "port-security",
+    "atoms": ["port-security.violation"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "On F0/1, drop frames from unknown MACs and log a message, without shutting the port.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface f0/1"]
+    },
+    "answer": {
+      "lines": ["switchport port-security violation restrict"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "restrict drops, logs and counts."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.violation.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "port-security",
+    "atoms": ["port-security.violation"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "On F0/1, drop frames from unknown MACs silently.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface f0/1"]
+    },
+    "answer": {
+      "lines": ["switchport port-security violation protect"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "protect drops without logging."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.aging.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "port-security",
+    "atoms": ["port-security.aging"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Make secure addresses on F0/1 age out after 10 minutes.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface f0/1"]
+    },
+    "answer": {
+      "lines": ["switchport port-security aging time 10"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "aging time <minutes>."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.show-port-security-interface.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "port-security",
+    "atoms": ["port-security.show-port-security-interface"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "params": {
+      "i": {
+        "kind": "choice",
+        "values": ["f0/1", "f0/2", "f0/5", "f0/10"]
+      }
+    },
+    "stem": "Show the port security status and violation count of {i}.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show port-security interface {i}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show port-security interface <port>."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.show-port-security-address.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "port-security",
+    "atoms": ["port-security.show-port-security-address"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "List all secure MAC addresses on SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show port-security address"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show port-security address lists every secure MAC and its type."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.show-port-security.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "port-security",
+    "atoms": ["port-security.show-port-security"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Show a one-line port security summary for every secured port on SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show port-security"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show port-security gives one line per port."
+    },
+    "status": "review"
+  }
+]

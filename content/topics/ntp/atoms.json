@@ -1,0 +1,274 @@
+[
+  {
+    "id": "ntp.ntp-server",
+    "topicId": "ntp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ntp server <ip-address> [prefer] [key <key-id>]",
+    "example": "ntp server 10.0.0.1",
+    "title": "Use an NTP server",
+    "purpose": {
+      "en": "Makes the device an NTP client of the given server, so its clock follows the server."
+    },
+    "anatomy": [
+      {
+        "token": "prefer",
+        "meaning": {
+          "en": "Use this server first when several are configured"
+        }
+      },
+      {
+        "token": "key 1",
+        "meaning": {
+          "en": "Authenticate the server with key 1"
+        }
+      }
+    ],
+    "verifyWith": ["ntp.show-ntp-associations", "ntp.show-ntp-status"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ]
+  },
+  {
+    "id": "ntp.ntp-master",
+    "topicId": "ntp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ntp master [<stratum>]",
+    "example": "ntp master 3",
+    "title": "Act as an NTP server from the local clock",
+    "purpose": {
+      "en": "Makes the device an authoritative NTP source using its own clock, for a lab or a network with no outside time source."
+    },
+    "defaults": {
+      "en": "Stratum 8 when no number is given."
+    },
+    "verifyWith": ["ntp.show-ntp-status"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ]
+  },
+  {
+    "id": "ntp.ntp-peer",
+    "topicId": "ntp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ntp peer <ip-address>",
+    "example": "ntp peer 10.0.0.2",
+    "title": "Peer with another NTP device",
+    "purpose": {
+      "en": "Symmetric mode: the two devices can sync to each other, whichever has the better time."
+    },
+    "verifyWith": ["ntp.show-ntp-associations"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ]
+  },
+  {
+    "id": "ntp.ntp-source",
+    "topicId": "ntp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ntp source <interface>",
+    "example": "ntp source loopback0",
+    "title": "Choose the source interface for NTP",
+    "purpose": {
+      "en": "Sends NTP packets from the address of this interface, usually a loopback that stays up."
+    },
+    "verifyWith": ["ntp.show-ntp-associations"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ]
+  },
+  {
+    "id": "ntp.ntp-update-calendar",
+    "topicId": "ntp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ntp update-calendar",
+    "example": "ntp update-calendar",
+    "title": "Keep the hardware calendar in sync",
+    "purpose": {
+      "en": "Copies the NTP time into the hardware calendar, so the right time survives a reload."
+    },
+    "verifyWith": ["ntp.show-clock"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ]
+  },
+  {
+    "id": "ntp.ntp-auth",
+    "topicId": "ntp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ntp authentication-key <id> md5 <key> · ntp trusted-key <id> · ntp authenticate",
+    "example": "ntp authentication-key 1 md5 N3tDr1ll",
+    "title": "Authenticate NTP servers",
+    "purpose": {
+      "en": "Accepts time only from servers that sign their packets with a shared key: define the key, trust it, turn authentication on, and name the key on the server line."
+    },
+    "gotchas": [
+      {
+        "en": "The client must also say which key the server uses: ntp server 10.0.0.1 key 1."
+      }
+    ],
+    "verifyWith": ["ntp.show-ntp-associations"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ]
+  },
+  {
+    "id": "ntp.clock-set",
+    "topicId": "ntp",
+    "kind": "exec",
+    "mode": "priv-exec",
+    "syntax": "clock set <hh:mm:ss> <day> <month> <year>",
+    "example": "clock set 14:30:00 24 Oct 2026",
+    "title": "Set the clock by hand",
+    "purpose": {
+      "en": "Sets the software clock manually, from privileged EXEC mode (not configuration mode)."
+    },
+    "gotchas": [
+      {
+        "en": "It is an EXEC command: in configuration mode it fails unless you add do."
+      }
+    ],
+    "verifyWith": ["ntp.show-clock"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ]
+  },
+  {
+    "id": "ntp.clock-timezone",
+    "topicId": "ntp",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "clock timezone <name> <hours-offset> [<minutes-offset>]",
+    "example": "clock timezone TRT 3",
+    "title": "Set the time zone",
+    "purpose": {
+      "en": "Gives the clock a time zone name and its offset from UTC, so times are shown in local time."
+    },
+    "verifyWith": ["ntp.show-clock"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ]
+  },
+  {
+    "id": "ntp.show-ntp-associations",
+    "topicId": "ntp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ntp associations",
+    "example": "show ntp associations",
+    "title": "Show the NTP servers and their state",
+    "purpose": {
+      "en": "Lists the configured NTP servers and peers with their stratum, reachability and which one is selected."
+    },
+    "lookFor": {
+      "en": "\"*\" before an address = the server the clock is synced to (sys.peer); st = its stratum; reach 377 = all of the last 8 polls answered, 0 = none."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ]
+  },
+  {
+    "id": "ntp.show-ntp-status",
+    "topicId": "ntp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ntp status",
+    "example": "show ntp status",
+    "title": "Show whether the clock is synchronized",
+    "purpose": {
+      "en": "One summary: synchronized or not, the device's own stratum and its reference."
+    },
+    "lookFor": {
+      "en": "\"Clock is synchronized, stratum 4, reference is 10.0.0.1\" (or \"Clock is unsynchronized\")."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ]
+  },
+  {
+    "id": "ntp.show-clock",
+    "topicId": "ntp",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show clock [detail]",
+    "example": "show clock detail",
+    "title": "Show the time",
+    "purpose": {
+      "en": "Shows the current time and date; detail adds where the time comes from."
+    },
+    "lookFor": {
+      "en": "\"Time source is NTP\" (or \"user configuration\"). A leading * means the time is not authoritative."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ]
+  },
+  {
+    "id": "ntp.stratum",
+    "topicId": "ntp",
+    "kind": "fact",
+    "title": "NTP stratum",
+    "purpose": {
+      "en": "Stratum is the distance from a reference clock: 1 is next to it, each hop adds 1, so a client is its server's stratum + 1. Up to 15 is usable; 16 means unsynchronized."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ]
+  },
+  {
+    "id": "ntp.ntp-facts",
+    "topicId": "ntp",
+    "kind": "fact",
+    "title": "Why NTP, and its port",
+    "purpose": {
+      "en": "NTP uses UDP port 123. Accurate, matching clocks make logs from different devices line up and keep time-based features (certificates, time-based ACLs) working."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ]
+  }
+]

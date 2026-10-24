@@ -1,0 +1,89 @@
+{
+  "id": "cdp-lldp",
+  "modes": {
+    "global": [
+      {
+        "pattern": "cdp run",
+        "atom": "cdp-lldp.cdp-run",
+        "negatable": true
+      },
+      {
+        "pattern": "cdp timer <number:5-254>",
+        "atom": "cdp-lldp.cdp-timers",
+        "negatable": true,
+        "noPattern": "cdp timer [<number:5-254>]"
+      },
+      {
+        "pattern": "cdp holdtime <number:10-255>",
+        "atom": "cdp-lldp.cdp-timers",
+        "negatable": true,
+        "noPattern": "cdp holdtime [<number:10-255>]"
+      },
+      {
+        "pattern": "lldp run",
+        "atom": "cdp-lldp.lldp-run",
+        "negatable": true
+      },
+      {
+        "pattern": "lldp timer <number:5-65534>",
+        "atom": "cdp-lldp.lldp-timers",
+        "negatable": true,
+        "noPattern": "lldp timer [<number:5-65534>]"
+      },
+      {
+        "pattern": "lldp holdtime <number:0-65535>",
+        "atom": "cdp-lldp.lldp-timers",
+        "negatable": true,
+        "noPattern": "lldp holdtime [<number:0-65535>]"
+      },
+      {
+        "pattern": "lldp reinit <number:2-5>",
+        "atom": "cdp-lldp.lldp-timers",
+        "negatable": true,
+        "noPattern": "lldp reinit [<number:2-5>]"
+      }
+    ],
+    "config-if": [
+      {
+        "pattern": "cdp enable",
+        "atom": "cdp-lldp.cdp-enable",
+        "negatable": true
+      },
+      {
+        "pattern": "lldp {transmit|receive}",
+        "atom": "cdp-lldp.lldp-tx-rx",
+        "negatable": true
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "show cdp neighbors [<interface>] [detail]",
+        "atom": "cdp-lldp.show-cdp-neighbors"
+      },
+      {
+        "pattern": "show cdp entry {<word>|*}",
+        "atom": "cdp-lldp.show-cdp-entry"
+      },
+      {
+        "pattern": "show cdp",
+        "atom": "cdp-lldp.show-cdp"
+      },
+      {
+        "pattern": "show cdp interface [<interface>]",
+        "atom": "cdp-lldp.show-cdp-interface"
+      },
+      {
+        "pattern": "show cdp traffic",
+        "atom": "cdp-lldp.show-cdp"
+      },
+      {
+        "pattern": "show lldp neighbors [detail]",
+        "atom": "cdp-lldp.show-lldp-neighbors"
+      },
+      {
+        "pattern": "show lldp",
+        "atom": "cdp-lldp.show-lldp"
+      }
+    ]
+  }
+}

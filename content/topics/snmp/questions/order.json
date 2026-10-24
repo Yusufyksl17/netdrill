@@ -1,0 +1,53 @@
+[
+  {
+    "id": "snmp.snmp-host.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "snmp",
+    "atoms": ["snmp.community", "snmp.snmp-host", "snmp.enable-traps"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      },
+      "c": {
+        "kind": "choice",
+        "values": ["N3tM0n", "Gr4ph5", "W4tch3r", "P0ll3r"]
+      }
+    },
+    "stem": "Put the commands in order: managers read R1 with {c}, and R1 sends v2c traps to {ip}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": [
+      "snmp-server community {c} ro",
+      "snmp-server host {ip} version 2c {c}",
+      "snmp-server enable traps"
+    ],
+    "blocks": [[0], [1], [2]],
+    "blockOrder": "any",
+    "distractors": ["snmp-server community {c} rw"],
+    "explanation": {
+      "en": "All global commands; any order works."
+    },
+    "status": "review"
+  }
+]

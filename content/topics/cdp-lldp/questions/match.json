@@ -1,0 +1,87 @@
+[
+  {
+    "id": "cdp-lldp.cdp-facts.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.cdp-facts", "cdp-lldp.lldp-facts"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Match each value with CDP or LLDP.",
+    "pairs": [
+      {
+        "left": "Sent every 60 seconds",
+        "right": "CDP"
+      },
+      {
+        "left": "IEEE 802.1AB",
+        "right": "LLDP"
+      },
+      {
+        "left": "Holdtime 120 seconds",
+        "right": "LLDP (holdtime)"
+      },
+      {
+        "left": "Multicast 0100.0CCC.CCCC",
+        "right": "CDP (multicast)"
+      }
+    ],
+    "extraRight": ["VTP (multicast)"],
+    "explanation": {
+      "en": "CDP: Cisco, 60/180 s, 0100.0CCC.CCCC. LLDP: IEEE 802.1AB, 30/120 s, 0180.C200.000E."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.show-cdp.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "cdp-lldp",
+    "atoms": [
+      "cdp-lldp.show-cdp",
+      "cdp-lldp.show-cdp-interface",
+      "cdp-lldp.show-cdp-neighbors",
+      "cdp-lldp.show-lldp"
+    ],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Match each command with what it shows.",
+    "pairs": [
+      {
+        "left": "show cdp",
+        "right": "Whether CDP runs, and its timers"
+      },
+      {
+        "left": "show cdp interface",
+        "right": "The interfaces CDP runs on"
+      },
+      {
+        "left": "show cdp neighbors",
+        "right": "One line per Cisco neighbor"
+      },
+      {
+        "left": "show lldp",
+        "right": "Whether LLDP runs, and its timers"
+      }
+    ],
+    "extraRight": ["The MAC address table"],
+    "explanation": {
+      "en": "show cdp and show lldp are the global settings; the neighbors commands list the devices found."
+    },
+    "status": "review"
+  }
+]

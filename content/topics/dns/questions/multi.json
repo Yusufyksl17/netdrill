@@ -1,0 +1,92 @@
+[
+  {
+    "id": "dns.record-types.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "dns",
+    "atoms": ["dns.record-types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "Which two record types give an IP address for a name? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "A"
+      },
+      {
+        "id": "b",
+        "text": "AAAA"
+      },
+      {
+        "id": "c",
+        "text": "CNAME"
+      },
+      {
+        "id": "d",
+        "text": "MX"
+      },
+      {
+        "id": "e",
+        "text": "PTR"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "A (IPv4) and AAAA (IPv6) hold addresses. CNAME points to another name, MX names a mail server, PTR goes the other way."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.name-server.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "dns",
+    "atoms": ["dns.name-server", "device-hardening.no-domain-lookup", "ssh.domain-name"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "R1 must resolve names with the DNS server 1.1.1.1 and add \"netdrill.local\" to short names. Which two commands are needed if domain lookup is still on? (Choose two.)",
+    "selectCount": 2,
+    "options": [
+      {
+        "id": "a",
+        "text": "ip name-server 1.1.1.1"
+      },
+      {
+        "id": "b",
+        "text": "ip domain-name netdrill.local"
+      },
+      {
+        "id": "c",
+        "text": "ip dns server"
+      },
+      {
+        "id": "d",
+        "text": "ip host 1.1.1.1 netdrill.local"
+      },
+      {
+        "id": "e",
+        "text": "no ip domain-lookup"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "The name server answers queries; the domain name completes short names. ip dns server would make R1 a server."
+    },
+    "status": "review"
+  }
+]

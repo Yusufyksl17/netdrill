@@ -1,0 +1,118 @@
+[
+  {
+    "id": "acl.wildcard.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "acl",
+    "atoms": ["acl.wildcard"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Match each prefix with its wildcard mask.",
+    "pairs": [
+      {
+        "left": "/24",
+        "right": "0.0.0.255"
+      },
+      {
+        "left": "/26",
+        "right": "0.0.0.63"
+      },
+      {
+        "left": "/30",
+        "right": "0.0.0.3"
+      },
+      {
+        "left": "/16",
+        "right": "0.0.255.255"
+      }
+    ],
+    "extraRight": ["0.0.0.127 (/24)"],
+    "explanation": {
+      "en": "Wildcard = 255.255.255.255 − subnet mask."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.extended-numbered.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "acl",
+    "atoms": ["acl.extended-numbered"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Match each port keyword with its number.",
+    "pairs": [
+      {
+        "left": "www",
+        "right": "80"
+      },
+      {
+        "left": "telnet",
+        "right": "23"
+      },
+      {
+        "left": "smtp",
+        "right": "25"
+      },
+      {
+        "left": "domain",
+        "right": "53"
+      }
+    ],
+    "extraRight": ["443"],
+    "explanation": {
+      "en": "IOS shows well-known ports by name: www 80, telnet 23, smtp 25, domain 53, ftp 21."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.show-access-lists.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "acl",
+    "atoms": ["acl.show-access-lists", "interfaces-ipv4.show-ip-interface", "acl.access-group"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "stem": "Match each question with the command that answers it.",
+    "pairs": [
+      {
+        "left": "Which lines does ACL 10 have, and how often did each match?",
+        "right": "show access-lists 10"
+      },
+      {
+        "left": "Which ACL is applied inbound on G0/0?",
+        "right": "show ip interface g0/0"
+      },
+      {
+        "left": "Is the ACL applied in the configuration of G0/0?",
+        "right": "show running-config interface g0/0"
+      }
+    ],
+    "extraRight": ["show ip route"],
+    "explanation": {
+      "en": "show access-lists has the lines and counters; show ip interface says which ACLs are applied in and out."
+    },
+    "status": "review"
+  }
+]

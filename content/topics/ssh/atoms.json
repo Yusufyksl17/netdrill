@@ -1,0 +1,260 @@
+[
+  {
+    "id": "ssh.domain-name",
+    "topicId": "ssh",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip domain-name <domain>",
+    "example": "ip domain-name netdrill.local",
+    "title": "Set the domain name",
+    "purpose": {
+      "en": "Gives the device a default domain. SSH needs it: the RSA key is named hostname.domain."
+    },
+    "anatomy": [
+      {
+        "token": "netdrill.local",
+        "meaning": {
+          "en": "Domain added to the hostname, e.g. R1.netdrill.local"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "Newer IOS releases also accept `ip domain name` (with a space)."
+      }
+    ],
+    "verifyWith": ["ssh.show-ip-ssh"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ]
+  },
+  {
+    "id": "ssh.crypto-key",
+    "topicId": "ssh",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "crypto key generate rsa [modulus <bits>]",
+    "example": "crypto key generate rsa modulus 2048",
+    "title": "Generate the RSA key pair",
+    "purpose": {
+      "en": "Creates the RSA keys SSH uses to encrypt the session. Generating them turns the SSH server on."
+    },
+    "anatomy": [
+      {
+        "token": "modulus 2048",
+        "meaning": {
+          "en": "Key size in bits; SSH version 2 needs at least 768"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "Without `modulus`, IOS asks: \"How many bits in the modulus [512]:\". 512 is too short for SSH version 2."
+      },
+      {
+        "en": "IOS refuses while the hostname is still the default (Router/Switch) or no domain name is set."
+      }
+    ],
+    "verifyWith": ["ssh.show-ip-ssh", "ssh.show-crypto-key"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Check that Packet Tracer accepts the one-line form with `modulus` (V-400)."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ]
+  },
+  {
+    "id": "ssh.ip-ssh-version",
+    "topicId": "ssh",
+    "kind": "config",
+    "mode": "global",
+    "syntax": "ip ssh version {1|2}",
+    "example": "ip ssh version 2",
+    "title": "Allow only SSH version 2",
+    "purpose": {
+      "en": "Makes the SSH server refuse the older, weaker SSH version 1."
+    },
+    "defaults": {
+      "en": "Both versions are accepted: show ip ssh says \"version 1.99\"."
+    },
+    "verifyWith": ["ssh.show-ip-ssh"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ]
+  },
+  {
+    "id": "ssh.access-class",
+    "topicId": "ssh",
+    "kind": "config",
+    "mode": "config-line",
+    "syntax": "access-class <acl> in",
+    "example": "access-class 10 in",
+    "title": "Limit who can open a VTY session",
+    "purpose": {
+      "en": "Applies a standard ACL to the VTY lines, so only the permitted source addresses can connect by SSH or Telnet."
+    },
+    "anatomy": [
+      {
+        "token": "10",
+        "meaning": {
+          "en": "Number (or name) of a standard ACL"
+        }
+      },
+      {
+        "token": "in",
+        "meaning": {
+          "en": "Checks sessions coming in to this device"
+        }
+      }
+    ],
+    "gotchas": [
+      {
+        "en": "On a line the command is `access-class`; `ip access-group` is for interfaces."
+      }
+    ],
+    "verifyWith": ["device-hardening.show-run-lines"],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ]
+  },
+  {
+    "id": "ssh.ssh-client",
+    "topicId": "ssh",
+    "kind": "exec",
+    "mode": "user-exec",
+    "syntax": "ssh -l <username> <ip-address>",
+    "example": "ssh -l admin 10.0.12.2",
+    "title": "Connect to another device by SSH",
+    "purpose": {
+      "en": "Opens an SSH session from this device to another one, logging in as the given user."
+    },
+    "anatomy": [
+      {
+        "token": "-l admin",
+        "meaning": {
+          "en": "User name to log in with"
+        }
+      },
+      {
+        "token": "10.0.12.2",
+        "meaning": {
+          "en": "Address of the SSH server"
+        }
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ]
+  },
+  {
+    "id": "ssh.show-ip-ssh",
+    "topicId": "ssh",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ip ssh",
+    "example": "show ip ssh",
+    "title": "Show the SSH server status",
+    "purpose": {
+      "en": "Shows whether the SSH server is enabled, which version it accepts, and its timeout and retries."
+    },
+    "lookFor": {
+      "en": "\"SSH Enabled - version 2.0\" (1.99 = versions 1 and 2 both accepted; \"Disabled\" = no RSA key yet)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ]
+  },
+  {
+    "id": "ssh.show-ssh",
+    "topicId": "ssh",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show ssh",
+    "example": "show ssh",
+    "title": "Show the active SSH sessions",
+    "purpose": {
+      "en": "Lists the SSH sessions open to this device right now, with version, user and state."
+    },
+    "lookFor": {
+      "en": "One row per session: Version, Username and State (\"Session started\")."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ]
+  },
+  {
+    "id": "ssh.show-crypto-key",
+    "topicId": "ssh",
+    "kind": "verify",
+    "mode": "priv-exec",
+    "syntax": "show crypto key mypubkey rsa",
+    "example": "show crypto key mypubkey rsa",
+    "title": "Show the RSA public key",
+    "purpose": {
+      "en": "Displays the RSA public key of the device, proving that a key pair exists."
+    },
+    "lookFor": {
+      "en": "\"Key name: R1.netdrill.local\" and the key data; no output means no key, so no SSH."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ]
+  },
+  {
+    "id": "ssh.ports",
+    "topicId": "ssh",
+    "kind": "fact",
+    "title": "SSH and Telnet ports",
+    "purpose": {
+      "en": "SSH uses TCP port 22 and encrypts the whole session. Telnet uses TCP port 23 and sends everything, passwords included, in clear text."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ]
+  },
+  {
+    "id": "ssh.key-requirements",
+    "topicId": "ssh",
+    "kind": "fact",
+    "title": "What SSH needs before it works",
+    "purpose": {
+      "en": "A hostname other than the default, a domain name, an RSA key (768 bits or more for version 2), a way to log in (local user + login local) and VTY lines that accept SSH."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ]
+  }
+]

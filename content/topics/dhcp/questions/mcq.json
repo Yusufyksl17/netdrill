@@ -1,0 +1,382 @@
+[
+  {
+    "id": "dhcp.dora.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.dora"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "In which order are the four DHCP messages exchanged?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Discover, Offer, Request, Ack"
+      },
+      {
+        "id": "b",
+        "text": "Request, Offer, Discover, Ack"
+      },
+      {
+        "id": "c",
+        "text": "Discover, Request, Offer, Ack"
+      },
+      {
+        "id": "d",
+        "text": "Offer, Discover, Ack, Request"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "DORA: the client discovers, the server offers, the client requests that offer, the server acknowledges."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp.dora.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.dora"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "Why is the DHCP Discover sent as a broadcast?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The client has no address yet and does not know the server"
+      },
+      {
+        "id": "b",
+        "text": "Broadcasts are faster than unicasts"
+      },
+      {
+        "id": "c",
+        "text": "Routers forward broadcasts to the server"
+      },
+      {
+        "id": "d",
+        "text": "The server only listens for broadcasts"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "c": {
+        "en": "Routers do not forward broadcasts; that is why relays exist."
+      }
+    },
+    "explanation": {
+      "en": "A new client has neither an address nor the server's address, so it broadcasts to everyone on its subnet."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp.ports.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.ports"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "Which port does a DHCP server listen on?",
+    "options": [
+      {
+        "id": "a",
+        "text": "UDP 67"
+      },
+      {
+        "id": "b",
+        "text": "UDP 68"
+      },
+      {
+        "id": "c",
+        "text": "UDP 53"
+      },
+      {
+        "id": "d",
+        "text": "TCP 67"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "UDP 68 is the client."
+      },
+      "c": {
+        "en": "UDP 53 is DNS."
+      },
+      "d": {
+        "en": "DHCP uses UDP."
+      }
+    },
+    "explanation": {
+      "en": "The server uses UDP 67, the client UDP 68."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp.relay.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.relay", "dhcp.helper-address"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "PCs in VLAN 10 must get addresses from a DHCP server in another subnet. Where is ip helper-address configured?",
+    "options": [
+      {
+        "id": "a",
+        "text": "On the router interface (or SVI) that is the PCs' default gateway"
+      },
+      {
+        "id": "b",
+        "text": "On the interface toward the DHCP server"
+      },
+      {
+        "id": "c",
+        "text": "On the DHCP server"
+      },
+      {
+        "id": "d",
+        "text": "On each PC's switch port"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Broadcasts from the PCs never arrive there."
+      },
+      "c": {
+        "en": "The server just answers unicasts."
+      },
+      "d": {
+        "en": "Switch ports are layer 2; the relay is a layer 3 job."
+      }
+    },
+    "explanation": {
+      "en": "The relay listens for the clients' broadcasts, so it goes on the interface in the clients' subnet."
+    },
+    "misconceptions": ["M-HELPER-WRONG-INTERFACE"],
+    "status": "review"
+  },
+  {
+    "id": "dhcp.excluded-address.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.excluded-address", "dhcp.default-router"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "A pool for 192.168.10.0/24 has default-router 192.168.10.1, but no exclusions. What can go wrong?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The server may hand 192.168.10.1 to a PC, causing a conflict"
+      },
+      {
+        "id": "b",
+        "text": "Clients get no default gateway"
+      },
+      {
+        "id": "c",
+        "text": "The pool hands out only one address"
+      },
+      {
+        "id": "d",
+        "text": "Nothing: the server never hands out the gateway"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The server does not skip the gateway on its own. Exclude it (and other static addresses) with ip dhcp excluded-address."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp.ip-address-dhcp.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.ip-address-dhcp"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "R1's G0/1 connects to an ISP that hands out addresses by DHCP. Which command goes on G0/1?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ip address dhcp"
+      },
+      {
+        "id": "b",
+        "text": "ip helper-address dhcp"
+      },
+      {
+        "id": "c",
+        "text": "ip dhcp pool ISP"
+      },
+      {
+        "id": "d",
+        "text": "dhcp client enable"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "ip address dhcp makes the interface a DHCP client."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp.lease.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.lease"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "What lease does \"lease 0 8 30\" give?",
+    "options": [
+      {
+        "id": "a",
+        "text": "8 hours 30 minutes"
+      },
+      {
+        "id": "b",
+        "text": "8 days 30 hours"
+      },
+      {
+        "id": "c",
+        "text": "0 days, 8 minutes, 30 seconds"
+      },
+      {
+        "id": "d",
+        "text": "830 minutes"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The order is days, hours, minutes: 0 days, 8 hours, 30 minutes."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp.show-conflict.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "dhcp",
+    "atoms": ["dhcp.show-conflict", "dhcp.excluded-address"],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "4.6"
+      }
+    ],
+    "stem": "show ip dhcp conflict lists 192.168.10.5 (detection method: Ping). What is the likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A device uses 192.168.10.5 statically and it is not excluded"
+      },
+      {
+        "id": "b",
+        "text": "The pool is full"
+      },
+      {
+        "id": "c",
+        "text": "The helper address is wrong"
+      },
+      {
+        "id": "d",
+        "text": "Two DHCP pools overlap"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Before offering, the server pings the address; a reply means it is taken. Add it to the exclusions."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,293 @@
+[
+  {
+    "id": "snmp.snmp-ports.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "snmp",
+    "atoms": ["snmp.snmp-ports"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "On which port does the network management station receive SNMP traps?",
+    "options": [
+      {
+        "id": "a",
+        "text": "UDP 162"
+      },
+      {
+        "id": "b",
+        "text": "UDP 161"
+      },
+      {
+        "id": "c",
+        "text": "TCP 162"
+      },
+      {
+        "id": "d",
+        "text": "UDP 514"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "UDP 161 is the agent on the device."
+      },
+      "c": {
+        "en": "SNMP uses UDP."
+      },
+      "d": {
+        "en": "UDP 514 is syslog."
+      }
+    },
+    "explanation": {
+      "en": "Traps and informs go to the manager on UDP 162. Gets and Sets go to the agent on UDP 161."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.messages.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "snmp",
+    "atoms": ["snmp.messages"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "What is the difference between a Trap and an Inform?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The manager acknowledges an Inform; a Trap gets no acknowledgment"
+      },
+      {
+        "id": "b",
+        "text": "A Trap is sent by the manager, an Inform by the agent"
+      },
+      {
+        "id": "c",
+        "text": "An Inform reads a value; a Trap changes one"
+      },
+      {
+        "id": "d",
+        "text": "They are the same message in different versions"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Both are alerts sent by the agent. An Inform is acknowledged, so the agent can resend it if lost."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.messages.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "snmp",
+    "atoms": ["snmp.messages"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "Which SNMP message does a manager use to change a value on a device?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set"
+      },
+      {
+        "id": "b",
+        "text": "Get"
+      },
+      {
+        "id": "c",
+        "text": "Trap"
+      },
+      {
+        "id": "d",
+        "text": "GetNext"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Set writes a value; Get and GetNext read; Trap is an alert from the agent."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.versions.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "snmp",
+    "atoms": ["snmp.versions"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "Which SNMP version adds encryption of the messages?",
+    "options": [
+      {
+        "id": "a",
+        "text": "SNMPv3"
+      },
+      {
+        "id": "b",
+        "text": "SNMPv2c"
+      },
+      {
+        "id": "c",
+        "text": "SNMPv1"
+      },
+      {
+        "id": "d",
+        "text": "None of them"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "v1 and v2c send community strings in clear text. v3 adds authentication and, at authPriv, encryption."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.community.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "snmp",
+    "atoms": ["snmp.community"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "What does \"snmp-server community N3tM0n ro\" allow?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Managers using N3tM0n can read but not change values"
+      },
+      {
+        "id": "b",
+        "text": "Managers using N3tM0n can read and change values"
+      },
+      {
+        "id": "c",
+        "text": "Sends traps to N3tM0n"
+      },
+      {
+        "id": "d",
+        "text": "Creates an SNMPv3 user named N3tM0n"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "ro is read-only: Get, GetNext and GetBulk work, Set does not. rw would allow Set."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.mib-oid.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "snmp",
+    "atoms": ["snmp.mib-oid"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "What is an OID?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The identifier of one variable in the MIB"
+      },
+      {
+        "id": "b",
+        "text": "The password of an SNMP community"
+      },
+      {
+        "id": "c",
+        "text": "The address of the manager"
+      },
+      {
+        "id": "d",
+        "text": "The SNMP version number"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Each MIB variable has an OID, a numbered path such as 1.3.6.1.2.1.1.5 (sysName)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.roles.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "snmp",
+    "atoms": ["snmp.roles", "snmp.snmp-ports"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "In SNMP, which side runs on the router being monitored?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The agent"
+      },
+      {
+        "id": "b",
+        "text": "The manager"
+      },
+      {
+        "id": "c",
+        "text": "The NMS"
+      },
+      {
+        "id": "d",
+        "text": "The MIB browser"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The agent answers the manager's requests and sends alerts. The manager (NMS) is the monitoring station."
+    },
+    "status": "review"
+  }
+]

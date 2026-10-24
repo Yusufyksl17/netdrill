@@ -39,3 +39,11 @@ export function exampleHost(atom: { mode?: string }, domain?: string): string {
   const routerMode = atom.mode?.startsWith('config-router') || atom.mode === 'config-subif';
   return domain === 'routing' || routerMode ? 'R1' : 'SW1';
 }
+
+/** Example prompt of a host shell (spec A.28): Windows `C:\>`, Linux `$`, macOS `%`. */
+export function hostPrompt(mode: string | undefined): string {
+  if (mode === 'host-windows') return 'C:\\>';
+  if (mode === 'host-linux') return '$';
+  if (mode === 'host-macos') return '%';
+  return '';
+}

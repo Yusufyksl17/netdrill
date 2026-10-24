@@ -1,0 +1,132 @@
+[
+  {
+    "id": "acl.standard-numbered.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "acl",
+    "atoms": ["acl.standard-numbered", "acl.access-group", "acl.placement"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "192.168.0.0/16"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "network"
+      }
+    },
+    "stem": "Only {net}/24 may reach the server LAN behind G0/1 of R1. Put the commands in order (standard ACL 10).",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": ["access-list 10 permit {net} 0.0.0.255", "interface g0/1", "ip access-group 10 out"],
+    "distractors": ["ip access-group 10 in", "access-class 10 out"],
+    "explanation": {
+      "en": "Write the ACL, then apply it outbound on the interface toward the destination (standard ACL near the destination)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.named-extended.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "acl",
+    "atoms": ["acl.named-extended", "acl.named-entry", "acl.access-group"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "srv": {
+        "kind": "choice",
+        "values": ["10.0.0.80", "10.1.1.10", "172.16.5.20", "10.20.0.8"]
+      }
+    },
+    "stem": "Build the named ACL WEB that lets the LAN reach only the web server {srv} by HTTP, and apply it inbound on G0/0 (the LAN side).",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": [
+      "ip access-list extended WEB",
+      "permit tcp any host {srv} eq www",
+      "interface g0/0",
+      "ip access-group WEB in"
+    ],
+    "blocks": [
+      [0, 1],
+      [2, 3]
+    ],
+    "distractors": ["ip access-list standard WEB"],
+    "explanation": {
+      "en": "Extended ACLs go near the source: inbound on the LAN interface. Everything else hits the implicit deny."
+    },
+    "status": "review"
+  },
+  {
+    "id": "acl.processing.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "acl",
+    "atoms": ["acl.processing", "acl.standard-numbered"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.6"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "192.168.0.0/16"
+      },
+      "net": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "network"
+      },
+      "pc": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      }
+    },
+    "stem": "ACL 10 must block the host {pc} but allow the rest of {net}/24. Put the lines in order.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "lines": ["access-list 10 deny host {pc}", "access-list 10 permit {net} 0.0.0.255"],
+    "explanation": {
+      "en": "The specific deny must come first; after the permit it would never be reached."
+    },
+    "status": "review"
+  }
+]

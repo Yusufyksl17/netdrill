@@ -1,0 +1,427 @@
+[
+  {
+    "id": "cdp-lldp.cdp-run.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.cdp-run"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Stop CDP on every interface of R1.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["no cdp run"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "no cdp run turns CDP off for the whole device. show cdp then says CDP is not enabled."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.cdp-enable.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.cdp-enable"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Stop CDP on G0/0 of R1 only.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "answer": {
+      "lines": ["no cdp enable"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "no cdp enable is the per-interface switch."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.cdp-timers.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.cdp-timers"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "choice",
+        "values": ["20", "30", "45", "90"]
+      }
+    },
+    "stem": "Make SW1 send CDP advertisements every {s} seconds.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["cdp timer {s}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "cdp timer sets how often CDP sends; the default is 60."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.lldp-run.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.lldp-run"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Turn LLDP on for the whole of SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["lldp run"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "LLDP is off by default on Cisco devices; lldp run starts it."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.lldp-tx-rx.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.lldp-tx-rx"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "On G0/0 of R1, stop receiving LLDP but keep sending it.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "answer": {
+      "lines": ["no lldp receive"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "no lldp receive ignores incoming LLDP; transmit stays on."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.lldp-timers.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.lldp-timers"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "choice",
+        "values": ["10", "15", "20", "60"]
+      }
+    },
+    "stem": "Make R1 send LLDP advertisements every {s} seconds.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["lldp timer {s}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "lldp timer sets how often LLDP sends; the default is 30."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.show-cdp-neighbors.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.show-cdp-neighbors"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "List the Cisco devices directly connected to SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show cdp neighbors"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show cdp neighbors gives one line per neighbor with both ends of each link."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.show-cdp-neighbors.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.show-cdp-neighbors"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Show the IP addresses and IOS versions of SW1's CDP neighbors.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show cdp neighbors detail"],
+      "order": "strict",
+      "alternatives": [["show cdp entry *"]]
+    },
+    "explanation": {
+      "en": "The detail form adds addresses and versions."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.show-cdp-entry.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.show-cdp-entry"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "choice",
+        "values": ["R1", "R2", "SW2", "SW3"]
+      }
+    },
+    "stem": "Show the CDP details of the neighbor named {n} only.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show cdp entry {n}"],
+      "order": "strict",
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "show cdp entry <name> gives the detail for one neighbor."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.show-cdp.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.show-cdp"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Check whether CDP runs on R1 and see its timers.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show cdp"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show cdp shows the global state, the timer and the holdtime."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.show-cdp-interface.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.show-cdp-interface"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "List the interfaces of SW1 that run CDP.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show cdp interface"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "An interface left out of show cdp interface has no cdp enable."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.show-lldp-neighbors.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.show-lldp-neighbors"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "List the LLDP neighbors of SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show lldp neighbors"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show lldp neighbors lists Cisco and non-Cisco neighbors that run LLDP."
+    },
+    "status": "review"
+  },
+  {
+    "id": "cdp-lldp.show-lldp.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "cdp-lldp",
+    "atoms": ["cdp-lldp.show-lldp"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.3"
+      }
+    ],
+    "stem": "Check whether LLDP is running on R1 and see its timers.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show lldp"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show lldp shows the timers, or \"% LLDP is not enabled\"."
+    },
+    "status": "review"
+  }
+]

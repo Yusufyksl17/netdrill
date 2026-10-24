@@ -1,0 +1,110 @@
+[
+  {
+    "id": "dns.show-hosts.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "dns",
+    "atoms": ["dns.show-hosts", "dns.ip-host", "dns.name-server"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show hosts",
+        "source": "authored",
+        "lines": [
+          "Default domain is netdrill.local",
+          "Name/address lookup uses domain service",
+          "Name servers are 8.8.8.8",
+          "",
+          "Codes: UN - unknown, EX - expired, OK - OK, ?? - revalidate",
+          "       temp - temporary, perm - permanent",
+          "       NA - Not Applicable None - Not defined",
+          "",
+          "Host                      Port  Flags      Age Type   Address(es)",
+          "R2                        None  (perm, OK)  0   IP    10.0.12.2",
+          "www.netdrill.local        None  (temp, OK)  0   IP    203.0.113.10"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "Which DNS server does R1 ask?",
+        "accept": ["8.8.8.8"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "How did R1 learn the R2 entry?",
+        "options": [
+          {
+            "id": "a",
+            "text": "From an ip host command"
+          },
+          {
+            "id": "b",
+            "text": "From the DNS server"
+          },
+          {
+            "id": "c",
+            "text": "From CDP"
+          },
+          {
+            "id": "d",
+            "text": "From DHCP"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "What happens to the www.netdrill.local entry after a while?",
+        "options": [
+          {
+            "id": "a",
+            "text": "It expires from the cache"
+          },
+          {
+            "id": "b",
+            "text": "It stays forever"
+          },
+          {
+            "id": "c",
+            "text": "It becomes perm"
+          },
+          {
+            "id": "d",
+            "text": "It moves to the running config"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i4",
+        "type": "short-answer",
+        "stem": "If you type \"ping www\", which full name does R1 try?",
+        "accept": ["www.netdrill.local"]
+      }
+    ],
+    "hint": {
+      "en": "perm = configured, temp = learned."
+    },
+    "explanation": {
+      "en": "perm entries come from ip host; temp entries are cached DNS answers that age out. The default domain is added to short names, so www becomes www.netdrill.local."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,374 @@
+[
+  {
+    "id": "host-os.ipconfig",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-windows",
+    "syntax": "ipconfig",
+    "example": "ipconfig",
+    "title": "Show the IP settings (Windows)",
+    "purpose": {
+      "en": "Shows each adapter's IPv4 and IPv6 addresses, subnet mask and default gateway."
+    },
+    "lookFor": {
+      "en": "IPv4 Address, Subnet Mask, Default Gateway for each adapter."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.ipconfig-all",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-windows",
+    "syntax": "ipconfig /all",
+    "example": "ipconfig /all",
+    "title": "Show all IP details (Windows)",
+    "purpose": {
+      "en": "Adds the MAC address, DHCP state and server, DNS servers and lease times to what ipconfig shows."
+    },
+    "lookFor": {
+      "en": "Physical Address = MAC; DHCP Enabled Yes/No; DHCP Server; DNS Servers; Lease Obtained / Expires."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.release-renew",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-windows",
+    "syntax": "ipconfig /release · ipconfig /renew",
+    "example": "ipconfig /renew",
+    "title": "Release and renew a DHCP address (Windows)",
+    "purpose": {
+      "en": "ipconfig /release gives the DHCP address back; ipconfig /renew asks a DHCP server for one again."
+    },
+    "gotchas": [
+      {
+        "en": "An address 169.254.x.x after /renew means no DHCP server answered (APIPA)."
+      }
+    ],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.dns-cache",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-windows",
+    "syntax": "ipconfig /displaydns · ipconfig /flushdns",
+    "example": "ipconfig /flushdns",
+    "title": "View and clear the DNS cache (Windows)",
+    "purpose": {
+      "en": "ipconfig /displaydns lists the names the PC has resolved and cached; ipconfig /flushdns clears that cache."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.arp-a",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-windows",
+    "syntax": "arp -a",
+    "example": "arp -a",
+    "title": "Show the ARP cache",
+    "purpose": {
+      "en": "Lists the IP-to-MAC mappings the PC has learned. The same command works on Windows and macOS."
+    },
+    "lookFor": {
+      "en": "Internet Address, Physical Address (MAC), Type dynamic or static."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.route-print",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-windows",
+    "syntax": "route print",
+    "example": "route print",
+    "title": "Show the routing table (Windows)",
+    "purpose": {
+      "en": "Shows the PC's IPv4 and IPv6 routes, including the default route 0.0.0.0 to the gateway."
+    },
+    "lookFor": {
+      "en": "The 0.0.0.0 0.0.0.0 line and its Gateway = the default gateway."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.tracert",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-windows",
+    "syntax": "tracert <ip-address | name>",
+    "example": "tracert 8.8.8.8",
+    "title": "Trace the path to a host (Windows)",
+    "purpose": {
+      "en": "Lists each router on the way to the destination, with three round-trip times per hop."
+    },
+    "gotchas": [
+      {
+        "en": "Windows spells it tracert; Linux and macOS use traceroute, as do Cisco routers."
+      }
+    ],
+    "lookFor": {
+      "en": "One line per hop; * = no answer from that hop within the timeout."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.nslookup",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-windows",
+    "syntax": "nslookup <name>",
+    "example": "nslookup www.cisco.com",
+    "title": "Ask DNS for an address",
+    "purpose": {
+      "en": "Queries the DNS server for a name and shows which server answered and the address(es)."
+    },
+    "lookFor": {
+      "en": "Server: the DNS server used; Address(es): the answer."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.ping",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-windows",
+    "syntax": "ping [-t] [-n <count>] <ip-address | name>",
+    "example": "ping 192.168.1.1",
+    "title": "Test reachability (Windows)",
+    "purpose": {
+      "en": "Sends ICMP echo requests and shows the replies and round-trip times."
+    },
+    "anatomy": [
+      {
+        "token": "-t",
+        "meaning": {
+          "en": "Keep pinging until Ctrl+C"
+        }
+      },
+      {
+        "token": "-n 10",
+        "meaning": {
+          "en": "Send 10 requests"
+        }
+      }
+    ],
+    "lookFor": {
+      "en": "\"Reply from …\" = reachable; \"Request timed out\" or \"Destination host unreachable\" = not."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.ip-address",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-linux",
+    "syntax": "ip address",
+    "example": "ip address",
+    "title": "Show the IP addresses (Linux)",
+    "purpose": {
+      "en": "Shows every interface with its MAC (link/ether), IPv4 (inet) and IPv6 (inet6) addresses."
+    },
+    "lookFor": {
+      "en": "inet 192.168.10.12/24 = IPv4 address and prefix; link/ether = MAC; state UP."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.ip-route",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-linux",
+    "syntax": "ip route",
+    "example": "ip route",
+    "title": "Show the routing table (Linux)",
+    "purpose": {
+      "en": "Lists the routes; the \"default via\" line is the default gateway."
+    },
+    "lookFor": {
+      "en": "\"default via 192.168.10.1 dev eth0\" = the gateway."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.ip-neigh",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-linux",
+    "syntax": "ip neigh",
+    "example": "ip neigh",
+    "title": "Show the neighbor (ARP/NDP) cache (Linux)",
+    "purpose": {
+      "en": "Lists the IPv4 (ARP) and IPv6 (NDP) neighbors with their MAC addresses."
+    },
+    "lookFor": {
+      "en": "\"192.168.10.1 dev eth0 lladdr 00:50:79:66:68:fe REACHABLE\"."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.ifconfig",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-macos",
+    "syntax": "ifconfig",
+    "example": "ifconfig",
+    "title": "Show interfaces with ifconfig (macOS, older Linux)",
+    "purpose": {
+      "en": "The classic interface command: addresses, mask and MAC. On Linux it is legacy and may not be installed; macOS still uses it."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.netstat-rn",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-macos",
+    "syntax": "netstat -rn",
+    "example": "netstat -rn",
+    "title": "Show the routing table (macOS)",
+    "purpose": {
+      "en": "Shows the routing table with numeric addresses; the \"default\" line is the gateway."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.traceroute",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-linux",
+    "syntax": "traceroute <ip-address | name>",
+    "example": "traceroute 8.8.8.8",
+    "title": "Trace the path (Linux and macOS)",
+    "purpose": {
+      "en": "Linux and macOS spelling of the path trace. It sends UDP probes by default, where Windows tracert uses ICMP."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.resolv-conf",
+    "topicId": "host-os",
+    "kind": "host",
+    "mode": "host-linux",
+    "syntax": "cat /etc/resolv.conf",
+    "example": "cat /etc/resolv.conf",
+    "title": "See the DNS servers (Linux)",
+    "purpose": {
+      "en": "Prints the resolver file; each \"nameserver\" line is a DNS server the host uses."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.apipa",
+    "topicId": "host-os",
+    "kind": "fact",
+    "title": "APIPA addresses",
+    "purpose": {
+      "en": "A host set to DHCP that gets no answer gives itself an address in 169.254.0.0/16 (APIPA, link-local) with no gateway. Seeing one means the DHCP server could not be reached."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  },
+  {
+    "id": "host-os.check-order",
+    "topicId": "host-os",
+    "kind": "fact",
+    "title": "Checking a host's settings",
+    "purpose": {
+      "en": "To verify a client: its IP address and mask (is it in the right subnet?), its default gateway (in the same subnet, reachable by ping), and its DNS server (names resolve with nslookup)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ]
+  }
+]

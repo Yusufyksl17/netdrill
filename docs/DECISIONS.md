@@ -2,6 +2,34 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-24 — Phase 8: Wave 2 and Wave 3 content
+
+**D-P8-05 · 15 new topics written in one pass, all `review`, outputs `authored`.**
+Wave 2 (ssh, cdp-lldp, ntp, dns, syslog, snmp, dhcp, acl, nat, ipv6, fhrp) and Wave 3
+(port-security, dhcp-snooping, dai, host-os): 175 atoms and 444 question templates, each topic
+with every question type and at least one exhibit, one grammar pack per topic. Every stored
+`show` output is hand-written from IOS 15 formats and marked `authored`; the formats and the
+few ranges and messages that are not certain are listed for Packet Tracer as V-400 … V-424.
+The Learning check reviews the new topics like Wave 1.
+
+**D-P8-06 · IPv6 values are fixed or picked from short lists.**
+The params system makes IPv4 subnets but no IPv6 prefixes. IPv6 questions use the
+documentation range (2001:db8::/32) with a third group picked from a short list, which keeps
+answers short and correct without a new param kind.
+
+**D-P8-07 · Switch security commands are for Catalyst switches only.**
+Port security, DHCP snooping and DAI grammar is limited to the 2960/3560/3650 models; HSRP,
+NAT and IPv6 routing to the routers and layer 3 switches. Typing them on the wrong device gives
+the normal "Invalid input" message, as on real gear.
+
+**D-P8-08 · Host shell commands are graded by plain text match.**
+host-os (Windows, Linux, macOS; spec A.28) has no grammar: a typed answer is compared word by
+word after extra spaces are removed. Windows answers ignore case; Linux and macOS answers do
+not, as in their shells. Nothing is abbreviated (`ipconf` is wrong), and common short forms
+are listed as alternatives (`ip a`, `ip addr`). Tab and `?` do nothing at a PC prompt. Prompts
+are `C:\>`, `$` and `%`. Host outputs in exhibits carry their shell and skip the IOS `show`
+check.
+
 ## 2026-10-24 — Phase 8: PWA, sign-in, animations
 
 **D-P8-01 · PWA with vite-plugin-pwa, everything precached.**

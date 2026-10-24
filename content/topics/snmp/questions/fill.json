@@ -1,0 +1,96 @@
+[
+  {
+    "id": "snmp.community.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "snmp",
+    "atoms": ["snmp.community"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "params": {
+      "c": {
+        "kind": "choice",
+        "values": ["N3tM0n", "Gr4ph5", "W4tch3r", "P0ll3r"]
+      }
+    },
+    "stem": "Let managers read R1's SNMP data with the community {c}, but not change it.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["snmp-server community {c} {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["ro"],
+        "choices": ["ro", "rw", "read"]
+      }
+    },
+    "explanation": {
+      "en": "ro is read-only."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.snmp-host.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "snmp",
+    "atoms": ["snmp.snmp-host", "snmp.enable-traps"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      },
+      "c": {
+        "kind": "choice",
+        "values": ["N3tM0n", "Gr4ph5", "W4tch3r", "P0ll3r"]
+      }
+    },
+    "stem": "Send SNMPv2c traps from R1 to {ip} with the community {c}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["snmp-server {{1}} {ip} version 2c {c}", "snmp-server enable {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["host"],
+        "choices": ["host", "community", "server"]
+      },
+      "2": {
+        "accept": ["traps"],
+        "choices": ["traps", "informs", "snmp"]
+      }
+    },
+    "explanation": {
+      "en": "snmp-server host names the receiver; snmp-server enable traps turns sending on."
+    },
+    "status": "review"
+  }
+]

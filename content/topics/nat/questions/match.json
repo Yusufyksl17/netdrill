@@ -1,0 +1,74 @@
+[
+  {
+    "id": "nat.terms.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "nat",
+    "atoms": ["nat.terms"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Match each term with its address in this flow: PC 192.168.1.10 → NAT 203.0.113.5 → server 198.51.100.7.",
+    "pairs": [
+      {
+        "left": "Inside local",
+        "right": "192.168.1.10"
+      },
+      {
+        "left": "Inside global",
+        "right": "203.0.113.5"
+      },
+      {
+        "left": "Outside global",
+        "right": "198.51.100.7 (real server address)"
+      }
+    ],
+    "extraRight": ["10.0.0.1"],
+    "explanation": {
+      "en": "Inside = our host, local = before NAT, global = after NAT; the server's real address is outside global."
+    },
+    "status": "review"
+  },
+  {
+    "id": "nat.static.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "nat",
+    "atoms": ["nat.static", "nat.dynamic", "nat.pat"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.1"
+      }
+    ],
+    "stem": "Match each NAT type with how it maps addresses.",
+    "pairs": [
+      {
+        "left": "Static NAT",
+        "right": "One private to one public, permanent"
+      },
+      {
+        "left": "Dynamic NAT",
+        "right": "One private to one public from a pool, while in use"
+      },
+      {
+        "left": "PAT",
+        "right": "Many private to one public, by port"
+      }
+    ],
+    "extraRight": ["One public to many servers, by VLAN"],
+    "explanation": {
+      "en": "Static for servers; dynamic needs one public address per active host; PAT shares one."
+    },
+    "status": "review"
+  }
+]

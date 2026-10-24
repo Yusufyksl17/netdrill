@@ -1,0 +1,77 @@
+[
+  {
+    "id": "port-security.violation.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "port-security",
+    "atoms": ["port-security.violation"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Match each violation mode with what it does.",
+    "pairs": [
+      {
+        "left": "protect",
+        "right": "Drops frames silently"
+      },
+      {
+        "left": "restrict",
+        "right": "Drops frames, logs and counts"
+      },
+      {
+        "left": "shutdown",
+        "right": "Err-disables the port"
+      }
+    ],
+    "extraRight": ["Clears the MAC table"],
+    "explanation": {
+      "en": "protect < restrict < shutdown, from quietest to strongest."
+    },
+    "status": "review"
+  },
+  {
+    "id": "port-security.show-port-security-address.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "port-security",
+    "atoms": [
+      "port-security.show-port-security-address",
+      "port-security.sticky",
+      "port-security.mac-address"
+    ],
+    "level": 1,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Match each address type in show port-security address with how it was learned.",
+    "pairs": [
+      {
+        "left": "SecureConfigured",
+        "right": "Typed with switchport port-security mac-address <mac>"
+      },
+      {
+        "left": "SecureSticky",
+        "right": "Learned with sticky, stored in running-config"
+      },
+      {
+        "left": "SecureDynamic",
+        "right": "Learned, not stored in the configuration"
+      }
+    ],
+    "explanation": {
+      "en": "Configured = static, Sticky = learned and written to the config, Dynamic = learned only in memory."
+    },
+    "status": "review"
+  }
+]

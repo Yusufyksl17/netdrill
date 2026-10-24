@@ -1,0 +1,87 @@
+[
+  {
+    "id": "syslog.severity-levels.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "syslog",
+    "atoms": ["syslog.severity-levels"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Match each level number with its name.",
+    "pairs": [
+      {
+        "left": "0",
+        "right": "emergencies"
+      },
+      {
+        "left": "3",
+        "right": "errors"
+      },
+      {
+        "left": "5",
+        "right": "notifications"
+      },
+      {
+        "left": "7",
+        "right": "debugging"
+      }
+    ],
+    "extraRight": ["critical"],
+    "explanation": {
+      "en": "0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging."
+    },
+    "status": "review"
+  },
+  {
+    "id": "syslog.logging-host.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "syslog",
+    "atoms": [
+      "syslog.logging-host",
+      "syslog.logging-console",
+      "syslog.logging-buffered",
+      "syslog.logging-monitor"
+    ],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Match each command with where the messages go.",
+    "pairs": [
+      {
+        "left": "logging host 10.0.0.5",
+        "right": "A syslog server"
+      },
+      {
+        "left": "logging console warnings",
+        "right": "The console line"
+      },
+      {
+        "left": "logging buffered 16384",
+        "right": "RAM, for show logging"
+      },
+      {
+        "left": "logging monitor debugging",
+        "right": "SSH and Telnet sessions"
+      }
+    ],
+    "extraRight": ["The startup configuration"],
+    "explanation": {
+      "en": "Each destination has its own level: trap (server), console, buffered and monitor."
+    },
+    "status": "review"
+  }
+]

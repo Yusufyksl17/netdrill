@@ -1,0 +1,373 @@
+[
+  {
+    "id": "ssh.domain-name.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ssh",
+    "atoms": ["ssh.domain-name"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "params": {
+      "dom": {
+        "kind": "choice",
+        "values": ["netdrill.local", "lab.local", "example.com", "corp.local"]
+      }
+    },
+    "stem": "Set the domain name of R1 to {dom}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip domain-name {dom}"],
+      "order": "strict",
+      "nameCase": "insensitive"
+    },
+    "explanation": {
+      "en": "ip domain-name sets the default domain; the RSA key is named R1.{dom}."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.crypto-key.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ssh",
+    "atoms": ["ssh.crypto-key"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "R1 has a hostname and a domain name. Generate a 2048-bit RSA key in one line.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["crypto key generate rsa modulus 2048"],
+      "order": "strict",
+      "alternatives": [["crypto key generate rsa general-keys modulus 2048"]]
+    },
+    "explanation": {
+      "en": "crypto key generate rsa modulus 2048 creates the key pair and enables the SSH server."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.ip-ssh-version.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ssh",
+    "atoms": ["ssh.ip-ssh-version"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Make R1 refuse SSH version 1.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip ssh version 2"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ip ssh version 2 accepts version 2 only. show ip ssh then says \"version 2.0\"."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.access-class.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ssh",
+    "atoms": ["ssh.access-class"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "params": {
+      "acl": {
+        "kind": "int",
+        "min": 1,
+        "max": 99
+      }
+    },
+    "stem": "On all 16 VTY lines of R1, allow sessions only from the hosts permitted by standard ACL {acl}.",
+    "context": {
+      "device": "R1",
+      "mode": "config-line",
+      "prompt": "R1(config-line)#",
+      "model": "isr2911",
+      "enter": ["line vty 0 15"]
+    },
+    "answer": {
+      "lines": ["access-class {acl} in"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "access-class applies the ACL to sessions coming in on the VTY lines."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.ssh-client.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ssh",
+    "atoms": ["ssh.ssh-client"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "params": {
+      "user": {
+        "kind": "choice",
+        "values": ["admin", "netops", "joseph", "support"]
+      },
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 30
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      }
+    },
+    "stem": "From R1, open an SSH session to {ip} as user {user}.",
+    "context": {
+      "device": "R1",
+      "mode": "user-exec",
+      "prompt": "R1>",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ssh -l {user} {ip}"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ssh -l <user> <address> connects to another device; -l gives the user name."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.show-ip-ssh.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ssh",
+    "atoms": ["ssh.show-ip-ssh"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Check whether the SSH server on R1 is enabled and which version it accepts.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip ssh"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ip ssh shows \"SSH Enabled - version …\", plus the timeout and retries."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.show-ssh.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ssh",
+    "atoms": ["ssh.show-ssh"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "List the SSH sessions currently open to SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show ssh"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ssh lists the active sessions; show ip ssh is the server status."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.show-crypto-key.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ssh",
+    "atoms": ["ssh.show-crypto-key"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Display the RSA public key of R1.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show crypto key mypubkey rsa"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show crypto key mypubkey rsa proves a key pair exists."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.crypto-key.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ssh",
+    "atoms": ["ssh.domain-name", "ssh.crypto-key", "ssh.ip-ssh-version"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "params": {
+      "dom": {
+        "kind": "choice",
+        "values": ["netdrill.local", "lab.local", "example.com", "corp.local"]
+      }
+    },
+    "stem": "R1 already has its hostname. Set the domain {dom}, generate a 2048-bit RSA key in one line and allow SSH version 2 only.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ip domain-name {dom}", "crypto key generate rsa modulus 2048", "ip ssh version 2"],
+      "order": "strict",
+      "nameCase": "insensitive"
+    },
+    "explanation": {
+      "en": "The domain comes before the key; the version can be set once the key exists."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.key-requirements.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ssh",
+    "atoms": [
+      "device-hardening.username",
+      "device-hardening.line-vty",
+      "device-hardening.login-local",
+      "device-hardening.transport-input"
+    ],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "params": {
+      "user": {
+        "kind": "choice",
+        "values": ["admin", "netops", "joseph", "support"]
+      },
+      "pw": {
+        "kind": "choice",
+        "values": ["Cl1mb!ng", "N3tDr1ll", "S3cur3Vty", "Tr4ck5ide"]
+      }
+    },
+    "stem": "SW1 has an RSA key. Create the user {user} with the secret {pw}, then make all 16 VTY lines use the local users and accept only SSH.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": [
+        "username {user} secret {pw}",
+        "line vty 0 15",
+        "login local",
+        "transport input ssh"
+      ],
+      "order": "mode-aware",
+      "allowExtra": "navigation",
+      "nameCase": "insensitive"
+    },
+    "explanation": {
+      "en": "login local needs at least one local user; transport input ssh refuses Telnet."
+    },
+    "misconceptions": ["M-LOGIN-LOCAL-NO-USER"],
+    "status": "review"
+  }
+]

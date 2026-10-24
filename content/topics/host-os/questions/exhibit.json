@@ -1,0 +1,222 @@
+[
+  {
+    "id": "host-os.ipconfig-all.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "host-os",
+    "atoms": ["host-os.ipconfig-all", "host-os.check-order"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "PC1",
+        "shell": "host-windows",
+        "command": "ipconfig /all",
+        "source": "authored",
+        "lines": [
+          "Ethernet adapter Ethernet:",
+          "",
+          "   Connection-specific DNS Suffix  . : netdrill.lab",
+          "   Physical Address. . . . . . . . . : 00-50-79-66-68-01",
+          "   DHCP Enabled. . . . . . . . . . . : Yes",
+          "   IPv4 Address. . . . . . . . . . . : 192.168.10.11(Preferred)",
+          "   Subnet Mask . . . . . . . . . . . : 255.255.255.0",
+          "   Lease Obtained. . . . . . . . . . : Saturday, October 24, 2026 9:02:11 AM",
+          "   Lease Expires . . . . . . . . . . : Sunday, October 25, 2026 9:02:11 AM",
+          "   Default Gateway . . . . . . . . . : 192.168.10.1",
+          "   DHCP Server . . . . . . . . . . . : 192.168.10.1",
+          "   DNS Servers . . . . . . . . . . . : 8.8.8.8"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "What is PC1's MAC address? (as shown)",
+        "accept": ["00-50-79-66-68-01", "0050.7966.6801", "00:50:79:66:68:01"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "How did PC1 get its address?",
+        "options": [
+          {
+            "id": "a",
+            "text": "From a DHCP server"
+          },
+          {
+            "id": "b",
+            "text": "Typed by hand"
+          },
+          {
+            "id": "c",
+            "text": "APIPA"
+          },
+          {
+            "id": "d",
+            "text": "SLAAC"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "Which device hands out the addresses?",
+        "options": [
+          {
+            "id": "a",
+            "text": "192.168.10.1, which is also the gateway"
+          },
+          {
+            "id": "b",
+            "text": "8.8.8.8"
+          },
+          {
+            "id": "c",
+            "text": "PC1 itself"
+          },
+          {
+            "id": "d",
+            "text": "It cannot be told"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i4",
+        "type": "mcq",
+        "stem": "How long is the lease?",
+        "options": [
+          {
+            "id": "a",
+            "text": "1 day"
+          },
+          {
+            "id": "b",
+            "text": "8 hours"
+          },
+          {
+            "id": "c",
+            "text": "7 days"
+          },
+          {
+            "id": "d",
+            "text": "Forever"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "explanation": {
+      "en": "DHCP Enabled Yes with a DHCP Server and lease times means DHCP. The server is 192.168.10.1, the router that is also the gateway. The lease runs from Saturday 9:02 to Sunday 9:02: one day, the IOS DHCP default."
+    },
+    "status": "review"
+  },
+  {
+    "id": "host-os.ip-address.exhibit.001",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "host-os",
+    "atoms": ["host-os.ip-address", "host-os.ip-route"],
+    "level": 5,
+    "skill": "verify",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "Use the exhibit to answer the questions.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "PC2",
+        "shell": "host-linux",
+        "command": "ip address",
+        "source": "authored",
+        "lines": [
+          "2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000",
+          "    link/ether 00:50:79:66:68:02 brd ff:ff:ff:ff:ff:ff",
+          "    inet 192.168.10.12/24 brd 192.168.10.255 scope global dynamic eth0",
+          "       valid_lft 86123sec preferred_lft 86123sec",
+          "    inet6 fe80::250:79ff:fe66:6802/64 scope link",
+          "       valid_lft forever preferred_lft forever"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "short-answer",
+        "stem": "What is PC2's IPv4 address and prefix?",
+        "accept": ["192.168.10.12/24"]
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "What does \"dynamic\" on the inet line suggest?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The address came from DHCP"
+          },
+          {
+            "id": "b",
+            "text": "The address is static"
+          },
+          {
+            "id": "c",
+            "text": "It is an IPv6 address"
+          },
+          {
+            "id": "d",
+            "text": "The interface is down"
+          }
+        ],
+        "correct": ["a"]
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "Which command shows PC2's default gateway?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ip route"
+          },
+          {
+            "id": "b",
+            "text": "ip neigh"
+          },
+          {
+            "id": "c",
+            "text": "ip link"
+          },
+          {
+            "id": "d",
+            "text": "cat /etc/hosts"
+          }
+        ],
+        "correct": ["a"]
+      }
+    ],
+    "explanation": {
+      "en": "inet = IPv4 with its prefix; dynamic with a valid lifetime means a DHCP lease. The gateway is in ip route (\"default via …\")."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "id": "port-security",
+  "modes": {
+    "config-if": [
+      {
+        "pattern": "switchport port-security",
+        "atom": "port-security.enable",
+        "negatable": true,
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "switchport port-security maximum <number:1-132>",
+        "atom": "port-security.maximum",
+        "negatable": true,
+        "noPattern": "switchport port-security maximum [<number:1-132>]",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "switchport port-security mac-address {sticky [<mac>]|<mac>}",
+        "atom": "port-security.mac-address",
+        "negatable": true,
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "switchport port-security violation {protect|restrict|shutdown}",
+        "atom": "port-security.violation",
+        "negatable": true,
+        "noPattern": "switchport port-security violation [{protect|restrict|shutdown}]",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "switchport port-security aging {time <number:0-1440>|type {absolute|inactivity}}",
+        "atom": "port-security.aging",
+        "negatable": true,
+        "noPattern": "switchport port-security aging {time|type}",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ],
+    "priv-exec": [
+      {
+        "pattern": "show port-security interface <interface>",
+        "atom": "port-security.show-port-security-interface",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show port-security address",
+        "atom": "port-security.show-port-security-address",
+        "models": ["c2960", "c3560", "c3650"]
+      },
+      {
+        "pattern": "show port-security",
+        "atom": "port-security.show-port-security",
+        "models": ["c2960", "c3560", "c3650"]
+      }
+    ]
+  }
+}

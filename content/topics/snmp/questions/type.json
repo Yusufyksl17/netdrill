@@ -1,0 +1,220 @@
+[
+  {
+    "id": "snmp.community.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "snmp",
+    "atoms": ["snmp.community"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "params": {
+      "c": {
+        "kind": "choice",
+        "values": ["N3tM0n", "Gr4ph5", "W4tch3r", "P0ll3r"]
+      }
+    },
+    "stem": "Create the read-only SNMP community {c} on SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["snmp-server community {c} ro"],
+      "order": "strict",
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "ro allows reading only."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.community.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "snmp",
+    "atoms": ["snmp.community"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "params": {
+      "c": {
+        "kind": "choice",
+        "values": ["N3tM0n", "Gr4ph5", "W4tch3r", "P0ll3r"]
+      }
+    },
+    "stem": "Create the read-write SNMP community {c} on R1, usable only by hosts permitted in ACL 10.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["snmp-server community {c} rw 10"],
+      "order": "strict",
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "The ACL at the end limits which managers may use the string."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.location-contact.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "snmp",
+    "atoms": ["snmp.location-contact"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "Set R1's SNMP location to Istanbul-HQ.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["snmp-server location Istanbul-HQ"],
+      "order": "strict",
+      "nameCase": "insensitive"
+    },
+    "explanation": {
+      "en": "snmp-server location sets sysLocation."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.snmp-host.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "snmp",
+    "atoms": ["snmp.snmp-host"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      },
+      "c": {
+        "kind": "choice",
+        "values": ["N3tM0n", "Gr4ph5", "W4tch3r", "P0ll3r"]
+      }
+    },
+    "stem": "Make R1 send SNMPv2c traps to {ip} using the community {c}.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["snmp-server host {ip} version 2c {c}"],
+      "order": "strict",
+      "nameCase": "sensitive"
+    },
+    "explanation": {
+      "en": "snmp-server host <address> version 2c <community>."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.enable-traps.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "snmp",
+    "atoms": ["snmp.enable-traps"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "Turn on SNMP traps on R1.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["snmp-server enable traps"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Without it, no traps are sent even with a host configured."
+    },
+    "status": "review"
+  },
+  {
+    "id": "snmp.show-snmp.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "snmp",
+    "atoms": ["snmp.show-snmp"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.4"
+      }
+    ],
+    "stem": "Show R1's SNMP status and packet counters.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show snmp"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show snmp shows contact, location and counters."
+    },
+    "status": "review"
+  }
+]

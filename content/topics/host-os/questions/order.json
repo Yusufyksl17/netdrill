@@ -1,0 +1,31 @@
+[
+  {
+    "id": "host-os.release-renew.order.001",
+    "rev": 1,
+    "type": "order-lines",
+    "topicId": "host-os",
+    "atoms": ["host-os.release-renew", "host-os.ipconfig"],
+    "level": 2,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.10"
+      }
+    ],
+    "stem": "PC1 got an APIPA address. After fixing the DHCP server, get a new address and check it.",
+    "context": {
+      "device": "PC1",
+      "mode": "host-windows",
+      "prompt": "C:\\>",
+      "model": "host"
+    },
+    "lines": ["ipconfig /release", "ipconfig /renew", "ipconfig"],
+    "distractors": ["ipconfig /flushdns"],
+    "explanation": {
+      "en": "Release, renew, then check the new address."
+    },
+    "status": "review"
+  }
+]

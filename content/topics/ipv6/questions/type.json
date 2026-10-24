@@ -1,0 +1,482 @@
+[
+  {
+    "id": "ipv6.unicast-routing.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.unicast-routing"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Let R1 route IPv6 packets.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ipv6 unicast-routing"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ipv6 unicast-routing turns on IPv6 forwarding and Router Advertisements."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.ipv6-address.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.ipv6-address"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "choice",
+        "values": ["1", "2", "3", "a", "10", "20"]
+      }
+    },
+    "stem": "Give G0/0 of R1 the address 2001:db8:{n}::1/64.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "answer": {
+      "lines": ["ipv6 address 2001:db8:{n}::1/64"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ipv6 address with the prefix length after a slash."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.eui-64.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.eui-64"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "choice",
+        "values": ["1", "2", "3", "a", "10", "20"]
+      }
+    },
+    "stem": "Give G0/1 of R2 an address in 2001:db8:{n}::/64 using EUI-64.",
+    "context": {
+      "device": "R2",
+      "mode": "config-if",
+      "prompt": "R2(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/1"]
+    },
+    "answer": {
+      "lines": ["ipv6 address 2001:db8:{n}::/64 eui-64"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Only the prefix is typed; eui-64 adds the interface ID."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.link-local.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.link-local"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Set the link-local address of G0/0 on R2 to FE80::2.",
+    "context": {
+      "device": "R2",
+      "mode": "config-if",
+      "prompt": "R2(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/0"]
+    },
+    "answer": {
+      "lines": ["ipv6 address fe80::2 link-local"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "link-local replaces the automatic address."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.ipv6-enable.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.ipv6-enable"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Turn on IPv6 on G0/2 with only a link-local address, no global address.",
+    "context": {
+      "device": "R1",
+      "mode": "config-if",
+      "prompt": "R1(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/2"]
+    },
+    "answer": {
+      "lines": ["ipv6 enable"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ipv6 enable creates the link-local address only."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.autoconfig.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.autoconfig"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Make G0/1 of R2 get its IPv6 address from the ISP's Router Advertisements.",
+    "context": {
+      "device": "R2",
+      "mode": "config-if",
+      "prompt": "R2(config-if)#",
+      "model": "isr2911",
+      "enter": ["interface g0/1"]
+    },
+    "answer": {
+      "lines": ["ipv6 address autoconfig"],
+      "order": "strict",
+      "alternatives": [["ipv6 address autoconfig default"]]
+    },
+    "explanation": {
+      "en": "autoconfig = SLAAC on a router interface."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.ipv6-route.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.ipv6-route"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "params": {
+      "n": {
+        "kind": "choice",
+        "values": ["1", "2", "3", "a", "10", "20"]
+      }
+    },
+    "stem": "On R1, add a static route to 2001:db8:{n}::/64 via 2001:db8:12::2.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ipv6 route 2001:db8:{n}::/64 2001:db8:12::2"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "ipv6 route <prefix>/<length> <next hop>."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.ipv6-route.type.002",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.ipv6-route"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Add an IPv6 default route on R1 via 2001:db8:12::2.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ipv6 route ::/0 2001:db8:12::2"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "::/0 matches every IPv6 destination."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.ipv6-route.type.003",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.ipv6-route", "ipv6.link-local"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "On R1, route 2001:db8:3::/64 out G0/1 to the link-local next hop FE80::2.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["ipv6 route 2001:db8:3::/64 g0/1 fe80::2"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "With a link-local next hop the exit interface comes first."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.show-ipv6-interface-brief.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.show-ipv6-interface-brief"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "List the IPv6 addresses on all of R1's interfaces.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ipv6 interface brief"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ipv6 interface brief is the IPv6 version of show ip interface brief."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.show-ipv6-interface.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.show-ipv6-interface"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Show the IPv6 details of G0/0 on R1, including its multicast groups.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ipv6 interface g0/0"],
+      "order": "strict",
+      "alternatives": [["show ipv6 interface gigabitethernet0/0"]]
+    },
+    "explanation": {
+      "en": "show ipv6 interface <interface> lists addresses and joined groups."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.show-ipv6-route.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.show-ipv6-route"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Show R1's IPv6 routing table.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ipv6 route"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ipv6 route lists C, L, S and dynamic routes."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ipv6.show-ipv6-neighbors.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "ipv6",
+    "atoms": ["ipv6.show-ipv6-neighbors"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.8"
+      },
+      {
+        "version": "v1.1",
+        "code": "1.9"
+      }
+    ],
+    "stem": "Show which MAC addresses R1 has learned for its IPv6 neighbors.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ipv6 neighbors"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The neighbor table is the IPv6 ARP table."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "dai.enable.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "dai",
+    "atoms": ["dai.enable", "dai.trust", "dai.limit-rate", "dai.validate"],
+    "level": 1,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Match each command with what it does.",
+    "pairs": [
+      {
+        "left": "ip arp inspection vlan 10",
+        "right": "Inspect ARP in VLAN 10"
+      },
+      {
+        "left": "ip arp inspection trust",
+        "right": "Skip ARP checks on this port"
+      },
+      {
+        "left": "ip arp inspection limit rate 20",
+        "right": "Err-disable above 20 ARP packets/s"
+      },
+      {
+        "left": "ip arp inspection validate src-mac",
+        "right": "Compare the ARP sender MAC with the frame"
+      }
+    ],
+    "extraRight": ["Trust DHCP offers"],
+    "explanation": {
+      "en": "vlan turns it on, trust skips, limit rate guards, validate adds checks."
+    },
+    "status": "review"
+  }
+]

@@ -1,0 +1,187 @@
+[
+  {
+    "id": "ssh.crypto-key.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ssh",
+    "atoms": ["ssh.crypto-key"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Generate a 2048-bit RSA key on R1 in one line.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["crypto key generate rsa {{1}} 2048"],
+    "blanks": {
+      "1": {
+        "accept": ["modulus"],
+        "choices": ["modulus", "bits", "size", "length"]
+      }
+    },
+    "explanation": {
+      "en": "The modulus keyword sets the key size. Without it, IOS asks for the size interactively."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.ip-ssh-version.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ssh",
+    "atoms": ["ssh.ip-ssh-version"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Make R1 accept only SSH version 2.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["ip ssh {{1}} 2"],
+    "blanks": {
+      "1": {
+        "accept": ["version"],
+        "choices": ["version", "protocol", "mode"]
+      }
+    },
+    "explanation": {
+      "en": "ip ssh version 2 turns version 1 off. Verify with show ip ssh: \"version 2.0\"."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.domain-name.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ssh",
+    "atoms": ["ssh.domain-name", "ssh.crypto-key"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "params": {
+      "dom": {
+        "kind": "choice",
+        "values": ["netdrill.local", "lab.local", "example.com", "corp.local"]
+      }
+    },
+    "stem": "Prepare R1 for SSH: set the domain {dom}, then generate a 2048-bit key.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["ip {{1}} {dom}", "crypto key generate {{2}} modulus 2048"],
+    "blanks": {
+      "1": {
+        "accept": ["domain-name"],
+        "choices": ["domain-name", "name-server", "host", "domain-lookup"]
+      },
+      "2": {
+        "accept": ["rsa"],
+        "choices": ["rsa", "ssh", "ec", "des"]
+      }
+    },
+    "explanation": {
+      "en": "ip domain-name sets the domain; crypto key generate rsa builds the key named R1.{dom}."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.access-class.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ssh",
+    "atoms": ["ssh.access-class"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "Allow VTY sessions on R1 only from the addresses that standard ACL 10 permits.",
+    "context": {
+      "device": "R1",
+      "mode": "config-line",
+      "prompt": "R1(config-line)#",
+      "model": "isr2911",
+      "enter": ["line vty 0 15"]
+    },
+    "template": ["access-class 10 {{1}}"],
+    "blanks": {
+      "1": {
+        "accept": ["in"],
+        "choices": ["in", "out", "permit"]
+      }
+    },
+    "explanation": {
+      "en": "\"in\" checks sessions coming in to R1. On a line the command is access-class; ip access-group is for interfaces."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.key-requirements.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ssh",
+    "atoms": ["device-hardening.login-local", "device-hardening.transport-input"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      }
+    ],
+    "stem": "On R1, make the VTY lines check the local users and accept only SSH.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["line vty 0 15", "login {{1}}", "transport input {{2}}"],
+    "blanks": {
+      "1": {
+        "accept": ["local"],
+        "choices": ["local", "ssh", "secret"]
+      },
+      "2": {
+        "accept": ["ssh"],
+        "choices": ["ssh", "telnet", "all", "none"]
+      }
+    },
+    "explanation": {
+      "en": "login local uses the local user database; transport input ssh refuses Telnet."
+    },
+    "status": "review"
+  }
+]

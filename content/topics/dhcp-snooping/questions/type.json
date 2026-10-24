@@ -1,0 +1,231 @@
+[
+  {
+    "id": "dhcp-snooping.enable.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.enable", "dhcp-snooping.vlan"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "params": {
+      "v": {
+        "kind": "choice",
+        "values": ["10", "20", "30", "100"]
+      }
+    },
+    "stem": "Turn on DHCP snooping on SW1 for VLAN {v}.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["ip dhcp snooping", "ip dhcp snooping vlan {v}"],
+      "order": "any"
+    },
+    "explanation": {
+      "en": "Both lines are needed."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.vlan.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.vlan"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Snooping is already on. Add VLANs 10 and 20 to it.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["ip dhcp snooping vlan 10,20"],
+      "order": "strict",
+      "alternatives": [
+        ["ip dhcp snooping vlan 10", "ip dhcp snooping vlan 20"],
+        ["ip dhcp snooping vlan 10-20"]
+      ]
+    },
+    "explanation": {
+      "en": "A VLAN list with commas."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.trust.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.trust"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "G0/1 of SW1 leads to the DHCP server. Trust it for DHCP snooping.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface g0/1"]
+    },
+    "answer": {
+      "lines": ["ip dhcp snooping trust"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "Trusted ports may carry server messages."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.limit-rate.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.limit-rate"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Allow at most 10 DHCP packets per second on F0/5 of SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "config-if",
+      "prompt": "SW1(config-if)#",
+      "model": "c2960",
+      "enter": ["interface f0/5"]
+    },
+    "answer": {
+      "lines": ["ip dhcp snooping limit rate 10"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "limit rate <pps> on the untrusted access port."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.option82.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.option82"],
+    "level": 3,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Stop SW1 from adding option 82 to DHCP requests.",
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["no ip dhcp snooping information option"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "A no command in global configuration."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.show-snooping.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.show-snooping"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Check which VLANs and ports DHCP snooping covers on SW1.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show ip dhcp snooping"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "show ip dhcp snooping lists VLANs and trusted ports."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dhcp-snooping.show-binding.type.001",
+    "rev": 1,
+    "type": "type-command",
+    "topicId": "dhcp-snooping",
+    "atoms": ["dhcp-snooping.show-binding"],
+    "level": 3,
+    "skill": "verify",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.7"
+      }
+    ],
+    "stem": "Show which IP address each client got, as learned by DHCP snooping.",
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show ip dhcp snooping binding"],
+      "order": "strict"
+    },
+    "explanation": {
+      "en": "The binding table: MAC, IP, lease, VLAN, port."
+    },
+    "status": "review"
+  }
+]

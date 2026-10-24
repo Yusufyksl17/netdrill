@@ -334,7 +334,6 @@ function checkQuestionShape(q: Question, where: string, error: Report, warn: Rep
     }
     case 'type-command':
       if (!q.context) error(where, 'type-command questions need a context');
-      else if (!isIosContext(q.context)) error(where, 'host shell contexts are not supported yet');
       break;
     case 'exhibit':
     case 'investigate':
@@ -451,7 +450,7 @@ function checkDiagnose(
 ) {
   if (q.type === 'exhibit') {
     for (const e of q.exhibits) {
-      if (e.kind !== 'cli-output') continue;
+      if (e.kind !== 'cli-output' || e.shell) continue;
       const r = resolveLine(e.command, { grammar, mode: 'priv-exec' });
       if (!r.ok) error(where, `exhibit ${e.id}: "${e.command}" does not parse: ${r.message}`);
       else if (r.parts[0]?.text !== 'show')

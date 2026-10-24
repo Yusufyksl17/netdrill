@@ -1,0 +1,132 @@
+[
+  {
+    "id": "dns.name-server.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "dns",
+    "atoms": ["dns.name-server"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "params": {
+      "srv": {
+        "kind": "choice",
+        "values": ["8.8.8.8", "1.1.1.1", "9.9.9.9", "208.67.222.222"]
+      }
+    },
+    "stem": "Make R1 use {srv} as its DNS server.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["ip {{1}} {srv}"],
+    "blanks": {
+      "1": {
+        "accept": ["name-server"],
+        "choices": ["name-server", "domain-name", "host", "dns server"]
+      }
+    },
+    "explanation": {
+      "en": "ip name-server sets the DNS server to query."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.ip-host.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "dns",
+    "atoms": ["dns.ip-host"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "lastHost"
+      },
+      "name": {
+        "kind": "choice",
+        "values": ["R2", "R3", "CORE1", "EDGE1"]
+      }
+    },
+    "stem": "Let R1 resolve the name {name} to {ip} without a DNS server.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["ip {{1}} {name} {ip}"],
+    "blanks": {
+      "1": {
+        "accept": ["host"],
+        "choices": ["host", "name-server", "domain-name"]
+      }
+    },
+    "explanation": {
+      "en": "ip host adds a static entry."
+    },
+    "status": "review"
+  },
+  {
+    "id": "dns.name-server.fill.002",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "dns",
+    "atoms": ["device-hardening.no-domain-lookup", "dns.name-server"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.3"
+      }
+    ],
+    "params": {
+      "srv": {
+        "kind": "choice",
+        "values": ["8.8.8.8", "1.1.1.1", "9.9.9.9", "208.67.222.222"]
+      }
+    },
+    "stem": "Domain lookup was turned off on R1. Turn it back on and use {srv} as DNS server.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["ip {{1}}", "ip name-server {srv}"],
+    "blanks": {
+      "1": {
+        "accept": ["domain-lookup"],
+        "choices": ["domain-lookup", "dns server", "domain-name"]
+      }
+    },
+    "explanation": {
+      "en": "ip domain-lookup re-enables resolving; ip name-server says where to ask."
+    },
+    "status": "review"
+  }
+]

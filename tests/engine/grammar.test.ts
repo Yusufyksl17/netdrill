@@ -88,8 +88,15 @@ const SAMPLE: Record<ArgType, string> = {
 
 describe('every grammar pattern parses (spec §8.10)', () => {
   const grammar = defaultGrammar();
-  const typed = (path: Path) =>
-    path.map((e) => (e.kind === 'kw' ? e.word : SAMPLE[e.type])).join(' ');
+  // A number outside the sample's range (e.g. a year, a key size) uses the range's minimum.
+  const sample = (e: Path[number]) => {
+    if (e.kind === 'kw') return e.word;
+    if (e.type === 'number' && e.min !== undefined && (e.min > 10 || (e.max ?? 10) < 10)) {
+      return String(e.min);
+    }
+    return SAMPLE[e.type];
+  };
+  const typed = (path: Path) => path.map(sample).join(' ');
   const cases = ALL_MODES.flatMap((mode) =>
     grammar[mode].signatures.flatMap((sig) => {
       const model = sig.signature.models?.[0];

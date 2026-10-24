@@ -1,0 +1,171 @@
+[
+  {
+    "id": "ntp.ntp-server.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-server"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "firstHost"
+      }
+    },
+    "stem": "Make R2 get its time from {ip}.",
+    "context": {
+      "device": "R2",
+      "mode": "global",
+      "prompt": "R2(config)#",
+      "model": "isr2911"
+    },
+    "template": ["ntp {{1}} {ip}"],
+    "blanks": {
+      "1": {
+        "accept": ["server"],
+        "choices": ["server", "master", "peer", "source"]
+      }
+    },
+    "explanation": {
+      "en": "ntp server makes R2 a client of that server. Verify with show ntp associations."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.ntp-master.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-master"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 1,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Make R1 an NTP server at stratum 3 from its own clock.",
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
+    "template": ["ntp {{1}} 3"],
+    "blanks": {
+      "1": {
+        "accept": ["master"],
+        "choices": ["master", "server", "peer"]
+      }
+    },
+    "explanation": {
+      "en": "ntp master 3 serves time at stratum 3; its clients will be stratum 4."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.clock-set.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ntp",
+    "atoms": ["ntp.clock-set"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "stem": "Set R1's clock to 09:15:00 on 24 October 2026.",
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "template": ["clock {{1}} 09:15:00 24 Oct 2026"],
+    "blanks": {
+      "1": {
+        "accept": ["set"],
+        "choices": ["set", "timezone", "calendar"]
+      }
+    },
+    "explanation": {
+      "en": "clock set is entered in privileged EXEC mode."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ntp.ntp-auth.fill.001",
+    "rev": 1,
+    "type": "fill-blank",
+    "topicId": "ntp",
+    "atoms": ["ntp.ntp-auth", "ntp.ntp-server"],
+    "level": 2,
+    "skill": "config",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.2"
+      }
+    ],
+    "params": {
+      "s": {
+        "kind": "ipv4Subnet",
+        "prefix": 24,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "s",
+        "expr": "firstHost"
+      }
+    },
+    "stem": "Make R2 accept time from {ip} only when it is signed with key 1 (password N3tDr1ll).",
+    "context": {
+      "device": "R2",
+      "mode": "global",
+      "prompt": "R2(config)#",
+      "model": "isr2911"
+    },
+    "template": [
+      "ntp authentication-key 1 {{1}} N3tDr1ll",
+      "ntp trusted-key 1",
+      "ntp {{2}}",
+      "ntp server {ip} key 1"
+    ],
+    "blanks": {
+      "1": {
+        "accept": ["md5"],
+        "choices": ["md5", "sha", "secret"]
+      },
+      "2": {
+        "accept": ["authenticate"],
+        "choices": ["authenticate", "master", "update-calendar"]
+      }
+    },
+    "explanation": {
+      "en": "Define the key, trust it, turn authentication on, and tell the server line to use the key."
+    },
+    "status": "review"
+  }
+]
