@@ -1,22 +1,88 @@
 # NetDrill
 
+[![CI](https://github.com/Yusufyksl17/netdrill/actions/workflows/ci.yml/badge.svg)](https://github.com/Yusufyksl17/netdrill/actions/workflows/ci.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Content: CC BY-SA 4.0](https://img.shields.io/badge/content-CC%20BY--SA%204.0-lightgrey.svg)](CONTENT_LICENSE.md)
+[![Live demo](https://img.shields.io/badge/demo-netdrill.vercel.app-2dd4bf.svg)](https://netdrill.vercel.app)
+
 CLI command trainer for CCNA 200-301: spaced repetition, IOS-style prompts and troubleshooting
 drills. React + TypeScript PWA.
 
-> **Status:** early development. Phases 0–1 (skeleton, command engine) are done; Phase 2 (content
-> system) is in review.
-> Live: https://netdrill.vercel.app · Progress: [docs/PROGRESS.md](docs/PROGRESS.md)
+<p>
+  <img src="docs/images/demo.gif" alt="Typing a NAT command at R1> with abbreviations; NetDrill marks it correct and shows the full form" width="270">
+  <img src="docs/images/phone-home.png" alt="Home screen on a phone: daily goal ring and Start review" width="200">
+  <img src="docs/images/phone-session.png" alt="A typing question graded correct, with the full form of each line" width="200">
+</p>
 
-## What it will do
+<p>
+  <img src="docs/images/desktop-practice.png" alt="Practice: the topic grid on a desktop" width="420">
+  <img src="docs/images/desktop-lab.png" alt="An OSPF config lab: topology, tasks and a terminal for R1, R2 and R3" width="420">
+</p>
 
-NetDrill takes each Cisco IOS command up a ladder: **recognise → assemble → recall → apply →
-diagnose**. Spaced repetition (FSRS) decides what you practise and when. It works on phone and
-desktop, offline, without an account. The full design is in
-[docs/PROJECT_SPEC.md](docs/PROJECT_SPEC.md).
+## Why
+
+- **Retrieval practice:** every screen is a question. The Library is only for looking things up.
+- **Spaced repetition (FSRS):** each question comes back just before you would forget it.
+- **Typing beats picking:** you climb from recognising a command to typing it at the right
+  prompt, and typing counts most towards mastery.
+- **Real context:** real prompts (`SW1(config-if)#`), IOS error messages, abbreviations, Tab and
+  `?`, real `show` outputs and topology diagrams.
+- **Feedback that names the mistake:** wrong mode, missing keyword, wrong value, or a common
+  misconception, each with its own message.
+
+## Features by level
+
+| Level | What you do                                        | Where                                       |
+| ----- | -------------------------------------------------- | ------------------------------------------- |
+| L0    | Read a worked example before the first question    | Learn card                                  |
+| L1    | Recognise the command or its meaning               | Multiple choice, multi-select, match        |
+| L2    | Build it with support                              | Fill the blank, put lines in order, tokens  |
+| L3    | Type it from memory, starting at `R1>`             | Commands                                    |
+| L4    | Configure a small topology until every task passes | Config labs                                 |
+| L5    | Read outputs, find the fault, fix it               | Exhibits, investigate scenarios, fault labs |
+
+Also: a daily review queue, an exam mode (20 questions in 30 minutes), scenario sets, 29 topics
+from CLI basics to NAT, ACLs, IPv6, HSRP, switch security and PC commands, and an optional
+account that syncs progress between devices.
+
+## Try it
+
+Open **https://netdrill.vercel.app**. No account needed; progress stays on your device.
+
+**Install as an app:** after your second session the Home screen offers **Install NetDrill**
+(Chrome, Edge, Android). On iPhone or iPad, use Safari's **Share → Add to Home Screen**. Once
+installed, practice works offline.
+
+## Tech stack
+
+React 19, TypeScript (strict), Vite, Tailwind CSS, shadcn/ui, React Router, Zod, Dexie
+(IndexedDB), ts-fsrs, Supabase (optional sign-in and sync), vite-plugin-pwa (Workbox). Tests with
+Vitest and Testing Library. CI on GitHub Actions; hosted on Vercel.
+
+```mermaid
+flowchart LR
+  content["content/<br/>topics, questions,<br/>grammar packs (JSON)"] --> core
+  subgraph core["src/core (pure TypeScript)"]
+    engine["engine<br/>IOS parser + grader"]
+    cnt["content<br/>schemas, loader, checks"]
+    srs["srs<br/>FSRS scheduling"]
+    sim["sim<br/>lab simulator"]
+  end
+  core --> data
+  subgraph data["src/data"]
+    db["Dexie<br/>(on the device)"]
+    sync["Supabase sync<br/>(optional)"]
+  end
+  data --> ui["src/features + src/app<br/>React screens, PWA"]
+```
+
+`src/core` has no React and no browser APIs, so the engine and the grading rules are tested on
+their own.
 
 ## Run locally
 
-Requirements: [Node.js](https://nodejs.org/) 22 or newer (24 LTS recommended) and Git.
+Requirements: [Node.js](https://nodejs.org/) 22 or newer (24 LTS recommended) and Git. The same
+commands work on Windows (CMD or PowerShell), macOS and Linux.
 
 ```bash
 git clone https://github.com/Yusufyksl17/netdrill.git
@@ -33,14 +99,26 @@ Then open http://localhost:5173.
 | `npm run typecheck`     | TypeScript check (strict)                         |
 | `npm run lint`          | ESLint + Prettier check                           |
 | `npm run format`        | Format all files with Prettier                    |
-| `npm run test`          | Unit tests (Vitest)                               |
+| `npm run test`          | Unit and screen tests (Vitest)                    |
 | `npm run content:check` | Validate `content/` and self-grade every question |
 | `npm run build`         | Production build into `dist/`                     |
 
-## Tech stack
+Sign-in and sync need a Supabase project (`.env.example`); without it the app runs as a guest.
 
-React, TypeScript (strict), Vite, Tailwind CSS, shadcn/ui, React Router, Zod, Vitest. Hosted on
-Vercel. Later phases add Dexie (IndexedDB), ts-fsrs, Supabase and a PWA service worker.
+## Content
+
+Questions are JSON files under `content/`, one folder per topic. Every question is checked
+against its schema and graded against its own answer in CI. How questions are written, and how
+to report a wrong one, is in [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md). Items still to be
+confirmed in Packet Tracer are listed in [docs/VERIFY.md](docs/VERIFY.md).
+
+## Roadmap
+
+Phases 0–8 (engine, content system, practice, spaced repetition, diagnose, accounts, labs, v1.0)
+are done; see [docs/PROGRESS.md](docs/PROGRESS.md). Next: step-by-step animations of protocol
+behaviour (starting with the OSPF DR/BDR election), show outputs generated from labs, Turkish
+explanations and subnetting drills. Design choices and deviations from the spec are in
+[docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Licences
 

@@ -119,9 +119,9 @@ function Card({
 }) {
   const body = (
     <>
-      <Icon className="size-7 shrink-0" aria-hidden="true" />
+      <Icon className={cn('size-7 shrink-0', disabled && 'text-muted')} aria-hidden="true" />
       <span className="min-w-0 flex-1">
-        <span className="block text-lg font-semibold">{title}</span>
+        <span className={cn('block text-lg font-semibold', disabled && 'text-muted')}>{title}</span>
         <span className={cn('block text-sm', primary && !disabled ? 'opacity-80' : 'text-muted')}>
           {text}
         </span>
@@ -130,7 +130,7 @@ function Card({
   );
   const base = 'flex items-center gap-4 rounded-2xl border-2 border-b-4 p-4';
   if (disabled) {
-    return <div className={cn(base, 'bg-surface opacity-60')}>{body}</div>;
+    return <div className={cn(base, 'bg-surface')}>{body}</div>;
   }
   return (
     <Link

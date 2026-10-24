@@ -123,8 +123,10 @@ Joseph's check and this file updated.
         (D-P8-05)
   - [x] Wave 3 content: port-security, dhcp-snooping, dai, host-os (D-P8-05, D-P8-08)
   - [ ] Packet Tracer checks V-400 … V-424 in `docs/VERIFY.md`
-  - [ ] Accessibility pass, Lighthouse budgets
-  - [ ] README with screenshots and demo GIF; `v1.0.0` tag and release notes
+  - [x] Accessibility pass: axe-core on every screen, no violations (D-P8-09)
+  - [x] Lighthouse: first visit 94 / 100 / 100; per-topic content packs left for Phase 9 (D-P8-10)
+  - [x] README with screenshots and demo GIF; CHANGELOG with the v1.0.0 notes
+  - [ ] Joseph's check (below), then the `v1.0.0` tag and GitHub Release
 
 ## Joseph's check — Phase 7
 
@@ -494,3 +496,27 @@ Open https://netdrill.vercel.app on PC and on phone.
   Learn cards, and Commands and Quiz sessions run to the end. Exam mode → All topics now asks
   questions from the new topics too.
 - Next: the accessibility pass, Lighthouse, README and `v1.0.0`.
+
+### 2026-10-24 (Phase 8: accessibility, performance, README)
+
+- Accessibility (D-P8-09): axe-core found low contrast in the light theme and on the disabled
+  Review card, two screens without a `main` landmark, and scroll boxes the keyboard could not
+  reach. All fixed; no violations left on any screen.
+- Performance (D-P8-10): Lighthouse mobile went from 57 to 94 on a first visit. A practice page
+  opened cold is about 72, because all content is one package; per-topic packages are a Phase 9
+  item.
+- README rewritten for v1.0 with phone and desktop screenshots, a demo GIF, the learning
+  approach, features by level and an architecture diagram. `CHANGELOG.md` holds the v1.0.0 notes;
+  the version is 1.0.0.
+
+## Joseph's check — Phase 8
+
+On https://netdrill.vercel.app (Ctrl+Shift+R first):
+
+1. Phone: install NetDrill (Home → Install, or Chrome menu → Install app). Open it from the home
+   screen, turn on airplane mode, and practise a topic.
+2. Practice → **NAT**, **ACLs**, **IPv6**, **Port security**, **PC commands**: Learn cards,
+   Commands and Quiz run to the end.
+3. Review → **Exam mode** → Start exam: finish it and open **Review answers**.
+4. Profile → Theme → Light: text and buttons are easy to read.
+5. GitHub: the repository page shows the new README with pictures and the moving demo.

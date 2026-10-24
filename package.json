@@ -1,7 +1,7 @@
 {
   "name": "netdrill",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "CLI command trainer for CCNA 200-301: spaced repetition, IOS-style prompts and troubleshooting drills. React + TypeScript PWA.",
   "license": "MIT",
   "type": "module",

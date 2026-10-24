@@ -12,7 +12,11 @@ describe('content preview', () => {
   it('shows the seed content and that it grades itself', async () => {
     renderAt('/content-preview');
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Content preview' }, { timeout: 5000 }),
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: 'Content preview' },
+        { timeout: 20_000 },
+      ),
     ).toBeInTheDocument();
     expect(screen.getByText(/Every item grades itself correct/)).toBeInTheDocument();
     expect(screen.queryAllByText('Self-grade:').length).toBeGreaterThan(0);

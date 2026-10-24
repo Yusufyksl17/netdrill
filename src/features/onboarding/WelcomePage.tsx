@@ -2,10 +2,14 @@ import { Check } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
 import { getSettings, updateSettings, type Settings } from '@/app/settings';
+import type { Topic } from '@/core/content';
 import { DAILY_GOAL_CHOICES } from '@/core/srs/config';
 import { Button } from '@/components/ui/button';
-import { practiceContent } from '@/data/practice';
 import { cn } from '@/lib/utils';
+import topicsFile from '../../../content/topics.json';
+
+// Straight from topics.json, so a first visit does not wait for the content packs (spec §8.11).
+const TOPICS = [...(topicsFile as Topic[])].sort((a, b) => a.order - b.order);
 
 const ANSWER_MODES: { value: Settings['answerMode']; label: string; text: string }[] = [
   { value: 'auto', label: 'Auto', text: 'Type on PC, tap words on phone' },
@@ -22,14 +26,13 @@ export function WelcomePage() {
   const navigate = useNavigate();
   const [search] = useSearchParams();
   const editTopics = search.get('edit') === 'topics';
-  const content = practiceContent();
   const initial = getSettings();
   const [step, setStep] = useState(editTopics ? 1 : 0);
   const [studied, setStudied] = useState<string[]>(initial.studiedTopics);
   const [examDate, setExamDate] = useState(initial.examDate);
   const [answerMode, setAnswerMode] = useState(initial.answerMode);
   const [goal, setGoal] = useState(initial.dailyGoal);
-  const topics = content.topics.filter((t) => content.byTopic.has(t.id));
+  const topics = TOPICS;
 
   function finish() {
     updateSettings({

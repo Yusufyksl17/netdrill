@@ -1,10 +1,15 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
+import { useOverflows } from '@/lib/useOverflows';
 import { cn } from '@/lib/utils';
 
 /** Dark terminal box (stays dark in both themes, spec §7.5). */
 export function TerminalBox({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const overflows = useOverflows(ref);
   return (
     <div
+      ref={ref}
+      tabIndex={overflows ? 0 : undefined}
       className={cn(
         'overflow-x-auto rounded-xl bg-term-bg p-4 font-mono text-sm leading-7 text-[#e6edf3] sm:text-[15px]',
         className,

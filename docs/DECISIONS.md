@@ -2,7 +2,25 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
-## 2026-10-24 — Phase 8: Wave 2 and Wave 3 content
+## 2026-10-24 — Phase 8: accessibility, performance, release
+
+**D-P8-09 · Accessibility pass with axe-core.**
+axe-core (WCAG 2.1 A/AA and best practices) ran on 13 screens and on question, feedback and exam
+screens, dark and light, phone and desktop. Fixes: the light theme's accent is darker
+(#0f766e → #0c655e) so accent text on tinted buttons reaches 4.5:1; the disabled Review card
+uses muted text instead of 60% opacity; Exam mode's intro and results are `main` landmarks; a
+terminal box or topology that scrolls sideways becomes focusable so it can be scrolled from the
+keyboard. Result: no violations; Lighthouse accessibility 100.
+
+**D-P8-10 · Performance: content is trusted in production; one content package stays for v1.0.**
+Lighthouse mobile on the production build (local, gzip): first visit 94 performance / 100
+accessibility / 100 best practices; a practice page opened cold scores about 72. Two changes got
+there: the production app no longer validates every content file with Zod on start (CI does it
+in `content:check`; the schemas have no defaults, so the data is the same), and a first visit
+goes to Welcome without waiting for the content (Welcome reads `topics.json` directly). The spec's
+"topic content pack ≤ 150 KB gzip" (§8.11) is not met: all content is one package of about
+217 KB gzip. Splitting it per topic changes how every screen gets its content, so it is left for
+Phase 9; after the first visit the service worker serves it from the device.
 
 **D-P8-05 · 15 new topics written in one pass, all `review`, outputs `authored`.**
 Wave 2 (ssh, cdp-lldp, ntp, dns, syslog, snmp, dhcp, acl, nat, ipv6, fhrp) and Wave 3

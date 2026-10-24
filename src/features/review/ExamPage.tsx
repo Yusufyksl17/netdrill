@@ -54,7 +54,7 @@ export function ExamPage() {
   };
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-4 pt-6 pb-8">
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-6 px-4 pt-6 pb-8">
       <Button variant="ghost" size="icon" asChild aria-label="Back">
         <Link to="/review">
           <ChevronLeft className="size-6" />
@@ -105,7 +105,7 @@ export function ExamPage() {
           Start exam
         </Button>
       )}
-    </div>
+    </main>
   );
 }
 
@@ -253,7 +253,7 @@ function ExamPlayer({ items, onRestart }: { items: SessionItem[]; onRestart: () 
     const title = new Map(content.topics.map((t) => [t.id, t.title]));
     const order = new Map(content.topics.map((t) => [t.id, t.order]));
     return (
-      <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center gap-6 px-4 pt-10 pb-8">
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center gap-6 px-4 pt-10 pb-8">
         <h1 className="text-2xl font-semibold tracking-tight">Exam finished</h1>
         <Ring
           value={correct / variants.length}
@@ -302,7 +302,7 @@ function ExamPlayer({ items, onRestart }: { items: SessionItem[]; onRestart: () 
             Done
           </Button>
         </div>
-      </div>
+      </main>
     );
   }
 

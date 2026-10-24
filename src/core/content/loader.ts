@@ -110,7 +110,20 @@ export function topicOfPath(path: string): string | undefined {
   return /(?:^|\/)topics\/([^/]+)\//.exec(path)?.[1];
 }
 
-export function loadContent(src: ContentSource): { bundle: ContentBundle; issues: ContentIssue[] } {
+export interface LoadOptions {
+  /**
+   * Skip schema validation and take the files as they are. For the production app only:
+   * `content:check` validates every file in CI, and validating ~1,000 items again on each start
+   * costs a phone about half a second (spec §8.11). The schemas have no defaults or transforms,
+   * so the result is the same for valid content.
+   */
+  trusted?: boolean;
+}
+
+export function loadContent(
+  src: ContentSource,
+  options: LoadOptions = {},
+): { bundle: ContentBundle; issues: ContentIssue[] } {
   const issues: ContentIssue[] = [];
   const bundle: ContentBundle = {
     topics: [],
@@ -123,6 +136,7 @@ export function loadContent(src: ContentSource): { bundle: ContentBundle; issues
   };
 
   function parse<S extends z.ZodType>(file: ContentFile, schema: S): z.infer<S> | undefined {
+    if (options.trusted) return file.data as z.infer<S>;
     const r = schema.safeParse(file.data);
     if (r.success) return r.data;
     issues.push(...zodIssues(file.path, r.error, file.data));
@@ -156,6 +170,7 @@ export function loadContent(src: ContentSource): { bundle: ContentBundle; issues
   function parseItems<S extends z.ZodType>(file: ContentFile, schema: S): z.infer<S>[] {
     const list = Array.isArray(file.data) ? (file.data as unknown[]) : [file.data];
     const out: z.infer<S>[] = [];
+    if (options.trusted) return list as z.infer<S>[];
     list.forEach((data, i) => {
       const r = schema.safeParse(data);
       if (r.success) out.push(r.data);

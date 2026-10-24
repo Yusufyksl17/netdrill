@@ -5,10 +5,10 @@ import { NotFoundPage } from '@/app/NotFoundPage';
 import { RouteError } from '@/app/RouteError';
 import { LazyContentPreviewPage } from '@/features/content-preview/LazyContentPreviewPage';
 import { LazyPlaygroundPage } from '@/features/playground/LazyPlaygroundPage';
+import { HomeRoute } from '@/features/home/HomeRoute';
 import { ProfilePage } from '@/features/profile/ProfilePage';
 
 // Pages that need the content packs and the engine load on demand.
-const HomePage = lazyPage(() => import('@/features/home/HomePage').then((m) => m.HomePage));
 const ReviewPage = lazyPage(() => import('@/features/review/ReviewPage').then((m) => m.ReviewPage));
 const WelcomePage = lazyPage(() =>
   import('@/features/onboarding/WelcomePage').then((m) => m.WelcomePage),
@@ -49,7 +49,7 @@ export const routes: RouteObject[] = [
       {
         element: <AppLayout />,
         children: [
-          { index: true, element: <HomePage /> },
+          { index: true, element: <HomeRoute /> },
           { path: 'practice', element: <PracticePage /> },
           { path: 'practice/:topicId', element: <TopicPage /> },
           { path: 'review', element: <ReviewPage /> },

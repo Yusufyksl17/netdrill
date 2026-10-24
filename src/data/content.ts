@@ -16,6 +16,7 @@ let cached: { bundle: ContentBundle; issues: ContentIssue[] } | undefined;
 export function loadBundledContent(): { bundle: ContentBundle; issues: ContentIssue[] } {
   cached ??= loadContent(
     sourceFromFiles(Object.entries(files).map(([path, data]) => ({ path: path.slice(1), data }))),
+    { trusted: import.meta.env.PROD },
   );
   return cached;
 }

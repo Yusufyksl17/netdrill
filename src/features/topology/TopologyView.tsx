@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import type { Topology } from '@/core/content';
 import {
   describeDevice,
@@ -7,6 +7,7 @@ import {
   deviceLabel,
   shortInterface,
 } from '@/core/diagnose/topology';
+import { useOverflows } from '@/lib/useOverflows';
 import { cn } from '@/lib/utils';
 
 /**
@@ -208,12 +209,18 @@ export function TopologyView({
   const descId = useId();
   const { width, height, at } = layout(topo);
   const pos = new Map(topo.devices.map((d) => [d.id, at(d.x, d.y)]));
+  const figureRef = useRef<HTMLElement>(null);
+  const overflows = useOverflows(figureRef);
   const canSelect = (id: string) =>
     onSelect !== undefined && (selectable === undefined || selectable.includes(id));
 
   return (
     // Wide topologies keep a readable size on a phone and scroll sideways (spec §7.6).
-    <figure className={cn('space-y-1 overflow-x-auto', className)}>
+    <figure
+      ref={figureRef}
+      tabIndex={overflows ? 0 : undefined}
+      className={cn('space-y-1 overflow-x-auto', className)}
+    >
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="group"
