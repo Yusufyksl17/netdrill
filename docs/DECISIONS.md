@@ -2,6 +2,26 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-24 — The same question back to back (Joseph's bug report)
+
+**D-QA-07 · A session asks one template at most three times, never close to itself.**
+A 40-question Commands session on CLI basics asked "Enter interface configuration mode for
+GigabitEthernet0/1" eight times in a row. Not an endless loop: the topic has 14 typing
+templates and only one with parameters, so the repeat rounds (D-UX-05) filled every remaining
+slot with it. Now a template appears at most `SESSION_MAX_REPEATS` (3) times, with at least
+`SESSION_REPEAT_GAP` (3) other questions between copies; a topic with few templates gives a
+shorter session instead. Wrong answers still come back at the end (D-UX-01, at most twice).
+
+**D-QA-08 · A command is taught before a question needs it on the way to the answer.**
+Typing questions start at `R1>` (D-CMD-01), so `network …` in OSPF also needs `router ospf 1`
+typed first. A session asked such questions before the one that teaches `router ospf`. Each
+typing question now knows the commands of its own topic on its path (`pathAtoms`, matched from
+the path lines to the atoms' syntax). In a topic session the question that practises such a
+command moves up to just before the first question that needs it, and any session shows a
+Learn card for a path command the learner has never practised before the question's own card.
+Commands of earlier topics (`enable` and `interface …` in OSPF) are left out: the topic order
+teaches them, and a card for each would bury a beginner's first question.
+
 ## 2026-10-23 — Simpler screens, one rule for mistakes (Joseph's feedback)
 
 **D-UX-01 · A wrong answer comes back at the end of the same session.**

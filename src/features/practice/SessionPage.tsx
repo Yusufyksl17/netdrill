@@ -287,8 +287,12 @@ function Player({ title, exitTo, learning, build, emptyText, banner, onRestart }
   // L0 (spec §3.3): the first question with a command the learner has never practised shows
   // its worked example first.
   // Labs (L4–L5) apply commands already learned, so they never open with a Learn card.
-  const learnAtom = variant?.question.atoms
-    .filter(() => !isLab(variant.question))
+  // Commands typed on the way to the answer (`router ospf 1`) are taught first (D-QA-08).
+  const learnAtom = [
+    ...(variant ? (content.prereqs.get(variant.question.id) ?? []) : []),
+    ...(variant?.question.atoms ?? []),
+  ]
+    .filter(() => !isLab(variant!.question))
     .filter((id) => !learned.has(id) && startMastery.get(id)?.started === false)
     .map((id) => content.atoms.get(id))
     .find((a) => a?.syntax !== undefined);
@@ -403,7 +407,10 @@ function Player({ title, exitTo, learning, build, emptyText, banner, onRestart }
 
   function gotIt() {
     if (learnAtom) setLearned(new Set([...learned, learnAtom.id]));
-    setAfterLearn(true);
+    // Only the question's own command is copied from the card; a prerequisite is not.
+    setAfterLearn(
+      afterLearn || (learnAtom !== undefined && variant!.question.atoms.includes(learnAtom.id)),
+    );
     shownAt.current = Date.now();
   }
 

@@ -270,7 +270,12 @@ describe('practice flow', () => {
 
   it('a new command: Learn card first, and the answer right after it counts as helped', async () => {
     renderAt('/session/cli-basics?atom=cli-basics.show-history&n=1');
-    await userEvent.click(await screen.findByRole('button', { name: 'Got it' }, { timeout: 5000 }));
+    // `enable`, typed on the way to the answer, is taught first (D-QA-08).
+    const gotIt = await screen.findByRole('button', { name: 'Got it' }, { timeout: 5000 });
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Enter privileged EXEC');
+    await userEvent.click(gotIt);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Show recent commands');
+    await userEvent.click(screen.getByRole('button', { name: 'Got it' }));
     // No hint of its own: the pattern from the command's syntax, without giving it away.
     await userEvent.click(screen.getByRole('button', { name: /Hint/ }));
     expect(screen.getByText(/Pattern:/)).toHaveTextContent('Pattern: show …');

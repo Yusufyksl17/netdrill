@@ -105,7 +105,9 @@ describe('Home and Review (spec §7.1)', () => {
   it('"I don\'t know" shows the answer and lists the question under Review → Don\'t know', async () => {
     updateSettings({ onboarded: true });
     renderAt('/session/cli-basics?atom=cli-basics.show-history&n=1');
+    // Two Learn cards: `enable` on the way (D-QA-08), then the command itself.
     await userEvent.click(await screen.findByRole('button', { name: 'Got it' }, OPTS));
+    await userEvent.click(screen.getByRole('button', { name: 'Got it' }));
     await userEvent.click(screen.getByRole('button', { name: /I don.t know/ }));
     expect(screen.getByRole('status')).toHaveTextContent('Here’s the answer');
     expect(screen.getByText('show history')).toBeInTheDocument();

@@ -1,5 +1,5 @@
 import { createRng, hashString, type Rng } from '../content/prng';
-import { RELEARN_MAX } from '../srs/config';
+import { RELEARN_MAX, SESSION_MAX_REPEATS, SESSION_REPEAT_GAP } from '../srs/config';
 
 /**
  * Topic practice sessions (spec §3.6): which questions to ask, in what order, and the
@@ -17,6 +17,8 @@ export interface SessionCandidate {
   due?: number;
   /** False when every variant looks the same (no parameters): such a template is not repeated. */
   varies?: boolean;
+  /** Atoms typed on the way to the answer (`router ospf 1`), taught before it (D-QA-08). */
+  needs?: string[];
 }
 
 export interface SessionItem {
@@ -65,11 +67,61 @@ export function mixTypes<T extends { type: string }>(items: T[]): T[] {
 }
 
 /**
+ * Keep copies of a template apart: at least `gap` other questions between two copies (fewer
+ * when the session has fewer other templates). Each step takes the first item that fits at the
+ * end; when none does, the next item goes as late as it fits earlier, or is dropped.
+ */
+export function spreadRepeats<T extends { id: string }>(items: T[], gap: number): T[] {
+  const space = Math.min(gap, new Set(items.map((x) => x.id)).size - 1);
+  const rest = [...items];
+  const out: T[] = [];
+  while (rest.length > 0) {
+    const recent = out.slice(out.length - space).map((x) => x.id);
+    const fit = space > 0 ? rest.findIndex((x) => !recent.includes(x.id)) : 0;
+    if (fit >= 0) {
+      out.push(rest.splice(fit, 1)[0]!);
+      continue;
+    }
+    const item = rest.shift()!;
+    const near = (at: number) =>
+      out.slice(Math.max(0, at - space), at + space).some((o) => o.id === item.id);
+    let at = out.length;
+    while (at >= 0 && near(at)) at--;
+    if (at >= 0) out.splice(at, 0, item);
+  }
+  return out;
+}
+
+/**
+ * Teach before use (D-QA-08): when a question needs a command on the way to its answer and a
+ * later question in the session practises that command, the later one moves up to just before
+ * it. Moving a template's first copy earlier only widens the gap to its other copies.
+ */
+export function teachFirst<T extends { atoms: string[]; needs?: string[] }>(items: T[]): T[] {
+  const out = [...items];
+  const moved = new Set<T>(); // Each question moves once, so circular needs cannot loop.
+  for (let i = 0; i < out.length; i++) {
+    for (const atom of out[i]!.needs ?? []) {
+      if (out.slice(0, i).some((x) => x.atoms.includes(atom))) continue;
+      const j = out.findIndex((x, k) => k > i && !moved.has(x) && x.atoms.includes(atom));
+      if (j === -1) continue;
+      moved.add(out[j]!);
+      out.splice(i, 0, out.splice(j, 1)[0]!);
+      i--; // Look at the moved question's own needs too.
+      break;
+    }
+  }
+  return out;
+}
+
+/**
  * Pick the questions of a topic session (spec §3.6 Topic Practice): due cards first (most
  * overdue first), then the least-seen templates. The question types take turns so a session
  * mixes choosing, building and typing. Within the session easier levels come first. When the
  * topic has fewer templates than the session length, templates with parameters repeat with new
- * values; the others are asked once, so a small pool gives a shorter session.
+ * values; the others are asked once. A template is asked at most SESSION_MAX_REPEATS times, never
+ * close to itself (D-QA-07), so a small pool gives a shorter session. A question that practises a
+ * command comes before the questions that need it on the way to their answer (D-QA-08).
  */
 export function buildSession(candidates: SessionCandidate[], opts: BuildOptions): SessionItem[] {
   const rng = createRng(opts.seed);
@@ -80,7 +132,7 @@ export function buildSession(candidates: SessionCandidate[], opts: BuildOptions)
   if (pool.length === 0 || opts.length <= 0) return [];
 
   const picked: (SessionCandidate & { round: number })[] = [];
-  for (let round = 0; picked.length < opts.length; round++) {
+  for (let round = 0; picked.length < opts.length && round < SESSION_MAX_REPEATS; round++) {
     // Repeat rounds only use templates that show new values; an identical question is no practice.
     const roundPool = round === 0 ? pool : pool.filter((c) => c.varies !== false);
     if (roundPool.length === 0) break;
@@ -99,7 +151,7 @@ export function buildSession(candidates: SessionCandidate[], opts: BuildOptions)
     }
   }
   const ordered = [...picked].sort((x, y) => x.round - y.round || x.level - y.level);
-  return mixTypes(ordered).map((c) => ({
+  return teachFirst(spreadRepeats(mixTypes(ordered), SESSION_REPEAT_GAP)).map((c) => ({
     questionId: c.id,
     variant: (hashString(`${opts.seed}:${c.id}`) % 10_000) + c.seen + c.round,
   }));

@@ -32,6 +32,30 @@ Spec §3 (learning design) is the yardstick.
 
 ## Log
 
+### 2026-10-24 — check 2 (after Phases 5–7)
+
+What changed: Wave 1 content (502 templates, 214 atoms), diagnose and labs, accounts and sync,
+"I don't know", Commands questions that start at `R1>`, wrong answers back at session end,
+scenario sets.
+
+Checked: `content:check` (8538 variants self-grade) and 1154 tests pass; Commands, Learn card,
+hint and "I don't know" tried on a phone-size screen; labs mark Tab, `?` and show help as
+assisted and Guided mode counts as ordering (0.6); "I don't know" and wrong answers come back
+at the end of the session and stay out of the score; Learn-card answers stay assisted.
+
+Nothing to fix in code. Open:
+
+- 8 commands can't be mastered yet because their Recall question is a draft waiting on Packet
+  Tracer: `security passwords min-length` (V-102), `encapsulation dot1q … native` (V-125),
+  `clock rate` and `show controllers` (V-123), `mdix auto` (V-122), `show interfaces
+description` (V-121), `mac address-table aging-time` (V-111), `clear mac address-table
+dynamic` (V-110); `vtp version` has no question until V-005. These checks unlock the most
+  learning per minute of Joseph's time.
+- Two questions name a command from a later topic: `vlans.show-vlan-brief.match.001` (`show
+interfaces trunk`, as a contrast pair) and `rip.network.exhibit.001` (`show ip protocols`,
+  shared by every routing protocol). Both are understandable without the later topic; left
+  as they are.
+
 ### 2026-10-17 — check 1 (after Phase 4)
 
 What exists: engine, 3 topics (cli-basics, vlans, trunking), practice screen, FSRS + mastery.

@@ -65,6 +65,14 @@ export type Activity = keyof typeof ACTIVITIES;
  */
 export const RELEARN_MAX = 2;
 
+/**
+ * A session asks one template at most this many times (new values each time), with at least
+ * SESSION_REPEAT_GAP other questions in between (D-QA-07: one template filled a 40-question
+ * session back to back when its topic had few templates with parameters).
+ */
+export const SESSION_MAX_REPEATS = 3;
+export const SESSION_REPEAT_GAP = 3;
+
 // ---------- Scheduler (spec §6.4) ----------
 
 /** FSRS desired retention. */

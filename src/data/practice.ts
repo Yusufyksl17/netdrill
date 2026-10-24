@@ -1,6 +1,7 @@
 import {
   isGradable,
   isIosContext,
+  pathAtoms,
   type CommandAtom,
   type GradableType,
   type Misconception,
@@ -45,6 +46,8 @@ export interface PracticeContent {
   /** Scenario sets by id, and per topic in file order (only those whose steps can all be asked). */
   scenarios: Map<string, Scenario>;
   scenariosByTopic: Map<string, Scenario[]>;
+  /** Commands a typing question needs on the way to its answer (`router ospf 1`, D-QA-08). */
+  prereqs: Map<string, string[]>;
 }
 
 function isPracticeQuestion(q: QuestionOf<GradableType>): q is PracticeQuestion {
@@ -99,6 +102,7 @@ export function practiceContent(): PracticeContent {
     topologies: new Map(bundle.topologies.map(({ item }) => [item.id, item])),
     scenarios,
     scenariosByTopic,
+    prereqs: new Map([...questions.values()].map((q) => [q.id, pathAtoms(q, [...atoms.values()])])),
   };
   return cached;
 }

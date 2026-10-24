@@ -443,3 +443,10 @@ Open https://netdrill.vercel.app on PC and on phone.
 - Joseph liked the OSPF pilot. Scenario sets now exist for VLANs, trunking, inter-VLAN, static
   routing, STP, EtherChannel and EIGRP too (D-UX-08), one set each.
 - Next: Phase 8 when Joseph says go. Still queued: the animation pilot (OSPF DR/BDR election).
+
+### 2026-10-24 (repeated question fix)
+
+- Joseph saw one question eight times in a row in a long Commands session. Fixed (D-QA-07): one
+  template at most three times per session, spread apart; small topics give shorter sessions.
+- Joseph saw a question that needs `router ospf 1` before the one that teaches it. Fixed for all
+  topics (D-QA-08): path commands are taught first, by order and by a Learn card.

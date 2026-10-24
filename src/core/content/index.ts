@@ -40,3 +40,4 @@ export {
   type SubResponse,
 } from './grade';
 export { checkContent, type CheckOptions, type CheckReport } from './check';
+export { lineAtom, pathAtoms } from './prereq';

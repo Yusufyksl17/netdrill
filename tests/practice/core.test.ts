@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { buildSession, mixTypes, requeue, type SessionCandidate } from '@/core/practice/session';
+import {
+  buildSession,
+  mixTypes,
+  requeue,
+  teachFirst,
+  type SessionCandidate,
+} from '@/core/practice/session';
 import { buildChips, chipsToInput, NEWLINE } from '@/core/practice/tokens';
 import { orderMarks } from '@/core/practice/orderMarks';
 import { syntaxHint } from '@/core/practice/hint';
@@ -55,9 +61,26 @@ describe('buildSession (spec §3.6)', () => {
   });
 
   it('repeats templates with new variants when the topic is small', () => {
-    const items = buildSession([cand('x', 'mcq', 1)], { length: 3, seed: 1 });
-    expect(items.map((i) => i.questionId)).toEqual(['x', 'x', 'x']);
-    expect(new Set(items.map((i) => i.variant)).size).toBe(3);
+    const pool = ['w', 'x', 'y', 'z'].map((id) => cand(id, 'mcq', 1));
+    const items = buildSession(pool, { length: 12, seed: 1 });
+    expect(items).toHaveLength(12);
+    const xs = items.filter((i) => i.questionId === 'x');
+    expect(xs).toHaveLength(3);
+    expect(new Set(xs.map((i) => i.variant)).size).toBe(3);
+  });
+
+  it('never asks one template back to back (D-QA-07)', () => {
+    // Joseph's cli-basics Commands session: 14 typing templates, one with parameters, 40 asked.
+    const pool = Array.from({ length: 14 }, (_, n) => ({
+      ...cand(`t${n}`, 'type-command', 1 + (n % 3)),
+      varies: n === 0,
+    }));
+    for (const seed of [1, 2, 3, 4, 5]) {
+      const ids = buildSession(pool, { length: 40, seed }).map((i) => i.questionId);
+      expect(ids.filter((id) => id === 't0').length).toBeLessThanOrEqual(3);
+      expect(ids.length).toBeLessThanOrEqual(16);
+      ids.forEach((id, i) => expect(ids.slice(i + 1, i + 4)).not.toContain(id));
+    }
   });
 
   it('never repeats a template without parameters', () => {
@@ -67,8 +90,9 @@ describe('buildSession (spec §3.6)', () => {
     ];
     const items = buildSession(pool, { length: 10, seed: 4 });
     expect(items.map((i) => i.questionId).sort()).toEqual(['fixed', 'other']);
+    // `p` repeats, but only with two other questions between its copies (D-QA-07).
     const mixed = buildSession([...pool, cand('p', 'mcq', 1)], { length: 5, seed: 4 });
-    expect(mixed).toHaveLength(5);
+    expect(mixed).toHaveLength(4);
     expect(mixed.filter((i) => i.questionId === 'fixed')).toHaveLength(1);
   });
 
@@ -84,6 +108,44 @@ describe('buildSession (spec §3.6)', () => {
     const items = buildSession(POOL, { length: 3, seed: 1, atom: 't.g' });
     expect(items.every((i) => i.questionId === 'g')).toBe(true);
     expect(buildSession(POOL, { length: 3, seed: 1, atom: 'nope' })).toEqual([]);
+  });
+});
+
+describe('teachFirst (D-QA-08)', () => {
+  it('asks the question that teaches a command before one that needs it', () => {
+    const net = { ...cand('net', 'type-command', 3), needs: ['t.start'] };
+    const start = { ...cand('start', 'type-command', 3), atoms: ['t.start'] };
+    const ids = teachFirst([cand('a', 'mcq', 1), net, cand('b', 'mcq', 1), start]).map((c) => c.id);
+    expect(ids).toEqual(['a', 'start', 'net', 'b']);
+  });
+
+  it('leaves the order alone when the command is taught earlier or not at all', () => {
+    const net = { ...cand('net', 'type-command', 3), needs: ['t.start'] };
+    const start = { ...cand('start', 'type-command', 3), atoms: ['t.start'] };
+    expect(teachFirst([start, net]).map((c) => c.id)).toEqual(['start', 'net']);
+    expect(teachFirst([net, cand('a', 'mcq', 1)]).map((c) => c.id)).toEqual(['net', 'a']);
+  });
+
+  it('stops on circular needs', () => {
+    const x = { ...cand('x', 'mcq', 1), needs: ['t.y'] };
+    const y = { ...cand('y', 'mcq', 1), needs: ['t.x'] };
+    expect(
+      teachFirst([x, y])
+        .map((c) => c.id)
+        .sort(),
+    ).toEqual(['x', 'y']);
+  });
+
+  it('applies inside buildSession', () => {
+    const pool = [
+      { ...cand('net', 'type-command', 1), needs: ['t.start'] },
+      { ...cand('start', 'type-command', 3), atoms: ['t.start'] },
+    ];
+    for (const seed of [1, 2, 3])
+      expect(buildSession(pool, { length: 2, seed }).map((i) => i.questionId)).toEqual([
+        'start',
+        'net',
+      ]);
   });
 });
 
