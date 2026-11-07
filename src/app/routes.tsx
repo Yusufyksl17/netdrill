@@ -33,6 +33,9 @@ const LibraryPage = lazyPage(() =>
 const PrivacyPage = lazyPage(() =>
   import('@/features/privacy/PrivacyPage').then((m) => m.PrivacyPage),
 );
+const ExplainerPage = lazyPage(() =>
+  import('@/features/explainers/ExplainerPage').then((m) => m.ExplainerPage),
+);
 const AtomPage = lazyPage(() => import('@/features/library/AtomPage').then((m) => m.AtomPage));
 
 export const routes: RouteObject[] = [
@@ -46,6 +49,7 @@ export const routes: RouteObject[] = [
       { path: 'review/session', element: <ReviewSessionPage /> },
       { path: 'review/exam', element: <ExamPage /> },
       { path: 'welcome', element: <WelcomePage /> },
+      { path: 'explain/:explainerId', element: <ExplainerPage /> },
       {
         element: <AppLayout />,
         children: [

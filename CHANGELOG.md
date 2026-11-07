@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- OSPF topic: **How it works → DR/BDR election**, a step-by-step animated explainer with a quick
+  check at the end (pilot).
+
 ## v1.0.0 — 2026-10-24
 
 The first complete release: every CCNA 200-301 topic in the plan has practice, from CLI basics

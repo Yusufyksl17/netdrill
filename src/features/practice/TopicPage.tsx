@@ -1,4 +1,13 @@
-import { ArrowLeft, BookOpen, ListChecks, Network, Route, Search, Terminal } from 'lucide-react';
+import {
+  ArrowLeft,
+  BookOpen,
+  ListChecks,
+  Network,
+  PlayCircle,
+  Route,
+  Search,
+  Terminal,
+} from 'lucide-react';
 import { Link, useParams } from 'react-router';
 import { updateSettings, useSettings } from '@/app/settings';
 import { ACTIVITIES, SESSION_LENGTH_CHOICES, type Activity } from '@/core/srs/config';
@@ -6,6 +15,7 @@ import { solvedQuestions } from '@/core/stats/stats';
 import { useLearning } from '@/data/learning';
 import { practiceContent } from '@/data/practice';
 import { Segmented } from '@/components/Segmented';
+import { explainersForTopic } from '@/features/explainers/explainers';
 import { cn } from '@/lib/utils';
 import { Ring } from './ui';
 
@@ -32,6 +42,7 @@ export function TopicPage() {
   const { attempts } = learning;
   const questions = content.byTopic.get(topic.id) ?? [];
   const scenarios = content.scenariosByTopic.get(topic.id) ?? [];
+  const explainers = explainersForTopic(topic.id);
   const solved = solvedQuestions(attempts);
   const progress = (list: typeof questions) =>
     list.length > 0 ? list.filter((q) => solved.has(q.id)).length / list.length : 0;
@@ -102,6 +113,29 @@ export function TopicPage() {
             onChange={(sessionLength) => updateSettings({ sessionLength })}
           />
         </div>
+      )}
+      {explainers.length > 0 && (
+        <section aria-labelledby="explainers-title" className="space-y-2">
+          <h2 id="explainers-title" className="flex items-center gap-2 font-semibold">
+            <PlayCircle className="size-5 text-accent" aria-hidden="true" /> How it works
+          </h2>
+          <ul className="grid gap-2">
+            {explainers.map((ex) => (
+              <li key={ex.id}>
+                <Link
+                  to={`/explain/${ex.id}`}
+                  className="flex items-center gap-3 rounded-2xl border-2 bg-surface p-4 transition-colors duration-150 hover:border-accent"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold">{ex.title}</span>
+                    <span className="block text-sm text-muted">{ex.summary}</span>
+                  </span>
+                  <span className="text-sm text-muted tabular-nums">{ex.steps.length} steps</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       {scenarios.length > 0 && (
         <section aria-labelledby="scenarios-title" className="space-y-2">

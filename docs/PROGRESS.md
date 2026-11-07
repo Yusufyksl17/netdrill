@@ -129,6 +129,9 @@ Joseph's check and this file updated.
   - [x] README with screenshots and demo GIF; CHANGELOG with the v1.0.0 notes
   - [x] Joseph's check (below): passed 2026-10-24
   - [x] `v1.0.0` tag and GitHub Release, notes from `CHANGELOG.md`
+- [ ] **P9+ Later** — growth items from spec §9, one at a time, each after Joseph's go
+  - [x] Explainer pilot: OSPF DR/BDR election, 10 steps + quick check (D-P9-01)
+  - [x] Joseph's check of the pilot (below): passed 2026-11-07, no changes, text stays English
 
 ## Joseph's check — Phase 7
 
@@ -539,3 +542,22 @@ tagged.** The Packet Tracer checks in `docs/VERIFY.md` stay open and are tracked
   rejected lines are left out of grading; a retry of the command itself counts as helped.
 - Joseph questioned the EIGRP `network .184 0.0.0.3` question. Wording made clear and distractors
   that IOS might accept replaced in the EIGRP and OSPF `network` questions (D-QA-10, V-425).
+
+### 2026-11-07 (Phase 9: explainer pilot)
+
+- Joseph said continue: Phase 9 starts with the animation pilot he chose (D-P8-03).
+- OSPF → **How it works** → **DR/BDR election** (D-P9-01): ten steps with a moving picture and a
+  quick check at the end. Facts checked by a test that runs the election rules.
+- Next: Joseph's check of the pilot, then the next Phase 9 item from the list in the thread.
+
+## Joseph's check — Phase 9 pilot
+
+On https://netdrill.vercel.app (Ctrl+Shift+R first), phone and PC:
+
+1. Practice → **OSPF** → **How it works** → **DR/BDR election**.
+2. Go through all ten steps with **Next** (on the PC also the → key). The dots move on the
+   Hellos and updates steps; roles and FULL / 2-WAY lines appear as the text says.
+3. Last step: answer the question; the right answer turns green and R1's role appears.
+4. Tell Claude: is it clear, too fast or slow, too much text? Which topics should get one next?
+
+Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, no more changes.

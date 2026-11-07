@@ -2,6 +2,31 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-11-07 — Phase 9: explainer pilot
+
+**D-P9-01 · Step-by-step explainers, piloted with the OSPF DR/BDR election.**
+Joseph asked for animations that show how a protocol works (queued 2026-10-17, D-P8-03). The
+pilot is one explainer on the OSPF topic page under **How it works**: a full-screen player like a
+session, ten steps, Back / Next (or the arrow keys), and a quick check at the end. The scene is
+our own SVG (four routers on one switch); each step changes roles, priorities, neighbor states
+(FULL / 2-WAY) or sends packets as moving dots, with one or two sentences of text. The story:
+Hellos to 224.0.0.5, priority 0 stays out, highest priority wins DR, a tie goes to the higher
+router ID (BDR), DROTHERs go FULL only with DR and BDR, updates to 224.0.0.6 and from the DR to
+224.0.0.5, a higher priority later does not take over (not preemptive), the DR fails and the BDR
+takes over, then "R1 comes back: what is its role?".
+
+- Moving packets are CSS animations, so `prefers-reduced-motion` stops them (spec §7.5); a chip
+  under the scene names every packet in words, and the SVG has a text description.
+- Kept as code (`src/features/explainers/explainers.ts`), not as content JSON, while it is a
+  pilot: a content format would be a schema change, asked first (spec §10). If Joseph likes it,
+  the next explainers decide the format.
+- Joseph's first look (2026-11-07): the text felt faint and not clear enough. Now every step has
+  plain, short sentences in bigger full-contrast text and one highlighted **rule** box (the one
+  thing to remember); labels in the picture use full-contrast text too.
+- Facts are tested: a test computes the election from the priorities and router IDs and compares
+  it with the roles the steps show. The only command shown, `ip ospf priority 255`, is already in
+  the OSPF content.
+
 ## 2026-10-25 — A typo no longer fails a typed answer (Joseph's bug report)
 
 **D-QA-09 · A line IOS rejects does not fail the answer when the rest is right.**
