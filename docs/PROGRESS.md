@@ -532,3 +532,10 @@ On https://netdrill.vercel.app (Ctrl+Shift+R first):
 
 Passed 2026-10-24: Joseph checked the live site and found no problems. **Phase 8 done; v1.0.0
 tagged.** The Packet Tracer checks in `docs/VERIFY.md` stay open and are tracked there.
+
+### 2026-10-25 (typo in a typed answer)
+
+- Joseph got "Not quite" for a right answer with one mistyped line before it. Fixed (D-QA-09):
+  rejected lines are left out of grading; a retry of the command itself counts as helped.
+- Joseph questioned the EIGRP `network .184 0.0.0.3` question. Wording made clear and distractors
+  that IOS might accept replaced in the EIGRP and OSPF `network` questions (D-QA-10, V-425).

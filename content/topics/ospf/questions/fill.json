@@ -38,7 +38,7 @@
   },
   {
     "id": "ospf.network.fill.001",
-    "rev": 1,
+    "rev": 2,
     "type": "fill-blank",
     "topicId": "ospf",
     "atoms": ["ospf.network"],
@@ -73,7 +73,7 @@
         "expr": "wildcard"
       }
     },
-    "stem": "Enable OSPF in area 0 on the interface in {net}/30.",
+    "stem": "Enable OSPF in area 0 on the interface in {net}/30. Use a wildcard mask.",
     "context": {
       "device": "R1",
       "mode": "config-router-ospf",

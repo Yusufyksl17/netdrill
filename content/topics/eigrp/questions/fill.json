@@ -1,7 +1,7 @@
 [
   {
     "id": "eigrp.network.fill.001",
-    "rev": 1,
+    "rev": 2,
     "type": "fill-blank",
     "topicId": "eigrp",
     "atoms": ["eigrp.network"],
@@ -30,7 +30,7 @@
         "expr": "wildcard"
       }
     },
-    "stem": "Enable EIGRP on the interface in {net}/30 only.",
+    "stem": "Enable EIGRP on the interface in {net}/30 only. Use a wildcard mask.",
     "context": {
       "device": "R1",
       "mode": "config-router-eigrp",

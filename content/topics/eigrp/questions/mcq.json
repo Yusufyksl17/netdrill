@@ -97,7 +97,7 @@
   },
   {
     "id": "eigrp.network.mcq.001",
-    "rev": 1,
+    "rev": 2,
     "type": "mcq",
     "topicId": "eigrp",
     "atoms": ["eigrp.network"],
@@ -120,18 +120,18 @@
         "of": "sub",
         "expr": "firstHost"
       },
-      "mask": {
-        "kind": "derived",
-        "of": "sub",
-        "expr": "mask"
-      },
       "wc": {
         "kind": "derived",
         "of": "sub",
         "expr": "wildcard"
+      },
+      "bc": {
+        "kind": "derived",
+        "of": "sub",
+        "expr": "broadcast"
       }
     },
-    "stem": "R1 has G0/0 at {ip}/30. Which command enables EIGRP on that interface only?",
+    "stem": "R1 has G0/0 at {ip}/30. Which network command enables EIGRP on G0/0's /30 subnet and nothing else?",
     "options": [
       {
         "id": "a",
@@ -139,33 +139,32 @@
       },
       {
         "id": "b",
-        "text": "network {net} {mask}"
-      },
-      {
-        "id": "c",
         "text": "network {net} 0.0.0.255"
       },
       {
+        "id": "c",
+        "text": "network {net}"
+      },
+      {
         "id": "d",
-        "text": "network {ip} 255.255.255.255"
+        "text": "network {bc} 0.0.0.0"
       }
     ],
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "This is the subnet mask; the network command expects a wildcard mask."
+        "en": "0.0.0.255 is the wildcard of a /24, so any other interface in that /24 matches too."
       },
       "c": {
-        "en": "A /24 wildcard also matches any other interface in that /24."
+        "en": "Without a wildcard, EIGRP uses the classful network (10.0.0.0), so every 10.x interface matches."
       },
       "d": {
-        "en": "255.255.255.255 as a wildcard ignores every bit, so it matches every interface."
+        "en": "{bc} is the subnet's broadcast address. No interface has it, so nothing matches."
       }
     },
     "explanation": {
-      "en": "The wildcard of a /30 is 0.0.0.3 (255.255.255.255 minus the mask), so only addresses in {net}/30 match. Check with show ip eigrp interfaces."
+      "en": "A /30 holds four addresses, {net} to {bc}; G0/0's {ip} is one of them, and {net} names the subnet. The /30 wildcard is 0.0.0.3, so only that subnet matches. network {ip} 0.0.0.0 also works: it matches G0/0's own address only. Check with show ip eigrp interfaces."
     },
-    "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
   },
   {

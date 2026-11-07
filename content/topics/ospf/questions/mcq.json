@@ -159,7 +159,7 @@
   },
   {
     "id": "ospf.network.mcq.001",
-    "rev": 1,
+    "rev": 2,
     "type": "mcq",
     "topicId": "ospf",
     "atoms": ["ospf.network"],
@@ -188,11 +188,6 @@
         "of": "sub",
         "expr": "firstHost"
       },
-      "mask": {
-        "kind": "derived",
-        "of": "sub",
-        "expr": "mask"
-      },
       "wc": {
         "kind": "derived",
         "of": "sub",
@@ -207,7 +202,7 @@
       },
       {
         "id": "b",
-        "text": "network {net} {mask} area 0"
+        "text": "network area 0 {net} {wc}"
       },
       {
         "id": "c",
@@ -221,7 +216,7 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "This is the subnet mask; OSPF expects a wildcard (inverted mask)."
+        "en": "The area comes last: network, then the address and wildcard, then area 0."
       },
       "c": {
         "en": "The OSPF network command needs an area."
@@ -233,7 +228,6 @@
     "explanation": {
       "en": "OSPF network statements take a wildcard and an area: /30 → 0.0.0.3. Check with show ip ospf interface brief."
     },
-    "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
   },
   {

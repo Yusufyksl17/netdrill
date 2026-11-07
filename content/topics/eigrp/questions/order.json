@@ -1,7 +1,7 @@
 [
   {
     "id": "eigrp.router-eigrp.order.001",
-    "rev": 1,
+    "rev": 2,
     "type": "order-lines",
     "topicId": "eigrp",
     "atoms": [
@@ -29,11 +29,6 @@
         "of": "sub",
         "expr": "network"
       },
-      "mask": {
-        "kind": "derived",
-        "of": "sub",
-        "expr": "mask"
-      },
       "wc": {
         "kind": "derived",
         "of": "sub",
@@ -55,11 +50,10 @@
       "show ip protocols"
     ],
     "blocks": [[1, 2]],
-    "distractors": ["network {net} {mask}", "router-id 1.1.1.1"],
+    "distractors": ["network {net} {wc} area 0", "router-id 1.1.1.1"],
     "explanation": {
       "en": "router eigrp enters router mode, where network and no auto-summary belong. show ip protocols then shows the AS, the networks and that summarisation is off."
     },
-    "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
   },
   {

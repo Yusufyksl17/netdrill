@@ -109,4 +109,10 @@ export interface GradeResult {
   iosMessage?: { line: number; text: string; caretColumn?: number };
   misconceptionIds?: string[];
   assisted: boolean;
+  /**
+   * A correct answer with lines IOS rejected and the learner then typed right (D-QA-09):
+   * `path` when they were all on the way to the answer's mode (a typo like `em`), `answer`
+   * when one was in that mode, a retry of the command itself. `iosMessage` names the first.
+   */
+  recovered?: 'path' | 'answer';
 }

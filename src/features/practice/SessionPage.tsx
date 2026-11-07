@@ -288,7 +288,14 @@ function Player({ title, exitTo, learning, build, emptyText, banner, onRestart }
     const r = gradeQuestion(q, draft.response, { topologies: content.topologies });
     // A re-asked item is a second try, and the answer right after a Learn card copies the
     // example: both assisted (spec §6.2), so they don't count as recall.
-    const assisted = draft.assisted || hint || item?.relearn === true || afterLearn;
+    // A retry of the command itself after IOS rejected it is right, but not first-time recall
+    // (D-QA-09); a typo on the way into the mode costs nothing.
+    const assisted =
+      draft.assisted ||
+      hint ||
+      item?.relearn === true ||
+      afterLearn ||
+      r.command?.recovered === 'answer';
     const durationMs = Date.now() - shownAt.current;
     setResult(r);
     const nextCombo = r.outcome === 'correct' ? combo + 1 : 0;

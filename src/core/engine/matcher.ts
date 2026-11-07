@@ -262,23 +262,18 @@ export function grade(input: GradeInput, opts: SessionOptions): GradeResult {
   const expected = alternatives[0]!.map((l) => l.parsed?.normalized ?? l.text);
   const assisted = input.assisted ?? false;
 
+  // A line IOS rejects changes nothing on a real router: the learner reads the error and types
+  // it again (D-QA-09). Rejected lines are left out; if the rest is right, so is the answer.
   const failed = session.lines.findIndex((l) => l.error);
-  if (failed >= 0) {
-    const line = session.lines[failed]!;
-    const e = line.error!;
-    return {
-      outcome: 'incorrect',
-      errorClass: e.errorClass,
-      normalizedInput,
-      expected,
-      iosMessage: { line: failed, text: e.message, caretColumn: e.caret },
-      misconceptionIds: [...lineMisconceptions],
-      assisted,
-    };
-  }
+  const rejected = failed >= 0 ? session.lines[failed]! : undefined;
+  const iosMessage = rejected && {
+    line: failed,
+    text: rejected.error!.message,
+    caretColumn: rejected.error!.caret,
+  };
 
   const allowNav = answer.allowExtra === 'navigation';
-  const user = keyed(session.lines, answer);
+  const user = keyed(session.lines, answer).filter((k) => !k.line.error);
   let best: Comparison | undefined;
   for (const alt of alternatives) {
     // exit/end are optional when navigation is allowed, and when the answer ends in a show
@@ -299,6 +294,39 @@ export function grade(input: GradeInput, opts: SessionOptions): GradeResult {
       best = c;
     }
     if (c.outcome === 'correct') break;
+  }
+
+  if (rejected && best!.outcome === 'correct') {
+    // A rejected line in the answer's own mode was a try at the command itself.
+    const own = alternatives[0]![prefix.length]?.before;
+    const retry = session.lines.some(
+      (l) => l.error && own !== undefined && l.before.mode === own.mode,
+    );
+    return {
+      outcome: 'correct',
+      normalizedInput,
+      expected,
+      iosMessage,
+      misconceptionIds: [],
+      assisted,
+      recovered: retry ? 'answer' : 'path',
+    };
+  }
+  if (rejected && (best!.errorClass === 'missing-line' || best!.errorClass === undefined)) {
+    // A required line is missing and IOS rejected a line: the last rejected line is most likely
+    // the failed try at it, and its IOS message says best what went wrong. Otherwise (a wrong
+    // value, an extra line) the comparison says it, and a typo elsewhere is beside the point.
+    const last = session.lines.findLastIndex((l) => l.error);
+    const e = session.lines[last]!.error!;
+    return {
+      outcome: 'incorrect',
+      errorClass: e.errorClass,
+      normalizedInput,
+      expected,
+      iosMessage: { line: last, text: e.message, caretColumn: e.caret },
+      misconceptionIds: [...lineMisconceptions],
+      assisted,
+    };
   }
 
   // Misconception detectors run only when the answer is not correct (spec §5.2).

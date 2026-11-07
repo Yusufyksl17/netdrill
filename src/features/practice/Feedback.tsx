@@ -187,6 +187,13 @@ export function Feedback({
         {typed !== undefined && outcome !== 'correct' && !dontKnow && (
           <IosError q={q} typed={typed} result={result} />
         )}
+        {outcome === 'correct' && command?.recovered && (
+          <p className="text-sm text-muted">
+            {command.recovered === 'path'
+              ? 'IOS rejected a line on the way, and you typed it again. That costs nothing.'
+              : 'IOS rejected your first try, and you fixed it. Right, but it comes back sooner.'}
+          </p>
+        )}
         {errorLine && (
           <p className="text-sm">
             <RichText text={errorLine} />

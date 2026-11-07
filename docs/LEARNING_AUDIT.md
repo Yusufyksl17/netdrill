@@ -32,6 +32,33 @@ Spec §3 (learning design) is the yardstick.
 
 ## Log
 
+### 2026-10-31 — check 3 (after Phase 8)
+
+What changed: Wave 2 and 3 content (29 topics, 946 templates, 389 atoms), PC commands, Exam
+mode, PWA, and the fixes from Joseph's reports this week: no question back to back (D-QA-07),
+commands taught before use (D-QA-08), a typo no longer fails an answer (D-QA-09), clearer EIGRP
+and OSPF `network` questions (D-QA-10).
+
+Checked: `content:check` (13 637 variants self-grade) and 3163 tests pass; every typing
+question's way into its mode maps to a command of its own or an earlier topic; MCQs of ACL, NAT,
+IPv6, FHRP, port security and DHCP read for accuracy (no errors found); PC commands, a typo then
+the right answer, and Exam mode tried on a phone-size screen.
+
+Fixed:
+
+- Exam mode rated a retry after IOS rejected the command itself as unhelped; it now counts as
+  helped, as in practice (D-QA-09).
+- A wrong answer with a typo earlier in it showed the typo's IOS error instead of the real
+  mistake (Joseph's case with the wrong interface). The IOS error is now shown only when a
+  required line is missing; otherwise the feedback names the wrong value.
+
+Open:
+
+- The same 9 `content:check` warnings as check 2 (8 Recall questions waiting on Packet Tracer,
+  `vtp version` on V-005), plus V-425 (a subnet mask in `network`).
+- DNS questions use `ip domain-name`, which belongs to the later SSH topic. The Learn card
+  teaches it on first use, so they are left as they are.
+
 ### 2026-10-24 — check 2 (after Phases 5–7)
 
 What changed: Wave 1 content (502 templates, 214 atoms), diagnose and labs, accounts and sync,

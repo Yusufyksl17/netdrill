@@ -2,6 +2,26 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-10-25 — A typo no longer fails a typed answer (Joseph's bug report)
+
+**D-QA-09 · A line IOS rejects does not fail the answer when the rest is right.**
+Joseph typed `em` instead of `en`, then the whole answer correctly, and got "Not quite". On a
+real router (and on the exam) a rejected line changes nothing: you read the error and type it
+again. Rejected lines are now left out of grading. If the rest is right, the answer is right and
+the feedback says IOS rejected a line. A typo on the way into the answer's mode (`em`, `cnof t`)
+costs nothing. A rejected line in the answer's own mode was a try at the command itself, so that
+answer counts as helped (rated Hard, like a hint) and comes back sooner: guessing until IOS
+accepts something is not recall. If the rest is wrong too, the IOS message is shown as before.
+PC (host) commands have no grammar to tell a typo from a wrong command, so they are unchanged.
+
+**D-QA-10 · A distractor must be wrong on a real router too.**
+Joseph asked why "enable EIGRP on that interface only" for `.185/30` answers `network .184
+0.0.0.3`. The wording was loose (`network .185 0.0.0.0` is the true interface-only form), and two
+distractors used a subnet mask, which IOS may accept and turn into a wildcard (V-425). The EIGRP
+and OSPF `network` questions now say "subnet" or "use a wildcard mask", the explanation names the
+four addresses of the /30, and the mask distractors were replaced by forms that are wrong in any
+case (a /24 wildcard, no wildcard, the broadcast address, OSPF's `area` in EIGRP).
+
 ## 2026-10-24 — Phase 8: accessibility, performance, release
 
 **D-P8-09 · Accessibility pass with axe-core.**

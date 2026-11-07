@@ -205,7 +205,8 @@ function ExamPlayer({ items, onRestart }: { items: SessionItem[]; onRestart: () 
         outcome: result.outcome,
         rating: rateAnswer({
           outcome: result.outcome,
-          assisted: draft.assisted,
+          // A retry after IOS rejected the command itself is not first-time recall (D-QA-09).
+          assisted: draft.assisted || result.command?.recovered === 'answer',
           answerMode: draft.answerMode,
           durationMs,
         }),

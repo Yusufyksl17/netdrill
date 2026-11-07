@@ -78,6 +78,38 @@ describe('matcher (spec §5.5)', () => {
     });
   });
 
+  it('a rejected line the learner then types right does not fail the answer (D-QA-09)', () => {
+    // Joseph's screenshot: `em` instead of `en` from R1>, then the whole way in, typed right.
+    const router = { grammar: defaultGrammar(), model: 'isr2911' as const };
+    const start = { hostname: 'R1', mode: 'user-exec' as const };
+    const answer: CommandAnswer = { lines: ['passive-interface g0/1'], order: 'strict' };
+    const prefix = ['enable', 'configure terminal', 'router eigrp 100'];
+    const run = (input: string) => grade({ input, start, answer, prefix }, router);
+
+    const typo = run('em\nen\nconf t\nrouter eigrp 100\npassive-interface g0/1');
+    expect(typo.outcome).toBe('correct');
+    expect(typo.recovered).toBe('path');
+    expect(typo.iosMessage?.line).toBe(0);
+
+    const retry = run(
+      'en\nconf t\nrouter eigrp 100\npasive-interface g0/1\npassive-interface g0/1',
+    );
+    expect(retry.outcome).toBe('correct');
+    expect(retry.recovered).toBe('answer');
+
+    const wrong = run('em\nen\nconf t\nrouter eigrp 100\npassive-interface g0/2');
+    // The wrong interface is the mistake, not the typo before it.
+    expect(wrong.outcome).toBe('incorrect');
+    expect(wrong.errorClass).toBe('wrong-value');
+    expect(wrong.iosMessage).toBeUndefined();
+
+    // Typed in the wrong mode: the missing line's failed try shows its IOS message.
+    const mode = run('em\nen\nconf t\npassive-interface g0/1');
+    expect(mode.outcome).toBe('incorrect');
+    expect(mode.iosMessage?.line).toBe(3);
+    expect(run('en\nconf t\nrouter eigrp 100\npassive-interface g0/1').recovered).toBeUndefined();
+  });
+
   it('treats name case as sensitive when asked, and passwords always', () => {
     const sensitive = { ...vlanAnswer, nameCase: 'sensitive' as const };
     expect(check('vlan 42\nname sales', sensitive).outcome).toBe('incorrect');
