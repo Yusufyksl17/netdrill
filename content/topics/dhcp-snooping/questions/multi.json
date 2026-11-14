@@ -40,7 +40,8 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "OFFER and ACK come from servers. DISCOVER and REQUEST come from clients and are allowed (and checked)."
+      "en": "OFFER and ACK come from servers. DISCOVER and REQUEST come from clients and are allowed (and checked).",
+      "tr": "OFFER ve ACK server'lardan gelir. DISCOVER ve REQUEST client'lardan gelir ve izin verilir (ve kontrol edilir)."
     },
     "status": "review"
   },
@@ -85,7 +86,8 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "The feature switch and the VLAN list. trust is an interface command."
+      "en": "The feature switch and the VLAN list. trust is an interface command.",
+      "tr": "Özelliğin anahtarı ve VLAN listesi. trust bir interface komutudur."
     },
     "status": "review"
   }

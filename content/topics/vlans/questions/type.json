@@ -39,7 +39,8 @@
       "nameCase": "insensitive"
     },
     "hint": {
-      "en": "Creating a VLAN moves you into VLAN configuration mode."
+      "en": "Creating a VLAN moves you into VLAN configuration mode.",
+      "tr": "VLAN oluşturmak seni VLAN configuration moduna geçirir."
     },
     "explanation": {
       "en": "'vlan <id>' creates the VLAN and enters SW1(config-vlan)#, where 'name' sets its name. Verify with 'show vlan brief'.",
@@ -83,7 +84,8 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "'switchport mode access' stops trunk negotiation and 'switchport access vlan {vid}' sets the data VLAN. Verify with 'show interfaces <if> switchport'."
+      "en": "'switchport mode access' stops trunk negotiation and 'switchport access vlan {vid}' sets the data VLAN. Verify with 'show interfaces <if> switchport'.",
+      "tr": "'switchport mode access' trunk pazarlığını durdurur, 'switchport access vlan {vid}' data VLAN'ı ayarlar. 'show interfaces <if> switchport' ile doğrula."
     },
     "status": "review"
   },
@@ -132,7 +134,8 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "Select the interface first; the switchport commands then apply to it. Verify with 'show vlan brief'."
+      "en": "Select the interface first; the switchport commands then apply to it. Verify with 'show vlan brief'.",
+      "tr": "Önce interface'i seç; switchport komutları sonra ona uygulanır. 'show vlan brief' ile doğrula."
     },
     "status": "review"
   },
@@ -184,7 +187,8 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "The PC's untagged traffic uses the access VLAN; the phone uses the voice VLAN. Verify with 'show interfaces <if> switchport' (Access Mode VLAN and Voice VLAN)."
+      "en": "The PC's untagged traffic uses the access VLAN; the phone uses the voice VLAN. Verify with 'show interfaces <if> switchport' (Access Mode VLAN and Voice VLAN).",
+      "tr": "PC'nin tag'siz trafiği access VLAN'ı, telefon voice VLAN'ı kullanır. 'show interfaces <if> switchport' ile doğrula (Access Mode VLAN ve Voice VLAN)."
     },
     "status": "review"
   },
@@ -222,7 +226,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'no vlan {vid}' deletes the VLAN. Ports that were in it stay assigned and become inactive, so move them first."
+      "en": "'no vlan {vid}' deletes the VLAN. Ports that were in it stay assigned and become inactive, so move them first.",
+      "tr": "'no vlan {vid}' VLAN'ı siler. İçindeki portlar atanmış kalır ve inactive olur, bu yüzden önce onları taşı."
     },
     "status": "review"
   },
@@ -253,7 +258,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show vlan brief' (short: 'sh vlan br') lists VLAN ID, name, status and access ports."
+      "en": "'show vlan brief' (short: 'sh vlan br') lists VLAN ID, name, status and access ports.",
+      "tr": "'show vlan brief' (kısaca 'sh vlan br') VLAN ID, isim, durum ve access portları listeler."
     },
     "status": "review"
   },
@@ -291,7 +297,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show vlan id <id>' shows one VLAN: its name, status and ports."
+      "en": "'show vlan id <id>' shows one VLAN: its name, status and ports.",
+      "tr": "'show vlan id <id>' tek bir VLAN'ı gösterir: ismi, durumu ve portları."
     },
     "status": "review"
   },
@@ -344,7 +351,8 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "'interface range' applies the next commands to every port in the range. Verify with 'show vlan brief'."
+      "en": "'interface range' applies the next commands to every port in the range. Verify with 'show vlan brief'.",
+      "tr": "'interface range' sonraki komutları aralıktaki her porta uygular. 'show vlan brief' ile doğrula."
     },
     "status": "review"
   },
@@ -387,7 +395,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show interfaces <if> switchport' shows the administrative and operational mode and the VLANs of one port."
+      "en": "'show interfaces <if> switchport' shows the administrative and operational mode and the VLANs of one port.",
+      "tr": "'show interfaces <if> switchport' bir portun administrative ve operational modunu ve VLAN'larını gösterir."
     },
     "status": "review"
   },
@@ -418,7 +427,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show vlan brief lists each VLAN with its access ports, so a port in the wrong VLAN stands out. Trunk ports are not listed."
+      "en": "show vlan brief lists each VLAN with its access ports, so a port in the wrong VLAN stands out. Trunk ports are not listed.",
+      "tr": "show vlan brief her VLAN'ı access portlarıyla listeler, bu yüzden yanlış VLAN'daki bir port göze çarpar. Trunk portlar listelenmez."
     },
     "status": "review"
   },
@@ -449,7 +459,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show interfaces … switchport shows one port's administrative and operational mode, its access VLAN and its voice VLAN."
+      "en": "show interfaces … switchport shows one port's administrative and operational mode, its access VLAN and its voice VLAN.",
+      "tr": "show interfaces … switchport bir portun administrative ve operational modunu, access VLAN'ını ve voice VLAN'ını gösterir."
     },
     "status": "review"
   },
@@ -480,7 +491,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show vlan id shows one VLAN: its name, status and ports. Handy when the full table is long."
+      "en": "show vlan id shows one VLAN: its name, status and ports. Handy when the full table is long.",
+      "tr": "show vlan id tek bir VLAN'ı gösterir: ismi, durumu ve portları. Tüm tablo uzunken kullanışlıdır."
     },
     "status": "review"
   }

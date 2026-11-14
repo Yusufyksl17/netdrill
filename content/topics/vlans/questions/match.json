@@ -40,7 +40,8 @@
     ],
     "extraRight": ["IOS version and uptime"],
     "explanation": {
-      "en": "Use show vlan brief for access ports per VLAN, show interfaces trunk for trunks, and the switchport view for the full settings of one port."
+      "en": "Use show vlan brief for access ports per VLAN, show interfaces trunk for trunks, and the switchport view for the full settings of one port.",
+      "tr": "VLAN başına access portlar için show vlan brief, trunk'lar için show interfaces trunk, bir portun tüm ayarları için switchport görünümünü kullan."
     },
     "status": "review"
   },
@@ -79,7 +80,8 @@
       }
     ],
     "explanation": {
-      "en": "VLAN 1 is the default and cannot be deleted. 2–1001 and 1006–4094 are yours to use; 1002–1005 are reserved."
+      "en": "VLAN 1 is the default and cannot be deleted. 2–1001 and 1006–4094 are yours to use; 1002–1005 are reserved.",
+      "tr": "VLAN 1 varsayılandır ve silinemez. 2–1001 ve 1006–4094 senin kullanımın içindir; 1002–1005 ayrılmıştır."
     },
     "status": "review"
   }

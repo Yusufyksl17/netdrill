@@ -8,17 +8,35 @@
     "level": 1,
     "skill": "troubleshoot",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
     "stem": "Match each Status / Protocol pair from 'show ip interface brief' with its meaning.",
     "pairs": [
-      { "left": "up / up", "right": "Working" },
-      { "left": "administratively down / down", "right": "Shut down with 'shutdown'" },
-      { "left": "down / down", "right": "Layer 1 problem: cable or far end" },
-      { "left": "up / down", "right": "Layer 2 problem, such as an encapsulation mismatch" }
+      {
+        "left": "up / up",
+        "right": "Working"
+      },
+      {
+        "left": "administratively down / down",
+        "right": "Shut down with 'shutdown'"
+      },
+      {
+        "left": "down / down",
+        "right": "Layer 1 problem: cable or far end"
+      },
+      {
+        "left": "up / down",
+        "right": "Layer 2 problem, such as an encapsulation mismatch"
+      }
     ],
     "extraRight": ["Wrong IP address"],
     "explanation": {
-      "en": "Status reports layer 1 and Protocol reports layer 2, so read them left to right: the first column that is down shows the layer to fix. IP mistakes do not show in these columns."
+      "en": "Status reports layer 1 and Protocol reports layer 2, so read them left to right: the first column that is down shows the layer to fix. IP mistakes do not show in these columns.",
+      "tr": "Status layer 1'i, Protocol layer 2'yi bildirir; soldan sağa oku: down olan ilk sütun düzeltilecek katmanı gösterir. IP hataları bu sütunlarda görünmez."
     },
     "status": "review"
   },
@@ -38,18 +56,42 @@
     "level": 1,
     "skill": "verify",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
     "stem": "Match each show command with what you would use it for.",
     "pairs": [
-      { "left": "show ip interface brief", "right": "IP, Status and Protocol of every interface" },
-      { "left": "show interfaces g0/0", "right": "Duplex, speed and error counters" },
-      { "left": "show ip interface g0/0", "right": "ACLs applied to the interface" },
-      { "left": "show interfaces status", "right": "Switch ports with VLAN, duplex and speed" },
-      { "left": "show controllers serial0/0/0", "right": "DCE or DTE cable and clock rate" },
-      { "left": "show interfaces description", "right": "A table of interface labels" }
+      {
+        "left": "show ip interface brief",
+        "right": "IP, Status and Protocol of every interface"
+      },
+      {
+        "left": "show interfaces g0/0",
+        "right": "Duplex, speed and error counters"
+      },
+      {
+        "left": "show ip interface g0/0",
+        "right": "ACLs applied to the interface"
+      },
+      {
+        "left": "show interfaces status",
+        "right": "Switch ports with VLAN, duplex and speed"
+      },
+      {
+        "left": "show controllers serial0/0/0",
+        "right": "DCE or DTE cable and clock rate"
+      },
+      {
+        "left": "show interfaces description",
+        "right": "A table of interface labels"
+      }
     ],
     "explanation": {
-      "en": "'brief' is the quick health check, 'show interfaces' holds the layer 1/2 details and counters, and 'show ip interface' holds the layer 3 details such as ACLs."
+      "en": "'brief' is the quick health check, 'show interfaces' holds the layer 1/2 details and counters, and 'show ip interface' holds the layer 3 details such as ACLs.",
+      "tr": "'brief' hızlı sağlık kontrolüdür, 'show interfaces' layer 1/2 ayrıntılarını ve sayaçları, 'show ip interface' ise ACL'ler gibi layer 3 ayrıntılarını tutar."
     },
     "status": "review"
   },
@@ -68,18 +110,39 @@
     "level": 1,
     "skill": "config",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
     "stem": "Match each interface command with its effect.",
     "pairs": [
-      { "left": "description TO-R2", "right": "Adds a label; traffic is not affected" },
-      { "left": "speed 100", "right": "Fixes the speed at 100 Mbit/s" },
-      { "left": "duplex full", "right": "Sends and receives at the same time" },
-      { "left": "shutdown", "right": "Disables the interface" },
-      { "left": "mdix auto", "right": "Adapts to straight-through or crossover cables" }
+      {
+        "left": "description TO-R2",
+        "right": "Adds a label; traffic is not affected"
+      },
+      {
+        "left": "speed 100",
+        "right": "Fixes the speed at 100 Mbit/s"
+      },
+      {
+        "left": "duplex full",
+        "right": "Sends and receives at the same time"
+      },
+      {
+        "left": "shutdown",
+        "right": "Disables the interface"
+      },
+      {
+        "left": "mdix auto",
+        "right": "Adapts to straight-through or crossover cables"
+      }
     ],
     "extraRight": ["Sets the IP address"],
     "explanation": {
-      "en": "Only 'shutdown' takes the interface down; speed, duplex and MDI-X tune layer 1, and a description is just a label."
+      "en": "Only 'shutdown' takes the interface down; speed, duplex and MDI-X tune layer 1, and a description is just a label.",
+      "tr": "Interface'i sadece 'shutdown' kapatır; speed, duplex ve MDI-X layer 1'i ayarlar, description ise sadece bir etikettir."
     },
     "status": "review"
   }

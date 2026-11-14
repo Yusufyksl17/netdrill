@@ -124,7 +124,8 @@
     },
     "commandProfile": ["cli-basics", "l2-access-trunk", "router-subif"],
     "explanation": {
-      "en": "`show running-config` on R1 shows G0/0.{v2} with `encapsulation dot1Q {bad}`: it only answers frames tagged {bad}, but SW1 sends VLAN {v2} frames tagged {v2}. The subinterface number is just a name; the encapsulation command decides the VLAN. Set `encapsulation dot1q {v2}` on G0/0.{v2}."
+      "en": "`show running-config` on R1 shows G0/0.{v2} with `encapsulation dot1Q {bad}`: it only answers frames tagged {bad}, but SW1 sends VLAN {v2} frames tagged {v2}. The subinterface number is just a name; the encapsulation command decides the VLAN. Set `encapsulation dot1q {v2}` on G0/0.{v2}.",
+      "tr": "R1'de `show running-config`, G0/0.{v2}'yi `encapsulation dot1Q {bad}` ile gösteriyor: sadece {bad} tag'li frame'lere cevap verir, ama SW1 VLAN {v2} frame'lerini {v2} tag'iyle gönderir. Subinterface numarası sadece bir isimdir; VLAN'ı encapsulation komutu belirler. G0/0.{v2} üzerinde `encapsulation dot1q {v2}` ayarla."
     },
     "status": "review"
   }

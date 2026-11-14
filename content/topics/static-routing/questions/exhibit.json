@@ -125,10 +125,12 @@
       }
     ],
     "hint": {
-      "en": "The first number in brackets is the administrative distance."
+      "en": "The first number in brackets is the administrative distance.",
+      "tr": "Parantezdeki ilk sayı administrative distance'tır."
     },
     "explanation": {
-      "en": "R1 picks the longest matching prefix: 192.168.2.77 matches the /24 static route, while 8.8.8.8 matches only the S* default route. In [1/0], 1 is the administrative distance of a static route and 0 its metric."
+      "en": "R1 picks the longest matching prefix: 192.168.2.77 matches the /24 static route, while 8.8.8.8 matches only the S* default route. In [1/0], 1 is the administrative distance of a static route and 0 its metric.",
+      "tr": "R1 en uzun eşleşen prefix'i seçer: 192.168.2.77 /24 static route ile eşleşir, 8.8.8.8 ise sadece S* default route ile eşleşir. [1/0]'da 1 static route'un administrative distance'ı, 0 ise metric'idir."
     },
     "status": "review"
   },
@@ -289,10 +291,12 @@
       }
     ],
     "hint": {
-      "en": "Compare [100/0] with OSPF's administrative distance of 110."
+      "en": "Compare [100/0] with OSPF's administrative distance of 110.",
+      "tr": "[100/0]'ı OSPF'in 110 administrative distance'ıyla karşılaştır."
     },
     "explanation": {
-      "en": "For the same prefix, the source with the lower AD wins, so the static route with AD 100 pushes out the OSPF route (110). Re-enter the route with a distance above 110, such as 115, and check again with 'show ip route'."
+      "en": "For the same prefix, the source with the lower AD wins, so the static route with AD 100 pushes out the OSPF route (110). Re-enter the route with a distance above 110, such as 115, and check again with 'show ip route'.",
+      "tr": "Aynı prefix için düşük AD'li kaynak kazanır, bu yüzden AD 100'lü static route OSPF route'unu (110) dışarı iter. Route'u 110'un üstünde bir distance ile, örneğin 115, yeniden gir ve 'show ip route' ile tekrar kontrol et."
     },
     "misconceptions": ["M-FLOATING-AD-LOW"],
     "status": "review"

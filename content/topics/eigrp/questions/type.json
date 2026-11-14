@@ -43,7 +43,8 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "router eigrp {asn} enters router mode; the /30 wildcard is {wc}. The neighbor must use AS {asn} too; check with show ip eigrp neighbors."
+      "en": "router eigrp {asn} enters router mode; the /30 wildcard is {wc}. The neighbor must use AS {asn} too; check with show ip eigrp neighbors.",
+      "tr": "router eigrp {asn} router moduna girer; /30 wildcard'ı {wc}'dir. Komşu da AS {asn} kullanmalı; show ip eigrp neighbors ile kontrol et."
     },
     "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
@@ -86,7 +87,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "A /24 has wildcard 0.0.0.255. Check with show ip eigrp interfaces."
+      "en": "A /24 has wildcard 0.0.0.255. Check with show ip eigrp interfaces.",
+      "tr": "/24'ün wildcard'ı 0.0.0.255'tir. show ip eigrp interfaces ile kontrol et."
     },
     "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
@@ -119,7 +121,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "EIGRP uses eigrp router-id; plain router-id is the OSPF form. Check with show ip protocols."
+      "en": "EIGRP uses eigrp router-id; plain router-id is the OSPF form. Check with show ip protocols.",
+      "tr": "EIGRP eigrp router-id kullanır; düz router-id OSPF biçimidir. show ip protocols ile kontrol et."
     },
     "status": "review"
   },
@@ -145,7 +148,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "no auto-summary turns automatic summarisation off. show ip protocols then says it is disabled."
+      "en": "no auto-summary turns automatic summarisation off. show ip protocols then says it is disabled.",
+      "tr": "no auto-summary otomatik özetlemeyi kapatır. show ip protocols sonra onun kapalı olduğunu söyler."
     },
     "status": "review"
   },
@@ -177,7 +181,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "No router listens on that LAN, so hellos there are wasted. The subnet is still advertised; check with show ip protocols."
+      "en": "No router listens on that LAN, so hellos there are wasted. The subnet is still advertised; check with show ip protocols.",
+      "tr": "O LAN'da hiçbir router dinlemiyor, bu yüzden oradaki hello'lar boşa gider. Subnet yine duyurulur; show ip protocols ile kontrol et."
     },
     "status": "review"
   },
@@ -210,7 +215,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "variance {v} adds feasible successors whose metric is below {v} x the best metric. The extra routes appear in show ip route eigrp."
+      "en": "variance {v} adds feasible successors whose metric is below {v} x the best metric. The extra routes appear in show ip route eigrp.",
+      "tr": "variance {v}, metric'i en iyi metric'in {v} katının altında olan feasible successor'ları ekler. Ek route'lar show ip route eigrp'de görünür."
     },
     "status": "review"
   },
@@ -235,7 +241,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Each neighbor appears with its address, interface, hold time and uptime."
+      "en": "Each neighbor appears with its address, interface, hold time and uptime.",
+      "tr": "Her komşu adresi, interface'i, hold time'ı ve uptime'ıyla görünür."
     },
     "status": "review"
   },
@@ -260,7 +267,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The topology table lists successors and feasible successors with their FD and RD."
+      "en": "The topology table lists successors and feasible successors with their FD and RD.",
+      "tr": "Topology table successor'ları ve feasible successor'ları FD ve RD'leriyle listeler."
     },
     "status": "review"
   },
@@ -285,7 +293,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Use it to check that the network statements matched the intended interfaces."
+      "en": "Use it to check that the network statements matched the intended interfaces.",
+      "tr": "Network komutlarının istenen interface'lerle eşleştiğini kontrol etmek için kullan."
     },
     "status": "review"
   },
@@ -310,7 +319,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The eigrp keyword filters the routing table to D and D EX routes."
+      "en": "The eigrp keyword filters the routing table to D and D EX routes.",
+      "tr": "eigrp anahtar kelimesi routing table'ı D ve D EX route'larına filtreler."
     },
     "status": "review"
   },
@@ -335,7 +345,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ip protocols summarises every routing protocol: AS, K values, router ID, networks, passive interfaces and distances."
+      "en": "show ip protocols summarises every routing protocol: AS, K values, router ID, networks, passive interfaces and distances.",
+      "tr": "show ip protocols her routing protokolünü özetler: AS, K değerleri, router ID, network'ler, passive interface'ler ve distance'lar."
     },
     "status": "review"
   },
@@ -360,7 +371,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ip eigrp neighbors lists each neighbor with its address and interface. No line for R2 means no adjacency."
+      "en": "show ip eigrp neighbors lists each neighbor with its address and interface. No line for R2 means no adjacency.",
+      "tr": "show ip eigrp neighbors her komşuyu adresi ve interface'iyle listeler. R2 için satır yoksa adjacency yoktur."
     },
     "status": "review"
   },
@@ -385,7 +397,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ip eigrp interfaces lists the interfaces EIGRP sends hellos on, with the number of peers on each."
+      "en": "show ip eigrp interfaces lists the interfaces EIGRP sends hellos on, with the number of peers on each.",
+      "tr": "show ip eigrp interfaces EIGRP'nin hello gönderdiği interface'leri, her birindeki peer sayısıyla listeler."
     },
     "status": "review"
   },
@@ -410,7 +423,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ip protocols shows the AS number, the K values, the networks and the passive interfaces. Neighbors need the same AS number and K values."
+      "en": "show ip protocols shows the AS number, the K values, the networks and the passive interfaces. Neighbors need the same AS number and K values.",
+      "tr": "show ip protocols AS numarasını, K değerlerini, network'leri ve passive interface'leri gösterir. Komşuların aynı AS numarasına ve K değerlerine ihtiyacı vardır."
     },
     "status": "review"
   }

@@ -109,6 +109,22 @@ describe('buildSession (spec §3.6)', () => {
     expect(items.every((i) => i.questionId === 'g')).toBe(true);
     expect(buildSession(POOL, { length: 3, seed: 1, atom: 'nope' })).toEqual([]);
   });
+
+  it('asks only the unsolved questions, once each, while some are left (D-QA-11)', () => {
+    // Joseph: the topic said 5 left, the session counted 1/20.
+    const pool = Array.from({ length: 23 }, (_, i) => ({
+      ...cand(`q${i}`, i % 2 ? 'mcq' : 'match', 1, i < 18 ? 1 : 0),
+      varies: true,
+      solved: i < 18,
+    }));
+    for (const seed of [1, 2, 3]) {
+      const ids = buildSession(pool, { length: 20, seed }).map((i) => i.questionId);
+      expect(ids.sort()).toEqual(['q18', 'q19', 'q20', 'q21', 'q22']);
+    }
+    // All solved: a normal review session of the chosen length.
+    const done = pool.map((c) => ({ ...c, solved: true }));
+    expect(buildSession(done, { length: 20, seed: 1 })).toHaveLength(20);
+  });
 });
 
 describe('teachFirst (D-QA-08)', () => {

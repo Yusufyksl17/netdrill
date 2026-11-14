@@ -145,7 +145,8 @@
     ],
     "commandProfile": ["cli-basics", "l2-access-trunk"],
     "explanation": {
-      "en": "VLANs are created in global configuration (`vlan <id>`, then `name`). `interface range` configures several ports at once. `switchport mode access` stops the port from negotiating a trunk with DTP, and `switchport access vlan` picks its VLAN; a missing VLAN would be created for you. Check with `show vlan brief`: the ports are listed under their VLAN."
+      "en": "VLANs are created in global configuration (`vlan <id>`, then `name`). `interface range` configures several ports at once. `switchport mode access` stops the port from negotiating a trunk with DTP, and `switchport access vlan` picks its VLAN; a missing VLAN would be created for you. Check with `show vlan brief`: the ports are listed under their VLAN.",
+      "tr": "VLAN'lar global configuration'da oluşturulur (`vlan <id>`, sonra `name`). `interface range` birkaç portu aynı anda ayarlar. `switchport mode access` portun DTP ile trunk pazarlığı yapmasını durdurur, `switchport access vlan` ise VLAN'ını seçer; eksik bir VLAN senin için oluşturulur. `show vlan brief` ile kontrol et: portlar kendi VLAN'larının altında listelenir."
     },
     "status": "review"
   },
@@ -235,7 +236,8 @@
     ],
     "commandProfile": ["cli-basics", "l2-access-trunk"],
     "explanation": {
-      "en": "The port stays an access port: PC traffic goes untagged in the access VLAN, and the phone tags its voice traffic with the voice VLAN (learned through CDP). Do not make the port a trunk. Check with `show interfaces f0/1 switchport` (Access Mode VLAN and Voice VLAN)."
+      "en": "The port stays an access port: PC traffic goes untagged in the access VLAN, and the phone tags its voice traffic with the voice VLAN (learned through CDP). Do not make the port a trunk. Check with `show interfaces f0/1 switchport` (Access Mode VLAN and Voice VLAN).",
+      "tr": "Port access port olarak kalır: PC trafiği access VLAN'da tag'siz gider, telefon ise ses trafiğini voice VLAN ile tag'ler (CDP ile öğrenilir). Portu trunk yapma. `show interfaces f0/1 switchport` ile kontrol et (Access Mode VLAN ve Voice VLAN)."
     },
     "status": "review"
   }

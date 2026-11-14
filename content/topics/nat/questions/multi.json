@@ -40,7 +40,8 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "Static NAT needs only the mapping and the interface roles. ACLs and pools are for dynamic NAT and PAT."
+      "en": "Static NAT needs only the mapping and the interface roles. ACLs and pools are for dynamic NAT and PAT.",
+      "tr": "Static NAT sadece eşleme ve interface rollerini ister. ACL ve pool'lar dynamic NAT ve PAT içindir."
     },
     "status": "review"
   },
@@ -85,7 +86,8 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "The ACL selects the inside hosts; the overload line shares G0/1's address. No pool is needed."
+      "en": "The ACL selects the inside hosts; the overload line shares G0/1's address. No pool is needed.",
+      "tr": "ACL inside host'ları seçer; overload satırı G0/1'in adresini paylaştırır. Pool gerekmez."
     },
     "status": "review"
   }

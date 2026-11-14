@@ -41,17 +41,21 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "A known destination is forwarded out its one port."
+        "en": "A known destination is forwarded out its one port.",
+        "tr": "Bilinen bir hedef tek port'undan iletilir."
       },
       "d": {
-        "en": "This frame is filtered (dropped)."
+        "en": "This frame is filtered (dropped).",
+        "tr": "Bu frame filtrelenir (düşürülür)."
       },
       "e": {
-        "en": "The source is learned, but the frame is forwarded normally."
+        "en": "The source is learned, but the frame is forwarded normally.",
+        "tr": "Source öğrenilir ama frame normal şekilde iletilir."
       }
     },
     "explanation": {
-      "en": "Broadcasts and unknown unicasts are flooded within the VLAN. A known unicast goes out one port, and a frame whose destination is on the incoming port is filtered."
+      "en": "Broadcasts and unknown unicasts are flooded within the VLAN. A known unicast goes out one port, and a frame whose destination is on the incoming port is filtered.",
+      "tr": "Broadcast'ler ve bilinmeyen unicast'ler VLAN içinde flood edilir. Bilinen bir unicast tek bir porttan çıkar; hedefi geldiği portta olan bir frame filtrelenir."
     },
     "status": "review"
   },
@@ -97,17 +101,21 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "This is a global command, not an interface command."
+        "en": "This is a global command, not an interface command.",
+        "tr": "Bu bir interface komutu değil, global bir komut."
       },
       "d": {
-        "en": "switchport commands belong to physical ports, not an SVI."
+        "en": "switchport commands belong to physical ports, not an SVI.",
+        "tr": "switchport komutları SVI'a değil, fiziksel port'lara aittir."
       },
       "e": {
-        "en": "A 2960 has no ip routing, and management does not need it."
+        "en": "A 2960 has no ip routing, and management does not need it.",
+        "tr": "2960'ta ip routing yok, management'ın da buna ihtiyacı yok."
       }
     },
     "explanation": {
-      "en": "The SVI needs an address and must be enabled; the default gateway is a separate global command. Verify with show ip interface brief."
+      "en": "The SVI needs an address and must be enabled; the default gateway is a separate global command. Verify with show ip interface brief.",
+      "tr": "SVI'ın bir adrese ihtiyacı var ve açılması gerekir; default gateway ayrı bir global komuttur. show ip interface brief ile doğrula."
     },
     "misconceptions": ["M-SVI-DOWN"],
     "status": "review"

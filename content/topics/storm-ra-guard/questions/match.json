@@ -1,0 +1,42 @@
+[
+  {
+    "id": "storm-ra-guard.ra-guard.match.101",
+    "rev": 1,
+    "type": "match",
+    "topicId": "storm-ra-guard",
+    "atoms": ["storm-ra-guard.ra-guard"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "4.7"
+      }
+    ],
+    "stem": "Match each Layer 2 security feature with what it stops.",
+    "pairs": [
+      {
+        "left": "DHCP snooping",
+        "right": "Rogue DHCP servers"
+      },
+      {
+        "left": "Dynamic ARP inspection",
+        "right": "ARP spoofing"
+      },
+      {
+        "left": "RA guard",
+        "right": "Rogue IPv6 Router Advertisements"
+      },
+      {
+        "left": "Storm control",
+        "right": "Broadcast and multicast floods"
+      }
+    ],
+    "explanation": {
+      "en": "Each feature in CCNA v2.0 topic 4.7 blocks one kind of attack or failure.",
+      "tr": "CCNA v2.0 konu 4.7'deki her özellik bir tür saldırıyı veya arızayı engeller."
+    },
+    "status": "review"
+  }
+]

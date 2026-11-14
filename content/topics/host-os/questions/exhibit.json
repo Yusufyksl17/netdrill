@@ -120,7 +120,8 @@
       }
     ],
     "explanation": {
-      "en": "DHCP Enabled Yes with a DHCP Server and lease times means DHCP. The server is 192.168.10.1, the router that is also the gateway. The lease runs from Saturday 9:02 to Sunday 9:02: one day, the IOS DHCP default."
+      "en": "DHCP Enabled Yes with a DHCP Server and lease times means DHCP. The server is 192.168.10.1, the router that is also the gateway. The lease runs from Saturday 9:02 to Sunday 9:02: one day, the IOS DHCP default.",
+      "tr": "DHCP Enabled Yes, bir DHCP Server ve lease zamanları DHCP demektir. Server 192.168.10.1, yani aynı zamanda gateway olan router. Lease cumartesi 9:02'den pazar 9:02'ye kadar: bir gün, IOS DHCP default'u."
     },
     "status": "review"
   },
@@ -215,7 +216,8 @@
       }
     ],
     "explanation": {
-      "en": "inet = IPv4 with its prefix; dynamic with a valid lifetime means a DHCP lease. The gateway is in ip route (\"default via …\")."
+      "en": "inet = IPv4 with its prefix; dynamic with a valid lifetime means a DHCP lease. The gateway is in ip route (\"default via …\").",
+      "tr": "inet = prefix'iyle IPv4; dynamic ve valid lifetime bir DHCP lease demektir. Gateway ip route'tadır (\"default via …\")."
     },
     "status": "review"
   }

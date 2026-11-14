@@ -36,7 +36,8 @@
       }
     },
     "explanation": {
-      "en": "'add' appends to the allowed list. Without it, the list would be replaced by VLAN {vid} alone."
+      "en": "'add' appends to the allowed list. Without it, the list would be replaced by VLAN {vid} alone.",
+      "tr": "'add' izin verilen listeye ekler. O olmadan liste tek başına VLAN {vid} ile değiştirilirdi."
     },
     "misconceptions": ["M-ALLOWED-OVERWRITE"],
     "status": "review"
@@ -75,7 +76,8 @@
       }
     },
     "explanation": {
-      "en": "On a 3560 the encapsulation must be set to dot1q before 'switchport mode trunk' is accepted. Verify with 'show interfaces trunk'."
+      "en": "On a 3560 the encapsulation must be set to dot1q before 'switchport mode trunk' is accepted. Verify with 'show interfaces trunk'.",
+      "tr": "3560'ta 'switchport mode trunk' kabul edilmeden önce encapsulation dot1q olarak ayarlanmalıdır. 'show interfaces trunk' ile doğrula."
     },
     "misconceptions": ["M-TRUNK-ENCAP-AUTO"],
     "status": "review"
@@ -116,7 +118,8 @@
       }
     },
     "explanation": {
-      "en": "'switchport trunk native vlan {native}' changes which VLAN crosses the trunk untagged. Set the same value on the other end."
+      "en": "'switchport trunk native vlan {native}' changes which VLAN crosses the trunk untagged. Set the same value on the other end.",
+      "tr": "'switchport trunk native vlan {native}' trunk'tan hangi VLAN'ın tag'siz geçeceğini değiştirir. Karşı uçta da aynı değeri ayarla."
     },
     "status": "review"
   }

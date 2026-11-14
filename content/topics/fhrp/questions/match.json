@@ -31,7 +31,8 @@
     ],
     "extraRight": ["Prevents layer 2 loops"],
     "explanation": {
-      "en": "HSRP: active/standby; VRRP: master/backup, RFC 5798; GLBP: load balancing."
+      "en": "HSRP: active/standby; VRRP: master/backup, RFC 5798; GLBP: load balancing.",
+      "tr": "HSRP: active/standby; VRRP: master/backup, RFC 5798; GLBP: load balancing."
     },
     "status": "review"
   },
@@ -76,7 +77,8 @@
     ],
     "extraRight": ["Show the HSRP state"],
     "explanation": {
-      "en": "ip = virtual address, priority = preference, preempt = take over, version 2 = larger group range and IPv6."
+      "en": "ip = virtual address, priority = preference, preempt = take over, version 2 = larger group range and IPv6.",
+      "tr": "ip = sanal adres, priority = tercih, preempt = devralma, version 2 = daha geniş group aralığı ve IPv6."
     },
     "status": "review"
   }

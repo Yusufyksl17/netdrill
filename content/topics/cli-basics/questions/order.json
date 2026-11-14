@@ -37,7 +37,8 @@
     "blockOrder": "strict",
     "distractors": ["disable", "erase startup-config"],
     "explanation": {
-      "en": "Each mode is reached from the one before it: enable, then configure terminal, then interface. 'end' returns to privileged EXEC, where the configuration is saved."
+      "en": "Each mode is reached from the one before it: enable, then configure terminal, then interface. 'end' returns to privileged EXEC, where the configuration is saved.",
+      "tr": "Her moda bir öncekinden ulaşılır: enable, sonra configure terminal, sonra interface. 'end' konfigürasyonun kaydedildiği privileged EXEC'e döner."
     },
     "status": "review"
   }

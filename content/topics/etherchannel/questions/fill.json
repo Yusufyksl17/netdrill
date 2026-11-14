@@ -36,7 +36,8 @@
       }
     },
     "explanation": {
-      "en": "active sends LACP packets. Verify with 'show etherchannel summary'."
+      "en": "active sends LACP packets. Verify with 'show etherchannel summary'.",
+      "tr": "active LACP paketleri gönderir. 'show etherchannel summary' ile doğrula."
     },
     "status": "review"
   },
@@ -77,7 +78,8 @@
       }
     },
     "explanation": {
-      "en": "auto is the PAgP mode that only answers; it works with a desirable neighbor. Verify with 'show pagp neighbor'."
+      "en": "auto is the PAgP mode that only answers; it works with a desirable neighbor. Verify with 'show pagp neighbor'.",
+      "tr": "auto sadece cevap veren PAgP modudur; desirable bir komşuyla çalışır. 'show pagp neighbor' ile doğrula."
     },
     "status": "review"
   },
@@ -118,7 +120,8 @@
       }
     },
     "explanation": {
-      "en": "Mode on bundles statically; the other end must also be on. Verify with 'show etherchannel summary' (Protocol \"-\")."
+      "en": "Mode on bundles statically; the other end must also be on. Verify with 'show etherchannel summary' (Protocol \"-\").",
+      "tr": "Mode on statik olarak bundle yapar; karşı uç da on olmalıdır. 'show etherchannel summary' ile doğrula (Protocol \"-\")."
     },
     "status": "review"
   },
@@ -156,7 +159,8 @@
       }
     },
     "explanation": {
-      "en": "The global command starts with port-channel. Verify with 'show etherchannel load-balance'."
+      "en": "The global command starts with port-channel. Verify with 'show etherchannel load-balance'.",
+      "tr": "Global komut port-channel ile başlar. 'show etherchannel load-balance' ile doğrula."
     },
     "status": "review"
   },
@@ -190,7 +194,8 @@
       }
     },
     "explanation": {
-      "en": "channel-protocol restricts the protocol; channel-group still has to bundle the port. Verify with 'show etherchannel port-channel'."
+      "en": "channel-protocol restricts the protocol; channel-group still has to bundle the port. Verify with 'show etherchannel port-channel'.",
+      "tr": "channel-protocol protokolü sınırlar; portu yine channel-group bundle'a eklemelidir. 'show etherchannel port-channel' ile doğrula."
     },
     "misconceptions": ["M-CHANNEL-PROTOCOL"],
     "status": "review"
@@ -229,7 +234,8 @@
       }
     },
     "explanation": {
-      "en": "The summary shows flags per Port-channel and member; 'show lacp neighbor' lists the partner of each member."
+      "en": "The summary shows flags per Port-channel and member; 'show lacp neighbor' lists the partner of each member.",
+      "tr": "Summary her Port-channel ve üye için flag'leri gösterir; 'show lacp neighbor' her üyenin partner'ını listeler."
     },
     "status": "review"
   }

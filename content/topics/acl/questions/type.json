@@ -43,7 +43,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Network plus wildcard mask."
+      "en": "Network plus wildcard mask.",
+      "tr": "Network artı wildcard mask."
     },
     "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
@@ -97,7 +98,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The wildcard for this prefix is the inverse of its mask."
+      "en": "The wildcard for this prefix is the inverse of its mask.",
+      "tr": "Bu prefix'in wildcard'ı mask'inin tersidir."
     },
     "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
@@ -147,7 +149,8 @@
       "alternatives": [["access-list {n} deny {pc} 0.0.0.0"], ["access-list {n} deny {pc}"]]
     },
     "explanation": {
-      "en": "host matches one address."
+      "en": "host matches one address.",
+      "tr": "host tek bir adresle eşleşir."
     },
     "status": "review"
   },
@@ -185,7 +188,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "permit any overrides the implicit deny at the end."
+      "en": "permit any overrides the implicit deny at the end.",
+      "tr": "permit any sondaki implicit deny'ı etkisiz bırakır."
     },
     "status": "review"
   },
@@ -238,7 +242,8 @@
       "alternatives": [["access-list {n} permit tcp {net} 0.0.0.255 host {srv} eq 80"]]
     },
     "explanation": {
-      "en": "tcp, source, destination, eq www (80)."
+      "en": "tcp, source, destination, eq www (80).",
+      "tr": "tcp, source, hedef, eq www (80)."
     },
     "status": "review"
   },
@@ -276,7 +281,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "icmp any any matches every ICMP packet."
+      "en": "icmp any any matches every ICMP packet.",
+      "tr": "icmp any any her ICMP paketiyle eşleşir."
     },
     "status": "review"
   },
@@ -319,7 +325,8 @@
       "alternatives": [["access-list {n} permit udp any host {srv} eq 53"]]
     },
     "explanation": {
-      "en": "DNS queries use UDP port 53, named domain."
+      "en": "DNS queries use UDP port 53, named domain.",
+      "tr": "DNS sorguları UDP port 53 kullanır, adı domain."
     },
     "status": "review"
   },
@@ -357,7 +364,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "permit ip any any keeps the implicit deny from blocking the rest."
+      "en": "permit ip any any keeps the implicit deny from blocking the rest.",
+      "tr": "permit ip any any, implicit deny'ın geri kalanı engellemesini önler."
     },
     "status": "review"
   },
@@ -389,7 +397,8 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "The prompt becomes R1(config-std-nacl)#."
+      "en": "The prompt becomes R1(config-std-nacl)#.",
+      "tr": "Prompt R1(config-std-nacl)# olur."
     },
     "status": "review"
   },
@@ -421,7 +430,8 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "The prompt becomes R1(config-ext-nacl)#."
+      "en": "The prompt becomes R1(config-ext-nacl)#.",
+      "tr": "Prompt R1(config-ext-nacl)# olur."
     },
     "status": "review"
   },
@@ -466,7 +476,8 @@
       "alternatives": [["15 deny {pc}"], ["15 deny {pc} 0.0.0.0"]]
     },
     "explanation": {
-      "en": "The sequence number places the line between 10 and 20."
+      "en": "The sequence number places the line between 10 and 20.",
+      "tr": "Sequence number satırı 10 ile 20'nin arasına yerleştirir."
     },
     "status": "review"
   },
@@ -498,7 +509,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "no <seq> removes one line."
+      "en": "no <seq> removes one line.",
+      "tr": "no <seq> tek bir satırı kaldırır."
     },
     "status": "review"
   },
@@ -537,7 +549,8 @@
       "alternatives": [["permit tcp any host {srv} eq 80"]]
     },
     "explanation": {
-      "en": "Same line as in a numbered ACL, without \"access-list <n>\"."
+      "en": "Same line as in a numbered ACL, without \"access-list <n>\".",
+      "tr": "Numbered ACL'deki satırın aynısı, \"access-list <n>\" olmadan."
     },
     "status": "review"
   },
@@ -576,7 +589,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "in = packets entering the interface."
+      "en": "in = packets entering the interface.",
+      "tr": "in = interface'e giren paketler."
     },
     "status": "review"
   },
@@ -609,7 +623,8 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "Named ACLs are applied by name."
+      "en": "Named ACLs are applied by name.",
+      "tr": "Named ACL'ler adıyla uygulanır."
     },
     "status": "review"
   },
@@ -641,7 +656,8 @@
       "nameCase": "insensitive"
     },
     "explanation": {
-      "en": "A remark documents the ACL and matches nothing."
+      "en": "A remark documents the ACL and matches nothing.",
+      "tr": "remark ACL'i belgeler, hiçbir şeyle eşleşmez."
     },
     "status": "review"
   },
@@ -673,7 +689,8 @@
       "alternatives": [["show ip access-lists"]]
     },
     "explanation": {
-      "en": "show access-lists lists every ACL and the matches per line."
+      "en": "show access-lists lists every ACL and the matches per line.",
+      "tr": "show access-lists her ACL'i ve satır başına eşleşmeleri listeler."
     },
     "status": "review"
   },
@@ -712,7 +729,8 @@
       "alternatives": [["show ip access-lists {n}"]]
     },
     "explanation": {
-      "en": "Add the number or name to see one ACL."
+      "en": "Add the number or name to see one ACL.",
+      "tr": "Tek bir ACL'i görmek için numarasını veya adını ekle."
     },
     "status": "review"
   }

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "wireless.channels-24",
+    "topicId": "wireless",
+    "kind": "fact",
+    "title": "2.4 GHz channels",
+    "purpose": {
+      "en": "In the 2.4 GHz band, channels 1, 6 and 11 do not overlap (20 MHz wide). Neighbouring APs should use different ones of these three.",
+      "tr": "2.4 GHz bandında 1, 6 ve 11 kanalları çakışmaz (20 MHz genişlik). Komşu AP'ler bu üçünden farklı olanları kullanmalıdır."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ]
+  },
+  {
+    "id": "wireless.bands",
+    "topicId": "wireless",
+    "kind": "fact",
+    "title": "2.4, 5 and 6 GHz bands",
+    "purpose": {
+      "en": "2.4 GHz reaches farther but has only 3 non-overlapping channels and more interference. 5 GHz has many more non-overlapping channels and less interference but a shorter range. 6 GHz (Wi-Fi 6E) adds even more channels.",
+      "tr": "2.4 GHz daha uzağa ulaşır ama sadece 3 çakışmayan kanalı ve daha fazla interference'ı vardır. 5 GHz'te çok daha fazla çakışmayan kanal ve daha az interference vardır ama menzil daha kısadır. 6 GHz (Wi-Fi 6E) daha da fazla kanal ekler."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ]
+  },
+  {
+    "id": "wireless.ssid-bss",
+    "topicId": "wireless",
+    "kind": "fact",
+    "title": "SSID, BSSID, BSS, ESS",
+    "purpose": {
+      "en": "SSID = the network name. BSS = one AP and its clients; BSSID = the MAC address of the AP radio. ESS = several APs with the same SSID, so clients can roam. IBSS = ad hoc, clients without an AP.",
+      "tr": "SSID = network adı. BSS = bir AP ve client'ları; BSSID = AP radyosunun MAC adresi. ESS = aynı SSID'li birden fazla AP, client'lar dolaşabilir (roam). IBSS = ad hoc, AP olmadan client'lar."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ]
+  },
+  {
+    "id": "wireless.security",
+    "topicId": "wireless",
+    "kind": "fact",
+    "title": "WPA, WPA2, WPA3",
+    "purpose": {
+      "en": "WEP is broken. WPA used TKIP. WPA2 uses AES (CCMP). WPA3 replaces the pre-shared key handshake with SAE and is the strongest. Personal mode uses a pre-shared key; Enterprise mode uses 802.1X with a RADIUS server.",
+      "tr": "WEP kırılmıştır. WPA TKIP kullanıyordu. WPA2 AES (CCMP) kullanır. WPA3 pre-shared key handshake'ini SAE ile değiştirir ve en güçlüsüdür. Personal mod pre-shared key kullanır; Enterprise mod bir RADIUS server ile 802.1X kullanır."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ]
+  },
+  {
+    "id": "wireless.interference",
+    "topicId": "wireless",
+    "kind": "fact",
+    "title": "Causes of interference",
+    "purpose": {
+      "en": "Other Wi-Fi on the same or overlapping channels, microwave ovens, Bluetooth and cordless phones (2.4 GHz), and walls, metal and water that absorb or reflect the signal.",
+      "tr": "Aynı veya çakışan kanallardaki diğer Wi-Fi'lar, mikrodalga fırınlar, Bluetooth ve telsiz telefonlar (2.4 GHz), ve sinyali emen veya yansıtan duvarlar, metal ve su."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ]
+  },
+  {
+    "id": "wireless.rf-terms",
+    "topicId": "wireless",
+    "kind": "fact",
+    "title": "RSSI and SNR",
+    "purpose": {
+      "en": "RSSI = received signal strength in dBm (−30 is very strong, −90 is very weak; closer to 0 is better). SNR = signal minus noise in dB; a higher SNR means a cleaner signal.",
+      "tr": "RSSI = dBm olarak alınan sinyal gücü (−30 çok güçlü, −90 çok zayıf; 0'a yakın olan daha iyi). SNR = dB olarak sinyal eksi gürültü; yüksek SNR daha temiz bir sinyal demektir."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ]
+  },
+  {
+    "id": "wireless.ap-modes",
+    "topicId": "wireless",
+    "kind": "fact",
+    "title": "Autonomous and lightweight APs",
+    "purpose": {
+      "en": "An autonomous AP is configured on its own. A lightweight AP is managed by a WLC through a CAPWAP tunnel (UDP 5246 control, 5247 data).",
+      "tr": "Autonomous bir AP kendi başına ayarlanır. Lightweight bir AP, bir CAPWAP tüneli üzerinden bir WLC tarafından yönetilir (UDP 5246 kontrol, 5247 veri)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ]
+  },
+  {
+    "id": "wireless.standards",
+    "topicId": "wireless",
+    "kind": "fact",
+    "title": "802.11 standards",
+    "purpose": {
+      "en": "802.11n = Wi-Fi 4 (2.4 and 5 GHz). 802.11ac = Wi-Fi 5 (5 GHz only). 802.11ax = Wi-Fi 6 (2.4 and 5 GHz; 6 GHz as Wi-Fi 6E).",
+      "tr": "802.11n = Wi-Fi 4 (2.4 ve 5 GHz). 802.11ac = Wi-Fi 5 (sadece 5 GHz). 802.11ax = Wi-Fi 6 (2.4 ve 5 GHz; Wi-Fi 6E olarak 6 GHz)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ]
+  }
+]

@@ -8,8 +8,19 @@
     "level": 1,
     "skill": "config",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
-    "params": { "vid": { "kind": "vlanId", "min": 2, "max": 999 } },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
     "stem": "R1 is at the prompt for subinterface G0/0.{vid}. Which command makes it handle VLAN {vid}?",
     "context": {
       "device": "R1",
@@ -18,19 +29,41 @@
       "model": "isr2911"
     },
     "options": [
-      { "id": "a", "text": "encapsulation dot1q {vid}" },
-      { "id": "b", "text": "switchport access vlan {vid}" },
-      { "id": "c", "text": "switchport trunk encapsulation dot1q" },
-      { "id": "d", "text": "vlan {vid}" }
+      {
+        "id": "a",
+        "text": "encapsulation dot1q {vid}"
+      },
+      {
+        "id": "b",
+        "text": "switchport access vlan {vid}"
+      },
+      {
+        "id": "c",
+        "text": "switchport trunk encapsulation dot1q"
+      },
+      {
+        "id": "d",
+        "text": "vlan {vid}"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "Switchport commands exist only on switches, not on router interfaces." },
-      "c": { "en": "That sets a 3560 trunk's encapsulation; it does not exist on a router." },
-      "d": { "en": "'vlan' creates a VLAN on a switch; a router has no VLAN database." }
+      "b": {
+        "en": "Switchport commands exist only on switches, not on router interfaces.",
+        "tr": "Switchport komutları sadece switch'lerde vardır, router interface'lerinde yok."
+      },
+      "c": {
+        "en": "That sets a 3560 trunk's encapsulation; it does not exist on a router.",
+        "tr": "Bu 3560 trunk'ının encapsulation'ını ayarlar; router'da yoktur."
+      },
+      "d": {
+        "en": "'vlan' creates a VLAN on a switch; a router has no VLAN database.",
+        "tr": "'vlan' switch'te VLAN oluşturur; router'ın VLAN veritabanı yoktur."
+      }
     },
     "explanation": {
-      "en": "'encapsulation dot1q <vlan>' ties the subinterface to that VLAN's 802.1Q tag. Verify with 'show vlans' on the router."
+      "en": "'encapsulation dot1q <vlan>' ties the subinterface to that VLAN's 802.1Q tag. Verify with 'show vlans' on the router.",
+      "tr": "'encapsulation dot1q <vlan>' subinterface'i o VLAN'ın 802.1Q tag'ine bağlar. Router'da 'show vlans' ile doğrula."
     },
     "status": "review"
   },
@@ -43,24 +76,49 @@
     "level": 1,
     "skill": "troubleshoot",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "stem": "On R1 you type 'interface g0/0.20', then 'ip address 192.168.20.1 255.255.255.0'. IOS rejects the address. Why?",
     "options": [
-      { "id": "a", "text": "The subinterface has no 'encapsulation dot1q 20' yet" },
-      { "id": "b", "text": "G0/0 is still shut down" },
-      { "id": "c", "text": "Subinterfaces take a /32 mask only" },
-      { "id": "d", "text": "'ip routing' is missing" }
+      {
+        "id": "a",
+        "text": "The subinterface has no 'encapsulation dot1q 20' yet"
+      },
+      {
+        "id": "b",
+        "text": "G0/0 is still shut down"
+      },
+      {
+        "id": "c",
+        "text": "Subinterfaces take a /32 mask only"
+      },
+      {
+        "id": "d",
+        "text": "'ip routing' is missing"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "A shut parent keeps the subinterface down, but the address is still accepted."
+        "en": "A shut parent keeps the subinterface down, but the address is still accepted.",
+        "tr": "Shut olan parent subinterface'i down tutar ama adres yine de kabul edilir."
       },
-      "c": { "en": "A subinterface takes a normal subnet mask, the gateway's subnet." },
-      "d": { "en": "Routers route by default; 'ip routing' matters on multilayer switches." }
+      "c": {
+        "en": "A subinterface takes a normal subnet mask, the gateway's subnet.",
+        "tr": "Subinterface normal bir subnet mask alır, gateway'in subnet'ini."
+      },
+      "d": {
+        "en": "Routers route by default; 'ip routing' matters on multilayer switches.",
+        "tr": "Router'lar default olarak route eder; 'ip routing' multilayer switch'lerde önemlidir."
+      }
     },
     "explanation": {
-      "en": "IOS accepts an IP address on a LAN subinterface only after 'encapsulation dot1q' has tied it to a VLAN. Set the encapsulation first, then the address."
+      "en": "IOS accepts an IP address on a LAN subinterface only after 'encapsulation dot1q' has tied it to a VLAN. Set the encapsulation first, then the address.",
+      "tr": "IOS bir LAN subinterface'ine IP adresini ancak 'encapsulation dot1q' onu bir VLAN'a bağladıktan sonra kabul eder. Önce encapsulation'ı, sonra adresi ayarla."
     },
     "misconceptions": ["M-SUBIF-IP-BEFORE-ENCAP"],
     "status": "review"
@@ -74,25 +132,53 @@
     "level": 1,
     "skill": "troubleshoot",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "stem": "On multilayer switch SW1, SVIs Vlan10 and Vlan20 are up/up and hosts can ping their own gateway, but not hosts in the other VLAN. What is most likely missing?",
     "options": [
-      { "id": "a", "text": "ip routing" },
-      { "id": "b", "text": "no shutdown on the SVIs" },
-      { "id": "c", "text": "encapsulation dot1q on the SVIs" },
-      { "id": "d", "text": "A trunk between the two VLANs" }
+      {
+        "id": "a",
+        "text": "ip routing"
+      },
+      {
+        "id": "b",
+        "text": "no shutdown on the SVIs"
+      },
+      {
+        "id": "c",
+        "text": "encapsulation dot1q on the SVIs"
+      },
+      {
+        "id": "d",
+        "text": "A trunk between the two VLANs"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "The SVIs are already up/up, so they are not shut." },
-      "c": { "en": "'encapsulation dot1q' is for router subinterfaces, not SVIs." },
-      "d": { "en": "Trunks carry VLANs between switches; they do not route between them." }
+      "b": {
+        "en": "The SVIs are already up/up, so they are not shut.",
+        "tr": "SVI'lar zaten up/up, yani shut değiller."
+      },
+      "c": {
+        "en": "'encapsulation dot1q' is for router subinterfaces, not SVIs.",
+        "tr": "'encapsulation dot1q' router subinterface'leri içindir, SVI'lar için değil."
+      },
+      "d": {
+        "en": "Trunks carry VLANs between switches; they do not route between them.",
+        "tr": "Trunk'lar VLAN'ları switch'ler arasında taşır; aralarında route etmez."
+      }
     },
     "hint": {
-      "en": "Each host reaches its gateway, so layer 2 works; think about what moves packets between the SVIs."
+      "en": "Each host reaches its gateway, so layer 2 works; think about what moves packets between the SVIs.",
+      "tr": "Her host gateway'ine ulaşıyor, yani layer 2 çalışıyor; SVI'lar arasında paketleri neyin taşıdığını düşün."
     },
     "explanation": {
-      "en": "A multilayer switch does not route until 'ip routing' is on, even with working SVIs. After it, 'show ip route' lists a connected route for each VLAN."
+      "en": "A multilayer switch does not route until 'ip routing' is on, even with working SVIs. After it, 'show ip route' lists a connected route for each VLAN.",
+      "tr": "Multilayer switch, SVI'lar çalışsa bile 'ip routing' açılana kadar routing yapmaz. Ondan sonra 'show ip route' her VLAN için bir connected route listeler."
     },
     "misconceptions": ["M-IP-ROUTING-MISSING"],
     "status": "review"
@@ -106,24 +192,53 @@
     "level": 1,
     "skill": "troubleshoot",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
-    "params": { "vid": { "kind": "vlanId", "min": 2, "max": 999 } },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 999
+      }
+    },
     "stem": "SW1 has 'interface vlan {vid}' with an IP address and 'no shutdown', and VLAN {vid} exists. The SVI stays down/down. What is the most likely cause?",
     "options": [
-      { "id": "a", "text": "No port in VLAN {vid} is up and forwarding" },
-      { "id": "b", "text": "'ip routing' is not configured" },
-      { "id": "c", "text": "The SVI needs 'encapsulation dot1q {vid}'" },
-      { "id": "d", "text": "SVIs stay down until a default gateway is set" }
+      {
+        "id": "a",
+        "text": "No port in VLAN {vid} is up and forwarding"
+      },
+      {
+        "id": "b",
+        "text": "'ip routing' is not configured"
+      },
+      {
+        "id": "c",
+        "text": "The SVI needs 'encapsulation dot1q {vid}'"
+      },
+      {
+        "id": "d",
+        "text": "SVIs stay down until a default gateway is set"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "'ip routing' controls routing between SVIs, not whether an SVI is up." },
+      "b": {
+        "en": "'ip routing' controls routing between SVIs, not whether an SVI is up."
+      },
       "c": {
         "en": "SVIs belong to their VLAN by number; encapsulation is a router subinterface command."
       },
-      "d": { "en": "A default gateway is a host setting; it has nothing to do with SVI status." }
+      "d": {
+        "en": "A default gateway is a host setting; it has nothing to do with SVI status."
+      }
     },
-    "hint": { "en": "An SVI follows the state of the VLAN's ports." },
+    "hint": {
+      "en": "An SVI follows the state of the VLAN's ports."
+    },
     "explanation": {
       "en": "An SVI comes up only when its VLAN has at least one up, forwarding port (an access port in the VLAN or a trunk allowing it). Connect a device or check 'show vlan brief'."
     },
@@ -139,22 +254,49 @@
     "level": 1,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "stem": "R1 uses router-on-a-stick for VLANs 10 and 20 on G0/0, connected to SW1 G0/1 (a 2960). What must G0/1 be?",
     "options": [
-      { "id": "a", "text": "An 802.1Q trunk allowing VLANs 10 and 20" },
-      { "id": "b", "text": "An access port in VLAN 10" },
-      { "id": "c", "text": "A routed port with 'no switchport'" },
-      { "id": "d", "text": "An access port in VLAN 1" }
+      {
+        "id": "a",
+        "text": "An 802.1Q trunk allowing VLANs 10 and 20"
+      },
+      {
+        "id": "b",
+        "text": "An access port in VLAN 10"
+      },
+      {
+        "id": "c",
+        "text": "A routed port with 'no switchport'"
+      },
+      {
+        "id": "d",
+        "text": "An access port in VLAN 1"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "An access port carries one VLAN untagged, so VLAN 20 would never reach R1." },
-      "c": { "en": "A 2960 has no routed ports, and R1 needs tagged frames from both VLANs." },
-      "d": { "en": "VLAN 1 is neither of the routed VLANs, and an access port carries no tags." }
+      "b": {
+        "en": "An access port carries one VLAN untagged, so VLAN 20 would never reach R1.",
+        "tr": "Access port tek bir VLAN'ı tag'siz taşır, bu yüzden VLAN 20 R1'e hiç ulaşmaz."
+      },
+      "c": {
+        "en": "A 2960 has no routed ports, and R1 needs tagged frames from both VLANs.",
+        "tr": "2960'ın routed port'u yoktur, R1'in de iki VLAN'dan tag'li frame alması gerekir."
+      },
+      "d": {
+        "en": "VLAN 1 is neither of the routed VLANs, and an access port carries no tags.",
+        "tr": "VLAN 1 route edilen VLAN'lardan hiçbiri değil, access port da tag taşımaz."
+      }
     },
     "explanation": {
-      "en": "R1's subinterfaces expect 802.1Q-tagged frames, so the switch side must be a trunk allowing both VLANs. Verify with 'show interfaces trunk' on SW1."
+      "en": "R1's subinterfaces expect 802.1Q-tagged frames, so the switch side must be a trunk allowing both VLANs. Verify with 'show interfaces trunk' on SW1.",
+      "tr": "R1'in subinterface'leri 802.1Q tag'li frame'ler bekler, bu yüzden switch tarafı iki VLAN'a da izin veren bir trunk olmalıdır. SW1'de 'show interfaces trunk' ile doğrula."
     },
     "status": "review"
   },
@@ -167,22 +309,49 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "stem": "What does 'no switchport' do on G0/1 of a Catalyst 3560?",
     "options": [
-      { "id": "a", "text": "Makes G0/1 a layer 3 port that can take an IP address" },
-      { "id": "b", "text": "Shuts G0/1 down" },
-      { "id": "c", "text": "Removes G0/1 from every VLAN but keeps it a layer 2 port" },
-      { "id": "d", "text": "Stops DTP on G0/1" }
+      {
+        "id": "a",
+        "text": "Makes G0/1 a layer 3 port that can take an IP address"
+      },
+      {
+        "id": "b",
+        "text": "Shuts G0/1 down"
+      },
+      {
+        "id": "c",
+        "text": "Removes G0/1 from every VLAN but keeps it a layer 2 port"
+      },
+      {
+        "id": "d",
+        "text": "Stops DTP on G0/1"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "Only 'shutdown' disables a port." },
-      "c": { "en": "It stops being a layer 2 port at all; it becomes a routed port." },
-      "d": { "en": "That is 'switchport nonegotiate'." }
+      "b": {
+        "en": "Only 'shutdown' disables a port.",
+        "tr": "Bir port'u sadece 'shutdown' kapatır."
+      },
+      "c": {
+        "en": "It stops being a layer 2 port at all; it becomes a routed port.",
+        "tr": "Layer 2 port olmaktan tamamen çıkar; routed port olur."
+      },
+      "d": {
+        "en": "That is 'switchport nonegotiate'.",
+        "tr": "Bu 'switchport nonegotiate'."
+      }
     },
     "explanation": {
-      "en": "'no switchport' turns a multilayer switch port into a routed port, used for example as an uplink to a router. Check with 'show ip interface brief' after adding the address."
+      "en": "'no switchport' turns a multilayer switch port into a routed port, used for example as an uplink to a router. Check with 'show ip interface brief' after adding the address.",
+      "tr": "'no switchport' multilayer switch portunu routed porta çevirir; örneğin bir router'a uplink olarak kullanılır. Adresi ekledikten sonra 'show ip interface brief' ile kontrol et."
     },
     "status": "review"
   },
@@ -195,24 +364,49 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "stem": "R1 has G0/0.10 = 192.168.10.1/24 and G0/0.20 = 192.168.20.1/24. PC2 is 192.168.20.25 in VLAN 20. What should PC2's default gateway be?",
     "options": [
-      { "id": "a", "text": "192.168.20.1" },
-      { "id": "b", "text": "192.168.10.1" },
-      { "id": "c", "text": "The IP address of G0/0" },
-      { "id": "d", "text": "The switch's management IP" }
+      {
+        "id": "a",
+        "text": "192.168.20.1"
+      },
+      {
+        "id": "b",
+        "text": "192.168.10.1"
+      },
+      {
+        "id": "c",
+        "text": "The IP address of G0/0"
+      },
+      {
+        "id": "d",
+        "text": "The switch's management IP"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "That is VLAN 10's gateway, in a different subnet from PC2." },
-      "c": {
-        "en": "In router-on-a-stick the physical interface usually has no IP; the subinterfaces do."
+      "b": {
+        "en": "That is VLAN 10's gateway, in a different subnet from PC2.",
+        "tr": "Bu VLAN 10'un gateway'i, PC2'den farklı bir subnet'te."
       },
-      "d": { "en": "A layer 2 switch's management address does not route traffic." }
+      "c": {
+        "en": "In router-on-a-stick the physical interface usually has no IP; the subinterfaces do.",
+        "tr": "Router-on-a-stick'te fiziksel interface'in genelde IP'si yoktur; subinterface'lerin vardır."
+      },
+      "d": {
+        "en": "A layer 2 switch's management address does not route traffic.",
+        "tr": "Layer 2 switch'in management adresi trafik route etmez."
+      }
     },
     "explanation": {
-      "en": "A host's gateway must be in its own subnet: the subinterface for its VLAN. 'show ip interface brief' on R1 lists each subinterface's address."
+      "en": "A host's gateway must be in its own subnet: the subinterface for its VLAN. 'show ip interface brief' on R1 lists each subinterface's address.",
+      "tr": "Bir host'un gateway'i kendi subnet'inde olmalıdır: kendi VLAN'ının subinterface'i. R1'de 'show ip interface brief' her subinterface'in adresini listeler."
     },
     "status": "review"
   },
@@ -225,23 +419,46 @@
     "level": 1,
     "skill": "config",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "stem": "SW1's trunk to R1 uses native VLAN 99, and R1 must route for VLAN 99 on a subinterface. Which command goes on G0/0.99?",
     "options": [
-      { "id": "a", "text": "encapsulation dot1q 99 native" },
-      { "id": "b", "text": "encapsulation dot1q 99" },
-      { "id": "c", "text": "switchport trunk native vlan 99" },
-      { "id": "d", "text": "encapsulation native 99" }
+      {
+        "id": "a",
+        "text": "encapsulation dot1q 99 native"
+      },
+      {
+        "id": "b",
+        "text": "encapsulation dot1q 99"
+      },
+      {
+        "id": "c",
+        "text": "switchport trunk native vlan 99"
+      },
+      {
+        "id": "d",
+        "text": "encapsulation native 99"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
       "b": {
         "en": "Without 'native' the subinterface expects tagged frames, but native VLAN frames arrive untagged."
       },
-      "c": { "en": "That is the switch-side command; routers have no switchport commands." },
-      "d": { "en": "Invalid syntax: 'native' goes after the VLAN ID." }
+      "c": {
+        "en": "That is the switch-side command; routers have no switchport commands."
+      },
+      "d": {
+        "en": "Invalid syntax: 'native' goes after the VLAN ID."
+      }
     },
-    "hint": { "en": "Native VLAN frames cross the trunk without a tag." },
+    "hint": {
+      "en": "Native VLAN frames cross the trunk without a tag."
+    },
     "explanation": {
       "en": "The 'native' keyword makes the subinterface accept and send untagged frames for that VLAN, matching the switch's native VLAN. Check with 'show vlans' on R1."
     },

@@ -8,29 +8,76 @@
     "level": 1,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
     "params": {
-      "lan": { "kind": "ipv4Subnet", "prefix": 24 },
-      "net": { "kind": "derived", "of": "lan", "expr": "network" },
-      "link": { "kind": "ipv4Subnet", "prefix": 30, "pool": "10.0.0.0/8" },
-      "nh": { "kind": "derived", "of": "link", "expr": "lastHost" }
+      "lan": {
+        "kind": "ipv4Subnet",
+        "prefix": 24
+      },
+      "net": {
+        "kind": "derived",
+        "of": "lan",
+        "expr": "network"
+      },
+      "link": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "nh": {
+        "kind": "derived",
+        "of": "link",
+        "expr": "lastHost"
+      }
     },
     "stem": "R1 must reach {net}/24 through its neighbour R2 at {nh}. Which command is correct?",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
     "options": [
-      { "id": "a", "text": "ip route {net} 255.255.255.0 {nh}" },
-      { "id": "b", "text": "ip route {net} 0.0.0.255 {nh}" },
-      { "id": "c", "text": "ip route {nh} 255.255.255.0 {net}" },
-      { "id": "d", "text": "ip route {net}/24 {nh}" }
+      {
+        "id": "a",
+        "text": "ip route {net} 255.255.255.0 {nh}"
+      },
+      {
+        "id": "b",
+        "text": "ip route {net} 0.0.0.255 {nh}"
+      },
+      {
+        "id": "c",
+        "text": "ip route {nh} 255.255.255.0 {net}"
+      },
+      {
+        "id": "d",
+        "text": "ip route {net}/24 {nh}"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "0.0.0.255 is a wildcard mask. Static routes take a subnet mask." },
-      "c": { "en": "The destination comes first and the next hop last." },
-      "d": { "en": "IOS does not accept prefix notation in 'ip route'; write the dotted mask." }
+      "b": {
+        "en": "0.0.0.255 is a wildcard mask. Static routes take a subnet mask.",
+        "tr": "0.0.0.255 bir wildcard mask. Static route'lar subnet mask alır."
+      },
+      "c": {
+        "en": "The destination comes first and the next hop last.",
+        "tr": "Önce hedef, en son next hop gelir."
+      },
+      "d": {
+        "en": "IOS does not accept prefix notation in 'ip route'; write the dotted mask.",
+        "tr": "IOS 'ip route'ta prefix gösterimini kabul etmez; noktalı mask'i yaz."
+      }
     },
     "explanation": {
-      "en": "The order is destination network, its subnet mask, then the next hop. Verify with 'show ip route static'."
+      "en": "The order is destination network, its subnet mask, then the next hop. Verify with 'show ip route static'.",
+      "tr": "Sıra: hedef network, subnet mask'ı, sonra next hop. 'show ip route static' ile doğrula."
     },
     "misconceptions": ["M-STATIC-WRONG-MASK"],
     "status": "review"
@@ -44,7 +91,12 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
     "stem": "Why should a static route out of an Ethernet interface include the next-hop address, not only the exit interface?",
     "options": [
       {
@@ -55,18 +107,37 @@
         "id": "b",
         "text": "IOS rejects an Ethernet interface as the only target of a static route"
       },
-      { "id": "c", "text": "Exit-interface routes get an administrative distance of 255" },
-      { "id": "d", "text": "Exit-interface routes are only used for the default route" }
+      {
+        "id": "c",
+        "text": "Exit-interface routes get an administrative distance of 255"
+      },
+      {
+        "id": "d",
+        "text": "Exit-interface routes are only used for the default route"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "The command is accepted; it just works badly on a multi-access link." },
-      "c": { "en": "Static routes have AD 1 whatever form they use." },
-      "d": { "en": "Any static route, default or not, may name an exit interface." }
+      "b": {
+        "en": "The command is accepted; it just works badly on a multi-access link.",
+        "tr": "Komut kabul edilir; sadece multi-access bir link'te kötü çalışır."
+      },
+      "c": {
+        "en": "Static routes have AD 1 whatever form they use.",
+        "tr": "Static route'ların AD'si hangi biçimde yazılırsa yazılsın 1'dir."
+      },
+      "d": {
+        "en": "Any static route, default or not, may name an exit interface.",
+        "tr": "Default olsun olmasın, her static route bir çıkış interface'i belirtebilir."
+      }
     },
-    "hint": { "en": "Think about how the router learns the MAC address to put in the frame." },
+    "hint": {
+      "en": "Think about how the router learns the MAC address to put in the frame.",
+      "tr": "Router'ın frame'e koyacağı MAC adresini nasıl öğrendiğini düşün."
+    },
     "explanation": {
-      "en": "An exit-interface route makes every destination look directly connected, so the router ARPs for each destination address and needs the neighbour to answer by proxy ARP. Adding the next hop (a fully specified route) avoids that; on point-to-point serial links the interface alone is fine."
+      "en": "An exit-interface route makes every destination look directly connected, so the router ARPs for each destination address and needs the neighbour to answer by proxy ARP. Adding the next hop (a fully specified route) avoids that; on point-to-point serial links the interface alone is fine.",
+      "tr": "Çıkış interface'li bir route her hedefi directly connected gösterir, bu yüzden router her hedef adres için ARP yapar ve komşunun proxy ARP ile cevap vermesine ihtiyaç duyar. Next hop'u eklemek (fully specified route) bunu önler; point-to-point serial bağlantılarda sadece interface yeterlidir."
     },
     "status": "review"
   },
@@ -79,28 +150,61 @@
     "level": 1,
     "skill": "config",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
     "params": {
-      "isp": { "kind": "choice", "values": ["203.0.113.1", "198.51.100.1", "192.0.2.1"] }
+      "isp": {
+        "kind": "choice",
+        "values": ["203.0.113.1", "198.51.100.1", "192.0.2.1"]
+      }
     },
     "stem": "Which command gives R1 a default route through the ISP router at {isp}?",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr4321" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr4321"
+    },
     "options": [
-      { "id": "a", "text": "ip route 0.0.0.0 255.255.255.255 {isp}" },
-      { "id": "b", "text": "ip route 0.0.0.0 0.0.0.0 {isp}" },
-      { "id": "c", "text": "ip default-gateway {isp}" },
-      { "id": "d", "text": "ip route 255.255.255.255 0.0.0.0 {isp}" }
+      {
+        "id": "a",
+        "text": "ip route 0.0.0.0 255.255.255.255 {isp}"
+      },
+      {
+        "id": "b",
+        "text": "ip route 0.0.0.0 0.0.0.0 {isp}"
+      },
+      {
+        "id": "c",
+        "text": "ip default-gateway {isp}"
+      },
+      {
+        "id": "d",
+        "text": "ip route 255.255.255.255 0.0.0.0 {isp}"
+      }
     ],
     "correct": ["b"],
     "optionFeedback": {
-      "a": { "en": "A /32 mask makes this a host route to the single address 0.0.0.0." },
-      "c": {
-        "en": "'ip default-gateway' is for devices that do not route, such as a Layer 2 switch. A router uses a default route."
+      "a": {
+        "en": "A /32 mask makes this a host route to the single address 0.0.0.0.",
+        "tr": "/32 mask bunu tek 0.0.0.0 adresine giden bir host route yapar."
       },
-      "d": { "en": "The network part must be 0.0.0.0; 255.255.255.255 is not a network." }
+      "c": {
+        "en": "'ip default-gateway' is for devices that do not route, such as a Layer 2 switch. A router uses a default route.",
+        "tr": "'ip default-gateway' Layer 2 switch gibi route etmeyen cihazlar içindir. Router default route kullanır."
+      },
+      "d": {
+        "en": "The network part must be 0.0.0.0; 255.255.255.255 is not a network.",
+        "tr": "Network kısmı 0.0.0.0 olmalı; 255.255.255.255 bir network değil."
+      }
     },
     "explanation": {
-      "en": "A default route is 0.0.0.0 with mask 0.0.0.0, which matches every destination. It appears as 'S*' and sets the gateway of last resort; check with 'show ip route'."
+      "en": "A default route is 0.0.0.0 with mask 0.0.0.0, which matches every destination. It appears as 'S*' and sets the gateway of last resort; check with 'show ip route'.",
+      "tr": "Default route 0.0.0.0 mask 0.0.0.0'dır; her hedefle eşleşir. 'S*' olarak görünür ve gateway of last resort'u ayarlar; 'show ip route' ile kontrol et."
     },
     "misconceptions": ["M-DEFAULT-ROUTE-MASK"],
     "status": "review"
@@ -114,26 +218,59 @@
     "level": 1,
     "skill": "config",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
     "stem": "R1 learns 192.168.50.0/24 from OSPF through R2. Which static route via R3 (10.0.13.2) is used only if the OSPF route is lost?",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
     "options": [
-      { "id": "a", "text": "ip route 192.168.50.0 255.255.255.0 10.0.13.2" },
-      { "id": "b", "text": "ip route 192.168.50.0 255.255.255.0 10.0.13.2 90" },
-      { "id": "c", "text": "ip route 192.168.50.0 255.255.255.0 10.0.13.2 110" },
-      { "id": "d", "text": "ip route 192.168.50.0 255.255.255.0 10.0.13.2 115" }
+      {
+        "id": "a",
+        "text": "ip route 192.168.50.0 255.255.255.0 10.0.13.2"
+      },
+      {
+        "id": "b",
+        "text": "ip route 192.168.50.0 255.255.255.0 10.0.13.2 90"
+      },
+      {
+        "id": "c",
+        "text": "ip route 192.168.50.0 255.255.255.0 10.0.13.2 110"
+      },
+      {
+        "id": "d",
+        "text": "ip route 192.168.50.0 255.255.255.0 10.0.13.2 115"
+      }
     ],
     "correct": ["d"],
     "optionFeedback": {
-      "a": { "en": "Without a distance the route has AD 1 and replaces the OSPF route at once." },
-      "b": { "en": "AD 90 is lower than OSPF's 110, so the static route would win." },
+      "a": {
+        "en": "Without a distance the route has AD 1 and replaces the OSPF route at once.",
+        "tr": "Distance olmadan route'un AD'si 1 olur ve OSPF route'unun yerini hemen alır."
+      },
+      "b": {
+        "en": "AD 90 is lower than OSPF's 110, so the static route would win.",
+        "tr": "AD 90 OSPF'in 110'undan düşük, yani static route kazanırdı."
+      },
       "c": {
-        "en": "An equal AD does not make a clean backup; the static route must be strictly higher than 110."
+        "en": "An equal AD does not make a clean backup; the static route must be strictly higher than 110.",
+        "tr": "Eşit AD temiz bir yedek yapmaz; static route 110'dan kesinlikle yüksek olmalı."
       }
     },
-    "hint": { "en": "OSPF routes have an administrative distance of 110." },
+    "hint": {
+      "en": "OSPF routes have an administrative distance of 110.",
+      "tr": "OSPF route'larının administrative distance'ı 110'dur."
+    },
     "explanation": {
-      "en": "A floating static route needs an administrative distance higher than the primary route's. With AD 115 it stays hidden behind the OSPF route (110) and appears only when that route disappears; check with 'show ip route 192.168.50.0'."
+      "en": "A floating static route needs an administrative distance higher than the primary route's. With AD 115 it stays hidden behind the OSPF route (110) and appears only when that route disappears; check with 'show ip route 192.168.50.0'.",
+      "tr": "Floating static route'un administrative distance'ı asıl route'unkinden yüksek olmalıdır. AD 115 ile OSPF route'unun (110) arkasında gizli kalır ve sadece o route kaybolunca ortaya çıkar; 'show ip route 192.168.50.0' ile kontrol et."
     },
     "misconceptions": ["M-FLOATING-AD-LOW"],
     "status": "review"
@@ -147,26 +284,60 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
     "params": {
-      "host": { "kind": "int", "min": 2, "max": 254 }
+      "host": {
+        "kind": "int",
+        "min": 2,
+        "max": 254
+      }
     },
     "stem": "R1 has three static routes: 10.1.0.0/16 via 10.0.12.2, 10.1.1.0/24 via 10.0.13.2 and 0.0.0.0/0 via 203.0.113.1. Where does R1 send a packet for 10.1.1.{host}?",
     "options": [
-      { "id": "a", "text": "10.0.12.2" },
-      { "id": "b", "text": "10.0.13.2" },
-      { "id": "c", "text": "203.0.113.1" },
-      { "id": "d", "text": "It load-balances between 10.0.12.2 and 10.0.13.2" }
+      {
+        "id": "a",
+        "text": "10.0.12.2"
+      },
+      {
+        "id": "b",
+        "text": "10.0.13.2"
+      },
+      {
+        "id": "c",
+        "text": "203.0.113.1"
+      },
+      {
+        "id": "d",
+        "text": "It load-balances between 10.0.12.2 and 10.0.13.2"
+      }
     ],
     "correct": ["b"],
     "optionFeedback": {
-      "a": { "en": "The /16 matches too, but the /24 is longer, so it is more specific." },
-      "c": { "en": "The default route is used only when nothing more specific matches." },
-      "d": { "en": "Load balancing needs equal routes to the same prefix; these prefixes differ." }
+      "a": {
+        "en": "The /16 matches too, but the /24 is longer, so it is more specific.",
+        "tr": "/16 da eşleşir ama /24 daha uzun, yani daha spesifik."
+      },
+      "c": {
+        "en": "The default route is used only when nothing more specific matches.",
+        "tr": "Default route sadece daha spesifik bir şey eşleşmediğinde kullanılır."
+      },
+      "d": {
+        "en": "Load balancing needs equal routes to the same prefix; these prefixes differ.",
+        "tr": "Load balancing aynı prefix'e eşit route'lar ister; bu prefix'ler farklı."
+      }
     },
-    "hint": { "en": "All three routes match. Which one is the most specific?" },
+    "hint": {
+      "en": "All three routes match. Which one is the most specific?",
+      "tr": "Üç route da eşleşiyor. Hangisi en spesifik?"
+    },
     "explanation": {
-      "en": "The router picks the matching route with the longest prefix: /24 beats /16, and both beat /0. Administrative distance only matters between routes to the same prefix."
+      "en": "The router picks the matching route with the longest prefix: /24 beats /16, and both beat /0. Administrative distance only matters between routes to the same prefix.",
+      "tr": "Router eşleşen route'lar arasından en uzun prefix'li olanı seçer: /24 /16'yı yener, ikisi de /0'ı yener. Administrative distance sadece aynı prefix'e giden route'lar arasında önemlidir."
     },
     "status": "review"
   },
@@ -179,22 +350,49 @@
     "level": 1,
     "skill": "troubleshoot",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
     "stem": "PC1 (192.168.1.10) cannot ping PC2 (192.168.2.10). R1 has a static route to 192.168.2.0/24 via R2, and R2 has only its connected routes. What is missing?",
     "options": [
-      { "id": "a", "text": "A static route on R2 to 192.168.1.0/24 via R1" },
-      { "id": "b", "text": "A second static route on R1 to 192.168.2.0/24" },
-      { "id": "c", "text": "PC2's default gateway set to R1's address" },
-      { "id": "d", "text": "Nothing; one static route is enough for a ping" }
+      {
+        "id": "a",
+        "text": "A static route on R2 to 192.168.1.0/24 via R1"
+      },
+      {
+        "id": "b",
+        "text": "A second static route on R1 to 192.168.2.0/24"
+      },
+      {
+        "id": "c",
+        "text": "PC2's default gateway set to R1's address"
+      },
+      {
+        "id": "d",
+        "text": "Nothing; one static route is enough for a ping"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "R1 already reaches 192.168.2.0/24; the reply cannot get back." },
-      "c": { "en": "A host's gateway must be on its own subnet; for PC2 that is R2." },
-      "d": { "en": "The echo reply needs a route back to 192.168.1.0/24 as well." }
+      "b": {
+        "en": "R1 already reaches 192.168.2.0/24; the reply cannot get back.",
+        "tr": "R1 zaten 192.168.2.0/24'e ulaşıyor; cevap geri dönemiyor."
+      },
+      "c": {
+        "en": "A host's gateway must be on its own subnet; for PC2 that is R2.",
+        "tr": "Host'un gateway'i kendi subnet'inde olmalı; PC2 için bu R2'dir."
+      },
+      "d": {
+        "en": "The echo reply needs a route back to 192.168.1.0/24 as well.",
+        "tr": "Echo reply'ın da 192.168.1.0/24'e geri dönen bir route'a ihtiyacı var."
+      }
     },
     "explanation": {
-      "en": "The echo request reaches PC2, but R2 has no route to 192.168.1.0/24 and drops the reply. Every router on the path needs routes in both directions."
+      "en": "The echo request reaches PC2, but R2 has no route to 192.168.1.0/24 and drops the reply. Every router on the path needs routes in both directions.",
+      "tr": "Echo request PC2'ye ulaşır ama R2'nin 192.168.1.0/24'e route'u yoktur ve cevabı düşürür. Yoldaki her router'ın iki yönde de route'a ihtiyacı vardır."
     },
     "misconceptions": ["M-NO-RETURN-ROUTE"],
     "status": "review"
@@ -208,22 +406,49 @@
     "level": 1,
     "skill": "verify",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
     "stem": "Which command shows only the routing table entry R1 uses for 192.168.2.0, with its AD and metric?",
     "options": [
-      { "id": "a", "text": "show ip route static" },
-      { "id": "b", "text": "show ip route 192.168.2.0" },
-      { "id": "c", "text": "show ip interface brief" },
-      { "id": "d", "text": "show running-config" }
+      {
+        "id": "a",
+        "text": "show ip route static"
+      },
+      {
+        "id": "b",
+        "text": "show ip route 192.168.2.0"
+      },
+      {
+        "id": "c",
+        "text": "show ip interface brief"
+      },
+      {
+        "id": "d",
+        "text": "show running-config"
+      }
     ],
     "correct": ["b"],
     "optionFeedback": {
-      "a": { "en": "This lists every static route, not the entry for one destination." },
-      "c": { "en": "This shows interface addresses and status, not routes." },
-      "d": { "en": "The configuration shows what was typed, not whether the route is installed." }
+      "a": {
+        "en": "This lists every static route, not the entry for one destination.",
+        "tr": "Bu tek bir hedefin kaydını değil, her static route'u listeler."
+      },
+      "c": {
+        "en": "This shows interface addresses and status, not routes.",
+        "tr": "Bu route'ları değil, interface adreslerini ve durumunu gösterir."
+      },
+      "d": {
+        "en": "The configuration shows what was typed, not whether the route is installed.",
+        "tr": "Configuration yazılanı gösterir, route'un yüklenip yüklenmediğini değil."
+      }
     },
     "explanation": {
-      "en": "'show ip route <address>' shows the matching entry with 'Known via', the distance and the metric. A route in the configuration is not always in the table."
+      "en": "'show ip route <address>' shows the matching entry with 'Known via', the distance and the metric. A route in the configuration is not always in the table.",
+      "tr": "'show ip route <address>' eşleşen kaydı 'Known via', distance ve metric ile gösterir. Konfigürasyondaki bir route her zaman tabloda değildir."
     },
     "status": "review"
   }

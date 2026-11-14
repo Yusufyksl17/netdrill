@@ -1,0 +1,102 @@
+[
+  {
+    "id": "wireless.interference.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "wireless",
+    "atoms": ["wireless.interference"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two can cause interference in a 2.4 GHz WLAN? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bluetooth devices"
+      },
+      {
+        "id": "b",
+        "text": "A neighbour AP on an overlapping channel"
+      },
+      {
+        "id": "c",
+        "text": "A switch port in a different VLAN"
+      },
+      {
+        "id": "d",
+        "text": "A longer SSID name"
+      },
+      {
+        "id": "e",
+        "text": "An AP on channel 36"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "Bluetooth shares the 2.4 GHz band, and APs on overlapping channels interfere. VLANs and SSID names have nothing to do with RF; channel 36 is 5 GHz.",
+      "tr": "Bluetooth 2.4 GHz bandını paylaşır, çakışan kanallardaki AP'ler de birbirini bozar. VLAN'lar ve SSID isimlerinin RF ile ilgisi yok; kanal 36 5 GHz'tir."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.bands.multi.001",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "wireless",
+    "atoms": ["wireless.bands"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two are true of the 2.4 GHz band compared with 5 GHz? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Longer range"
+      },
+      {
+        "id": "b",
+        "text": "Fewer non-overlapping channels"
+      },
+      {
+        "id": "c",
+        "text": "Less interference"
+      },
+      {
+        "id": "d",
+        "text": "Used only by Wi-Fi 6E"
+      },
+      {
+        "id": "e",
+        "text": "More non-overlapping channels"
+      }
+    ],
+    "correct": ["a", "b"],
+    "explanation": {
+      "en": "2.4 GHz travels farther but has only three non-overlapping channels and more interference.",
+      "tr": "2.4 GHz daha uzağa gider ama sadece üç çakışmayan kanalı ve daha fazla paraziti vardır."
+    },
+    "status": "review"
+  }
+]

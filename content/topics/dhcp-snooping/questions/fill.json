@@ -39,7 +39,8 @@
       }
     },
     "explanation": {
-      "en": "The feature switch, then the VLAN."
+      "en": "The feature switch, then the VLAN.",
+      "tr": "Önce özelliğin anahtarı, sonra VLAN."
     },
     "status": "review"
   },
@@ -74,7 +75,8 @@
       }
     },
     "explanation": {
-      "en": "Trust the server-side port."
+      "en": "Trust the server-side port.",
+      "tr": "Server tarafındaki port'a trust ver."
     },
     "status": "review"
   }

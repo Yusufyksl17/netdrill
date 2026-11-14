@@ -41,7 +41,8 @@
     "blocks": [[0], [1, 2, 3, 4]],
     "distractors": ["ip helper-address 8.8.8.8"],
     "explanation": {
-      "en": "Exclude first so no excluded address is ever offered; then the pool and its options."
+      "en": "Exclude first so no excluded address is ever offered; then the pool and its options.",
+      "tr": "Önce exclude et ki exclude edilmiş bir adres hiç offer edilmesin; sonra pool ve option'ları."
     },
     "status": "review"
   },
@@ -80,7 +81,8 @@
     "lines": ["interface g0/1", "ip helper-address {srv}"],
     "distractors": ["interface g0/0"],
     "explanation": {
-      "en": "The relay goes on the interface that receives the clients' broadcasts: G0/1."
+      "en": "The relay goes on the interface that receives the clients' broadcasts: G0/1.",
+      "tr": "Relay, client'ların broadcast'lerini alan interface'e konur: G0/1."
     },
     "misconceptions": ["M-HELPER-WRONG-INTERFACE"],
     "status": "review"

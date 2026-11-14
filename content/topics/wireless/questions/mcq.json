@@ -1,0 +1,672 @@
+[
+  {
+    "id": "wireless.channels-24.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.channels-24"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "Three APs in the 2.4 GHz band cover one floor. Which channel plan avoids overlap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1, 6, 11"
+      },
+      {
+        "id": "b",
+        "text": "1, 2, 3"
+      },
+      {
+        "id": "c",
+        "text": "1, 5, 9"
+      },
+      {
+        "id": "d",
+        "text": "6, 7, 8"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "Channels 5 MHz apart overlap heavily.",
+        "tr": "Aralarında 5 MHz olan kanallar çok çakışır."
+      },
+      "c": {
+        "en": "1, 5 and 9 still overlap; they are only 20 MHz apart.",
+        "tr": "1, 5 ve 9 yine çakışır; aralarında sadece 20 MHz var."
+      },
+      "d": {
+        "en": "Neighbouring channels overlap almost completely.",
+        "tr": "Komşu kanallar neredeyse tamamen çakışır."
+      }
+    },
+    "explanation": {
+      "en": "In 2.4 GHz only channels 1, 6 and 11 do not overlap.",
+      "tr": "2.4 GHz'te sadece 1, 6 ve 11 kanalları çakışmaz."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.channels-24.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.channels-24"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "How many non-overlapping 20 MHz channels does the 2.4 GHz band give you (as used in most countries)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "11"
+      },
+      {
+        "id": "c",
+        "text": "14"
+      },
+      {
+        "id": "d",
+        "text": "24"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "There are 11 (or 13) channels, but most of them overlap.",
+        "tr": "11 (veya 13) kanal var ama çoğu çakışıyor."
+      },
+      "c": {
+        "en": "14 channels exist only in some countries, and they overlap.",
+        "tr": "14 kanal sadece bazı ülkelerde var ve çakışıyorlar."
+      },
+      "d": {
+        "en": "24 is not a 2.4 GHz channel count.",
+        "tr": "24 bir 2.4 GHz kanal sayısı değil."
+      }
+    },
+    "explanation": {
+      "en": "Channels 1, 6 and 11: three non-overlapping channels.",
+      "tr": "1, 6 ve 11 kanalları: çakışmayan üç kanal."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.bands.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.bands"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "Compared with 2.4 GHz, what is true of the 5 GHz band?",
+    "options": [
+      {
+        "id": "a",
+        "text": "More non-overlapping channels, shorter range"
+      },
+      {
+        "id": "b",
+        "text": "Fewer channels, longer range"
+      },
+      {
+        "id": "c",
+        "text": "Same channels, more interference from microwave ovens"
+      },
+      {
+        "id": "d",
+        "text": "It works only with 802.11b clients"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "5 GHz has many non-overlapping channels and less interference, but higher frequencies fade faster, so the range is shorter.",
+      "tr": "5 GHz'te çakışmayan çok kanal ve daha az parazit var, ama yüksek frekanslar daha çabuk zayıflar, bu yüzden menzil daha kısadır."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.ssid-bss.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.ssid-bss"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "What is the BSSID?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The MAC address of the AP radio"
+      },
+      {
+        "id": "b",
+        "text": "The network name users see"
+      },
+      {
+        "id": "c",
+        "text": "The IP address of the WLC"
+      },
+      {
+        "id": "d",
+        "text": "The VLAN of the wireless clients"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "That is the SSID.",
+        "tr": "Bu SSID."
+      }
+    },
+    "explanation": {
+      "en": "The SSID is the name; the BSSID identifies one AP radio by its MAC address.",
+      "tr": "SSID isimdir; BSSID tek bir AP radyosunu MAC adresiyle tanımlar."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.ssid-bss.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.ssid-bss"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "Several APs share one SSID so users can walk around without losing the connection. What is this called?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ESS"
+      },
+      {
+        "id": "b",
+        "text": "IBSS"
+      },
+      {
+        "id": "c",
+        "text": "BSA"
+      },
+      {
+        "id": "d",
+        "text": "WGB"
+      }
+    ],
+    "correct": ["a"],
+    "optionFeedback": {
+      "b": {
+        "en": "IBSS is ad hoc: clients without an AP.",
+        "tr": "IBSS ad hoc'tur: AP olmadan client'lar."
+      }
+    },
+    "explanation": {
+      "en": "An ESS (extended service set) is several BSSs with the same SSID, joined by a wired network, so clients can roam.",
+      "tr": "ESS (extended service set), aynı SSID'yi kullanan ve kablolu ağla birbirine bağlı birden fazla BSS'tir; böylece client'lar roaming yapabilir."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.security.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.security"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "Which security is the strongest choice for a new WLAN?",
+    "options": [
+      {
+        "id": "a",
+        "text": "WPA3"
+      },
+      {
+        "id": "b",
+        "text": "WPA2 with TKIP"
+      },
+      {
+        "id": "c",
+        "text": "WPA"
+      },
+      {
+        "id": "d",
+        "text": "WEP"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "WPA3 is the newest and strongest. WEP and WPA (TKIP) are broken or weak.",
+      "tr": "WPA3 en yeni ve en güçlüsüdür. WEP ve WPA (TKIP) kırık veya zayıftır."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.security.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.security"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "A company wants each user to log in to the WLAN with their own username, checked by a RADIUS server. Which mode is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enterprise (802.1X)"
+      },
+      {
+        "id": "b",
+        "text": "Personal (PSK)"
+      },
+      {
+        "id": "c",
+        "text": "Open"
+      },
+      {
+        "id": "d",
+        "text": "WEP shared key"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Enterprise mode uses 802.1X: each user authenticates against a RADIUS server. Personal mode uses one shared key for everybody.",
+      "tr": "Enterprise mod 802.1X kullanır: her user bir RADIUS server'a karşı authenticate olur. Personal mod herkes için tek bir ortak key kullanır."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.security.mcq.003",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.security"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "What does WPA2 use for encryption?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AES (CCMP)"
+      },
+      {
+        "id": "b",
+        "text": "RC4 (WEP)"
+      },
+      {
+        "id": "c",
+        "text": "DES"
+      },
+      {
+        "id": "d",
+        "text": "MD5"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "WPA2 uses AES in CCMP mode. RC4 was used by WEP and (through TKIP) WPA.",
+      "tr": "WPA2, CCMP modunda AES kullanır. RC4'ü WEP ve (TKIP üzerinden) WPA kullanıyordu."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.rf-terms.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.rf-terms"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "Which RSSI value means the strongest signal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "−45 dBm"
+      },
+      {
+        "id": "b",
+        "text": "−67 dBm"
+      },
+      {
+        "id": "c",
+        "text": "−80 dBm"
+      },
+      {
+        "id": "d",
+        "text": "−90 dBm"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "RSSI is negative dBm; the closer to 0, the stronger. −45 dBm is the strongest here.",
+      "tr": "RSSI negatif dBm'dir; 0'a ne kadar yakınsa o kadar güçlü. Burada en güçlüsü −45 dBm."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.rf-terms.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.rf-terms"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "A client has a strong signal but the connection is poor. The SNR is low. What does that mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "There is a lot of noise compared with the signal"
+      },
+      {
+        "id": "b",
+        "text": "The AP is too far away"
+      },
+      {
+        "id": "c",
+        "text": "The SSID is hidden"
+      },
+      {
+        "id": "d",
+        "text": "The client uses WPA3"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "SNR = signal − noise. A low SNR means noise is close to the signal level, so data gets corrupted even with a good RSSI.",
+      "tr": "SNR = sinyal − gürültü. Düşük SNR, gürültünün sinyal seviyesine yakın olduğu anlamına gelir, bu yüzden RSSI iyi olsa bile veri bozulur."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.ap-modes.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.ap-modes"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "Lightweight APs talk to their WLC through which tunnel?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CAPWAP"
+      },
+      {
+        "id": "b",
+        "text": "GRE"
+      },
+      {
+        "id": "c",
+        "text": "IPsec"
+      },
+      {
+        "id": "d",
+        "text": "L2TP"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Lightweight APs build CAPWAP tunnels to the WLC: UDP 5246 for control and 5247 for data.",
+      "tr": "Lightweight AP'ler WLC'ye CAPWAP tunnel'ları kurar: control için UDP 5246, data için 5247."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.interference.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.interference"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "Which device is most likely to interfere with a 2.4 GHz WLAN?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A microwave oven"
+      },
+      {
+        "id": "b",
+        "text": "A wired IP phone"
+      },
+      {
+        "id": "c",
+        "text": "A fibre patch cable"
+      },
+      {
+        "id": "d",
+        "text": "A 5 GHz-only AP"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Microwave ovens work around 2.4 GHz and leak enough to disturb Wi-Fi on that band.",
+      "tr": "Mikrodalga fırınlar 2.4 GHz civarında çalışır ve o banttaki Wi-Fi'ı bozacak kadar sızıntı yapar."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.standards.mcq.001",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.standards"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "Which standard is Wi-Fi 6?",
+    "options": [
+      {
+        "id": "a",
+        "text": "802.11ax"
+      },
+      {
+        "id": "b",
+        "text": "802.11ac"
+      },
+      {
+        "id": "c",
+        "text": "802.11n"
+      },
+      {
+        "id": "d",
+        "text": "802.11g"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "802.11ax = Wi-Fi 6, 802.11ac = Wi-Fi 5, 802.11n = Wi-Fi 4.",
+      "tr": "802.11ax = Wi-Fi 6, 802.11ac = Wi-Fi 5, 802.11n = Wi-Fi 4."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.standards.mcq.002",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "wireless",
+    "atoms": ["wireless.standards"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "Which standard works only in the 5 GHz band?",
+    "options": [
+      {
+        "id": "a",
+        "text": "802.11ac"
+      },
+      {
+        "id": "b",
+        "text": "802.11n"
+      },
+      {
+        "id": "c",
+        "text": "802.11ax"
+      },
+      {
+        "id": "d",
+        "text": "802.11g"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "802.11ac (Wi-Fi 5) is 5 GHz only. 802.11n and 802.11ax use both 2.4 and 5 GHz; 802.11g is 2.4 GHz.",
+      "tr": "802.11ac (Wi-Fi 5) sadece 5 GHz'tir. 802.11n ve 802.11ax hem 2.4 hem 5 GHz kullanır; 802.11g 2.4 GHz'tir."
+    },
+    "status": "review"
+  }
+]

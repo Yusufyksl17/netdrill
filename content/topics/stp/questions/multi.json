@@ -41,20 +41,25 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "PortFast does not clear the err-disabled state."
+        "en": "PortFast does not clear the err-disabled state.",
+        "tr": "PortFast err-disabled durumunu temizlemez."
       },
       "d": {
-        "en": "Without errdisable recovery configured, the port stays err-disabled."
+        "en": "Without errdisable recovery configured, the port stays err-disabled.",
+        "tr": "errdisable recovery yapılandırılmadıysa port err-disabled kalır."
       },
       "e": {
-        "en": "Root Guard is a different feature and does not re-enable the port."
+        "en": "Root Guard is a different feature and does not re-enable the port.",
+        "tr": "Root Guard farklı bir özelliktir ve port'u tekrar açmaz."
       }
     },
     "hint": {
-      "en": "Removing the cause alone is not enough."
+      "en": "Removing the cause alone is not enough.",
+      "tr": "Sadece sebebi kaldırmak yetmez."
     },
     "explanation": {
-      "en": "An err-disabled port stays down after the cause is gone. Bounce it with 'shutdown' then 'no shutdown', or let errdisable recovery for bpduguard re-enable it after the timer."
+      "en": "An err-disabled port stays down after the cause is gone. Bounce it with 'shutdown' then 'no shutdown', or let errdisable recovery for bpduguard re-enable it after the timer.",
+      "tr": "Err-disabled bir port sebep ortadan kalksa da kapalı kalır. 'shutdown' sonra 'no shutdown' ile kapatıp aç veya bpduguard için errdisable recovery'nin timer sonrası açmasına izin ver."
     },
     "misconceptions": ["M-ERRDISABLE-RECOVERY"],
     "status": "review"
@@ -101,17 +106,21 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "Max age is 20 seconds."
+        "en": "Max age is 20 seconds.",
+        "tr": "Max age 20 saniyedir."
       },
       "d": {
-        "en": "10 seconds is the OSPF hello on Ethernet, not STP."
+        "en": "10 seconds is the OSPF hello on Ethernet, not STP.",
+        "tr": "10 saniye Ethernet'te OSPF hello'sudur, STP değil."
       },
       "e": {
-        "en": "30 seconds is listening + learning together (two forward delays)."
+        "en": "30 seconds is listening + learning together (two forward delays).",
+        "tr": "30 saniye listening + learning toplamıdır (iki forward delay)."
       }
     },
     "explanation": {
-      "en": "Hello is 2 seconds, forward delay 15 seconds and max age 20 seconds. A port spends one forward delay in listening and one in learning."
+      "en": "Hello is 2 seconds, forward delay 15 seconds and max age 20 seconds. A port spends one forward delay in listening and one in learning.",
+      "tr": "Hello 2 saniye, forward delay 15 saniye, max age 20 saniyedir. Bir port listening'de bir forward delay, learning'de bir forward delay geçirir."
     },
     "status": "review"
   },
@@ -157,20 +166,25 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "That describes 802.1w alone (or MST mapping); rapid-pvst keeps one tree per VLAN."
+        "en": "That describes 802.1w alone (or MST mapping); rapid-pvst keeps one tree per VLAN.",
+        "tr": "Bu tek başına 802.1w'yu (veya MST eşlemesini) anlatır; rapid-pvst her VLAN için bir tree tutar."
       },
       "d": {
-        "en": "RSTP converges with proposal/agreement instead of the timers on point-to-point links."
+        "en": "RSTP converges with proposal/agreement instead of the timers on point-to-point links.",
+        "tr": "RSTP point-to-point link'lerde timer'lar yerine proposal/agreement ile converge olur."
       },
       "e": {
-        "en": "RSTP still sends BPDUs every hello time."
+        "en": "RSTP still sends BPDUs every hello time.",
+        "tr": "RSTP her hello time'da BPDU göndermeye devam eder."
       }
     },
     "hint": {
-      "en": "Think of 802.1w, one instance per VLAN."
+      "en": "Think of 802.1w, one instance per VLAN.",
+      "tr": "802.1w'yu düşün, her VLAN için bir instance."
     },
     "explanation": {
-      "en": "Rapid PVST+ runs one 802.1w instance per VLAN. RSTP has alternate and backup roles and a discarding state instead of blocking and listening."
+      "en": "Rapid PVST+ runs one 802.1w instance per VLAN. RSTP has alternate and backup roles and a discarding state instead of blocking and listening.",
+      "tr": "Rapid PVST+ VLAN başına bir 802.1w instance çalıştırır. RSTP'de alternate ve backup rolleri ve blocking ve listening yerine bir discarding durumu vardır."
     },
     "status": "review"
   }

@@ -4,6 +4,19 @@
 
 - OSPF topic: **How it works → DR/BDR election**, a step-by-step animated explainer with a quick
   check at the end (pilot).
+- More explainers: **STP root bridge and port roles**, **OSPF neighbor states**.
+- Practice → **Quick drills**: **Subnetting** (ten generated questions per round, three levels,
+  worked steps after each answer) and **Port numbers** (two-way flash cards with spaced
+  repetition).
+- Topic pages show the CCNA 200-301 v1.1 and v2.0 exam topic codes.
+- New topic **Wireless principles** (bands, channels, SSID/BSS/ESS, interference, WPA): 19 quiz
+  questions.
+- CCNA v2.0 topics as quizzes: **Virtualization**, **IPsec and VPNs**, **Storm control and RA
+  guard**, **Network management and automation**, **AI in network operations**; OSPFv3, VRRP and
+  SCP/SFTP questions in their topics.
+- Profile → **Explanations: Türkçe**: every Learn card, answer explanation, hint and wrong-option
+  feedback in Turkish (commands, questions and options stay English).
+- Fixed: a topic session with a few unsolved questions left asks just those.
 
 ## v1.0.0 — 2026-10-24
 

@@ -101,7 +101,8 @@
     },
     "commandProfile": ["cli-basics", "static-routing"],
     "explanation": {
-      "en": "The route is in `show running-config` but not in `show ip route`: its next hop 10.0.21.2 (a typo for 10.0.12.2) is on no network R1 knows, so IOS does not install it. Remove the bad route with `no ip route …` and add the right one."
+      "en": "The route is in `show running-config` but not in `show ip route`: its next hop 10.0.21.2 (a typo for 10.0.12.2) is on no network R1 knows, so IOS does not install it. Remove the bad route with `no ip route …` and add the right one.",
+      "tr": "Route `show running-config`'te var ama `show ip route`'ta yok: next hop'u 10.0.21.2 (10.0.12.2 yerine yazım hatası) R1'in bildiği hiçbir network'te değil, bu yüzden IOS onu kurmaz. Hatalı route'u `no ip route …` ile sil ve doğrusunu ekle."
     },
     "status": "review"
   }

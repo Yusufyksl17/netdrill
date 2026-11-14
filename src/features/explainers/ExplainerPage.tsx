@@ -5,8 +5,10 @@ import { Button } from '@/components/ui/button';
 import { RichText } from '@/components/RichText';
 import { cn } from '@/lib/utils';
 import { PromptLine, ProgressBar, TerminalBox } from '@/features/practice/ui';
-import { DrBdrScene } from './DrBdrScene';
-import { findExplainer, type Scene, type Step } from './explainers';
+import { DrBdrPicture } from './DrBdrScene';
+import { findExplainer, type AnyStep, type Explainer, type PacketLike } from './explainers';
+import { NeighborPicture } from './NeighborPicture';
+import { StpLegend, StpPicture } from './StpPicture';
 
 /**
  * Explainer player (D-P9-01): full screen like a session. One step at a time, Back / Next
@@ -53,7 +55,7 @@ export function ExplainerPage() {
   const step = explainer.steps[index]!;
   const last = index === count - 1;
   const checked = step.check !== undefined && picked !== undefined;
-  const scene = sceneFor(step, checked);
+  const picture = renderPicture(explainer, index, checked);
   const canGoOn = !step.check || checked;
 
   return (
@@ -78,8 +80,7 @@ export function ExplainerPage() {
           {explainer.title}
         </p>
         {/* Key on the step so the packet animations start over on every step. */}
-        <DrBdrScene key={index} scene={scene} />
-        <PacketLegend scene={scene} />
+        {picture}
         <div aria-live="polite" className="space-y-3">
           <h1 className="text-xl leading-snug font-semibold">{step.title}</h1>
           <p className="text-[17px] leading-relaxed text-text">
@@ -138,16 +139,48 @@ export function ExplainerPage() {
   );
 }
 
-function sceneFor(step: Step, checked: boolean): Scene {
-  if (!checked || !step.check?.reveal) return step.scene;
-  return { ...step.scene, focus: [], routers: { ...step.scene.routers, ...step.check.reveal } };
+/** The step's picture (the revealed one once the quick check is answered) and its key. */
+function renderPicture(explainer: Explainer, index: number, checked: boolean) {
+  const reveal = <S,>(step: { scene: S; check?: { reveal?: (s: S) => S } }): S =>
+    checked && step.check?.reveal ? step.check.reveal(step.scene) : step.scene;
+  // Keyed on the step so the packet animations start over on every step.
+  switch (explainer.kind) {
+    case 'dr-bdr': {
+      const scene = reveal(explainer.steps[index]!);
+      return (
+        <div key={index} className="space-y-3">
+          <DrBdrPicture scene={scene} />
+          <PacketLegend packets={scene.packets} />
+        </div>
+      );
+    }
+    case 'stp': {
+      const scene = reveal(explainer.steps[index]!);
+      return (
+        <div key={index} className="space-y-3">
+          <StpPicture scene={scene} />
+          <PacketLegend packets={scene.packets} />
+          <StpLegend scene={scene} />
+        </div>
+      );
+    }
+    case 'neighbor': {
+      const scene = reveal(explainer.steps[index]!);
+      return (
+        <div key={index} className="space-y-3">
+          <NeighborPicture scene={scene} />
+          <PacketLegend packets={scene.packets} />
+        </div>
+      );
+    }
+  }
 }
 
 /** What the moving dots are, in words (also for reduced motion, where they don't move). */
-function PacketLegend({ scene }: { scene: Scene }) {
+function PacketLegend({ packets }: { packets?: PacketLike[] }) {
   // One chip per label; its colour is the colour of the first packet with that label.
   const labels = new Map<string, boolean>();
-  for (const p of scene.packets ?? []) if (!labels.has(p.label)) labels.set(p.label, !!p.late);
+  for (const p of packets ?? []) if (!labels.has(p.label)) labels.set(p.label, !!p.late);
   if (labels.size === 0) return null;
   return (
     <ul className="flex flex-wrap justify-center gap-2 text-xs" aria-label="Packets">
@@ -172,7 +205,7 @@ function QuickCheck({
   picked,
   onPick,
 }: {
-  check: NonNullable<Step['check']>;
+  check: NonNullable<AnyStep['check']>;
   picked: number | undefined;
   onPick: (i: number) => void;
 }) {

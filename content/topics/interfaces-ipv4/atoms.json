@@ -8,24 +8,49 @@
     "example": "ip address 10.0.12.1 255.255.255.252",
     "title": "Set an interface's IPv4 address",
     "purpose": {
-      "en": "Gives the interface an IPv4 address and subnet mask, which also puts a connected route for that subnet in the routing table once the interface is up/up."
+      "en": "Gives the interface an IPv4 address and subnet mask, which also puts a connected route for that subnet in the routing table once the interface is up/up.",
+      "tr": "Interface'e bir IPv4 adresi ve subnet mask verir. Interface up/up olunca bu subnet için routing table'a bir connected route da eklenir."
     },
     "anatomy": [
-      { "token": "ip address", "meaning": { "en": "Set the primary IPv4 address" } },
-      { "token": "10.0.12.1", "meaning": { "en": "The interface's own address" } },
+      {
+        "token": "ip address",
+        "meaning": {
+          "en": "Set the primary IPv4 address",
+          "tr": "Birincil IPv4 adresini ayarla"
+        }
+      },
+      {
+        "token": "10.0.12.1",
+        "meaning": {
+          "en": "The interface's own address",
+          "tr": "Interface'in kendi adresi"
+        }
+      },
       {
         "token": "255.255.255.252",
-        "meaning": { "en": "Dotted-decimal subnet mask (a /30 here), not a prefix length" }
+        "meaning": {
+          "en": "Dotted-decimal subnet mask (a /30 here), not a prefix length",
+          "tr": "Noktalı ondalık subnet mask (burada /30), prefix uzunluğu değil"
+        }
       }
     ],
     "gotchas": [
-      { "en": "IOS wants a dotted-decimal mask; '/24' is not accepted here." },
       {
-        "en": "A second 'ip address' replaces the first one; it does not add another address."
+        "en": "IOS wants a dotted-decimal mask; '/24' is not accepted here.",
+        "tr": "IOS noktalı ondalık mask ister; burada '/24' kabul edilmez."
+      },
+      {
+        "en": "A second 'ip address' replaces the first one; it does not add another address.",
+        "tr": "İkinci bir 'ip address' ilkinin yerine geçer; ikinci bir adres eklemez."
       }
     ],
     "verifyWith": ["interfaces-ipv4.show-ip-interface-brief", "interfaces-ipv4.show-ip-interface"],
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.shutdown",
@@ -36,18 +61,26 @@
     "example": "no shutdown",
     "title": "Enable or disable an interface",
     "purpose": {
-      "en": "'shutdown' turns an interface off administratively; 'no shutdown' turns it on."
+      "en": "'shutdown' turns an interface off administratively; 'no shutdown' turns it on.",
+      "tr": "'shutdown' bir interface'i yönetimsel olarak kapatır; 'no shutdown' açar."
     },
     "defaults": {
-      "en": "Router interfaces are shut down by default. Switch ports are enabled by default."
+      "en": "Router interfaces are shut down by default. Switch ports are enabled by default.",
+      "tr": "Router interface'leri varsayılan olarak kapalıdır. Switch portları varsayılan olarak açıktır."
     },
     "gotchas": [
       {
-        "en": "A shut interface shows 'administratively down' in 'show ip interface brief'."
+        "en": "A shut interface shows 'administratively down' in 'show ip interface brief'.",
+        "tr": "Kapatılmış bir interface 'show ip interface brief' çıktısında 'administratively down' görünür."
       }
     ],
     "verifyWith": ["interfaces-ipv4.show-ip-interface-brief"],
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.description",
@@ -58,14 +91,25 @@
     "example": "description TO-R2",
     "title": "Label an interface",
     "purpose": {
-      "en": "Adds a free-text label to the interface, such as where the cable goes. It has no effect on traffic."
+      "en": "Adds a free-text label to the interface, such as where the cable goes. It has no effect on traffic.",
+      "tr": "Interface'e serbest metin bir etiket ekler, örneğin kablonun nereye gittiği. Trafiğe etkisi yoktur."
     },
-    "gotchas": [{ "en": "Everything after 'description' becomes the label, spaces included." }],
+    "gotchas": [
+      {
+        "en": "Everything after 'description' becomes the label, spaces included.",
+        "tr": "'description'dan sonraki her şey, boşluklar dahil, etiket olur."
+      }
+    ],
     "verifyWith": [
       "interfaces-ipv4.show-interfaces-description",
       "interfaces-ipv4.show-interfaces"
     ],
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.speed",
@@ -76,14 +120,26 @@
     "example": "speed 100",
     "title": "Set the interface speed",
     "purpose": {
-      "en": "Fixes an Ethernet interface's speed in Mbit/s, or returns it to autonegotiation."
+      "en": "Fixes an Ethernet interface's speed in Mbit/s, or returns it to autonegotiation.",
+      "tr": "Bir Ethernet interface'inin hızını Mbit/s olarak sabitler veya autonegotiation'a geri döndürür."
     },
-    "defaults": { "en": "auto" },
+    "defaults": {
+      "en": "auto",
+      "tr": "auto"
+    },
     "gotchas": [
-      { "en": "Only speeds the port supports are offered: a FastEthernet port has no 1000." }
+      {
+        "en": "Only speeds the port supports are offered: a FastEthernet port has no 1000.",
+        "tr": "Sadece portun desteklediği hızlar sunulur: FastEthernet portunda 1000 yoktur."
+      }
     ],
     "verifyWith": ["interfaces-ipv4.show-interfaces", "interfaces-ipv4.show-interfaces-status"],
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.duplex",
@@ -94,16 +150,26 @@
     "example": "duplex full",
     "title": "Set the duplex mode",
     "purpose": {
-      "en": "Fixes an Ethernet interface to full or half duplex, or returns it to autonegotiation."
+      "en": "Fixes an Ethernet interface to full or half duplex, or returns it to autonegotiation.",
+      "tr": "Bir Ethernet interface'ini full veya half duplex'e sabitler veya autonegotiation'a geri döndürür."
     },
-    "defaults": { "en": "auto" },
+    "defaults": {
+      "en": "auto",
+      "tr": "auto"
+    },
     "gotchas": [
       {
-        "en": "If one end is fixed and the other autonegotiates, the auto end may pick half duplex: a duplex mismatch."
+        "en": "If one end is fixed and the other autonegotiates, the auto end may pick half duplex: a duplex mismatch.",
+        "tr": "Bir uç sabit, diğer uç auto ise auto olan uç half duplex seçebilir: duplex mismatch."
       }
     ],
     "verifyWith": ["interfaces-ipv4.show-interfaces", "interfaces-ipv4.show-interfaces-status"],
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.range",
@@ -114,17 +180,38 @@
     "example": "interface range f0/1 - 24",
     "title": "Configure many interfaces at once",
     "purpose": {
-      "en": "Enters interface range mode, where every command applies to all the listed ports."
+      "en": "Enters interface range mode, where every command applies to all the listed ports.",
+      "tr": "Interface range moduna girer; her komut listelenen tüm portlara uygulanır."
     },
     "anatomy": [
-      { "token": "range", "meaning": { "en": "Select several interfaces" } },
-      { "token": "f0/1 - 24", "meaning": { "en": "FastEthernet0/1 up to FastEthernet0/24" } }
+      {
+        "token": "range",
+        "meaning": {
+          "en": "Select several interfaces",
+          "tr": "Birden fazla interface seç"
+        }
+      },
+      {
+        "token": "f0/1 - 24",
+        "meaning": {
+          "en": "FastEthernet0/1 up to FastEthernet0/24",
+          "tr": "FastEthernet0/1'den FastEthernet0/24'e kadar"
+        }
+      }
     ],
     "gotchas": [
-      { "en": "Groups can be combined with commas: 'interface range f0/1 - 4 , f0/10'." }
+      {
+        "en": "Groups can be combined with commas: 'interface range f0/1 - 4 , f0/10'.",
+        "tr": "Gruplar virgülle birleştirilebilir: 'interface range f0/1 - 4 , f0/10'."
+      }
     ],
     "verifyWith": ["interfaces-ipv4.show-interfaces-status"],
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.loopback",
@@ -135,15 +222,22 @@
     "example": "interface loopback0",
     "title": "Create a loopback interface",
     "purpose": {
-      "en": "Creates a virtual interface that is always up/up unless it is shut down, often used for a stable router address."
+      "en": "Creates a virtual interface that is always up/up unless it is shut down, often used for a stable router address.",
+      "tr": "Shutdown edilmedikçe her zaman up/up olan sanal bir interface oluşturur; genelde router için sabit bir adres olarak kullanılır."
     },
     "gotchas": [
       {
-        "en": "Loopbacks are created enabled, so no 'no shutdown' is needed. A /32 mask (255.255.255.255) is common."
+        "en": "Loopbacks are created enabled, so no 'no shutdown' is needed. A /32 mask (255.255.255.255) is common.",
+        "tr": "Loopback'ler açık olarak oluşturulur, 'no shutdown' gerekmez. /32 mask (255.255.255.255) yaygındır."
       }
     ],
     "verifyWith": ["interfaces-ipv4.show-ip-interface-brief"],
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.clock-rate",
@@ -154,13 +248,22 @@
     "example": "clock rate 64000",
     "title": "Clock a serial link (DCE end)",
     "purpose": {
-      "en": "On the DCE end of a back-to-back serial cable, sets the clock that both ends use."
+      "en": "On the DCE end of a back-to-back serial cable, sets the clock that both ends use.",
+      "tr": "Uç uca bağlı bir serial kablonun DCE ucunda, iki ucun da kullandığı clock'u ayarlar."
     },
     "gotchas": [
-      { "en": "Only the DCE end needs it; 'show controllers' tells you which end is DCE." }
+      {
+        "en": "Only the DCE end needs it; 'show controllers' tells you which end is DCE.",
+        "tr": "Sadece DCE ucunda gerekir; hangi ucun DCE olduğunu 'show controllers' söyler."
+      }
     ],
     "verifyWith": ["interfaces-ipv4.show-controllers"],
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.mdix",
@@ -171,14 +274,28 @@
     "example": "mdix auto",
     "title": "Auto MDI-X",
     "purpose": {
-      "en": "Lets a switch port detect the cable type and swap its transmit and receive pairs, so a straight-through or crossover cable both work."
+      "en": "Lets a switch port detect the cable type and swap its transmit and receive pairs, so a straight-through or crossover cable both work.",
+      "tr": "Switch portunun kablo tipini algılayıp gönderme ve alma çiftlerini değiştirmesini sağlar; böylece straight-through ve crossover kablo ikisi de çalışır."
     },
-    "gotchas": [{ "en": "Auto MDI-X needs the speed and duplex set to auto on that port." }],
+    "gotchas": [
+      {
+        "en": "Auto MDI-X needs the speed and duplex set to auto on that port.",
+        "tr": "Auto MDI-X için o portta speed ve duplex auto olmalıdır."
+      }
+    ],
     "verifyWith": ["interfaces-ipv4.show-interfaces"],
     "platformNotes": [
-      { "platform": "packet-tracer", "note": "Check that 'mdix auto' is accepted (VERIFY V-122)." }
+      {
+        "platform": "packet-tracer",
+        "note": "Check that 'mdix auto' is accepted (VERIFY V-122)."
+      }
     ],
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.show-ip-interface-brief",
@@ -189,12 +306,19 @@
     "example": "sh ip int br",
     "title": "Interface summary",
     "purpose": {
-      "en": "One line per interface: IPv4 address, status (layer 1) and protocol (layer 2)."
+      "en": "One line per interface: IPv4 address, status (layer 1) and protocol (layer 2).",
+      "tr": "Her interface için bir satır: IPv4 adresi, status (layer 1) ve protocol (layer 2)."
     },
     "lookFor": {
-      "en": "up/up = working; administratively down/down = shut down; down/down = layer 1 problem (cable, far end); up/down = layer 2 problem (for example an encapsulation mismatch)."
+      "en": "up/up = working; administratively down/down = shut down; down/down = layer 1 problem (cable, far end); up/down = layer 2 problem (for example an encapsulation mismatch).",
+      "tr": "up/up = çalışıyor; administratively down/down = shutdown edilmiş; down/down = layer 1 sorunu (kablo, karşı uç); up/down = layer 2 sorunu (örneğin encapsulation uyuşmazlığı)."
     },
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.show-ip-interface",
@@ -205,12 +329,19 @@
     "example": "show ip interface g0/0",
     "title": "IPv4 details of an interface",
     "purpose": {
-      "en": "Shows the IPv4 settings of an interface: address and mask, ACLs applied, helper address and more."
+      "en": "Shows the IPv4 settings of an interface: address and mask, ACLs applied, helper address and more.",
+      "tr": "Bir interface'in IPv4 ayarlarını gösterir: adres ve mask, uygulanan ACL'ler, helper address ve fazlası."
     },
     "lookFor": {
-      "en": "'Internet address is a.b.c.d/nn', and the inbound and outgoing access lists."
+      "en": "'Internet address is a.b.c.d/nn', and the inbound and outgoing access lists.",
+      "tr": "'Internet address is a.b.c.d/nn' satırı ve gelen (inbound) ve giden (outgoing) access list'ler."
     },
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.show-interfaces",
@@ -221,12 +352,19 @@
     "example": "show interfaces g0/0",
     "title": "Interface details and counters",
     "purpose": {
-      "en": "Shows the full state of an interface: status, MAC address, MTU, bandwidth, duplex, speed and error counters."
+      "en": "Shows the full state of an interface: status, MAC address, MTU, bandwidth, duplex, speed and error counters.",
+      "tr": "Bir interface'in tüm durumunu gösterir: status, MAC adresi, MTU, bandwidth, duplex, speed ve hata sayaçları."
     },
     "lookFor": {
-      "en": "The duplex and speed line, and the counters: input errors, CRC, runts, giants, collisions and late collisions."
+      "en": "The duplex and speed line, and the counters: input errors, CRC, runts, giants, collisions and late collisions.",
+      "tr": "Duplex ve speed satırı ve sayaçlar: input errors, CRC, runts, giants, collisions ve late collisions."
     },
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.show-interfaces-status",
@@ -237,10 +375,12 @@
     "example": "show interfaces status",
     "title": "Switch port summary",
     "purpose": {
-      "en": "On a switch, one line per port: description, status, VLAN, duplex, speed and type."
+      "en": "On a switch, one line per port: description, status, VLAN, duplex, speed and type.",
+      "tr": "Switch'te her port için bir satır: description, status, VLAN, duplex, speed ve tip."
     },
     "lookFor": {
-      "en": "Status connected, notconnect, disabled or err-disabled; 'a-full' / 'a-100' mean the value was autonegotiated."
+      "en": "Status connected, notconnect, disabled or err-disabled; 'a-full' / 'a-100' mean the value was autonegotiated.",
+      "tr": "Status connected, notconnect, disabled veya err-disabled; 'a-full' / 'a-100' değerin autonegotiation ile seçildiğini gösterir."
     },
     "platformNotes": [
       {
@@ -248,7 +388,12 @@
         "note": "May be missing in some Packet Tracer versions (VERIFY V-008)."
       }
     ],
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.show-interfaces-description",
@@ -259,16 +404,25 @@
     "example": "show interfaces description",
     "title": "Interface descriptions",
     "purpose": {
-      "en": "One line per interface with its status, protocol and description."
+      "en": "One line per interface with its status, protocol and description.",
+      "tr": "Her interface için status, protocol ve description içeren bir satır."
     },
-    "lookFor": { "en": "The Description column, next to Status and Protocol." },
+    "lookFor": {
+      "en": "The Description column, next to Status and Protocol.",
+      "tr": "Status ve Protocol'ün yanındaki Description sütunu."
+    },
     "platformNotes": [
       {
         "platform": "packet-tracer",
         "note": "Joseph found it missing in his Packet Tracer version (VERIFY V-121)."
       }
     ],
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.show-controllers",
@@ -279,10 +433,19 @@
     "example": "show controllers serial0/0/0",
     "title": "Serial cable and clock",
     "purpose": {
-      "en": "For a serial interface, shows which cable end (DCE or DTE) is attached and the clock rate."
+      "en": "For a serial interface, shows which cable end (DCE or DTE) is attached and the clock rate.",
+      "tr": "Bir serial interface'e kablonun hangi ucunun (DCE veya DTE) takılı olduğunu ve clock rate'i gösterir."
     },
-    "lookFor": { "en": "'DCE V.35' or 'DTE V.35', and 'clockrate 64000' on the DCE end." },
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }]
+    "lookFor": {
+      "en": "'DCE V.35' or 'DTE V.35', and 'clockrate 64000' on the DCE end.",
+      "tr": "'DCE V.35' veya 'DTE V.35', ve DCE ucunda 'clockrate 64000'."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ]
   },
   {
     "id": "interfaces-ipv4.default-state",
@@ -290,7 +453,8 @@
     "kind": "fact",
     "title": "Interface default state",
     "purpose": {
-      "en": "Router interfaces start administratively down and need 'no shutdown'. Switch ports start enabled. Loopbacks are up as soon as they are created."
+      "en": "Router interfaces start administratively down and need 'no shutdown'. Switch ports start enabled. Loopbacks are up as soon as they are created.",
+      "tr": "Router interface'leri administratively down başlar ve 'no shutdown' ister. Switch portları açık başlar. Loopback'ler oluşturulur oluşturulmaz up olur."
     }
   },
   {
@@ -299,7 +463,8 @@
     "kind": "fact",
     "title": "Status and Protocol columns",
     "purpose": {
-      "en": "Status is layer 1, Protocol is layer 2. up/up works; administratively down/down was shut down; down/down is a physical problem; up/down is a layer 2 problem such as mismatched encapsulation or keepalives."
+      "en": "Status is layer 1, Protocol is layer 2. up/up works; administratively down/down was shut down; down/down is a physical problem; up/down is a layer 2 problem such as mismatched encapsulation or keepalives.",
+      "tr": "Status layer 1'dir, Protocol layer 2'dir. up/up çalışıyor; administratively down/down shutdown edilmiş; down/down fiziksel bir sorun; up/down ise uyuşmayan encapsulation veya keepalive gibi bir layer 2 sorunudur."
     }
   },
   {
@@ -308,8 +473,14 @@
     "kind": "fact",
     "title": "Interface error counters",
     "purpose": {
-      "en": "Runts are frames under 64 bytes, giants are over the maximum size, CRC errors fail the checksum. Late collisions on the half-duplex end, with CRC errors and runts on the full-duplex end, point to a duplex mismatch."
+      "en": "Runts are frames under 64 bytes, giants are over the maximum size, CRC errors fail the checksum. Late collisions on the half-duplex end, with CRC errors and runts on the full-duplex end, point to a duplex mismatch.",
+      "tr": "Runt'lar 64 byte'tan küçük frame'lerdir, giant'lar maksimum boyuttan büyüktür, CRC hataları checksum'u geçemez. Half-duplex uçta late collision, full-duplex uçta CRC hatası ve runt görüyorsan duplex mismatch vardır."
     },
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ]
   }
 ]

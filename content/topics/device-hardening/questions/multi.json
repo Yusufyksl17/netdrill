@@ -45,17 +45,21 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "login local asks for a username and password from the local accounts, not the line password."
+        "en": "login local asks for a username and password from the local accounts, not the line password.",
+        "tr": "login local line password'ü değil, local hesaplardan username ve password sorar."
       },
       "d": {
-        "en": "This is a global command that protects privileged EXEC."
+        "en": "This is a global command that protects privileged EXEC.",
+        "tr": "Bu, privileged EXEC'i koruyan global bir komuttur."
       },
       "e": {
-        "en": "This only logs out idle sessions."
+        "en": "This only logs out idle sessions.",
+        "tr": "Bu sadece boşta kalan oturumları kapatır."
       }
     },
     "explanation": {
-      "en": "`password` sets the line password and `login` makes the line ask for it; one without the other does not protect the console."
+      "en": "`password` sets the line password and `login` makes the line ask for it; one without the other does not protect the console.",
+      "tr": "`password` line şifresini ayarlar, `login` line'ın onu sormasını sağlar; biri olmadan diğeri console'u korumaz."
     },
     "misconceptions": ["M-LOGIN-NO-PASSWORD"],
     "status": "review"
@@ -106,20 +110,25 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "enable secret is always stored as a hash."
+        "en": "enable secret is always stored as a hash.",
+        "tr": "enable secret her zaman hash olarak saklanır."
       },
       "d": {
-        "en": "Passwords already encrypted stay type 7 until you set them again."
+        "en": "Passwords already encrypted stay type 7 until you set them again.",
+        "tr": "Zaten şifrelenmiş password'ler sen tekrar ayarlayana kadar type 7 kalır."
       },
       "e": {
-        "en": "enable password becomes type 7, not 5."
+        "en": "enable password becomes type 7, not 5.",
+        "tr": "enable password type 5 değil, type 7 olur."
       }
     },
     "hint": {
-      "en": "Think about which commands store a hash on their own."
+      "en": "Think about which commands store a hash on their own.",
+      "tr": "Hangi komutların kendiliğinden hash sakladığını düşün."
     },
     "explanation": {
-      "en": "The service rewrites plain-text passwords as type 7, which hides them from a glance but is easy to reverse. enable secret is hashed with or without it."
+      "en": "The service rewrites plain-text passwords as type 7, which hides them from a glance but is easy to reverse. enable secret is hashed with or without it.",
+      "tr": "Bu servis düz metin şifreleri type 7 olarak yeniden yazar; bir bakışta gizler ama geri çözmesi kolaydır. enable secret onunla da onsuz da hash'lenir."
     },
     "status": "review"
   },
@@ -169,17 +178,21 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "login uses the line password, not the username."
+        "en": "login uses the line password, not the username.",
+        "tr": "login username'i değil, line password'ü kullanır."
       },
       "d": {
-        "en": "all lets Telnet in too."
+        "en": "all lets Telnet in too.",
+        "tr": "all Telnet'i de içeri alır."
       },
       "e": {
-        "en": "A line password is not the user account."
+        "en": "A line password is not the user account.",
+        "tr": "Line password bir user hesabı değildir."
       }
     },
     "explanation": {
-      "en": "`login local` checks the local accounts and `transport input ssh` refuses Telnet. Verify with show running-config | section line."
+      "en": "`login local` checks the local accounts and `transport input ssh` refuses Telnet. Verify with show running-config | section line.",
+      "tr": "`login local` yerel hesapları kontrol eder, `transport input ssh` Telnet'i reddeder. show running-config | section line ile doğrula."
     },
     "status": "review"
   }

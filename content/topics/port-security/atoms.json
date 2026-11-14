@@ -8,17 +8,21 @@
     "example": "switchport port-security",
     "title": "Turn on port security",
     "purpose": {
-      "en": "Limits which and how many MAC addresses may send frames into this port."
+      "en": "Limits which and how many MAC addresses may send frames into this port.",
+      "tr": "Bu porta hangi ve kaç MAC adresinin frame gönderebileceğini sınırlar."
     },
     "defaults": {
-      "en": "When turned on: maximum 1 address, violation mode shutdown, sticky off."
+      "en": "When turned on: maximum 1 address, violation mode shutdown, sticky off.",
+      "tr": "Açıldığında: maksimum 1 adres, violation mode shutdown, sticky kapalı."
     },
     "gotchas": [
       {
-        "en": "The port must be set to access (or trunk) mode first: on a dynamic port IOS rejects the command."
+        "en": "The port must be set to access (or trunk) mode first: on a dynamic port IOS rejects the command.",
+        "tr": "Port önce access (veya trunk) moduna alınmalıdır: dinamik bir portta IOS komutu reddeder."
       },
       {
-        "en": "Without this line the other port-security commands are saved but do nothing."
+        "en": "Without this line the other port-security commands are saved but do nothing.",
+        "tr": "Bu satır olmadan diğer port-security komutları kaydedilir ama hiçbir şey yapmaz."
       }
     ],
     "verifyWith": ["port-security.show-port-security-interface"],
@@ -38,10 +42,12 @@
     "example": "switchport port-security maximum 2",
     "title": "Set how many MAC addresses are allowed",
     "purpose": {
-      "en": "Sets how many secure MAC addresses the port accepts before a violation."
+      "en": "Sets how many secure MAC addresses the port accepts before a violation.",
+      "tr": "Portun bir violation'dan önce kaç secure MAC adresi kabul edeceğini ayarlar."
     },
     "defaults": {
-      "en": "1."
+      "en": "1.",
+      "tr": "1."
     },
     "verifyWith": ["port-security.show-port-security-interface"],
     "examRefs": [
@@ -60,7 +66,8 @@
     "example": "switchport port-security mac-address 0050.7966.6801",
     "title": "Allow a specific MAC address",
     "purpose": {
-      "en": "Adds a static secure MAC address that is always allowed on the port."
+      "en": "Adds a static secure MAC address that is always allowed on the port.",
+      "tr": "Portta her zaman izin verilen static bir secure MAC adresi ekler."
     },
     "verifyWith": ["port-security.show-port-security-address"],
     "examRefs": [
@@ -79,11 +86,13 @@
     "example": "switchport port-security mac-address sticky",
     "title": "Learn MAC addresses and keep them",
     "purpose": {
-      "en": "Learns the MAC addresses seen on the port (up to the maximum) and writes them into the running configuration as secure addresses."
+      "en": "Learns the MAC addresses seen on the port (up to the maximum) and writes them into the running configuration as secure addresses.",
+      "tr": "Portta görülen MAC adreslerini (maksimuma kadar) öğrenir ve onları secure adres olarak running configuration'a yazar."
     },
     "gotchas": [
       {
-        "en": "Sticky addresses go into the running-config only: save with copy running-config startup-config or they are lost after a reload."
+        "en": "Sticky addresses go into the running-config only: save with copy running-config startup-config or they are lost after a reload.",
+        "tr": "Sticky adresler sadece running-config'e gider: copy running-config startup-config ile kaydet, yoksa reload sonrası kaybolur."
       }
     ],
     "verifyWith": ["port-security.show-port-security-address"],
@@ -103,30 +112,35 @@
     "example": "switchport port-security violation restrict",
     "title": "Choose what happens on a violation",
     "purpose": {
-      "en": "Sets the action when a frame comes from a MAC address that is not allowed: protect, restrict or shutdown."
+      "en": "Sets the action when a frame comes from a MAC address that is not allowed: protect, restrict or shutdown.",
+      "tr": "İzin verilmeyen bir MAC adresinden frame gelince yapılacak işlemi ayarlar: protect, restrict veya shutdown."
     },
     "anatomy": [
       {
         "token": "protect",
         "meaning": {
-          "en": "Drop the frames silently: no log, no counter"
+          "en": "Drop the frames silently: no log, no counter",
+          "tr": "Frame'leri sessizce düşür: log yok, sayaç yok"
         }
       },
       {
         "token": "restrict",
         "meaning": {
-          "en": "Drop the frames, log a message and count the violation"
+          "en": "Drop the frames, log a message and count the violation",
+          "tr": "Frame'leri düşür, bir mesaj logla ve violation'ı say"
         }
       },
       {
         "token": "shutdown",
         "meaning": {
-          "en": "Put the port in err-disabled state, log and count (default)"
+          "en": "Put the port in err-disabled state, log and count (default)",
+          "tr": "Portu err-disabled duruma al, logla ve say (varsayılan)"
         }
       }
     ],
     "defaults": {
-      "en": "shutdown."
+      "en": "shutdown.",
+      "tr": "shutdown."
     },
     "verifyWith": ["port-security.show-port-security-interface"],
     "examRefs": [
@@ -145,24 +159,28 @@
     "example": "switchport port-security aging time 10",
     "title": "Age out secure addresses",
     "purpose": {
-      "en": "Removes dynamically learned secure addresses after a time, so a new device can use the port."
+      "en": "Removes dynamically learned secure addresses after a time, so a new device can use the port.",
+      "tr": "Dinamik öğrenilen secure adresleri bir süre sonra siler; yeni bir cihaz portu kullanabilir."
     },
     "anatomy": [
       {
         "token": "absolute",
         "meaning": {
-          "en": "Remove the address after the time, whatever happens (default type)"
+          "en": "Remove the address after the time, whatever happens (default type)",
+          "tr": "Ne olursa olsun süre sonunda adresi sil (varsayılan tip)"
         }
       },
       {
         "token": "inactivity",
         "meaning": {
-          "en": "Remove it only after it has been silent for the time"
+          "en": "Remove it only after it has been silent for the time",
+          "tr": "Sadece o süre boyunca sessiz kaldıysa sil"
         }
       }
     ],
     "defaults": {
-      "en": "Aging time 0 (off)."
+      "en": "Aging time 0 (off).",
+      "tr": "Aging time 0 (kapalı)."
     },
     "verifyWith": ["port-security.show-port-security-interface"],
     "examRefs": [
@@ -178,7 +196,8 @@
     "kind": "fact",
     "title": "Bringing back an err-disabled port",
     "purpose": {
-      "en": "A port shut down by a violation stays err-disabled until you remove the cause and enter shutdown then no shutdown on it, or until errdisable recovery cause psecure-violation brings it back automatically."
+      "en": "A port shut down by a violation stays err-disabled until you remove the cause and enter shutdown then no shutdown on it, or until errdisable recovery cause psecure-violation brings it back automatically.",
+      "tr": "Bir violation ile kapanan port, sen sebebi kaldırıp üzerinde shutdown ve sonra no shutdown girene kadar veya errdisable recovery cause psecure-violation onu otomatik geri getirene kadar err-disabled kalır."
     },
     "examRefs": [
       {
@@ -193,7 +212,8 @@
     "kind": "fact",
     "title": "What port security protects against",
     "purpose": {
-      "en": "It stops unknown devices from using a switch port and limits MAC flooding attacks, where an attacker fills the MAC table with fake addresses so the switch floods frames to every port."
+      "en": "It stops unknown devices from using a switch port and limits MAC flooding attacks, where an attacker fills the MAC table with fake addresses so the switch floods frames to every port.",
+      "tr": "Bilinmeyen cihazların bir switch portunu kullanmasını engeller ve MAC flooding saldırılarını sınırlar; bu saldırıda saldırgan MAC tablosunu sahte adreslerle doldurur ve switch frame'leri her porta flood eder."
     },
     "examRefs": [
       {
@@ -211,10 +231,12 @@
     "example": "show port-security interface f0/1",
     "title": "Show port security on one port",
     "purpose": {
-      "en": "Shows the mode, status, maximum and current address counts, the last source address and the violation count of one port."
+      "en": "Shows the mode, status, maximum and current address counts, the last source address and the violation count of one port.",
+      "tr": "Bir portun modunu, durumunu, maksimum ve mevcut adres sayılarını, son kaynak adresini ve violation sayısını gösterir."
     },
     "lookFor": {
-      "en": "Port Status: Secure-up or Secure-shutdown; Violation Mode; Maximum and Total MAC Addresses; Security Violation Count; Last Source Address."
+      "en": "Port Status: Secure-up or Secure-shutdown; Violation Mode; Maximum and Total MAC Addresses; Security Violation Count; Last Source Address.",
+      "tr": "Port Status: Secure-up veya Secure-shutdown; Violation Mode; Maximum ve Total MAC Addresses; Security Violation Count; Last Source Address."
     },
     "examRefs": [
       {
@@ -232,10 +254,12 @@
     "example": "show port-security",
     "title": "Show port security on all ports",
     "purpose": {
-      "en": "One line per secured port: maximum and current addresses, violation count and action."
+      "en": "One line per secured port: maximum and current addresses, violation count and action.",
+      "tr": "Korunan her port için bir satır: maksimum ve mevcut adresler, violation sayısı ve işlem."
     },
     "lookFor": {
-      "en": "MaxSecureAddr, CurrentAddr, SecurityViolation, Security Action."
+      "en": "MaxSecureAddr, CurrentAddr, SecurityViolation, Security Action.",
+      "tr": "MaxSecureAddr, CurrentAddr, SecurityViolation, Security Action."
     },
     "examRefs": [
       {
@@ -253,10 +277,12 @@
     "example": "show port-security address",
     "title": "Show the secure MAC addresses",
     "purpose": {
-      "en": "Lists every secure MAC address with its VLAN, type (SecureConfigured, SecureSticky, SecureDynamic) and port."
+      "en": "Lists every secure MAC address with its VLAN, type (SecureConfigured, SecureSticky, SecureDynamic) and port.",
+      "tr": "Her secure MAC adresini VLAN'ı, tipi (SecureConfigured, SecureSticky, SecureDynamic) ve portuyla listeler."
     },
     "lookFor": {
-      "en": "Type column: SecureSticky = learned with sticky; SecureConfigured = typed by hand."
+      "en": "Type column: SecureSticky = learned with sticky; SecureConfigured = typed by hand.",
+      "tr": "Type sütunu: SecureSticky = sticky ile öğrenilmiş; SecureConfigured = elle yazılmış."
     },
     "examRefs": [
       {

@@ -36,7 +36,8 @@
     "lines": ["access-list 10 permit {net} 0.0.0.255", "interface g0/1", "ip access-group 10 out"],
     "distractors": ["ip access-group 10 in", "access-class 10 out"],
     "explanation": {
-      "en": "Write the ACL, then apply it outbound on the interface toward the destination (standard ACL near the destination)."
+      "en": "Write the ACL, then apply it outbound on the interface toward the destination (standard ACL near the destination).",
+      "tr": "ACL'i yaz, sonra hedefe bakan interface'te outbound uygula (standard ACL hedefe yakın)."
     },
     "status": "review"
   },
@@ -80,7 +81,8 @@
     ],
     "distractors": ["ip access-list standard WEB"],
     "explanation": {
-      "en": "Extended ACLs go near the source: inbound on the LAN interface. Everything else hits the implicit deny."
+      "en": "Extended ACLs go near the source: inbound on the LAN interface. Everything else hits the implicit deny.",
+      "tr": "Extended ACL'ler source'a yakın konur: LAN interface'inde inbound. Geri kalan her şey implicit deny'a takılır."
     },
     "status": "review"
   },
@@ -125,7 +127,8 @@
     },
     "lines": ["access-list 10 deny host {pc}", "access-list 10 permit {net} 0.0.0.255"],
     "explanation": {
-      "en": "The specific deny must come first; after the permit it would never be reached."
+      "en": "The specific deny must come first; after the permit it would never be reached.",
+      "tr": "Spesifik deny önce gelmeli; permit'ten sonra olsaydı hiç ulaşılmazdı."
     },
     "status": "review"
   }

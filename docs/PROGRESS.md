@@ -132,6 +132,17 @@ Joseph's check and this file updated.
 - [ ] **P9+ Later** — growth items from spec §9, one at a time, each after Joseph's go
   - [x] Explainer pilot: OSPF DR/BDR election, 10 steps + quick check (D-P9-01)
   - [x] Joseph's check of the pilot (below): passed 2026-11-07, no changes, text stays English
+  - [x] Session counter fix: only unsolved questions while some are left (D-QA-11)
+  - [x] Subnetting drill (D-P9-02) and port number flash cards (D-P9-03)
+  - [x] Explainers: STP root bridge and port roles, OSPF neighbor states (D-P9-04)
+  - [x] CCNA v2.0 exam codes on every topic (D-P9-05)
+  - [ ] Joseph's check of the overnight work (below)
+  - [x] Wireless principles concept quiz, the first v2.0 gap (D-P9-06)
+  - [x] Turkish explanations setting; all Learn cards translated (D-P9-07)
+  - [x] v2.0 gaps as concept quizzes: 5 new topics + OSPFv3, VRRP, SCP/SFTP facts (D-P9-08)
+  - [ ] v2.0 command items: Packet Tracer checks V-500 … V-504, then typed practice
+  - [x] Turkish text for answer explanations, hints and option feedback (D-P9-07 addendum)
+  - [ ] Generated show outputs from lab state, per-topic content packs, reminders
 
 ## Joseph's check — Phase 7
 
@@ -566,3 +577,31 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
 
 - Joseph could not find the DR/BDR explainer. It now sits at the top of the OSPF topic page, and
   the Practice list shows an **Animation** chip on the topic.
+
+### 2026-11-14 (overnight: drills, explainers, v2.0 tags)
+
+- Joseph gave full autonomy for the night. Done in one PR: the session counter fix (D-QA-11),
+  the subnetting drill (D-P9-02), port number flash cards (D-P9-03), the STP and OSPF neighbor
+  explainers (D-P9-04) and CCNA v2.0 exam codes on every topic (D-P9-05).
+- Next: Joseph's check (below). Then the v2.0 content gaps, starting with the ones that are
+  pure knowledge (wireless, virtualization) and need no Packet Tracer check.
+
+## Joseph's check — Phase 9 overnight work
+
+On https://netdrill.vercel.app (Ctrl+Shift+R first), phone:
+
+1. Practice → **Quick drills → Subnetting** → Easy → Start: answer ten questions; after each
+   one the steps explain the answer. Try Medium too.
+2. Practice → **Quick drills → Port numbers**: flip cards, tap "I didn't know" once (the card
+   comes back a few cards later), finish the round, then **Keep going**.
+3. Practice → **STP/RSTP** → How it works → **Root bridge and port roles**: all 8 steps and
+   the question. Then **Single-area OSPFv2** → **Neighbor states**.
+4. A topic you have mostly solved → Quiz: the counter shows only the questions still left.
+5. Topic pages show "Exam v1.1 … · v2.0 …"; RIPv2 says "Not in CCNA v2.0".
+6. Practice → **Wireless principles** (new, at the end of the list) → Quiz: 19 questions on
+   bands, channels, SSID/BSS/ESS and interference.
+7. Profile → Learning → **Explanations → Türkçe**. Library → any command: the text is Turkish.
+   Answer a Quiz question (try a wrong one): the explanation and the hint are Turkish too.
+8. Practice → the end of the list: **Virtualization**, **IPsec and VPNs**, **Storm control and RA
+   guard**, **Network management and automation**, **AI in network operations**. Each Quiz runs to
+   the end; the AI topic page says "Exam v2.0: 5.1, 5.2 (new in v2.0)".

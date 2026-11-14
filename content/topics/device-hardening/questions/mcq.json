@@ -40,17 +40,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The plain enable password is ignored while a secret is set."
+        "en": "The plain enable password is ignored while a secret is set.",
+        "tr": "Secret ayarlıyken düz enable password yok sayılır."
       },
       "c": {
-        "en": "IOS does not try both; the secret takes precedence."
+        "en": "IOS does not try both; the secret takes precedence.",
+        "tr": "IOS ikisini birden denemez; secret önceliklidir."
       },
       "d": {
-        "en": "Both commands take effect at once; no reload is needed."
+        "en": "Both commands take effect at once; no reload is needed.",
+        "tr": "İki komut da hemen etkili olur; reload gerekmez."
       }
     },
     "explanation": {
-      "en": "When an enable secret exists, IOS uses only the secret and ignores the enable password. Check both lines with show running-config | include enable."
+      "en": "When an enable secret exists, IOS uses only the secret and ignores the enable password. Check both lines with show running-config | include enable.",
+      "tr": "Bir enable secret varsa IOS sadece secret'ı kullanır ve enable password'ü yok sayar. İki satırı da show running-config | include enable ile kontrol et."
     },
     "misconceptions": ["M-ENABLE-PASSWORD-VS-SECRET"],
     "status": "review"
@@ -96,20 +100,25 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "That would be the case with no login command at all."
+        "en": "That would be the case with no login command at all.",
+        "tr": "Bu hiç login komutu olmasaydı geçerli olurdu."
       },
       "c": {
-        "en": "Usernames are asked only with login local."
+        "en": "Usernames are asked only with login local.",
+        "tr": "Username sadece login local ile sorulur."
       },
       "d": {
-        "en": "The enable secret protects privileged EXEC, not the lines."
+        "en": "The enable secret protects privileged EXEC, not the lines.",
+        "tr": "enable secret line'ları değil, privileged EXEC'i korur."
       }
     },
     "hint": {
-      "en": "login checks the password configured on the same line."
+      "en": "login checks the password configured on the same line.",
+      "tr": "login aynı line'da yapılandırılmış password'ü kontrol eder."
     },
     "explanation": {
-      "en": "`login` asks for the line password, and with none set IOS refuses the session. Add a password under line vty 0 15, or use login local with a username."
+      "en": "`login` asks for the line password, and with none set IOS refuses the session. Add a password under line vty 0 15, or use login local with a username.",
+      "tr": "`login` line şifresini sorar; hiç şifre ayarlı değilse IOS oturumu reddeder. line vty 0 15 altına bir password ekle veya bir username ile login local kullan."
     },
     "misconceptions": ["M-LOGIN-NO-PASSWORD"],
     "status": "review"
@@ -151,20 +160,25 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The line password is ignored while login local is set."
+        "en": "The line password is ignored while login local is set.",
+        "tr": "login local ayarlıyken line password yok sayılır."
       },
       "c": {
-        "en": "The username must exist in the local list."
+        "en": "The username must exist in the local list.",
+        "tr": "Username local listede olmalı."
       },
       "d": {
-        "en": "login local always asks for credentials."
+        "en": "login local always asks for credentials.",
+        "tr": "login local her zaman kimlik bilgisi sorar."
       }
     },
     "hint": {
-      "en": "Which list does login local check?"
+      "en": "Which list does login local check?",
+      "tr": "login local hangi listeyi kontrol eder?"
     },
     "explanation": {
-      "en": "login local checks the local username list and ignores the line password, so with no accounts nobody can log in. Create one with username <name> secret <password>."
+      "en": "login local checks the local username list and ignores the line password, so with no accounts nobody can log in. Create one with username <name> secret <password>.",
+      "tr": "login local yerel kullanıcı listesini kontrol eder ve line şifresini yok sayar; hiç hesap yoksa kimse giriş yapamaz. username <name> secret <password> ile bir tane oluştur."
     },
     "misconceptions": ["M-LOGIN-LOCAL-NO-USER"],
     "status": "review"
@@ -206,17 +220,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "all accepts Telnet as well."
+        "en": "all accepts Telnet as well.",
+        "tr": "all Telnet'i de kabul eder."
       },
       "c": {
-        "en": "transport output controls sessions started from this device, not incoming ones."
+        "en": "transport output controls sessions started from this device, not incoming ones.",
+        "tr": "transport output gelen oturumları değil, bu cihazdan başlatılan oturumları kontrol eder."
       },
       "d": {
-        "en": "login local asks for a username but does not block Telnet."
+        "en": "login local asks for a username but does not block Telnet.",
+        "tr": "login local username sorar ama Telnet'i engellemez."
       }
     },
     "explanation": {
-      "en": "`transport input ssh` accepts only SSH on the VTY lines. Verify with show running-config | section line."
+      "en": "`transport input ssh` accepts only SSH on the VTY lines. Verify with show running-config | section line.",
+      "tr": "`transport input ssh` VTY line'larında sadece SSH kabul eder. show running-config | section line ile doğrula."
     },
     "status": "review"
   },
@@ -257,17 +275,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "0 0 is the special value for \"no timeout\", not \"instantly\"."
+        "en": "0 0 is the special value for \"no timeout\", not \"instantly\".",
+        "tr": "0 0 \"hemen\" değil, \"timeout yok\" için özel değerdir."
       },
       "c": {
-        "en": "The default is set with no exec-timeout."
+        "en": "The default is set with no exec-timeout.",
+        "tr": "Default değer no exec-timeout ile geri gelir."
       },
       "d": {
-        "en": "The console keeps working; only the idle timer is off."
+        "en": "The console keeps working; only the idle timer is off.",
+        "tr": "Console çalışmaya devam eder; sadece boşta kalma sayacı kapalıdır."
       }
     },
     "explanation": {
-      "en": "Zero minutes and zero seconds turns the idle timer off, so the session never times out. Handy in a lab, risky on a production console."
+      "en": "Zero minutes and zero seconds turns the idle timer off, so the session never times out. Handy in a lab, risky on a production console.",
+      "tr": "Sıfır dakika ve sıfır saniye boşta kalma (idle) timer'ını kapatır; oturum hiç zaman aşımına uğramaz. Lab'da kullanışlı, production console'da riskli."
     },
     "status": "review"
   },
@@ -308,17 +330,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "This stops log messages breaking your typing, not DNS lookups."
+        "en": "This stops log messages breaking your typing, not DNS lookups.",
+        "tr": "Bu log mesajlarının yazmanı bölmesini durdurur, DNS aramalarını değil."
       },
       "c": {
-        "en": "The domain name is used for SSH keys and hostnames, not to turn lookups on or off."
+        "en": "The domain name is used for SSH keys and hostnames, not to turn lookups on or off.",
+        "tr": "Domain name SSH key'leri ve hostname'ler için kullanılır, aramaları açıp kapatmak için değil."
       },
       "d": {
-        "en": "This only changes the idle timeout."
+        "en": "This only changes the idle timeout.",
+        "tr": "Bu sadece boşta kalma timeout'unu değiştirir."
       }
     },
     "explanation": {
-      "en": "An unknown word at an EXEC prompt is treated as a host to connect to, and IOS asks DNS for it. no ip domain-lookup turns the lookup off, so the error appears at once."
+      "en": "An unknown word at an EXEC prompt is treated as a host to connect to, and IOS asks DNS for it. no ip domain-lookup turns the lookup off, so the error appears at once.",
+      "tr": "EXEC prompt'unda bilinmeyen bir kelime bağlanılacak bir host sanılır ve IOS onu DNS'e sorar. no ip domain-lookup sorguyu kapatır, böylece hata hemen görünür."
     },
     "status": "review"
   },
@@ -410,17 +436,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Only the text between them is shown."
+        "en": "Only the text between them is shown.",
+        "tr": "Sadece aradaki metin gösterilir."
       },
       "c": {
-        "en": "IOS has no comment syntax like this."
+        "en": "IOS has no comment syntax like this.",
+        "tr": "IOS'ta böyle bir yorum sözdizimi yok."
       },
       "d": {
-        "en": "Any character not used in the text can be the delimiter."
+        "en": "Any character not used in the text can be the delimiter.",
+        "tr": "Metinde kullanılmayan herhangi bir karakter delimiter olabilir."
       }
     },
     "explanation": {
-      "en": "The first character after motd is the delimiter and the banner ends at the next copy of it. Any character works if it does not appear in the text."
+      "en": "The first character after motd is the delimiter and the banner ends at the next copy of it. Any character works if it does not appear in the text.",
+      "tr": "motd'dan sonraki ilk karakter ayraçtır (delimiter) ve banner onun bir sonraki kopyasında biter. Metinde geçmediği sürece herhangi bir karakter olur."
     },
     "status": "review"
   }

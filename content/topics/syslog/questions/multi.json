@@ -40,7 +40,8 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "errors is level 3, so levels 0 to 3 are sent: severity 2 and 3 yes, 5 and 6 no."
+      "en": "errors is level 3, so levels 0 to 3 are sent: severity 2 and 3 yes, 5 and 6 no.",
+      "tr": "errors seviye 3'tür, bu yüzden 0 ile 3 arası gönderilir: severity 2 ve 3 evet, 5 ve 6 hayır."
     },
     "status": "review"
   },
@@ -85,7 +86,8 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "logging host names the server; logging trap notifications (5) sends 0–5. informational would add level 6."
+      "en": "logging host names the server; logging trap notifications (5) sends 0–5. informational would add level 6.",
+      "tr": "logging host server'ı belirtir; logging trap notifications (5) 0–5'i gönderir. informational seviye 6'yı da eklerdi."
     },
     "status": "review"
   }

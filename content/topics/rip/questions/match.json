@@ -14,13 +14,30 @@
     "level": 1,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "stem": "Match each RIP command with its effect.",
     "pairs": [
-      { "left": "router rip", "right": "Starts RIP and enters router configuration mode" },
-      { "left": "version 2", "right": "Sends classless updates to 224.0.0.9" },
-      { "left": "no auto-summary", "right": "Advertises subnets instead of classful summaries" },
-      { "left": "network 10.0.0.0", "right": "Runs RIP on interfaces in 10.0.0.0/8" },
+      {
+        "left": "router rip",
+        "right": "Starts RIP and enters router configuration mode"
+      },
+      {
+        "left": "version 2",
+        "right": "Sends classless updates to 224.0.0.9"
+      },
+      {
+        "left": "no auto-summary",
+        "right": "Advertises subnets instead of classful summaries"
+      },
+      {
+        "left": "network 10.0.0.0",
+        "right": "Runs RIP on interfaces in 10.0.0.0/8"
+      },
       {
         "left": "default-information originate",
         "right": "Advertises a default route to RIP neighbours"
@@ -28,7 +45,8 @@
     ],
     "extraRight": ["Sets the RIP process ID"],
     "explanation": {
-      "en": "A basic RIPv2 setup is 'router rip', 'version 2', 'no auto-summary' and one 'network' line per classful network. Confirm the result in 'show ip protocols'."
+      "en": "A basic RIPv2 setup is 'router rip', 'version 2', 'no auto-summary' and one 'network' line per classful network. Confirm the result in 'show ip protocols'.",
+      "tr": "Temel bir RIPv2 kurulumu: 'router rip', 'version 2', 'no auto-summary' ve her classful network için bir 'network' satırı. Sonucu 'show ip protocols'te doğrula."
     },
     "status": "review"
   },
@@ -41,18 +59,39 @@
     "level": 1,
     "skill": "verify",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "stem": "Match each routing table code with the source of the route.",
     "pairs": [
-      { "left": "R", "right": "RIP" },
-      { "left": "S", "right": "Static route" },
-      { "left": "O", "right": "OSPF" },
-      { "left": "D", "right": "EIGRP" },
-      { "left": "C", "right": "Connected network" }
+      {
+        "left": "R",
+        "right": "RIP"
+      },
+      {
+        "left": "S",
+        "right": "Static route"
+      },
+      {
+        "left": "O",
+        "right": "OSPF"
+      },
+      {
+        "left": "D",
+        "right": "EIGRP"
+      },
+      {
+        "left": "C",
+        "right": "Connected network"
+      }
     ],
     "extraRight": ["Default route learned from DHCP"],
     "explanation": {
-      "en": "The first column of 'show ip route' names the source. EIGRP uses D (from DUAL), not E; 'show ip route rip' lists only the R entries."
+      "en": "The first column of 'show ip route' names the source. EIGRP uses D (from DUAL), not E; 'show ip route rip' lists only the R entries.",
+      "tr": "'show ip route'un ilk sütunu kaynağı belirtir. EIGRP E değil D (DUAL'dan) kullanır; 'show ip route rip' sadece R kayıtlarını listeler."
     },
     "status": "review"
   }

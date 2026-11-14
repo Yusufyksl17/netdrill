@@ -8,24 +8,48 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "selectCount": 3,
     "stem": "Which three are needed for SVI Vlan30 to be up/up? (Choose three.)",
     "options": [
-      { "id": "a", "text": "VLAN 30 exists on the switch" },
-      { "id": "b", "text": "A port in VLAN 30 (or a trunk allowing it) is up and forwarding" },
-      { "id": "c", "text": "The SVI is not shut down" },
-      { "id": "d", "text": "'ip routing' is enabled" },
-      { "id": "e", "text": "The SVI has an IP address" }
+      {
+        "id": "a",
+        "text": "VLAN 30 exists on the switch"
+      },
+      {
+        "id": "b",
+        "text": "A port in VLAN 30 (or a trunk allowing it) is up and forwarding"
+      },
+      {
+        "id": "c",
+        "text": "The SVI is not shut down"
+      },
+      {
+        "id": "d",
+        "text": "'ip routing' is enabled"
+      },
+      {
+        "id": "e",
+        "text": "The SVI has an IP address"
+      }
     ],
     "correct": ["a", "b", "c"],
     "optionFeedback": {
       "d": {
         "en": "'ip routing' lets the switch route between SVIs; it does not bring an SVI up."
       },
-      "e": { "en": "An SVI without an address can still be up/up; it just cannot route." }
+      "e": {
+        "en": "An SVI without an address can still be up/up; it just cannot route."
+      }
     },
-    "hint": { "en": "Think about the VLAN, its ports, and the SVI itself." },
+    "hint": {
+      "en": "Think about the VLAN, its ports, and the SVI itself."
+    },
     "explanation": {
       "en": "An SVI follows its VLAN: the VLAN must exist, have an active forwarding port, and the SVI must not be shut. Check with 'show ip interface brief'."
     },
@@ -41,26 +65,54 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "selectCount": 2,
     "stem": "Which two statements about router-on-a-stick are true? (Choose two.)",
     "options": [
-      { "id": "a", "text": "One physical router link carries all the VLANs as a trunk" },
-      { "id": "b", "text": "Each VLAN gets its own subinterface and subnet" },
-      { "id": "c", "text": "The physical interface needs an IP address in every VLAN" },
-      { "id": "d", "text": "The router needs 'ip routing' first" },
-      { "id": "e", "text": "The switch port to the router must be an access port" }
+      {
+        "id": "a",
+        "text": "One physical router link carries all the VLANs as a trunk"
+      },
+      {
+        "id": "b",
+        "text": "Each VLAN gets its own subinterface and subnet"
+      },
+      {
+        "id": "c",
+        "text": "The physical interface needs an IP address in every VLAN"
+      },
+      {
+        "id": "d",
+        "text": "The router needs 'ip routing' first"
+      },
+      {
+        "id": "e",
+        "text": "The switch port to the router must be an access port"
+      }
     ],
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "The physical interface usually has no IP address; it only needs 'no shutdown'."
+        "en": "The physical interface usually has no IP address; it only needs 'no shutdown'.",
+        "tr": "Fiziksel interface'in genelde IP adresi yoktur; sadece 'no shutdown' gerekir."
       },
-      "d": { "en": "Routers route by default; 'ip routing' is for multilayer switches." },
-      "e": { "en": "It must be a trunk, or only one VLAN could reach the router." }
+      "d": {
+        "en": "Routers route by default; 'ip routing' is for multilayer switches.",
+        "tr": "Router'lar default olarak route eder; 'ip routing' multilayer switch'ler içindir."
+      },
+      "e": {
+        "en": "It must be a trunk, or only one VLAN could reach the router.",
+        "tr": "Trunk olmalı, yoksa router'a sadece bir VLAN ulaşabilir."
+      }
     },
     "explanation": {
-      "en": "ROAS sends every VLAN over one trunk link, and each VLAN has a subinterface with an address in its own subnet. 'show vlans' on the router lists them."
+      "en": "ROAS sends every VLAN over one trunk link, and each VLAN has a subinterface with an address in its own subnet. 'show vlans' on the router lists them.",
+      "tr": "ROAS her VLAN'ı tek bir trunk bağlantısı üzerinden gönderir; her VLAN'ın kendi subnet'inde adresi olan bir subinterface'i vardır. Router'da 'show vlans' onları listeler."
     },
     "misconceptions": ["M-IP-ROUTING-MISSING"],
     "status": "review"

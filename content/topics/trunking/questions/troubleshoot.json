@@ -138,7 +138,8 @@
     },
     "commandProfile": ["cli-basics", "l2-access-trunk"],
     "explanation": {
-      "en": "`show interfaces trunk` on SW2 lists only VLAN {v1} under \"Vlans allowed on trunk\". A VLAN must be allowed on both ends. `switchport trunk allowed vlan add {v2}` adds it; without `add`, the list would be replaced and VLAN {v1} would break instead."
+      "en": "`show interfaces trunk` on SW2 lists only VLAN {v1} under \"Vlans allowed on trunk\". A VLAN must be allowed on both ends. `switchport trunk allowed vlan add {v2}` adds it; without `add`, the list would be replaced and VLAN {v1} would break instead.",
+      "tr": "SW2'de `show interfaces trunk` \"Vlans allowed on trunk\" altında sadece VLAN {v1} listeliyor. Bir VLAN'a iki uçta da izin verilmelidir. `switchport trunk allowed vlan add {v2}` onu ekler; `add` olmadan liste değişirdi ve bu sefer VLAN {v1} bozulurdu."
     },
     "misconceptions": ["M-ALLOWED-OVERWRITE"],
     "status": "review"

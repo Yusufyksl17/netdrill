@@ -240,3 +240,17 @@ All stored outputs in these topics are `authored`. Copy the real output where it
 | V-425 | A subnet mask in the EIGRP and OSPF `network` command | `eigrp.network`, `ospf.network` (typed answers treat a mask as wrong) | 2911: under `router eigrp 100` type `network 10.0.0.184 255.255.255.252` and `network 10.0.0.185 255.255.255.255`; under `router ospf 1` type `network 10.0.0.184 255.255.255.252 area 0`. Accepted? What does `show running-config` show (converted to 0.0.0.3 / 0.0.0.0)? | draft  |
 
 <!-- end phase 8 content -->
+
+### Phase 9: CCNA v2.0 gaps (V-500 … V-519)
+
+The concept questions of the new topics (virtualization, vpn, storm-ra-guard, automation,
+ai-netops) and the OSPFv3, VRRP and SCP/SFTP facts are `review`. These items carry a command
+and stay `draft` (hidden in the app) until checked.
+
+| ID    | Item                             | Where it is used                       | What to test in Packet Tracer                                                                                                                                                                    | Status |
+| ----- | -------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
+| V-500 | OSPFv3 per-interface command     | `ospf.ospfv3.mcq.104`                  | 2911: `ipv6 unicast-routing`, `ipv6 router ospf 1`, `router-id 1.1.1.1`, `exit`, `interface g0/0`, `ipv6 ospf 1 area 0`. Accepted? Then `show ipv6 ospf neighbor` with a second router.          | draft  |
+| V-501 | OSPFv3 without an IPv4 router ID | `ospf.ospfv3.mcq.105`                  | 2911 with no IPv4 address anywhere: `ipv6 router ospf 1`. Copy the message (expected: no router ID could be picked). Does `router-id 1.1.1.1` under the process fix it?                          | draft  |
+| V-502 | `show vrrp brief`                | `fhrp.vrrp-status.mcq.104`             | 2911 or 4321 (if Packet Tracer has VRRP): `interface g0/0`, `vrrp 1 ip 192.168.1.1`, then `show vrrp brief`. Copy the output. If PT has no VRRP, note it: the item then stays for real IOS only. | draft  |
+| V-503 | `ip scp server enable`           | `ssh.scp-sftp.mcq.103`                 | 2911 with SSH working: `aaa new-model`, `aaa authorization exec default local`, `ip scp server enable`. Accepted? Is the AAA authorization line needed?                                          | draft  |
+| V-504 | `storm-control broadcast level`  | `storm-ra-guard.storm-control.mcq.103` | 2960: `interface f0/1`, `storm-control ?`, `storm-control broadcast level 20`, `storm-control action ?`. Copy what `?` lists and whether the level line is accepted.                             | draft  |

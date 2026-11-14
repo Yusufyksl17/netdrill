@@ -38,10 +38,12 @@
       }
     ],
     "hint": {
-      "en": "Point-to-point links have no DR, so the role part is a dash."
+      "en": "Point-to-point links have no DR, so the role part is a dash.",
+      "tr": "Point-to-point link'lerde DR yoktur, bu yüzden rol kısmı tiredir."
     },
     "explanation": {
-      "en": "FULL is the goal; on broadcast segments DROTHERs only go FULL with the DR and BDR. A stuck EXSTART or INIT points to a fault."
+      "en": "FULL is the goal; on broadcast segments DROTHERs only go FULL with the DR and BDR. A stuck EXSTART or INIT points to a fault.",
+      "tr": "Hedef FULL'dür; broadcast segmentlerde DROTHER'lar sadece DR ve BDR ile FULL olur. EXSTART veya INIT'te takılmak bir hataya işaret eder."
     },
     "status": "review"
   },
@@ -95,7 +97,8 @@
       }
     ],
     "explanation": {
-      "en": "Pair each OSPF change with the command that proves it: neighbors for adjacency, interface for cost and timers, the route table for results."
+      "en": "Pair each OSPF change with the command that proves it: neighbors for adjacency, interface for cost and timers, the route table for results.",
+      "tr": "Her OSPF değişikliğini onu kanıtlayan komutla eşleştir: adjacency için neighbors, cost ve timer'lar için interface, sonuçlar için route tablosu."
     },
     "status": "review"
   },
@@ -145,7 +148,8 @@
     ],
     "extraRight": ["Makes the router an ASBR"],
     "explanation": {
-      "en": "These are all interface-mode commands; check their effect with show ip ospf interface."
+      "en": "These are all interface-mode commands; check their effect with show ip ospf interface.",
+      "tr": "Bunların hepsi interface modu komutlarıdır; etkilerini show ip ospf interface ile kontrol et."
     },
     "status": "review"
   },
@@ -194,7 +198,8 @@
       }
     ],
     "explanation": {
-      "en": "These commands are entered after router ospf. The reference bandwidth is in Mbps and must be the same on all routers."
+      "en": "These commands are entered after router ospf. The reference bandwidth is in Mbps and must be the same on all routers.",
+      "tr": "Bu komutlar router ospf'tan sonra girilir. Reference bandwidth Mbps cinsindendir ve tüm router'larda aynı olmalıdır."
     },
     "status": "review"
   },
@@ -243,7 +248,8 @@
       }
     ],
     "explanation": {
-      "en": "Each show command answers a different question: interface status, neighbor state, one interface's OSPF settings, the process's networks, or the result in the routing table."
+      "en": "Each show command answers a different question: interface status, neighbor state, one interface's OSPF settings, the process's networks, or the result in the routing table.",
+      "tr": "Her show komutu farklı bir soruyu cevaplar: interface durumu, komşu durumu, bir interface'in OSPF ayarları, process'in network'leri veya routing table'daki sonuç."
     },
     "status": "review"
   }

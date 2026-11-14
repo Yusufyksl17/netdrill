@@ -41,11 +41,13 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "d": {
-        "en": "IOS treats an applied, empty (undefined) ACL as permit all."
+        "en": "IOS treats an applied, empty (undefined) ACL as permit all.",
+        "tr": "IOS uygulanmış, boş (tanımsız) bir ACL'i permit all olarak görür."
       }
     },
     "explanation": {
-      "en": "Top-down, first match; an invisible deny any closes every ACL. An applied ACL that does not exist (or is empty) permits everything on Cisco IOS."
+      "en": "Top-down, first match; an invisible deny any closes every ACL. An applied ACL that does not exist (or is empty) permits everything on Cisco IOS.",
+      "tr": "Yukarıdan aşağı, ilk eşleşme; her ACL görünmez bir deny any ile kapanır. Cisco IOS'ta uygulanmış ama var olmayan (veya boş) bir ACL her şeye izin verir."
     },
     "status": "review"
   },
@@ -90,7 +92,8 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "Both match the source; only extended ACLs add the protocol, destination and ports."
+      "en": "Both match the source; only extended ACLs add the protocol, destination and ports.",
+      "tr": "İkisi de source'u eşler; protokol, hedef ve port'ları sadece extended ACL'ler ekler."
     },
     "status": "review"
   }

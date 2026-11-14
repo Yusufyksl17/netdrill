@@ -1,0 +1,206 @@
+[
+  {
+    "id": "storm-ra-guard.storm-control.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "storm-ra-guard",
+    "atoms": ["storm-ra-guard.storm-control"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "4.7"
+      }
+    ],
+    "stem": "What does storm control protect a switched network from?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Floods of broadcast, multicast or unknown unicast traffic"
+      },
+      {
+        "id": "b",
+        "text": "Rogue DHCP servers"
+      },
+      {
+        "id": "c",
+        "text": "Wrong VLAN names"
+      },
+      {
+        "id": "d",
+        "text": "Weak enable passwords"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Storm control limits broadcast, multicast and unknown unicast traffic on a port, for example during a loop.",
+      "tr": "Storm control bir port'taki broadcast, multicast ve unknown unicast trafiği sınırlar, örneğin bir loop sırasında."
+    },
+    "status": "review"
+  },
+  {
+    "id": "storm-ra-guard.storm-control.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "storm-ra-guard",
+    "atoms": ["storm-ra-guard.storm-control"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "4.7"
+      }
+    ],
+    "stem": "Broadcast traffic on a port goes above the storm control level. What happens by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The port becomes a trunk"
+      },
+      {
+        "id": "b",
+        "text": "The switch drops broadcast traffic until it falls below the level"
+      },
+      {
+        "id": "c",
+        "text": "The switch reloads"
+      },
+      {
+        "id": "d",
+        "text": "The traffic is sent to the DHCP server"
+      }
+    ],
+    "correct": ["b"],
+    "explanation": {
+      "en": "By default the excess traffic of that type is dropped; an action can shut the port down or send a trap instead.",
+      "tr": "Default olarak o tipteki fazla trafik düşürülür; bir action bunun yerine port'u kapatabilir veya trap gönderebilir."
+    },
+    "status": "review"
+  },
+  {
+    "id": "storm-ra-guard.ra-guard.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "storm-ra-guard",
+    "atoms": ["storm-ra-guard.ra-guard"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "4.7"
+      }
+    ],
+    "stem": "Which attack does IPv6 RA guard prevent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "MAC flooding"
+      },
+      {
+        "id": "b",
+        "text": "A DHCPv4 starvation attack"
+      },
+      {
+        "id": "c",
+        "text": "A rogue device announcing itself as the IPv6 default router"
+      },
+      {
+        "id": "d",
+        "text": "An STP root takeover"
+      }
+    ],
+    "correct": ["c"],
+    "explanation": {
+      "en": "RA guard drops Router Advertisements on host ports, so hosts only learn real routers.",
+      "tr": "RA guard host port'larındaki Router Advertisement'ları düşürür, böylece host'lar sadece gerçek router'ları öğrenir."
+    },
+    "status": "review"
+  },
+  {
+    "id": "storm-ra-guard.ra-guard.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "storm-ra-guard",
+    "atoms": ["storm-ra-guard.ra-guard"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "4.7"
+      }
+    ],
+    "stem": "On which ports should RA guard block Router Advertisements?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ports facing the real IPv6 routers"
+      },
+      {
+        "id": "b",
+        "text": "Every trunk port, including router uplinks"
+      },
+      {
+        "id": "c",
+        "text": "Only the console port"
+      },
+      {
+        "id": "d",
+        "text": "Ports facing end hosts"
+      }
+    ],
+    "correct": ["d"],
+    "explanation": {
+      "en": "Router-facing ports must still carry RAs; host ports should never send them.",
+      "tr": "Router'a bakan port'lar RA taşımaya devam etmeli; host port'ları asla RA göndermemeli."
+    },
+    "status": "review"
+  },
+  {
+    "id": "storm-ra-guard.storm-control.mcq.103",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "storm-ra-guard",
+    "atoms": ["storm-ra-guard.storm-control"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "4.7"
+      }
+    ],
+    "stem": "Which interface command drops broadcast traffic above 20 percent of the port bandwidth?",
+    "options": [
+      {
+        "id": "a",
+        "text": "storm-control broadcast level 20"
+      },
+      {
+        "id": "b",
+        "text": "storm-control 20 broadcast"
+      },
+      {
+        "id": "c",
+        "text": "broadcast storm 20"
+      },
+      {
+        "id": "d",
+        "text": "switchport storm broadcast 20"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "`storm-control broadcast level <percent>` sets the threshold; `storm-control action shutdown` or `trap` changes what happens above it."
+    },
+    "status": "draft"
+  }
+]

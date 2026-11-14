@@ -1,0 +1,830 @@
+[
+  {
+    "id": "automation.approaches.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "automation",
+    "atoms": ["automation.approaches"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "stem": "What is a key benefit of controller-based management over box-by-box CLI configuration?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Consistent configuration on many devices from one place"
+      },
+      {
+        "id": "b",
+        "text": "No need for IP addresses"
+      },
+      {
+        "id": "c",
+        "text": "Devices no longer need a control plane of their own at all"
+      },
+      {
+        "id": "d",
+        "text": "STP is no longer needed"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "A controller turns intent into configuration for many devices, which reduces errors and keeps devices consistent.",
+      "tr": "Controller niyeti (intent) birçok cihaz için yapılandırmaya çevirir; bu hataları azaltır ve cihazları tutarlı tutar."
+    },
+    "status": "review"
+  },
+  {
+    "id": "automation.approaches.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "automation",
+    "atoms": ["automation.approaches"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "stem": "Which Cisco product is a controller for campus networks (formerly DNA Center)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Packet Tracer"
+      },
+      {
+        "id": "b",
+        "text": "Catalyst Center"
+      },
+      {
+        "id": "c",
+        "text": "Webex"
+      },
+      {
+        "id": "d",
+        "text": "AnyConnect"
+      }
+    ],
+    "correct": ["b"],
+    "explanation": {
+      "en": "Cisco DNA Center was renamed Catalyst Center; it manages campus switches, routers and wireless.",
+      "tr": "Cisco DNA Center'ın adı Catalyst Center oldu; campus switch'lerini, router'ları ve wireless'ı yönetir."
+    },
+    "status": "review"
+  },
+  {
+    "id": "automation.planes.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "automation",
+    "atoms": ["automation.planes"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "stem": "Which plane builds the routing table with protocols such as OSPF?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Data plane"
+      },
+      {
+        "id": "b",
+        "text": "Management plane"
+      },
+      {
+        "id": "c",
+        "text": "Control plane"
+      },
+      {
+        "id": "d",
+        "text": "Forwarding plane"
+      }
+    ],
+    "correct": ["c"],
+    "explanation": {
+      "en": "The control plane runs routing protocols, STP and ARP. The data plane forwards traffic; the management plane is SSH, SNMP and similar.",
+      "tr": "Control plane routing protokollerini, STP'yi ve ARP'ı çalıştırır. Data plane trafiği iletir; management plane SSH, SNMP ve benzerleridir."
+    },
+    "status": "review"
+  },
+  {
+    "id": "automation.planes.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "automation",
+    "atoms": ["automation.planes"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "stem": "An admin connects to a switch with SSH. Which plane does this traffic belong to?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Control plane"
+      },
+      {
+        "id": "b",
+        "text": "Data plane"
+      },
+      {
+        "id": "c",
+        "text": "Overlay plane"
+      },
+      {
+        "id": "d",
+        "text": "Management plane"
+      }
+    ],
+    "correct": ["d"],
+    "explanation": {
+      "en": "SSH, SNMP and syslog are management plane functions.",
+      "tr": "SSH, SNMP ve syslog management plane fonksiyonlarıdır."
+    },
+    "status": "review"
+  },
+  {
+    "id": "automation.apis.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "automation",
+    "atoms": ["automation.apis"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "stem": "A Python script asks the controller for the list of devices over HTTPS. Which kind of API is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Northbound API"
+      },
+      {
+        "id": "b",
+        "text": "Southbound API"
+      },
+      {
+        "id": "c",
+        "text": "Eastbound API"
+      },
+      {
+        "id": "d",
+        "text": "Console API"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Apps and scripts talk to the controller through its northbound (usually REST) API; the controller talks to devices southbound.",
+      "tr": "Uygulamalar ve script'ler controller ile northbound (genelde REST) API'si üzerinden konuşur; controller cihazlarla southbound konuşur."
+    },
+    "status": "review"
+  },
+  {
+    "id": "automation.apis.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "automation",
+    "atoms": ["automation.apis"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "stem": "Which is a southbound protocol a controller can use to configure devices?",
+    "options": [
+      {
+        "id": "a",
+        "text": "SMTP"
+      },
+      {
+        "id": "b",
+        "text": "NETCONF"
+      },
+      {
+        "id": "c",
+        "text": "HTTP status 200"
+      },
+      {
+        "id": "d",
+        "text": "DHCP"
+      }
+    ],
+    "correct": ["b"],
+    "explanation": {
+      "en": "NETCONF, RESTCONF, OpenFlow and SSH/CLI are southbound interfaces to the devices.",
+      "tr": "NETCONF, RESTCONF, OpenFlow ve SSH/CLI cihazlara giden southbound interface'lerdir."
+    },
+    "status": "review"
+  },
+  {
+    "id": "automation.rest.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "automation",
+    "atoms": ["automation.rest"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "stem": "Which HTTP method reads data from a REST API without changing it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "POST"
+      },
+      {
+        "id": "b",
+        "text": "PUT"
+      },
+      {
+        "id": "c",
+        "text": "GET"
+      },
+      {
+        "id": "d",
+        "text": "DELETE"
+      }
+    ],
+    "correct": ["c"],
+    "explanation": {
+      "en": "GET reads. POST creates, PUT replaces, PATCH updates part, DELETE removes.",
+      "tr": "GET okur. POST oluşturur, PUT değiştirir, PATCH bir kısmını günceller, DELETE siler."
+    },
+    "status": "review"
+  },
+  {
+    "id": "automation.rest.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "automation",
+    "atoms": ["automation.rest"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "stem": "A REST call returns status 401. What does it mean?",
+    "options": [
+      {
+        "id": "a",
+        "text": "OK"
+      },
+      {
+        "id": "b",
+        "text": "Created"
+      },
+      {
+        "id": "c",
+        "text": "Not Found"
+      },
+      {
+        "id": "d",
+        "text": "Unauthorized: the request did not authenticate"
+      }
+    ],
+    "correct": ["d"],
+    "explanation": {
+      "en": "401 means missing or wrong credentials (for example a missing token). 200 = OK, 201 = Created, 404 = Not Found.",
+      "tr": "401 eksik veya yanlış kimlik bilgisi demektir (örneğin eksik bir token). 200 = OK, 201 = Created, 404 = Not Found."
+    },
+    "status": "review"
+  },
+  {
+    "id": "automation.json.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "automation",
+    "atoms": ["automation.json"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "stem": "Which is valid JSON?",
+    "options": [
+      {
+        "id": "a",
+        "text": "{\"hostname\": \"R1\", \"interfaces\": 4}"
+      },
+      {
+        "id": "b",
+        "text": "{hostname: 'R1'}"
+      },
+      {
+        "id": "c",
+        "text": "{\"hostname\" = \"R1\"}"
+      },
+      {
+        "id": "d",
+        "text": "<hostname>R1</hostname>"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "JSON keys and strings use double quotes and a colon between key and value. The last option is XML.",
+      "tr": "JSON key'leri ve string'leri çift tırnak kullanır, key ile value arasında iki nokta olur. Son seçenek XML'dir."
+    },
+    "status": "review"
+  },
+  {
+    "id": "automation.json.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "automation",
+    "atoms": ["automation.json"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "stem": "In JSON, what do square brackets [ ] hold?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An object of key-value pairs"
+      },
+      {
+        "id": "b",
+        "text": "An array (an ordered list of values)"
+      },
+      {
+        "id": "c",
+        "text": "A comment"
+      },
+      {
+        "id": "d",
+        "text": "A string"
+      }
+    ],
+    "correct": ["b"],
+    "explanation": {
+      "en": "Curly braces hold an object; square brackets hold an array.",
+      "tr": "Süslü parantez bir object tutar; köşeli parantez bir array tutar."
+    },
+    "status": "review"
+  },
+  {
+    "id": "automation.ansible.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "automation",
+    "atoms": ["automation.ansible"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "stem": "Which configuration management tool is agentless and uses YAML playbooks?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Puppet"
+      },
+      {
+        "id": "b",
+        "text": "Chef"
+      },
+      {
+        "id": "c",
+        "text": "Ansible"
+      },
+      {
+        "id": "d",
+        "text": "Kubernetes"
+      }
+    ],
+    "correct": ["c"],
+    "explanation": {
+      "en": "Ansible connects over SSH without an agent and runs YAML playbooks. Puppet and Chef normally use agents.",
+      "tr": "Ansible agent olmadan SSH üzerinden bağlanır ve YAML playbook'ları çalıştırır. Puppet ve Chef normalde agent kullanır."
+    },
+    "status": "review"
+  },
+  {
+    "id": "automation.ansible.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "automation",
+    "atoms": ["automation.ansible"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "stem": "In Ansible, what lists the devices a playbook can run against?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The manifest"
+      },
+      {
+        "id": "b",
+        "text": "The cookbook"
+      },
+      {
+        "id": "c",
+        "text": "The MIB"
+      },
+      {
+        "id": "d",
+        "text": "The inventory"
+      }
+    ],
+    "correct": ["d"],
+    "explanation": {
+      "en": "The inventory lists hosts and groups. Manifests are Puppet, cookbooks are Chef, and the MIB belongs to SNMP.",
+      "tr": "Inventory host'ları ve grupları listeler. Manifest'ler Puppet'a, cookbook'lar Chef'e, MIB de SNMP'ye aittir."
+    },
+    "status": "review"
+  }
+]

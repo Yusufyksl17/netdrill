@@ -65,6 +65,7 @@ export function TopicPage() {
           <p className="text-sm text-muted">
             {done} of {questions.length} questions solved
           </p>
+          <ExamTopics refs={topic.examRefs} />
         </div>
       </div>
       {/* Explainers first: they teach the idea before the drills (Joseph could not find them at the bottom). */}
@@ -170,5 +171,31 @@ export function TopicPage() {
         <BookOpen className="size-4" aria-hidden="true" /> Commands in this topic
       </Link>
     </section>
+  );
+}
+
+/**
+ * Where the topic sits in the exam blueprints (D-P9-05). The CCNA 200-301 v2.0 exam starts on
+ * 3 February 2027; a topic it no longer lists says so, so the learner can plan.
+ */
+function ExamTopics({ refs }: { refs: { version: string; code: string }[] }) {
+  const codes = (v: string) =>
+    refs
+      .filter((r) => r.version === v)
+      .map((r) => r.code)
+      .join(', ');
+  const v2 = codes('v2.0');
+  return (
+    <p className="text-xs text-muted" data-testid="exam-topics">
+      {codes('v1.1') && <>Exam v1.1: {codes('v1.1')} · </>}
+      {v2 ? (
+        <>
+          {codes('v1.1') ? 'v2.0' : 'Exam v2.0'}: {v2}
+          {!codes('v1.1') && ' (new in v2.0)'}
+        </>
+      ) : (
+        <span className="text-warning">Not in CCNA v2.0 (from Feb 2027)</span>
+      )}
+    </p>
   );
 }

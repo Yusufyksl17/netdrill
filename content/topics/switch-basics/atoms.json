@@ -8,17 +8,42 @@
     "example": "show mac address-table",
     "title": "Show the MAC address table",
     "purpose": {
-      "en": "Lists the MAC addresses the switch knows, with their VLAN, type and port. The optional keywords narrow the list."
+      "en": "Lists the MAC addresses the switch knows, with their VLAN, type and port. The optional keywords narrow the list.",
+      "tr": "Switch'in bildiği MAC adreslerini VLAN, tip ve portlarıyla listeler. İsteğe bağlı anahtar kelimeler listeyi daraltır."
     },
     "anatomy": [
-      { "token": "dynamic", "meaning": { "en": "Only learned entries" } },
-      { "token": "vlan 10", "meaning": { "en": "Only entries in VLAN 10" } },
-      { "token": "interface f0/1", "meaning": { "en": "Only entries learned on Fa0/1" } }
+      {
+        "token": "dynamic",
+        "meaning": {
+          "en": "Only learned entries",
+          "tr": "Sadece öğrenilmiş kayıtlar"
+        }
+      },
+      {
+        "token": "vlan 10",
+        "meaning": {
+          "en": "Only entries in VLAN 10",
+          "tr": "Sadece VLAN 10'daki kayıtlar"
+        }
+      },
+      {
+        "token": "interface f0/1",
+        "meaning": {
+          "en": "Only entries learned on Fa0/1",
+          "tr": "Sadece Fa0/1'de öğrenilen kayıtlar"
+        }
+      }
     ],
     "lookFor": {
-      "en": "Which port a MAC address sits behind (Ports column), its VLAN, and whether it is DYNAMIC or STATIC."
+      "en": "Which port a MAC address sits behind (Ports column), its VLAN, and whether it is DYNAMIC or STATIC.",
+      "tr": "Bir MAC adresinin hangi portun arkasında olduğu (Ports sütunu), VLAN'ı ve DYNAMIC mi STATIC mi olduğu."
     },
-    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ]
   },
   {
     "id": "switch-basics.clear-mac-address-table",
@@ -29,7 +54,8 @@
     "example": "clear mac address-table dynamic",
     "title": "Flush learned MAC addresses",
     "purpose": {
-      "en": "Deletes the dynamically learned entries; the switch learns them again from the next frames. Static entries stay."
+      "en": "Deletes the dynamically learned entries; the switch learns them again from the next frames. Static entries stay.",
+      "tr": "Dinamik öğrenilmiş kayıtları siler; switch onları sonraki frame'lerden yeniden öğrenir. Static kayıtlar kalır."
     },
     "platformNotes": [
       {
@@ -37,7 +63,12 @@
         "note": "Older releases used `clear mac-address-table dynamic` (V-110)."
       }
     ],
-    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ]
   },
   {
     "id": "switch-basics.mac-static",
@@ -48,15 +79,39 @@
     "example": "mac address-table static 0011.2233.4455 vlan 10 interface f0/1",
     "title": "Add a static MAC address entry",
     "purpose": {
-      "en": "Pins a MAC address to one port in one VLAN; the entry never ages out."
+      "en": "Pins a MAC address to one port in one VLAN; the entry never ages out.",
+      "tr": "Bir MAC adresini bir VLAN'da tek bir porta sabitler; kayıt hiç zaman aşımına uğramaz (age out olmaz)."
     },
     "anatomy": [
-      { "token": "0011.2233.4455", "meaning": { "en": "MAC address in dotted Cisco format" } },
-      { "token": "vlan 10", "meaning": { "en": "VLAN of the entry" } },
-      { "token": "interface f0/1", "meaning": { "en": "Port where frames for that MAC are sent" } }
+      {
+        "token": "0011.2233.4455",
+        "meaning": {
+          "en": "MAC address in dotted Cisco format",
+          "tr": "Noktalı Cisco formatında MAC adresi"
+        }
+      },
+      {
+        "token": "vlan 10",
+        "meaning": {
+          "en": "VLAN of the entry",
+          "tr": "Kaydın VLAN'ı"
+        }
+      },
+      {
+        "token": "interface f0/1",
+        "meaning": {
+          "en": "Port where frames for that MAC are sent",
+          "tr": "O MAC'e giden frame'lerin gönderileceği port"
+        }
+      }
     ],
     "verifyWith": ["switch-basics.show-mac-address-table"],
-    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ]
   },
   {
     "id": "switch-basics.aging-time",
@@ -67,11 +122,20 @@
     "example": "mac address-table aging-time 600",
     "title": "Change the MAC aging time",
     "purpose": {
-      "en": "Sets how long a dynamic entry stays in the table without new frames from that address."
+      "en": "Sets how long a dynamic entry stays in the table without new frames from that address.",
+      "tr": "O adresten yeni frame gelmezse dinamik bir kaydın tabloda ne kadar kalacağını ayarlar."
     },
-    "defaults": { "en": "300 seconds (5 minutes)." },
+    "defaults": {
+      "en": "300 seconds (5 minutes).",
+      "tr": "300 saniye (5 dakika)."
+    },
     "verifyWith": ["switch-basics.show-mac-address-table"],
-    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ]
   },
   {
     "id": "switch-basics.management-svi",
@@ -82,19 +146,30 @@
     "example": "interface vlan 1",
     "title": "Management SVI on an L2 switch",
     "purpose": {
-      "en": "Enters the switch virtual interface of a VLAN; with `ip address` and `no shutdown` it gives the switch its own management IP address."
+      "en": "Enters the switch virtual interface of a VLAN; with `ip address` and `no shutdown` it gives the switch its own management IP address.",
+      "tr": "Bir VLAN'ın switch virtual interface'ine (SVI) girer; `ip address` ve `no shutdown` ile switch'e kendi yönetim IP adresini verir."
     },
-    "defaults": { "en": "Interface Vlan1 exists but is shut down and has no IP address." },
+    "defaults": {
+      "en": "Interface Vlan1 exists but is shut down and has no IP address.",
+      "tr": "Interface Vlan1 vardır ama kapalıdır ve IP adresi yoktur."
+    },
     "gotchas": [
       {
-        "en": "An L2 switch uses the SVI only for its own traffic (SSH, ping, SNMP); it does not route between VLANs."
+        "en": "An L2 switch uses the SVI only for its own traffic (SSH, ping, SNMP); it does not route between VLANs.",
+        "tr": "L2 switch SVI'yı sadece kendi trafiği için kullanır (SSH, ping, SNMP); VLAN'lar arasında routing yapmaz."
       },
       {
-        "en": "The SVI is up/up only when it is not shut and its VLAN has at least one active port."
+        "en": "The SVI is up/up only when it is not shut and its VLAN has at least one active port.",
+        "tr": "SVI sadece kapalı değilse ve VLAN'ında en az bir aktif port varsa up/up olur."
       }
     ],
     "verifyWith": ["cli-basics.show-running-config"],
-    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ]
   },
   {
     "id": "switch-basics.default-gateway",
@@ -105,18 +180,26 @@
     "example": "ip default-gateway 192.168.1.1",
     "title": "Default gateway for the switch itself",
     "purpose": {
-      "en": "Tells an L2 switch where to send its own management traffic for other subnets."
+      "en": "Tells an L2 switch where to send its own management traffic for other subnets.",
+      "tr": "L2 switch'e, başka subnet'lere giden kendi yönetim trafiğini nereye göndereceğini söyler."
     },
     "gotchas": [
       {
-        "en": "It affects only traffic to or from the switch, not the frames it switches for hosts."
+        "en": "It affects only traffic to or from the switch, not the frames it switches for hosts.",
+        "tr": "Sadece switch'e gelen veya switch'ten çıkan trafiği etkiler, host'lar için switch'lediği frame'leri değil."
       },
       {
-        "en": "A switch with `ip routing` uses its routing table (a default route) instead."
+        "en": "A switch with `ip routing` uses its routing table (a default route) instead.",
+        "tr": "`ip routing` açık bir switch bunun yerine routing table'ını (bir default route) kullanır."
       }
     ],
     "verifyWith": ["cli-basics.show-running-config"],
-    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ]
   },
   {
     "id": "switch-basics.mac-learning",
@@ -124,9 +207,15 @@
     "kind": "fact",
     "title": "Switches learn source MAC addresses",
     "purpose": {
-      "en": "For every frame, the switch records the source MAC address with the VLAN and the port it arrived on."
+      "en": "For every frame, the switch records the source MAC address with the VLAN and the port it arrived on.",
+      "tr": "Switch her frame için kaynak MAC adresini, VLAN'ı ve geldiği portla birlikte kaydeder."
     },
-    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ]
   },
   {
     "id": "switch-basics.frame-forwarding",
@@ -134,9 +223,15 @@
     "kind": "fact",
     "title": "Forward, flood or filter",
     "purpose": {
-      "en": "A known unicast destination is forwarded out its one port; unknown unicast, broadcast and multicast frames are flooded out every other port in the VLAN; a frame whose destination is on the incoming port is filtered (dropped)."
+      "en": "A known unicast destination is forwarded out its one port; unknown unicast, broadcast and multicast frames are flooded out every other port in the VLAN; a frame whose destination is on the incoming port is filtered (dropped).",
+      "tr": "Bilinen bir unicast hedef tek portundan iletilir; bilinmeyen unicast, broadcast ve multicast frame'ler VLAN'daki diğer tüm portlardan flood edilir; hedefi geldiği portta olan bir frame filtrelenir (düşürülür)."
     },
-    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ]
   },
   {
     "id": "switch-basics.mac-aging",
@@ -144,8 +239,14 @@
     "kind": "fact",
     "title": "Dynamic entries age out",
     "purpose": {
-      "en": "A dynamic entry is removed after 300 seconds without frames from that MAC address; a host that moves is relearned on its new port."
+      "en": "A dynamic entry is removed after 300 seconds without frames from that MAC address; a host that moves is relearned on its new port.",
+      "tr": "O MAC adresinden 300 saniye frame gelmezse dinamik kayıt silinir; yer değiştiren bir host yeni portunda yeniden öğrenilir."
     },
-    "examRefs": [{ "version": "v1.1", "code": "1.13" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.13"
+      }
+    ]
   }
 ]

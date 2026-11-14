@@ -31,7 +31,8 @@
     ],
     "extraRight": ["10.0.0.1"],
     "explanation": {
-      "en": "Inside = our host, local = before NAT, global = after NAT; the server's real address is outside global."
+      "en": "Inside = our host, local = before NAT, global = after NAT; the server's real address is outside global.",
+      "tr": "Inside = bizim host, local = NAT'tan önce, global = NAT'tan sonra; server'ın gerçek adresi outside global'dir."
     },
     "status": "review"
   },
@@ -67,7 +68,8 @@
     ],
     "extraRight": ["One public to many servers, by VLAN"],
     "explanation": {
-      "en": "Static for servers; dynamic needs one public address per active host; PAT shares one."
+      "en": "Static for servers; dynamic needs one public address per active host; PAT shares one.",
+      "tr": "Server'lar için static; dynamic her aktif host için bir public adres ister; PAT tek adresi paylaştırır."
     },
     "status": "review"
   }

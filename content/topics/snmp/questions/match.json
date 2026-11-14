@@ -35,7 +35,8 @@
     ],
     "extraRight": ["Encrypts a value"],
     "explanation": {
-      "en": "Get/GetNext/GetBulk read, Set writes, Trap and Inform are alerts."
+      "en": "Get/GetNext/GetBulk read, Set writes, Trap and Inform are alerts.",
+      "tr": "Get/GetNext/GetBulk okur, Set yazar, Trap ve Inform uyarıdır."
     },
     "status": "review"
   },
@@ -75,7 +76,8 @@
     ],
     "extraRight": ["Creates an SNMPv3 user"],
     "explanation": {
-      "en": "A community lets managers poll; host and enable traps send alerts to the manager."
+      "en": "A community lets managers poll; host and enable traps send alerts to the manager.",
+      "tr": "Community, manager'ların poll yapmasını sağlar; host ve enable traps uyarıları manager'a gönderir."
     },
     "status": "review"
   },
@@ -111,7 +113,8 @@
     ],
     "extraRight": ["Encryption without authentication"],
     "explanation": {
-      "en": "auth = the message is proven to come from the user; priv = the message is encrypted."
+      "en": "auth = the message is proven to come from the user; priv = the message is encrypted.",
+      "tr": "auth = mesajın o user'dan geldiği kanıtlanır; priv = mesaj şifrelenir."
     },
     "status": "review"
   }

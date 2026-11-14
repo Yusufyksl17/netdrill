@@ -121,10 +121,12 @@
       }
     ],
     "hint": {
-      "en": "Read each line block separately: what does it log in with, and which protocol does it allow?"
+      "en": "Read each line block separately: what does it log in with, and which protocol does it allow?",
+      "tr": "Her line bloğunu ayrı oku: neyle giriş yapıyor ve hangi protokole izin veriyor?"
     },
     "explanation": {
-      "en": "VTY 0–4 allow Telnet with the line password, while VTY 5–15 need a local account and SSH. The \"password 7\" lines show that service password-encryption is on, which only obscures the passwords."
+      "en": "VTY 0–4 allow Telnet with the line password, while VTY 5–15 need a local account and SSH. The \"password 7\" lines show that service password-encryption is on, which only obscures the passwords.",
+      "tr": "VTY 0–4 line şifresiyle Telnet'e izin verir, VTY 5–15 ise yerel hesap ve SSH ister. \"password 7\" satırları service password-encryption'ın açık olduğunu gösterir; bu sadece şifreleri gizler."
     },
     "status": "review"
   },
@@ -221,10 +223,12 @@
       }
     ],
     "hint": {
-      "en": "Type 5 is a hash; type 7 is reversible."
+      "en": "Type 5 is a hash; type 7 is reversible.",
+      "tr": "Type 5 bir hash'tir; type 7 geri çevrilebilir."
     },
     "explanation": {
-      "en": "The enable secret (type 5) overrides the enable password, and type 7 strings such as the guest password can be decoded with free tools. privilege 15 puts admin straight into privileged EXEC."
+      "en": "The enable secret (type 5) overrides the enable password, and type 7 strings such as the guest password can be decoded with free tools. privilege 15 puts admin straight into privileged EXEC.",
+      "tr": "Enable secret (type 5) enable password'ü geçersiz kılar; guest şifresi gibi type 7 metinler ücretsiz araçlarla çözülebilir. privilege 15, admin'i doğrudan privileged EXEC'e sokar."
     },
     "misconceptions": ["M-ENABLE-PASSWORD-VS-SECRET"],
     "status": "review"

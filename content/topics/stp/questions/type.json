@@ -26,7 +26,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'spanning-tree mode rapid-pvst' runs 802.1w per VLAN. Verify with 'show spanning-tree summary'."
+      "en": "'spanning-tree mode rapid-pvst' runs 802.1w per VLAN. Verify with 'show spanning-tree summary'.",
+      "tr": "'spanning-tree mode rapid-pvst' VLAN başına 802.1w çalıştırır. 'show spanning-tree summary' ile doğrula."
     },
     "status": "review"
   },
@@ -64,7 +65,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The root primary macro sets a priority that wins the election. Verify with 'show spanning-tree vlan {vid}'."
+      "en": "The root primary macro sets a priority that wins the election. Verify with 'show spanning-tree vlan {vid}'.",
+      "tr": "root primary makrosu seçimi kazanan bir priority ayarlar. 'show spanning-tree vlan {vid}' ile doğrula."
     },
     "status": "review"
   },
@@ -102,7 +104,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Root secondary sets priority 28672, so SW2 wins if the primary root fails while default switches (32768) lose. Verify with 'show spanning-tree vlan {vid}'."
+      "en": "Root secondary sets priority 28672, so SW2 wins if the primary root fails while default switches (32768) lose. Verify with 'show spanning-tree vlan {vid}'.",
+      "tr": "root secondary priority'yi 28672 yapar; böylece primary root çökerse SW2 kazanır, varsayılan switch'ler (32768) kaybeder. 'show spanning-tree vlan {vid}' ile doğrula."
     },
     "status": "review"
   },
@@ -144,7 +147,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The priority must be a multiple of 4096; {prio} is one. Verify with 'show spanning-tree vlan {vid}' (the Bridge ID adds {vid})."
+      "en": "The priority must be a multiple of 4096; {prio} is one. Verify with 'show spanning-tree vlan {vid}' (the Bridge ID adds {vid}).",
+      "tr": "Priority 4096'nın katı olmalıdır; {prio} öyledir. 'show spanning-tree vlan {vid}' ile doğrula (Bridge ID'ye {vid} eklenir)."
     },
     "misconceptions": ["M-STP-PRIORITY-STEP"],
     "status": "review"
@@ -177,7 +181,8 @@
       "order": "any"
     },
     "explanation": {
-      "en": "PortFast lets the printer's port forward at once; BPDU Guard err-disables it if a switch is ever plugged in. Verify with 'show spanning-tree interface <port> detail'."
+      "en": "PortFast lets the printer's port forward at once; BPDU Guard err-disables it if a switch is ever plugged in. Verify with 'show spanning-tree interface <port> detail'.",
+      "tr": "PortFast yazıcının portunun hemen forwarding'e geçmesini sağlar; oraya bir gün bir switch takılırsa BPDU Guard onu err-disable yapar. 'show spanning-tree interface <port> detail' ile doğrula."
     },
     "misconceptions": ["M-PORTFAST-ON-TRUNK"],
     "status": "review"
@@ -217,7 +222,8 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "Select the interface, then enable PortFast. Verify with 'show spanning-tree interface fa0/{p} detail'."
+      "en": "Select the interface, then enable PortFast. Verify with 'show spanning-tree interface fa0/{p} detail'.",
+      "tr": "Interface'i seç, sonra PortFast'i aç. 'show spanning-tree interface fa0/{p} detail' ile doğrula."
     },
     "status": "review"
   },
@@ -248,10 +254,12 @@
       "order": "any"
     },
     "hint": {
-      "en": "Both commands start with \"spanning-tree portfast\"."
+      "en": "Both commands start with \"spanning-tree portfast\".",
+      "tr": "İki komut da \"spanning-tree portfast\" ile başlar."
     },
     "explanation": {
-      "en": "The two global defaults cover every access port at once. Verify with 'show spanning-tree summary'."
+      "en": "The two global defaults cover every access port at once. Verify with 'show spanning-tree summary'.",
+      "tr": "İki global default her access portu bir kerede kapsar. 'show spanning-tree summary' ile doğrula."
     },
     "status": "review"
   },
@@ -288,10 +296,12 @@
       "order": "any"
     },
     "hint": {
-      "en": "Two global commands: one for the cause, one for the timer."
+      "en": "Two global commands: one for the cause, one for the timer.",
+      "tr": "İki global komut: biri sebep için, biri timer için."
     },
     "explanation": {
-      "en": "Enable recovery for the bpduguard cause and set the timer (default 300 s). Verify with 'show errdisable recovery'."
+      "en": "Enable recovery for the bpduguard cause and set the timer (default 300 s). Verify with 'show errdisable recovery'.",
+      "tr": "bpduguard sebebi için recovery'yi aç ve timer'ı ayarla (varsayılan 300 sn). 'show errdisable recovery' ile doğrula."
     },
     "misconceptions": ["M-ERRDISABLE-RECOVERY"],
     "status": "review"
@@ -336,7 +346,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The per-VLAN form changes the cost in one STP instance. Verify with 'show spanning-tree vlan {vid}'."
+      "en": "The per-VLAN form changes the cost in one STP instance. Verify with 'show spanning-tree vlan {vid}'.",
+      "tr": "VLAN başına biçim cost'u tek bir STP instance'ında değiştirir. 'show spanning-tree vlan {vid}' ile doğrula."
     },
     "status": "review"
   },
@@ -374,7 +385,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Without a VLAN the setting applies to every instance; values go in steps of 16. Verify with 'show spanning-tree' (Prio.Nbr column)."
+      "en": "Without a VLAN the setting applies to every instance; values go in steps of 16. Verify with 'show spanning-tree' (Prio.Nbr column).",
+      "tr": "VLAN belirtilmezse ayar her instance'a uygulanır; değerler 16'lık adımlarla gider. 'show spanning-tree' ile doğrula (Prio.Nbr sütunu)."
     },
     "status": "review"
   },
@@ -406,7 +418,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Root Guard blocks the port (root-inconsistent) when a superior BPDU arrives. Verify with 'show spanning-tree interface <port> detail'."
+      "en": "Root Guard blocks the port (root-inconsistent) when a superior BPDU arrives. Verify with 'show spanning-tree interface <port> detail'.",
+      "tr": "Superior bir BPDU gelince Root Guard portu bloklar (root-inconsistent). 'show spanning-tree interface <port> detail' ile doğrula."
     },
     "status": "review"
   },
@@ -438,10 +451,12 @@
       "order": "strict"
     },
     "hint": {
-      "en": "Filter, not guard."
+      "en": "Filter, not guard.",
+      "tr": "Guard değil, filter."
     },
     "explanation": {
-      "en": "The interface form of BPDU Filter turns STP off on that port, so use it with care. Verify with 'show spanning-tree interface <port> detail'."
+      "en": "The interface form of BPDU Filter turns STP off on that port, so use it with care. Verify with 'show spanning-tree interface <port> detail'.",
+      "tr": "BPDU Filter'ın interface biçimi o portta STP'yi kapatır, dikkatli kullan. 'show spanning-tree interface <port> detail' ile doğrula."
     },
     "status": "review"
   },
@@ -479,7 +494,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The vlan keyword limits the output to one STP instance."
+      "en": "The vlan keyword limits the output to one STP instance.",
+      "tr": "vlan anahtar kelimesi çıktıyı tek bir STP instance'ı ile sınırlar."
     },
     "status": "review"
   },
@@ -510,7 +526,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show spanning-tree summary' starts with the mode and lists the global defaults."
+      "en": "'show spanning-tree summary' starts with the mode and lists the global defaults.",
+      "tr": "'show spanning-tree summary' modla başlar ve global default'ları listeler."
     },
     "status": "review"
   },
@@ -548,7 +565,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The detail keyword adds the per-port features and BPDU counters."
+      "en": "The detail keyword adds the per-port features and BPDU counters.",
+      "tr": "detail anahtar kelimesi port başına özellikleri ve BPDU sayaçlarını ekler."
     },
     "status": "review"
   },
@@ -579,7 +597,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The err-disabled filter of 'show interfaces status' shows each err-disabled port and its cause."
+      "en": "The err-disabled filter of 'show interfaces status' shows each err-disabled port and its cause.",
+      "tr": "'show interfaces status'un err-disabled filtresi her err-disabled portu ve sebebini gösterir."
     },
     "misconceptions": ["M-ERRDISABLE-RECOVERY"],
     "status": "review"
@@ -611,7 +630,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show errdisable recovery' lists each cause as Enabled or Disabled and the timer interval."
+      "en": "'show errdisable recovery' lists each cause as Enabled or Disabled and the timer interval.",
+      "tr": "'show errdisable recovery' her sebebi Enabled veya Disabled olarak ve timer aralığını listeler."
     },
     "status": "review"
   },
@@ -642,7 +662,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "This list shows each err-disabled port and why, for example bpduguard."
+      "en": "This list shows each err-disabled port and why, for example bpduguard.",
+      "tr": "Bu liste her err-disabled portu ve nedenini gösterir, örneğin bpduguard."
     },
     "status": "review"
   },
@@ -673,7 +694,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "By default no cause recovers automatically, so the port stays down until you shut it and no shut it. show errdisable recovery shows the enabled causes and the interval."
+      "en": "By default no cause recovers automatically, so the port stays down until you shut it and no shut it. show errdisable recovery shows the enabled causes and the interval.",
+      "tr": "Varsayılan olarak hiçbir sebep otomatik düzelmez, bu yüzden port sen onu shut ve no shut yapana kadar kapalı kalır. show errdisable recovery açık sebepleri ve aralığı gösterir."
     },
     "status": "review"
   }

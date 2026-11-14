@@ -1,0 +1,102 @@
+[
+  {
+    "id": "ai-netops.generative",
+    "topicId": "ai-netops",
+    "kind": "fact",
+    "title": "Generative AI and its limits",
+    "purpose": {
+      "en": "Generative AI (a large language model, LLM) writes text, explanations or configuration from a prompt. It can be confidently wrong (hallucinate), for example invent a command, so check its output before using it: in a lab, against vendor documentation, or with show commands.",
+      "tr": "Generative AI (bir large language model, LLM) bir prompt'tan metin, açıklama veya konfigürasyon yazar. Kendinden emin şekilde yanlış olabilir (hallucination), örneğin olmayan bir komut uydurabilir; bu yüzden çıktısını kullanmadan önce kontrol et: bir lab'da, üretici dokümantasyonunda veya show komutlarıyla."
+    },
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ]
+  },
+  {
+    "id": "ai-netops.agentic",
+    "topicId": "ai-netops",
+    "kind": "fact",
+    "title": "Agentic AI",
+    "purpose": {
+      "en": "Agentic AI does more than answer: it plans steps toward a goal, uses tools (for example runs show commands or calls a controller API), looks at the results and decides the next step. Safe use limits what the agent may change and keeps a human approving changes.",
+      "tr": "Agentic AI sadece cevap vermekle kalmaz: bir hedefe doğru adımlar planlar, araçlar kullanır (örneğin show komutları çalıştırır veya bir controller API'sini çağırır), sonuçlara bakar ve sonraki adıma karar verir. Güvenli kullanımda agent'ın neyi değiştirebileceği sınırlanır ve değişiklikleri bir insan onaylar."
+    },
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ]
+  },
+  {
+    "id": "ai-netops.prompts",
+    "topicId": "ai-netops",
+    "kind": "fact",
+    "title": "Writing a good prompt",
+    "purpose": {
+      "en": "A good prompt gives the role, the context (device model, IOS version, topology, what you already checked), the exact task, the constraints and the output format. For example: \"You are a network engineer. On a Catalyst 9300 with IOS XE 17, OSPF neighbors stay in EXSTART. List the likely causes and the show commands to check each one.\"",
+      "tr": "İyi bir prompt rolü, bağlamı (cihaz modeli, IOS sürümü, topoloji, zaten kontrol ettiklerin), tam görevi, kısıtları ve çıktı formatını verir. Örneğin: \"You are a network engineer. On a Catalyst 9300 with IOS XE 17, OSPF neighbors stay in EXSTART. List the likely causes and the show commands to check each one.\""
+    },
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ]
+  },
+  {
+    "id": "ai-netops.privacy",
+    "topicId": "ai-netops",
+    "kind": "fact",
+    "title": "Data you must not share",
+    "purpose": {
+      "en": "Do not paste secrets (passwords, keys, SNMP communities, VPN pre-shared keys) or customer data into a public AI service. Remove or replace them first, or use a private model your company approved.",
+      "tr": "Public bir AI servisine gizli bilgileri (şifreler, key'ler, SNMP community'leri, VPN pre-shared key'leri) veya müşteri verilerini yapıştırma. Önce onları çıkar veya değiştir, ya da şirketinin onayladığı private bir model kullan."
+    },
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ]
+  },
+  {
+    "id": "ai-netops.aiops",
+    "topicId": "ai-netops",
+    "kind": "fact",
+    "title": "AI and ML in operations (AIOps)",
+    "purpose": {
+      "en": "Machine learning learns a baseline of normal behaviour and flags anomalies, predicts problems (for example a link that will fill up), correlates many logs and alerts into one incident, and suggests a likely root cause.",
+      "tr": "Machine learning normal davranışın bir baseline'ını öğrenir ve anormallikleri (anomaly) işaretler, sorunları tahmin eder (örneğin dolmak üzere olan bir bağlantı), birçok log ve alarmı tek bir olayda birleştirir (correlation) ve olası bir root cause önerir."
+    },
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ]
+  }
+]

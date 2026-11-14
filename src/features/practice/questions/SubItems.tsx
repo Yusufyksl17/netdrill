@@ -2,6 +2,7 @@ import { Check, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { Outcome, SubItem, SubResponse } from '@/core/content';
 import { cn } from '@/lib/utils';
+import { LocText } from '@/components/LocText';
 import { seededShuffle } from './shuffle';
 
 /**
@@ -120,7 +121,7 @@ function Choices({
             : isSel
               ? 'border-danger bg-danger/10'
               : 'opacity-60';
-        const fb = checked && isSel && !isRight ? item.optionFeedback?.[o.id]?.en : undefined;
+        const fb = checked && isSel && !isRight ? item.optionFeedback?.[o.id] : undefined;
         return (
           <button
             key={o.id}
@@ -137,7 +138,11 @@ function Choices({
             {checked && isSel && !isRight && <X className="size-4 shrink-0 text-danger" />}
             <span className="min-w-0 flex-1">
               <span className="block break-words">{o.text}</span>
-              {fb && <span className="mt-1 block text-sm text-muted">{fb}</span>}
+              {fb && (
+                <span className="mt-1 block text-sm text-muted">
+                  <LocText text={fb} />
+                </span>
+              )}
             </span>
           </button>
         );

@@ -36,17 +36,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "That is the subnet mask; ACLs use the inverse."
+        "en": "That is the subnet mask; ACLs use the inverse.",
+        "tr": "Bu subnet mask; ACL'ler tersini kullanır."
       },
       "c": {
-        "en": "0.0.0.0 matches one host."
+        "en": "0.0.0.0 matches one host.",
+        "tr": "0.0.0.0 tek bir host'la eşleşir."
       },
       "d": {
-        "en": "That matches any address."
+        "en": "That matches any address.",
+        "tr": "Bu her adresle eşleşir."
       }
     },
     "explanation": {
-      "en": "The wildcard is the inverse of the subnet mask: 255.255.255.0 → 0.0.0.255."
+      "en": "The wildcard is the inverse of the subnet mask: 255.255.255.0 → 0.0.0.255.",
+      "tr": "Wildcard, subnet mask'in tersidir: 255.255.255.0 → 0.0.0.255."
     },
     "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
@@ -88,17 +92,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "64 is the block size, not the wildcard."
+        "en": "64 is the block size, not the wildcard.",
+        "tr": "64 block size'dır, wildcard değil."
       },
       "c": {
-        "en": "That is the subnet mask."
+        "en": "That is the subnet mask.",
+        "tr": "Bu subnet mask."
       },
       "d": {
-        "en": "0.0.0.127 is a /25."
+        "en": "0.0.0.127 is a /25.",
+        "tr": "0.0.0.127 bir /25'tir."
       }
     },
     "explanation": {
-      "en": "/26 = 255.255.255.192; 255 − 192 = 63, so the wildcard is 0.0.0.63."
+      "en": "/26 = 255.255.255.192; 255 − 192 = 63, so the wildcard is 0.0.0.63.",
+      "tr": "/26 = 255.255.255.192; 255 − 192 = 63, yani wildcard 0.0.0.63."
     },
     "status": "review"
   },
@@ -138,7 +146,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "All bits must match, so only one address: the same as the host keyword."
+      "en": "All bits must match, so only one address: the same as the host keyword.",
+      "tr": "Bütün bitler eşleşmeli, yani sadece tek adres: host keyword'üyle aynı."
     },
     "status": "review"
   },
@@ -178,7 +187,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "ACLs are read top-down and stop at the first match."
+      "en": "ACLs are read top-down and stop at the first match.",
+      "tr": "ACL'ler yukarıdan aşağı okunur ve ilk eşleşmede durur."
     },
     "status": "review"
   },
@@ -218,7 +228,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Every ACL ends with an invisible deny any. An ACL with only deny lines blocks everything."
+      "en": "Every ACL ends with an invisible deny any. An ACL with only deny lines blocks everything.",
+      "tr": "Her ACL görünmez bir deny any ile biter. Sadece deny satırları olan bir ACL her şeyi engeller."
     },
     "misconceptions": ["M-ACL-IMPLICIT-DENY"],
     "status": "review"
@@ -259,7 +270,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "A standard ACL only sees the source. Near the source it would block that source from everywhere, not only from the protected destination."
+      "en": "A standard ACL only sees the source. Near the source it would block that source from everywhere, not only from the protected destination.",
+      "tr": "Standard ACL sadece source'u görür. Source'a yakın konursa o source'u sadece korunan hedeften değil, her yerden engeller."
     },
     "misconceptions": ["M-ACL-PLACEMENT"],
     "status": "review"
@@ -300,7 +312,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "An extended ACL can match the exact destination and port, so it can drop unwanted traffic as early as possible."
+      "en": "An extended ACL can match the exact destination and port, so it can drop unwanted traffic as early as possible.",
+      "tr": "Extended ACL tam hedefi ve port'u eşleyebilir, bu yüzden istenmeyen trafiği olabildiğince erken düşürebilir."
     },
     "misconceptions": ["M-ACL-PLACEMENT"],
     "status": "review"
@@ -341,7 +354,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "100–199 and 2000–2699 are extended; 1–99 and 1300–1999 are standard."
+      "en": "100–199 and 2000–2699 are extended; 1–99 and 1300–1999 are standard.",
+      "tr": "100–199 ve 2000–2699 extended; 1–99 ve 1300–1999 standard."
     },
     "status": "review"
   },
@@ -381,7 +395,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Packets from the LAN leave R1 through G0/1, so they are outbound on G0/1 (or inbound on G0/0)."
+      "en": "Packets from the LAN leave R1 through G0/1, so they are outbound on G0/1 (or inbound on G0/0).",
+      "tr": "LAN'dan gelen paketler R1'den G0/1 üzerinden çıkar, yani G0/1'de outbound'dur (veya G0/0'da inbound)."
     },
     "misconceptions": ["M-ACL-DIRECTION"],
     "status": "review"
@@ -422,7 +437,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Standard ACLs look only at the source address. Use an extended ACL for destination, protocol or port."
+      "en": "Standard ACLs look only at the source address. Use an extended ACL for destination, protocol or port.",
+      "tr": "Standard ACL'ler sadece source adrese bakar. Hedef, protokol veya port için extended ACL kullan."
     },
     "status": "review"
   },
@@ -462,7 +478,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Lines are kept in sequence-number order, so 15 goes between 10 and 20. This is the easy way to insert a line."
+      "en": "Lines are kept in sequence-number order, so 15 goes between 10 and 20. This is the easy way to insert a line.",
+      "tr": "Satırlar sequence number sırasına göre tutulur, bu yüzden 15, 10 ile 20'nin arasına girer. Araya satır eklemenin kolay yolu budur."
     },
     "status": "review"
   },
@@ -502,7 +519,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Only one IPv4 ACL per interface per direction: the new one replaces the old one."
+      "en": "Only one IPv4 ACL per interface per direction: the new one replaces the old one.",
+      "tr": "Her interface'te her yön için sadece bir IPv4 ACL olur: yenisi eskisinin yerine geçer."
     },
     "status": "review"
   }

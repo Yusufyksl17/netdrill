@@ -8,34 +8,40 @@
     "example": "channel-group 1 mode active",
     "title": "Bundle ports with LACP",
     "purpose": {
-      "en": "Puts the port into channel group N using LACP (802.3ad); IOS creates interface Port-channel N."
+      "en": "Puts the port into channel group N using LACP (802.3ad); IOS creates interface Port-channel N.",
+      "tr": "Portu LACP (802.3ad) ile channel group N'e koyar; IOS interface Port-channel N'i oluşturur."
     },
     "anatomy": [
       {
         "token": "1",
         "meaning": {
-          "en": "Channel group number = Port-channel number"
+          "en": "Channel group number = Port-channel number",
+          "tr": "Channel group numarası = Port-channel numarası"
         }
       },
       {
         "token": "active",
         "meaning": {
-          "en": "Sends LACP packets to start negotiation"
+          "en": "Sends LACP packets to start negotiation",
+          "tr": "Pazarlığı başlatmak için LACP paketleri gönderir"
         }
       },
       {
         "token": "passive",
         "meaning": {
-          "en": "Only answers LACP packets"
+          "en": "Only answers LACP packets",
+          "tr": "Sadece LACP paketlerine cevap verir"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "passive + passive never forms a channel."
+        "en": "passive + passive never forms a channel.",
+        "tr": "passive + passive asla channel oluşturmaz."
       },
       {
-        "en": "Usually typed in interface range mode so all members get the same command."
+        "en": "Usually typed in interface range mode so all members get the same command.",
+        "tr": "Genelde interface range modunda yazılır, böylece tüm üyeler aynı komutu alır."
       }
     ],
     "verifyWith": ["etherchannel.show-summary", "etherchannel.show-lacp-neighbor"],
@@ -55,28 +61,33 @@
     "example": "channel-group 2 mode desirable",
     "title": "Bundle ports with PAgP",
     "purpose": {
-      "en": "Puts the port into channel group N using Cisco's PAgP."
+      "en": "Puts the port into channel group N using Cisco's PAgP.",
+      "tr": "Portu Cisco'nun PAgP protokolüyle channel group N'e koyar."
     },
     "anatomy": [
       {
         "token": "desirable",
         "meaning": {
-          "en": "Sends PAgP packets to start negotiation"
+          "en": "Sends PAgP packets to start negotiation",
+          "tr": "Pazarlığı başlatmak için PAgP paketleri gönderir"
         }
       },
       {
         "token": "auto",
         "meaning": {
-          "en": "Only answers PAgP packets"
+          "en": "Only answers PAgP packets",
+          "tr": "Sadece PAgP paketlerine cevap verir"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "auto + auto never forms a channel."
+        "en": "auto + auto never forms a channel.",
+        "tr": "auto + auto asla channel oluşturmaz."
       },
       {
-        "en": "PAgP and LACP modes cannot be mixed on the two ends."
+        "en": "PAgP and LACP modes cannot be mixed on the two ends.",
+        "tr": "İki uçta PAgP ve LACP modları karıştırılamaz."
       }
     ],
     "verifyWith": ["etherchannel.show-summary", "etherchannel.show-pagp-neighbor"],
@@ -96,14 +107,17 @@
     "example": "channel-group 3 mode on",
     "title": "Static EtherChannel (mode on)",
     "purpose": {
-      "en": "Bundles the port without any negotiation protocol."
+      "en": "Bundles the port without any negotiation protocol.",
+      "tr": "Portu hiçbir pazarlık protokolü olmadan bundle'a ekler."
     },
     "gotchas": [
       {
-        "en": "Both ends must be on; on + active/desirable does not form a channel."
+        "en": "Both ends must be on; on + active/desirable does not form a channel.",
+        "tr": "İki uç da on olmalıdır; on + active/desirable channel oluşturmaz."
       },
       {
-        "en": "No protocol checks the other end, so a miscabled or misconfigured side can cause a loop."
+        "en": "No protocol checks the other end, so a miscabled or misconfigured side can cause a loop.",
+        "tr": "Karşı ucu hiçbir protokol kontrol etmez, bu yüzden yanlış kablolanmış veya yanlış ayarlanmış bir taraf loop'a yol açabilir."
       }
     ],
     "verifyWith": ["etherchannel.show-summary"],
@@ -123,14 +137,17 @@
     "example": "channel-protocol lacp",
     "title": "Restrict the EtherChannel protocol",
     "purpose": {
-      "en": "Limits the port to LACP or PAgP. It does not bundle the port."
+      "en": "Limits the port to LACP or PAgP. It does not bundle the port.",
+      "tr": "Portu LACP veya PAgP ile sınırlar. Portu bundle'a eklemez."
     },
     "gotchas": [
       {
-        "en": "Optional: the channel-group mode already implies the protocol."
+        "en": "Optional: the channel-group mode already implies the protocol.",
+        "tr": "İsteğe bağlı: channel-group modu protokolü zaten belirtir."
       },
       {
-        "en": "A later channel-group mode of the other protocol is rejected."
+        "en": "A later channel-group mode of the other protocol is rejected.",
+        "tr": "Sonradan diğer protokolün bir channel-group modu girilirse reddedilir."
       }
     ],
     "verifyWith": ["etherchannel.show-port-channel"],
@@ -150,11 +167,13 @@
     "example": "interface port-channel 1",
     "title": "Configure the Port-channel interface",
     "purpose": {
-      "en": "Enters the logical interface of the bundle; L2 settings (trunk, allowed VLANs) set here are copied to the members."
+      "en": "Enters the logical interface of the bundle; L2 settings (trunk, allowed VLANs) set here are copied to the members.",
+      "tr": "Bundle'ın mantıksal interface'ine girer; burada ayarlanan L2 ayarları (trunk, izin verilen VLAN'lar) üyelere kopyalanır."
     },
     "gotchas": [
       {
-        "en": "Create the bundle with channel-group on the members first, then configure the Port-channel."
+        "en": "Create the bundle with channel-group on the members first, then configure the Port-channel.",
+        "tr": "Önce üyelerde channel-group ile bundle'ı oluştur, sonra Port-channel'ı ayarla."
       }
     ],
     "verifyWith": ["etherchannel.show-summary", "etherchannel.show-port-channel"],
@@ -174,17 +193,21 @@
     "example": "port-channel load-balance src-dst-ip",
     "title": "Choose the EtherChannel hash",
     "purpose": {
-      "en": "Sets which addresses the switch hashes to pick a member link for each flow."
+      "en": "Sets which addresses the switch hashes to pick a member link for each flow.",
+      "tr": "Switch'in her flow için bir üye bağlantı seçerken hangi adresleri hash'leyeceğini ayarlar."
     },
     "defaults": {
-      "en": "src-mac on the Catalyst 2960 and 3560."
+      "en": "src-mac on the Catalyst 2960 and 3560.",
+      "tr": "Catalyst 2960 ve 3560'ta src-mac."
     },
     "gotchas": [
       {
-        "en": "Global: one method for all EtherChannels of the switch."
+        "en": "Global: one method for all EtherChannels of the switch.",
+        "tr": "Global: switch'in tüm EtherChannel'ları için tek yöntem."
       },
       {
-        "en": "One flow always uses one link; load balancing is per flow, not per frame."
+        "en": "One flow always uses one link; load balancing is per flow, not per frame.",
+        "tr": "Bir flow her zaman tek bir bağlantıyı kullanır; yük dağıtımı frame başına değil, flow başınadır."
       }
     ],
     "verifyWith": ["etherchannel.show-load-balance"],
@@ -204,14 +227,17 @@
     "example": "no switchport",
     "title": "Make a port a routed (L3) port",
     "purpose": {
-      "en": "Turns a multilayer switch port into a routed port, as used for the members of a Layer 3 EtherChannel."
+      "en": "Turns a multilayer switch port into a routed port, as used for the members of a Layer 3 EtherChannel.",
+      "tr": "Multilayer switch portunu routed porta çevirir; Layer 3 EtherChannel üyeleri için kullanılır."
     },
     "gotchas": [
       {
-        "en": "Only on multilayer switches (3560, 3650); the 2960 has no routed ports."
+        "en": "Only on multilayer switches (3560, 3650); the 2960 has no routed ports.",
+        "tr": "Sadece multilayer switch'lerde (3560, 3650); 2960'ta routed port yoktur."
       },
       {
-        "en": "For a Layer 3 EtherChannel, configure it on the members before channel-group; the IP address goes on the Port-channel."
+        "en": "For a Layer 3 EtherChannel, configure it on the members before channel-group; the IP address goes on the Port-channel.",
+        "tr": "Layer 3 EtherChannel için bunu üyelerde channel-group'tan önce ayarla; IP adresi Port-channel'a verilir."
       }
     ],
     "verifyWith": ["etherchannel.show-summary"],
@@ -231,10 +257,12 @@
     "example": "show etherchannel summary",
     "title": "EtherChannel summary",
     "purpose": {
-      "en": "One line per channel group: Port-channel, its flags, protocol and member ports with their flags."
+      "en": "One line per channel group: Port-channel, its flags, protocol and member ports with their flags.",
+      "tr": "Her channel group için bir satır: Port-channel, flag'leri, protokolü ve flag'leriyle üye portlar."
     },
     "lookFor": {
-      "en": "Po1(SU): S = Layer 2, R = Layer 3, U = in use, D = down. Members: (P) bundled, (I) stand-alone, (s) suspended, (D) down. The Protocol column shows LACP, PAgP or \"-\" for mode on."
+      "en": "Po1(SU): S = Layer 2, R = Layer 3, U = in use, D = down. Members: (P) bundled, (I) stand-alone, (s) suspended, (D) down. The Protocol column shows LACP, PAgP or \"-\" for mode on.",
+      "tr": "Po1(SU): S = Layer 2, R = Layer 3, U = kullanımda, D = down. Üyeler: (P) bundle'da, (I) stand-alone, (s) suspended, (D) down. Protocol sütunu LACP, PAgP veya mode on için \"-\" gösterir."
     },
     "examRefs": [
       {
@@ -252,10 +280,12 @@
     "example": "show etherchannel port-channel",
     "title": "Port-channel details",
     "purpose": {
-      "en": "Shows each Port-channel with its protocol, age and member ports."
+      "en": "Shows each Port-channel with its protocol, age and member ports.",
+      "tr": "Her Port-channel'ı protokolü, yaşı ve üye portlarıyla gösterir."
     },
     "lookFor": {
-      "en": "\"Protocol = LACP\" (or PAgP), \"Number of ports\", and the member ports with their mode (Active, Passive, Desirable …)."
+      "en": "\"Protocol = LACP\" (or PAgP), \"Number of ports\", and the member ports with their mode (Active, Passive, Desirable …).",
+      "tr": "\"Protocol = LACP\" (veya PAgP), \"Number of ports\" ve modlarıyla üye portlar (Active, Passive, Desirable …)."
     },
     "examRefs": [
       {
@@ -273,10 +303,12 @@
     "example": "show etherchannel load-balance",
     "title": "EtherChannel load-balancing method",
     "purpose": {
-      "en": "Shows the configured hash method."
+      "en": "Shows the configured hash method.",
+      "tr": "Ayarlı hash yöntemini gösterir."
     },
     "lookFor": {
-      "en": "The method under \"EtherChannel Load-Balancing Configuration\", e.g. src-dst-ip."
+      "en": "The method under \"EtherChannel Load-Balancing Configuration\", e.g. src-dst-ip.",
+      "tr": "\"EtherChannel Load-Balancing Configuration\" altındaki yöntem, örn. src-dst-ip."
     },
     "examRefs": [
       {
@@ -294,10 +326,12 @@
     "example": "show lacp neighbor",
     "title": "LACP neighbors",
     "purpose": {
-      "en": "Shows the LACP partner of each member port."
+      "en": "Shows the LACP partner of each member port.",
+      "tr": "Her üye portun LACP partner'ını gösterir."
     },
     "lookFor": {
-      "en": "One partner per member with its system ID and port; no partner means the other end does not speak LACP."
+      "en": "One partner per member with its system ID and port; no partner means the other end does not speak LACP.",
+      "tr": "Her üye için system ID ve portuyla bir partner; partner yoksa karşı uç LACP konuşmuyor demektir."
     },
     "examRefs": [
       {
@@ -315,10 +349,12 @@
     "example": "show pagp neighbor",
     "title": "PAgP neighbors",
     "purpose": {
-      "en": "Shows the PAgP partner of each member port."
+      "en": "Shows the PAgP partner of each member port.",
+      "tr": "Her üye portun PAgP partner'ını gösterir."
     },
     "lookFor": {
-      "en": "Partner name (hostname) and partner port for each member."
+      "en": "Partner name (hostname) and partner port for each member.",
+      "tr": "Her üye için partner adı (hostname) ve partner portu."
     },
     "examRefs": [
       {
@@ -333,7 +369,8 @@
     "kind": "fact",
     "title": "Which modes form a channel",
     "purpose": {
-      "en": "Forms: active + active, active + passive, desirable + desirable, desirable + auto, on + on. Does not form: passive + passive, auto + auto, LACP + PAgP, on + any negotiating mode."
+      "en": "Forms: active + active, active + passive, desirable + desirable, desirable + auto, on + on. Does not form: passive + passive, auto + auto, LACP + PAgP, on + any negotiating mode.",
+      "tr": "Oluşur: active + active, active + passive, desirable + desirable, desirable + auto, on + on. Oluşmaz: passive + passive, auto + auto, LACP + PAgP, on + herhangi bir pazarlık modu."
     },
     "examRefs": [
       {
@@ -348,7 +385,8 @@
     "kind": "fact",
     "title": "Member ports must match",
     "purpose": {
-      "en": "All members need the same speed and duplex and the same switchport settings (access VLAN, or trunk mode, native and allowed VLANs). A mismatched member is suspended (s) or left stand-alone (I)."
+      "en": "All members need the same speed and duplex and the same switchport settings (access VLAN, or trunk mode, native and allowed VLANs). A mismatched member is suspended (s) or left stand-alone (I).",
+      "tr": "Tüm üyelerin aynı speed ve duplex'e ve aynı switchport ayarlarına (access VLAN veya trunk modu, native ve izin verilen VLAN'lar) ihtiyacı vardır. Uyuşmayan bir üye suspended (s) olur veya stand-alone (I) kalır."
     },
     "examRefs": [
       {
@@ -363,7 +401,8 @@
     "kind": "fact",
     "title": "Why EtherChannel",
     "purpose": {
-      "en": "STP sees the bundle as one link, so all members forward instead of blocking; bandwidth adds up and losing one member does not change the STP topology."
+      "en": "STP sees the bundle as one link, so all members forward instead of blocking; bandwidth adds up and losing one member does not change the STP topology.",
+      "tr": "STP bundle'ı tek bir bağlantı olarak görür; tüm üyeler bloklanmak yerine trafik iletir. Bandwidth toplanır ve bir üyenin kopması STP topolojisini değiştirmez."
     },
     "examRefs": [
       {

@@ -88,7 +88,8 @@
       }
     ],
     "explanation": {
-      "en": "Gi0/1 is trusted (no limit). Fa0/1 has the default 15 pps and Fa0/2 a configured 30; going over the limit err-disables the port."
+      "en": "Gi0/1 is trusted (no limit). Fa0/1 has the default 15 pps and Fa0/2 a configured 30; going over the limit err-disables the port.",
+      "tr": "Gi0/1 trusted (limit yok). Fa0/1'de default 15 pps, Fa0/2'de yapılandırılmış 30 var; limiti aşmak port'u err-disable eder."
     },
     "status": "review"
   }

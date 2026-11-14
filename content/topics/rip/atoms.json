@@ -8,16 +8,29 @@
     "example": "router rip",
     "title": "Start RIP",
     "purpose": {
-      "en": "Starts the RIP process and enters router configuration mode, R1(config-router)#."
+      "en": "Starts the RIP process and enters router configuration mode, R1(config-router)#.",
+      "tr": "RIP process'ini başlatır ve router configuration moduna, R1(config-router)#, girer."
     },
     "gotchas": [
-      { "en": "RIP has no process ID or AS number, unlike 'router ospf 1' or 'router eigrp 100'." },
-      { "en": "Exists only on routers and Layer 3 switches." }
+      {
+        "en": "RIP has no process ID or AS number, unlike 'router ospf 1' or 'router eigrp 100'.",
+        "tr": "RIP'in 'router ospf 1' veya 'router eigrp 100' gibi bir process ID'si veya AS numarası yoktur."
+      },
+      {
+        "en": "Exists only on routers and Layer 3 switches.",
+        "tr": "Sadece router'larda ve Layer 3 switch'lerde vardır."
+      }
     ],
     "verifyWith": ["ospf.show-ip-protocols"],
     "examRefs": [
-      { "version": "v1.1", "code": "3.1" },
-      { "version": "v1.1", "code": "3.2" }
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
     ]
   },
   {
@@ -29,13 +42,20 @@
     "example": "version 2",
     "title": "Use RIP version 2",
     "purpose": {
-      "en": "Makes RIP send and receive version 2 updates: classless (with masks) and sent to multicast 224.0.0.9."
+      "en": "Makes RIP send and receive version 2 updates: classless (with masks) and sent to multicast 224.0.0.9.",
+      "tr": "RIP'in version 2 update'leri gönderip almasını sağlar: classless (mask'lı) ve multicast 224.0.0.9'a gönderilir."
     },
     "defaults": {
-      "en": "Without the command RIP sends version 1 and accepts version 1 and 2."
+      "en": "Without the command RIP sends version 1 and accepts version 1 and 2.",
+      "tr": "Komut olmadan RIP version 1 gönderir, version 1 ve 2'yi kabul eder."
     },
     "verifyWith": ["ospf.show-ip-protocols"],
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ]
   },
   {
     "id": "rip.auto-summary",
@@ -46,10 +66,16 @@
     "example": "no auto-summary",
     "title": "Turn off automatic summarisation",
     "purpose": {
-      "en": "'no auto-summary' stops RIP from summarising subnets to their classful network at major network boundaries, so discontiguous subnets work."
+      "en": "'no auto-summary' stops RIP from summarising subnets to their classful network at major network boundaries, so discontiguous subnets work.",
+      "tr": "'no auto-summary', RIP'in major network sınırlarında subnet'leri classful network'lerine özetlemesini durdurur; böylece bitişik olmayan (discontiguous) subnet'ler çalışır."
     },
     "verifyWith": ["ospf.show-ip-protocols"],
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ]
   },
   {
     "id": "rip.network",
@@ -60,19 +86,31 @@
     "example": "network 10.0.0.0",
     "title": "Enable RIP on interfaces",
     "purpose": {
-      "en": "Enables RIP on every interface inside the classful network and advertises those interfaces' subnets."
+      "en": "Enables RIP on every interface inside the classful network and advertises those interfaces' subnets.",
+      "tr": "Classful network içindeki her interface'te RIP'i açar ve o interface'lerin subnet'lerini duyurur."
     },
     "anatomy": [
       {
         "token": "10.0.0.0",
-        "meaning": { "en": "Classful network (class A here); no mask or wildcard" }
+        "meaning": {
+          "en": "Classful network (class A here); no mask or wildcard",
+          "tr": "Classful network (burada class A); mask veya wildcard yok"
+        }
       }
     ],
     "gotchas": [
-      { "en": "There is no wildcard: 'network 172.16.1.0' is stored as 'network 172.16.0.0'." }
+      {
+        "en": "There is no wildcard: 'network 172.16.1.0' is stored as 'network 172.16.0.0'.",
+        "tr": "Wildcard yoktur: 'network 172.16.1.0', 'network 172.16.0.0' olarak saklanır."
+      }
     ],
     "verifyWith": ["ospf.show-ip-protocols", "rip.show-ip-route-rip"],
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ]
   },
   {
     "id": "rip.passive-interface",
@@ -83,15 +121,22 @@
     "example": "passive-interface g0/0",
     "title": "Stop RIP updates on an interface",
     "purpose": {
-      "en": "Stops RIP from sending updates out of an interface, such as a LAN with only hosts. The interface's subnet is still advertised to neighbours."
+      "en": "Stops RIP from sending updates out of an interface, such as a LAN with only hosts. The interface's subnet is still advertised to neighbours.",
+      "tr": "RIP'in bir interface'ten update göndermesini durdurur, örneğin sadece host'ların olduğu bir LAN. Interface'in subnet'i komşulara yine duyurulur."
     },
     "gotchas": [
       {
-        "en": "On a link to another RIP router it stops that router from learning routes from you."
+        "en": "On a link to another RIP router it stops that router from learning routes from you.",
+        "tr": "Başka bir RIP router'ına giden bağlantıda, o router'ın senden route öğrenmesini engeller."
       }
     ],
     "verifyWith": ["ospf.show-ip-protocols"],
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ]
   },
   {
     "id": "rip.default-information",
@@ -102,10 +147,16 @@
     "example": "default-information originate",
     "title": "Advertise a default route in RIP",
     "purpose": {
-      "en": "Advertises a default route to the other RIP routers, typically from the edge router that has a static default route to the ISP."
+      "en": "Advertises a default route to the other RIP routers, typically from the edge router that has a static default route to the ISP.",
+      "tr": "Diğer RIP router'larına bir default route duyurur; genelde ISP'ye static default route'u olan edge router'dan."
     },
     "verifyWith": ["rip.show-ip-route-rip"],
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ]
   },
   {
     "id": "rip.show-ip-route-rip",
@@ -115,11 +166,20 @@
     "syntax": "show ip route rip",
     "example": "show ip route rip",
     "title": "Show RIP routes",
-    "purpose": { "en": "Lists only the routes learned through RIP." },
-    "lookFor": {
-      "en": "Code 'R', [120/hops] (AD 120, metric = hop count), the next hop after 'via' and the time since the last update."
+    "purpose": {
+      "en": "Lists only the routes learned through RIP.",
+      "tr": "Sadece RIP ile öğrenilen route'ları listeler."
     },
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+    "lookFor": {
+      "en": "Code 'R', [120/hops] (AD 120, metric = hop count), the next hop after 'via' and the time since the last update.",
+      "tr": "Kod 'R', [120/hops] (AD 120, metric = hop sayısı), 'via'dan sonraki next hop ve son update'ten bu yana geçen süre."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ]
   },
   {
     "id": "rip.metric",
@@ -127,9 +187,15 @@
     "kind": "fact",
     "title": "RIP metric: hop count",
     "purpose": {
-      "en": "RIP's metric is the number of routers to cross (hop count), ignoring bandwidth. The maximum is 15 hops; 16 means unreachable."
+      "en": "RIP's metric is the number of routers to cross (hop count), ignoring bandwidth. The maximum is 15 hops; 16 means unreachable.",
+      "tr": "RIP'in metric'i geçilecek router sayısıdır (hop count); bandwidth'i dikkate almaz. Maksimum 15 hop'tur; 16 ulaşılamaz (unreachable) demektir."
     },
-    "examRefs": [{ "version": "v1.1", "code": "3.2" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ]
   },
   {
     "id": "rip.admin-distance",
@@ -137,9 +203,15 @@
     "kind": "fact",
     "title": "RIP administrative distance",
     "purpose": {
-      "en": "RIP routes have AD 120, so OSPF (110), EIGRP (90) and static routes (1) win over RIP for the same prefix."
+      "en": "RIP routes have AD 120, so OSPF (110), EIGRP (90) and static routes (1) win over RIP for the same prefix.",
+      "tr": "RIP route'larının AD'si 120'dir; aynı prefix için OSPF (110), EIGRP (90) ve static route'lar (1) RIP'i yener."
     },
-    "examRefs": [{ "version": "v1.1", "code": "3.2" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ]
   },
   {
     "id": "rip.timers",
@@ -147,9 +219,15 @@
     "kind": "fact",
     "title": "RIP timers and transport",
     "purpose": {
-      "en": "RIP sends its full table every 30 seconds over UDP port 520. A route is invalid after 180 seconds, held down for 180 and flushed after 240."
+      "en": "RIP sends its full table every 30 seconds over UDP port 520. A route is invalid after 180 seconds, held down for 180 and flushed after 240.",
+      "tr": "RIP tüm tablosunu her 30 saniyede UDP port 520 üzerinden gönderir. Bir route 180 saniye sonra invalid olur, 180 saniye hold-down'da tutulur ve 240 saniyede silinir (flush)."
     },
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ]
   },
   {
     "id": "rip.versions",
@@ -157,9 +235,15 @@
     "kind": "fact",
     "title": "RIPv1 and RIPv2",
     "purpose": {
-      "en": "RIPv1 is classful and broadcasts its updates. RIPv2 is classless (it carries the mask), sends to multicast 224.0.0.9 and supports authentication."
+      "en": "RIPv1 is classful and broadcasts its updates. RIPv2 is classless (it carries the mask), sends to multicast 224.0.0.9 and supports authentication.",
+      "tr": "RIPv1 classful'dır ve update'lerini broadcast eder. RIPv2 classless'tır (mask taşır), multicast 224.0.0.9'a gönderir ve authentication destekler."
     },
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ]
   },
   {
     "id": "rip.loop-prevention",
@@ -167,8 +251,14 @@
     "kind": "fact",
     "title": "RIP loop prevention",
     "purpose": {
-      "en": "As a distance-vector protocol, RIP prevents loops with split horizon, route poisoning (metric 16), poison reverse, hold-down timers and triggered updates."
+      "en": "As a distance-vector protocol, RIP prevents loops with split horizon, route poisoning (metric 16), poison reverse, hold-down timers and triggered updates.",
+      "tr": "Distance-vector bir protokol olarak RIP loop'ları split horizon, route poisoning (metric 16), poison reverse, hold-down timer'ları ve triggered update'lerle önler."
     },
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }]
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ]
   }
 ]

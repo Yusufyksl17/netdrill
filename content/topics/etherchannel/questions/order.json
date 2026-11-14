@@ -37,10 +37,12 @@
     ],
     "distractors": ["channel-group {grp} mode desirable", "channel-protocol pagp"],
     "hint": {
-      "en": "Members first, then the logical interface."
+      "en": "Members first, then the logical interface.",
+      "tr": "Önce üyeler, sonra mantıksal interface."
     },
     "explanation": {
-      "en": "Members join the channel first; then the trunk setting on the Port-channel is copied to both members. Verify with 'show etherchannel summary' and 'show interfaces trunk'."
+      "en": "Members join the channel first; then the trunk setting on the Port-channel is copied to both members. Verify with 'show etherchannel summary' and 'show interfaces trunk'.",
+      "tr": "Üyeler önce channel'a katılır; sonra Port-channel'daki trunk ayarı iki üyeye de kopyalanır. 'show etherchannel summary' ve 'show interfaces trunk' ile doğrula."
     },
     "misconceptions": ["M-EC-ORDER"],
     "status": "review"
@@ -103,10 +105,12 @@
     ],
     "distractors": ["switchport mode trunk", "switchport trunk encapsulation dot1q"],
     "hint": {
-      "en": "Routed members, then the bundle, then the address."
+      "en": "Routed members, then the bundle, then the address.",
+      "tr": "Routed üyeler, sonra bundle, sonra adres."
     },
     "explanation": {
-      "en": "Members become routed ports first, then join the channel; the IP address goes on the Port-channel. Verify with 'show etherchannel summary' (Po1(RU))."
+      "en": "Members become routed ports first, then join the channel; the IP address goes on the Port-channel. Verify with 'show etherchannel summary' (Po1(RU)).",
+      "tr": "Üyeler önce routed port olur, sonra channel'a katılır; IP adresi Port-channel'a verilir. 'show etherchannel summary' ile doğrula (Po1(RU))."
     },
     "status": "review"
   }

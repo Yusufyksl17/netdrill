@@ -38,7 +38,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ntp server makes R2 an NTP client."
+      "en": "ntp server makes R2 an NTP client.",
+      "tr": "ntp server, R2'yi NTP client yapar."
     },
     "status": "review"
   },
@@ -81,7 +82,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "prefer makes this server the first choice."
+      "en": "prefer makes this server the first choice.",
+      "tr": "prefer bu server'ı ilk tercih yapar."
     },
     "status": "review"
   },
@@ -119,7 +121,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ntp master <stratum> serves the local time."
+      "en": "ntp master <stratum> serves the local time.",
+      "tr": "ntp master <stratum> local zamanı sunar."
     },
     "status": "review"
   },
@@ -162,7 +165,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ntp peer lets the two devices sync in either direction."
+      "en": "ntp peer lets the two devices sync in either direction.",
+      "tr": "ntp peer iki cihazın her iki yönde de senkronize olmasını sağlar."
     },
     "status": "review"
   },
@@ -194,7 +198,8 @@
       "alternatives": [["ntp source loopback 0"]]
     },
     "explanation": {
-      "en": "ntp source picks the interface whose address NTP uses."
+      "en": "ntp source picks the interface whose address NTP uses.",
+      "tr": "ntp source, NTP'nin adresini kullanacağı interface'i seçer."
     },
     "status": "review"
   },
@@ -225,7 +230,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ntp update-calendar keeps the hardware clock right for after a reload."
+      "en": "ntp update-calendar keeps the hardware clock right for after a reload.",
+      "tr": "ntp update-calendar, reload sonrası için hardware clock'u doğru tutar."
     },
     "status": "review"
   },
@@ -257,7 +263,8 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "The key, the trust and the switch that turns checking on."
+      "en": "The key, the trust and the switch that turns checking on.",
+      "tr": "Key, güven ve kontrolü açan anahtar."
     },
     "status": "review"
   },
@@ -294,7 +301,8 @@
       "nameCase": "insensitive"
     },
     "explanation": {
-      "en": "clock set <time> <day> <month> <year>, in privileged EXEC mode."
+      "en": "clock set <time> <day> <month> <year>, in privileged EXEC mode.",
+      "tr": "clock set <time> <day> <month> <year>, privileged EXEC modunda."
     },
     "status": "review"
   },
@@ -326,7 +334,8 @@
       "nameCase": "insensitive"
     },
     "explanation": {
-      "en": "clock timezone <name> <offset> is a global command."
+      "en": "clock timezone <name> <offset> is a global command.",
+      "tr": "clock timezone <name> <offset> global bir komuttur."
     },
     "status": "review"
   },
@@ -357,7 +366,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The server marked * is the one R2 follows."
+      "en": "The server marked * is the one R2 follows.",
+      "tr": "* ile işaretli server, R2'nin takip ettiği server'dır."
     },
     "status": "review"
   },
@@ -388,7 +398,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ntp status starts with \"Clock is synchronized, stratum …\"."
+      "en": "show ntp status starts with \"Clock is synchronized, stratum …\".",
+      "tr": "show ntp status \"Clock is synchronized, stratum …\" ile başlar."
     },
     "status": "review"
   },
@@ -419,7 +430,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "detail adds \"Time source is NTP\" (or user configuration)."
+      "en": "detail adds \"Time source is NTP\" (or user configuration).",
+      "tr": "detail \"Time source is NTP\" (veya user configuration) satırını ekler."
     },
     "status": "review"
   }

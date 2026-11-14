@@ -117,10 +117,12 @@
       }
     ],
     "hint": {
-      "en": "Inside local = private, inside global = public."
+      "en": "Inside local = private, inside global = public.",
+      "tr": "Inside local = private, inside global = public."
     },
     "explanation": {
-      "en": "Two hosts share 203.0.113.5 (PAT), told apart by port: the second gets a new port because 51034 is taken. The --- line is a static mapping, which exists even with no traffic."
+      "en": "Two hosts share 203.0.113.5 (PAT), told apart by port: the second gets a new port because 51034 is taken. The --- line is a static mapping, which exists even with no traffic.",
+      "tr": "İki host 203.0.113.5'i paylaşıyor (PAT), port ile ayrılıyorlar: ikincisi yeni bir port alır çünkü 51034 dolu. --- satırı static bir eşlemedir, trafik olmasa da vardır."
     },
     "status": "review"
   }

@@ -40,7 +40,8 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "ipconfig shows address, mask and gateway; DNS, MAC and lease need /all."
+      "en": "ipconfig shows address, mask and gateway; DNS, MAC and lease need /all.",
+      "tr": "ipconfig adres, mask ve gateway'i gösterir; DNS, MAC ve lease için /all gerekir."
     },
     "status": "review"
   },
@@ -85,7 +86,8 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "macOS uses Unix tools: ifconfig, netstat -rn, traceroute, arp -a."
+      "en": "macOS uses Unix tools: ifconfig, netstat -rn, traceroute, arp -a.",
+      "tr": "macOS Unix araçlarını kullanır: ifconfig, netstat -rn, traceroute, arp -a."
     },
     "status": "review"
   }

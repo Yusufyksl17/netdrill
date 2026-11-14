@@ -8,28 +8,33 @@
     "example": "standby 1 ip 192.168.1.1",
     "title": "Join an HSRP group with a virtual IP",
     "purpose": {
-      "en": "Puts the interface in HSRP group <group> and sets the virtual IP that hosts use as their default gateway."
+      "en": "Puts the interface in HSRP group <group> and sets the virtual IP that hosts use as their default gateway.",
+      "tr": "Interface'i HSRP group <group>'a koyar ve host'ların default gateway olarak kullandığı sanal IP'yi ayarlar."
     },
     "anatomy": [
       {
         "token": "1",
         "meaning": {
-          "en": "Group number; the same on both routers"
+          "en": "Group number; the same on both routers",
+          "tr": "Group numarası; iki router'da da aynı"
         }
       },
       {
         "token": "192.168.1.1",
         "meaning": {
-          "en": "Virtual gateway address, not on any real interface"
+          "en": "Virtual gateway address, not on any real interface",
+          "tr": "Sanal gateway adresi, hiçbir gerçek interface'te değil"
         }
       }
     ],
     "defaults": {
-      "en": "Group 0 when no number is given."
+      "en": "Group 0 when no number is given.",
+      "tr": "Numara verilmezse group 0."
     },
     "gotchas": [
       {
-        "en": "The virtual IP must be in the interface's subnet but different from both routers' real addresses."
+        "en": "The virtual IP must be in the interface's subnet but different from both routers' real addresses.",
+        "tr": "Sanal IP interface'in subnet'inde olmalı ama iki router'ın gerçek adreslerinden farklı olmalıdır."
       }
     ],
     "verifyWith": ["fhrp.show-standby-brief", "fhrp.show-standby"],
@@ -49,10 +54,12 @@
     "example": "standby 1 priority 110",
     "title": "Set the HSRP priority",
     "purpose": {
-      "en": "The router with the highest priority becomes active. On a tie, the highest interface IP wins."
+      "en": "The router with the highest priority becomes active. On a tie, the highest interface IP wins.",
+      "tr": "En yüksek priority'li router active olur. Eşitlikte en yüksek interface IP'si kazanır."
     },
     "defaults": {
-      "en": "Priority 100."
+      "en": "Priority 100.",
+      "tr": "Priority 100."
     },
     "verifyWith": ["fhrp.show-standby-brief"],
     "examRefs": [
@@ -71,10 +78,12 @@
     "example": "standby 1 preempt",
     "title": "Let a better router take over",
     "purpose": {
-      "en": "Lets a router with a higher priority take the active role back from the current active router."
+      "en": "Lets a router with a higher priority take the active role back from the current active router.",
+      "tr": "Daha yüksek priority'li bir router'ın active rolünü mevcut active router'dan geri almasını sağlar."
     },
     "defaults": {
-      "en": "Off: without preempt, the active router keeps its role even when a higher-priority router comes up."
+      "en": "Off: without preempt, the active router keeps its role even when a higher-priority router comes up.",
+      "tr": "Kapalı: preempt olmadan, daha yüksek priority'li bir router açılsa bile active router rolünü korur."
     },
     "verifyWith": ["fhrp.show-standby-brief"],
     "examRefs": [
@@ -93,14 +102,17 @@
     "example": "standby version 2",
     "title": "Choose the HSRP version",
     "purpose": {
-      "en": "Version 2 allows group numbers up to 4095, supports IPv6 and uses multicast 224.0.0.102 instead of 224.0.0.2."
+      "en": "Version 2 allows group numbers up to 4095, supports IPv6 and uses multicast 224.0.0.102 instead of 224.0.0.2.",
+      "tr": "Version 2, 4095'e kadar group numarasına izin verir, IPv6 destekler ve 224.0.0.2 yerine multicast 224.0.0.102 kullanır."
     },
     "defaults": {
-      "en": "Version 1."
+      "en": "Version 1.",
+      "tr": "Version 1."
     },
     "gotchas": [
       {
-        "en": "Both routers must run the same version."
+        "en": "Both routers must run the same version.",
+        "tr": "İki router da aynı sürümü çalıştırmalıdır."
       }
     ],
     "verifyWith": ["fhrp.show-standby"],
@@ -120,10 +132,12 @@
     "example": "standby 1 timers 1 4",
     "title": "Change the HSRP timers",
     "purpose": {
-      "en": "Sets how often hellos are sent and how long to wait before the peer is declared down."
+      "en": "Sets how often hellos are sent and how long to wait before the peer is declared down.",
+      "tr": "Hello'ların ne sıklıkla gönderileceğini ve karşı tarafı down saymadan önce ne kadar bekleneceğini ayarlar."
     },
     "defaults": {
-      "en": "Hello 3 seconds, hold 10 seconds."
+      "en": "Hello 3 seconds, hold 10 seconds.",
+      "tr": "Hello 3 saniye, hold 10 saniye."
     },
     "verifyWith": ["fhrp.show-standby"],
     "examRefs": [
@@ -142,10 +156,12 @@
     "example": "show standby brief",
     "title": "Show HSRP in one line per group",
     "purpose": {
-      "en": "Shows each HSRP group: priority, preempt, state, the active and standby routers and the virtual IP."
+      "en": "Shows each HSRP group: priority, preempt, state, the active and standby routers and the virtual IP.",
+      "tr": "Her HSRP group'unu gösterir: priority, preempt, state, active ve standby router'lar ve sanal IP."
     },
     "lookFor": {
-      "en": "State Active or Standby; \"local\" = this router; P = preempt configured; the Virtual IP column."
+      "en": "State Active or Standby; \"local\" = this router; P = preempt configured; the Virtual IP column.",
+      "tr": "State Active veya Standby; \"local\" = bu router; P = preempt ayarlı; Virtual IP sütunu."
     },
     "examRefs": [
       {
@@ -163,10 +179,12 @@
     "example": "show standby",
     "title": "Show the HSRP details",
     "purpose": {
-      "en": "Shows the state, virtual IP and MAC, timers, preemption and the other router for every group."
+      "en": "Shows the state, virtual IP and MAC, timers, preemption and the other router for every group.",
+      "tr": "Her group için state, sanal IP ve MAC, timer'lar, preemption ve diğer router'ı gösterir."
     },
     "lookFor": {
-      "en": "\"State is Active\", \"Virtual IP address is …\", \"Active virtual MAC address is 0000.0c07.acXX\", \"Preemption enabled\"."
+      "en": "\"State is Active\", \"Virtual IP address is …\", \"Active virtual MAC address is 0000.0c07.acXX\", \"Preemption enabled\".",
+      "tr": "\"State is Active\", \"Virtual IP address is …\", \"Active virtual MAC address is 0000.0c07.acXX\", \"Preemption enabled\"."
     },
     "examRefs": [
       {
@@ -181,7 +199,8 @@
     "kind": "fact",
     "title": "Why a first hop redundancy protocol",
     "purpose": {
-      "en": "Hosts have one default gateway. An FHRP lets two or more routers share a virtual IP and MAC, so when the active router fails another takes over and hosts keep the same gateway setting."
+      "en": "Hosts have one default gateway. An FHRP lets two or more routers share a virtual IP and MAC, so when the active router fails another takes over and hosts keep the same gateway setting.",
+      "tr": "Host'ların tek bir default gateway'i vardır. Bir FHRP, iki veya daha fazla router'ın bir sanal IP ve MAC'i paylaşmasını sağlar; active router çökünce başkası devralır ve host'lar aynı gateway ayarını kullanmaya devam eder."
     },
     "examRefs": [
       {
@@ -196,7 +215,8 @@
     "kind": "fact",
     "title": "HSRP facts",
     "purpose": {
-      "en": "Cisco proprietary. One active router forwards, one standby waits, others listen. Default priority 100, preempt off, hello 3 s, hold 10 s. Version 1 sends to 224.0.0.2 with virtual MAC 0000.0c07.acXX (XX = group in hex); version 2 sends to 224.0.0.102 with 0000.0c9f.fXXX. UDP port 1985."
+      "en": "Cisco proprietary. One active router forwards, one standby waits, others listen. Default priority 100, preempt off, hello 3 s, hold 10 s. Version 1 sends to 224.0.0.2 with virtual MAC 0000.0c07.acXX (XX = group in hex); version 2 sends to 224.0.0.102 with 0000.0c9f.fXXX. UDP port 1985.",
+      "tr": "Cisco'ya özel (proprietary). Bir active router trafiği iletir, bir standby bekler, diğerleri dinler. Varsayılan priority 100, preempt kapalı, hello 3 sn, hold 10 sn. Version 1, 224.0.0.2'ye gönderir, sanal MAC 0000.0c07.acXX (XX = hex group); version 2, 224.0.0.102'ye gönderir, MAC 0000.0c9f.fXXX. UDP port 1985."
     },
     "examRefs": [
       {
@@ -211,12 +231,33 @@
     "kind": "fact",
     "title": "VRRP and GLBP",
     "purpose": {
-      "en": "VRRP is the open standard (RFC 5798): one master and backups, preempt on by default, virtual MAC 0000.5e00.01XX, multicast 224.0.0.18. GLBP is Cisco proprietary and load-balances: one AVG answers ARP with the virtual MACs of up to four AVFs that all forward."
+      "en": "VRRP is the open standard (RFC 5798): one master and backups, preempt on by default, virtual MAC 0000.5e00.01XX, multicast 224.0.0.18. GLBP is Cisco proprietary and load-balances: one AVG answers ARP with the virtual MACs of up to four AVFs that all forward.",
+      "tr": "VRRP açık standarttır (RFC 5798): bir master ve backup'lar, preempt varsayılan olarak açık, sanal MAC 0000.5e00.01XX, multicast 224.0.0.18. GLBP Cisco'ya özeldir ve yük dağıtır: bir AVG, ARP'lere hepsi trafik ileten en fazla dört AVF'nin sanal MAC'leriyle cevap verir."
     },
     "examRefs": [
       {
         "version": "v1.1",
         "code": "3.5"
+      }
+    ]
+  },
+  {
+    "id": "fhrp.vrrp-status",
+    "topicId": "fhrp",
+    "kind": "fact",
+    "title": "VRRP states and status",
+    "purpose": {
+      "en": "A VRRP router is in the Initialize, Backup or Master state. The master forwards traffic for the virtual IP; the backups take over when the master's advertisements stop. The virtual IP may be a real interface address of one router (the IP address owner, priority 255).",
+      "tr": "Bir VRRP router Initialize, Backup veya Master durumundadır. Master sanal IP için trafiği iletir; master'ın advertisement'ları kesilince backup'lar devralır. Sanal IP, bir router'ın gerçek interface adresi olabilir (IP address owner, priority 255)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "3.4"
       }
     ]
   }

@@ -1,0 +1,70 @@
+[
+  {
+    "id": "automation.rest.match.101",
+    "rev": 1,
+    "type": "match",
+    "topicId": "automation",
+    "atoms": ["automation.rest"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "stem": "Match each HTTP method with its CRUD action.",
+    "pairs": [
+      {
+        "left": "POST",
+        "right": "Create"
+      },
+      {
+        "left": "GET",
+        "right": "Read"
+      },
+      {
+        "left": "PUT",
+        "right": "Update (replace)"
+      },
+      {
+        "left": "DELETE",
+        "right": "Delete"
+      }
+    ],
+    "explanation": {
+      "en": "CRUD maps to POST, GET, PUT/PATCH and DELETE.",
+      "tr": "CRUD, POST, GET, PUT/PATCH ve DELETE'e karşılık gelir."
+    },
+    "status": "review"
+  }
+]

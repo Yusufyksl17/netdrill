@@ -200,7 +200,8 @@
     ],
     "commandProfile": ["cli-basics", "l2-access-trunk"],
     "explanation": {
-      "en": "`switchport mode trunk` makes the port trunk without DTP negotiation. The native VLAN must match on both ends, or untagged frames land in the wrong VLAN (CDP reports a native VLAN mismatch). The allowed list without `add` replaces the default (all VLANs); type the VLANs without spaces after the commas. Check with `show interfaces trunk`."
+      "en": "`switchport mode trunk` makes the port trunk without DTP negotiation. The native VLAN must match on both ends, or untagged frames land in the wrong VLAN (CDP reports a native VLAN mismatch). The allowed list without `add` replaces the default (all VLANs); type the VLANs without spaces after the commas. Check with `show interfaces trunk`.",
+      "tr": "`switchport mode trunk` portu DTP pazarlığı olmadan trunk yapar. Native VLAN iki uçta aynı olmalı, yoksa tag'siz frame'ler yanlış VLAN'a düşer (CDP native VLAN mismatch bildirir). `add` olmadan allowed listesi varsayılanın (tüm VLAN'lar) yerine geçer; VLAN'ları virgülden sonra boşluk bırakmadan yaz. `show interfaces trunk` ile kontrol et."
     },
     "misconceptions": ["M-ALLOWED-SPACES"],
     "status": "review"
@@ -362,7 +363,8 @@
     ],
     "commandProfile": ["cli-basics", "l2-access-trunk"],
     "explanation": {
-      "en": "A 3560 supports ISL and 802.1Q, and its default encapsulation is negotiate, so `switchport mode trunk` is rejected until `switchport trunk encapsulation dot1q` is set. `switchport nonegotiate` turns DTP off; it only works once the mode is trunk or access."
+      "en": "A 3560 supports ISL and 802.1Q, and its default encapsulation is negotiate, so `switchport mode trunk` is rejected until `switchport trunk encapsulation dot1q` is set. `switchport nonegotiate` turns DTP off; it only works once the mode is trunk or access.",
+      "tr": "3560 ISL ve 802.1Q destekler ve varsayılan encapsulation'ı negotiate'tir; bu yüzden `switchport trunk encapsulation dot1q` ayarlanana kadar `switchport mode trunk` reddedilir. `switchport nonegotiate` DTP'yi kapatır; sadece mod trunk veya access olduktan sonra çalışır."
     },
     "misconceptions": ["M-TRUNK-ENCAP-AUTO"],
     "status": "review"

@@ -41,17 +41,21 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "Needed to log in, not to generate the key."
+        "en": "Needed to log in, not to generate the key.",
+        "tr": "Giriş için gerekli, key oluşturmak için değil."
       },
       "d": {
-        "en": "Set after the key exists."
+        "en": "Set after the key exists.",
+        "tr": "Key oluştuktan sonra ayarlanır."
       },
       "e": {
-        "en": "Needed to accept SSH, not to generate the key."
+        "en": "Needed to accept SSH, not to generate the key.",
+        "tr": "SSH kabul etmek için gerekli, key oluşturmak için değil."
       }
     },
     "explanation": {
-      "en": "The key is named hostname.domain, so it needs a non-default hostname and a domain name. Users, the version and the VTY lines matter later, for logging in."
+      "en": "The key is named hostname.domain, so it needs a non-default hostname and a domain name. Users, the version and the VTY lines matter later, for logging in.",
+      "tr": "Key'in adı hostname.domain'dir, bu yüzden default olmayan bir hostname ve bir domain name ister. User'lar, versiyon ve VTY line'ları sonra, giriş için önemlidir."
     },
     "status": "review"
   },
@@ -97,17 +101,75 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "login checks the line password, not the local users."
+        "en": "login checks the line password, not the local users.",
+        "tr": "login local user'ları değil, line password'ü kontrol eder."
       },
       "d": {
-        "en": "all accepts Telnet too."
+        "en": "all accepts Telnet too.",
+        "tr": "all Telnet'i de kabul eder."
       },
       "e": {
-        "en": "A line password is ignored with login local."
+        "en": "A line password is ignored with login local.",
+        "tr": "login local ile line password yok sayılır."
       }
     },
     "explanation": {
-      "en": "login local checks username and password against the local users; transport input ssh refuses Telnet."
+      "en": "login local checks username and password against the local users; transport input ssh refuses Telnet.",
+      "tr": "login local username ve password'ü local user'larla karşılaştırır; transport input ssh Telnet'i reddeder."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ssh.scp-sftp.multi.101",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "ssh",
+    "atoms": ["ssh.scp-sftp"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "4.8"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.2"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two send files and passwords in clear text? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "FTP"
+      },
+      {
+        "id": "b",
+        "text": "SFTP"
+      },
+      {
+        "id": "c",
+        "text": "TFTP"
+      },
+      {
+        "id": "d",
+        "text": "HTTPS"
+      },
+      {
+        "id": "e",
+        "text": "SCP"
+      }
+    ],
+    "correct": ["a", "c"],
+    "explanation": {
+      "en": "TFTP and FTP are not encrypted. SCP and SFTP use SSH; HTTPS uses TLS.",
+      "tr": "TFTP ve FTP şifreli değildir. SCP ve SFTP SSH kullanır; HTTPS TLS kullanır."
     },
     "status": "review"
   }

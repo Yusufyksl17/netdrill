@@ -36,7 +36,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "One command with the first and last address."
+      "en": "One command with the first and last address.",
+      "tr": "İlk ve son adresle tek bir komut."
     },
     "status": "review"
   },
@@ -78,7 +79,8 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "ip dhcp pool <name> creates the pool and enters (dhcp-config)."
+      "en": "ip dhcp pool <name> creates the pool and enters (dhcp-config).",
+      "tr": "ip dhcp pool <name> pool'u oluşturur ve (dhcp-config) moduna girer."
     },
     "status": "review"
   },
@@ -131,7 +133,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "network <address> <mask> sets the pool's subnet."
+      "en": "network <address> <mask> sets the pool's subnet.",
+      "tr": "network <address> <mask> pool'un subnet'ini ayarlar."
     },
     "status": "review"
   },
@@ -179,7 +182,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "default-router is the gateway option."
+      "en": "default-router is the gateway option.",
+      "tr": "default-router gateway option'ıdır."
     },
     "status": "review"
   },
@@ -215,7 +219,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "dns-server sets the DNS option."
+      "en": "dns-server sets the DNS option.",
+      "tr": "dns-server DNS option'ını ayarlar."
     },
     "status": "review"
   },
@@ -252,7 +257,8 @@
       "nameCase": "insensitive"
     },
     "explanation": {
-      "en": "domain-name in pool mode is the DHCP option, not the router's own domain."
+      "en": "domain-name in pool mode is the DHCP option, not the router's own domain.",
+      "tr": "Pool modundaki domain-name DHCP option'ıdır, router'ın kendi domain'i değil."
     },
     "status": "review"
   },
@@ -295,7 +301,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "lease <days> <hours>: 0 days and the hours."
+      "en": "lease <days> <hours>: 0 days and the hours.",
+      "tr": "lease <days> <hours>: 0 gün ve saatler."
     },
     "status": "review"
   },
@@ -337,7 +344,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The relay goes on the client-facing interface."
+      "en": "The relay goes on the client-facing interface.",
+      "tr": "Relay client'lara bakan interface'e konur."
     },
     "misconceptions": ["M-HELPER-WRONG-INTERFACE"],
     "status": "review"
@@ -374,7 +382,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ip address dhcp makes the interface a DHCP client."
+      "en": "ip address dhcp makes the interface a DHCP client.",
+      "tr": "ip address dhcp interface'i DHCP client yapar."
     },
     "status": "review"
   },
@@ -409,7 +418,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ip dhcp binding lists the leases."
+      "en": "show ip dhcp binding lists the leases.",
+      "tr": "show ip dhcp binding lease'leri listeler."
     },
     "status": "review"
   },
@@ -444,7 +454,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ip dhcp pool shows totals and leased counts."
+      "en": "show ip dhcp pool shows totals and leased counts.",
+      "tr": "show ip dhcp pool toplamları ve lease edilmiş sayıları gösterir."
     },
     "status": "review"
   },
@@ -479,7 +490,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Conflicts are usually static addresses that were not excluded."
+      "en": "Conflicts are usually static addresses that were not excluded.",
+      "tr": "Conflict'ler genelde exclude edilmemiş static adreslerdir."
     },
     "status": "review"
   },
@@ -547,7 +559,8 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "Exclude the gateway first, then build the pool."
+      "en": "Exclude the gateway first, then build the pool.",
+      "tr": "Önce gateway'i exclude et, sonra pool'u kur."
     },
     "status": "review"
   }

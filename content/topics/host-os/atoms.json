@@ -8,10 +8,12 @@
     "example": "ipconfig",
     "title": "Show the IP settings (Windows)",
     "purpose": {
-      "en": "Shows each adapter's IPv4 and IPv6 addresses, subnet mask and default gateway."
+      "en": "Shows each adapter's IPv4 and IPv6 addresses, subnet mask and default gateway.",
+      "tr": "Her adaptörün IPv4 ve IPv6 adreslerini, subnet mask'ını ve default gateway'ini gösterir."
     },
     "lookFor": {
-      "en": "IPv4 Address, Subnet Mask, Default Gateway for each adapter."
+      "en": "IPv4 Address, Subnet Mask, Default Gateway for each adapter.",
+      "tr": "Her adaptör için IPv4 Address, Subnet Mask, Default Gateway."
     },
     "examRefs": [
       {
@@ -29,10 +31,12 @@
     "example": "ipconfig /all",
     "title": "Show all IP details (Windows)",
     "purpose": {
-      "en": "Adds the MAC address, DHCP state and server, DNS servers and lease times to what ipconfig shows."
+      "en": "Adds the MAC address, DHCP state and server, DNS servers and lease times to what ipconfig shows.",
+      "tr": "ipconfig'in gösterdiklerine MAC adresini, DHCP durumunu ve server'ını, DNS server'larını ve lease sürelerini ekler."
     },
     "lookFor": {
-      "en": "Physical Address = MAC; DHCP Enabled Yes/No; DHCP Server; DNS Servers; Lease Obtained / Expires."
+      "en": "Physical Address = MAC; DHCP Enabled Yes/No; DHCP Server; DNS Servers; Lease Obtained / Expires.",
+      "tr": "Physical Address = MAC; DHCP Enabled Yes/No; DHCP Server; DNS Servers; Lease Obtained / Expires."
     },
     "examRefs": [
       {
@@ -50,11 +54,13 @@
     "example": "ipconfig /renew",
     "title": "Release and renew a DHCP address (Windows)",
     "purpose": {
-      "en": "ipconfig /release gives the DHCP address back; ipconfig /renew asks a DHCP server for one again."
+      "en": "ipconfig /release gives the DHCP address back; ipconfig /renew asks a DHCP server for one again.",
+      "tr": "ipconfig /release DHCP adresini geri verir; ipconfig /renew bir DHCP server'dan tekrar adres ister."
     },
     "gotchas": [
       {
-        "en": "An address 169.254.x.x after /renew means no DHCP server answered (APIPA)."
+        "en": "An address 169.254.x.x after /renew means no DHCP server answered (APIPA).",
+        "tr": "/renew sonrası 169.254.x.x adresi hiçbir DHCP server'ın cevap vermediğini gösterir (APIPA)."
       }
     ],
     "examRefs": [
@@ -73,7 +79,8 @@
     "example": "ipconfig /flushdns",
     "title": "View and clear the DNS cache (Windows)",
     "purpose": {
-      "en": "ipconfig /displaydns lists the names the PC has resolved and cached; ipconfig /flushdns clears that cache."
+      "en": "ipconfig /displaydns lists the names the PC has resolved and cached; ipconfig /flushdns clears that cache.",
+      "tr": "ipconfig /displaydns PC'nin çözüp cache'lediği isimleri listeler; ipconfig /flushdns bu cache'i temizler."
     },
     "examRefs": [
       {
@@ -91,10 +98,12 @@
     "example": "arp -a",
     "title": "Show the ARP cache",
     "purpose": {
-      "en": "Lists the IP-to-MAC mappings the PC has learned. The same command works on Windows and macOS."
+      "en": "Lists the IP-to-MAC mappings the PC has learned. The same command works on Windows and macOS.",
+      "tr": "PC'nin öğrendiği IP-MAC eşlemelerini listeler. Aynı komut Windows ve macOS'ta çalışır."
     },
     "lookFor": {
-      "en": "Internet Address, Physical Address (MAC), Type dynamic or static."
+      "en": "Internet Address, Physical Address (MAC), Type dynamic or static.",
+      "tr": "Internet Address, Physical Address (MAC), Type dynamic veya static."
     },
     "examRefs": [
       {
@@ -112,10 +121,12 @@
     "example": "route print",
     "title": "Show the routing table (Windows)",
     "purpose": {
-      "en": "Shows the PC's IPv4 and IPv6 routes, including the default route 0.0.0.0 to the gateway."
+      "en": "Shows the PC's IPv4 and IPv6 routes, including the default route 0.0.0.0 to the gateway.",
+      "tr": "PC'nin IPv4 ve IPv6 route'larını, gateway'e giden default route 0.0.0.0 dahil gösterir."
     },
     "lookFor": {
-      "en": "The 0.0.0.0 0.0.0.0 line and its Gateway = the default gateway."
+      "en": "The 0.0.0.0 0.0.0.0 line and its Gateway = the default gateway.",
+      "tr": "0.0.0.0 0.0.0.0 satırı ve Gateway'i = default gateway."
     },
     "examRefs": [
       {
@@ -133,15 +144,18 @@
     "example": "tracert 8.8.8.8",
     "title": "Trace the path to a host (Windows)",
     "purpose": {
-      "en": "Lists each router on the way to the destination, with three round-trip times per hop."
+      "en": "Lists each router on the way to the destination, with three round-trip times per hop.",
+      "tr": "Hedefe giden yoldaki her router'ı, hop başına üç gidiş-dönüş süresiyle listeler."
     },
     "gotchas": [
       {
-        "en": "Windows spells it tracert; Linux and macOS use traceroute, as do Cisco routers."
+        "en": "Windows spells it tracert; Linux and macOS use traceroute, as do Cisco routers.",
+        "tr": "Windows'ta tracert yazılır; Linux ve macOS, Cisco router'lar gibi traceroute kullanır."
       }
     ],
     "lookFor": {
-      "en": "One line per hop; * = no answer from that hop within the timeout."
+      "en": "One line per hop; * = no answer from that hop within the timeout.",
+      "tr": "Her hop için bir satır; * = o hop'tan timeout içinde cevap yok."
     },
     "examRefs": [
       {
@@ -159,10 +173,12 @@
     "example": "nslookup www.cisco.com",
     "title": "Ask DNS for an address",
     "purpose": {
-      "en": "Queries the DNS server for a name and shows which server answered and the address(es)."
+      "en": "Queries the DNS server for a name and shows which server answered and the address(es).",
+      "tr": "DNS server'a bir isim sorar ve hangi server'ın cevap verdiğini ve adres(ler)i gösterir."
     },
     "lookFor": {
-      "en": "Server: the DNS server used; Address(es): the answer."
+      "en": "Server: the DNS server used; Address(es): the answer.",
+      "tr": "Server: kullanılan DNS server; Address(es): cevap."
     },
     "examRefs": [
       {
@@ -180,24 +196,28 @@
     "example": "ping 192.168.1.1",
     "title": "Test reachability (Windows)",
     "purpose": {
-      "en": "Sends ICMP echo requests and shows the replies and round-trip times."
+      "en": "Sends ICMP echo requests and shows the replies and round-trip times.",
+      "tr": "ICMP echo request gönderir, cevapları ve gidiş-dönüş sürelerini gösterir."
     },
     "anatomy": [
       {
         "token": "-t",
         "meaning": {
-          "en": "Keep pinging until Ctrl+C"
+          "en": "Keep pinging until Ctrl+C",
+          "tr": "Ctrl+C'ye kadar ping atmaya devam et"
         }
       },
       {
         "token": "-n 10",
         "meaning": {
-          "en": "Send 10 requests"
+          "en": "Send 10 requests",
+          "tr": "10 istek gönder"
         }
       }
     ],
     "lookFor": {
-      "en": "\"Reply from …\" = reachable; \"Request timed out\" or \"Destination host unreachable\" = not."
+      "en": "\"Reply from …\" = reachable; \"Request timed out\" or \"Destination host unreachable\" = not.",
+      "tr": "\"Reply from …\" = ulaşılabilir; \"Request timed out\" veya \"Destination host unreachable\" = ulaşılamaz."
     },
     "examRefs": [
       {
@@ -215,10 +235,12 @@
     "example": "ip address",
     "title": "Show the IP addresses (Linux)",
     "purpose": {
-      "en": "Shows every interface with its MAC (link/ether), IPv4 (inet) and IPv6 (inet6) addresses."
+      "en": "Shows every interface with its MAC (link/ether), IPv4 (inet) and IPv6 (inet6) addresses.",
+      "tr": "Her interface'i MAC (link/ether), IPv4 (inet) ve IPv6 (inet6) adresleriyle gösterir."
     },
     "lookFor": {
-      "en": "inet 192.168.10.12/24 = IPv4 address and prefix; link/ether = MAC; state UP."
+      "en": "inet 192.168.10.12/24 = IPv4 address and prefix; link/ether = MAC; state UP.",
+      "tr": "inet 192.168.10.12/24 = IPv4 adresi ve prefix; link/ether = MAC; state UP."
     },
     "examRefs": [
       {
@@ -236,10 +258,12 @@
     "example": "ip route",
     "title": "Show the routing table (Linux)",
     "purpose": {
-      "en": "Lists the routes; the \"default via\" line is the default gateway."
+      "en": "Lists the routes; the \"default via\" line is the default gateway.",
+      "tr": "Route'ları listeler; \"default via\" satırı default gateway'dir."
     },
     "lookFor": {
-      "en": "\"default via 192.168.10.1 dev eth0\" = the gateway."
+      "en": "\"default via 192.168.10.1 dev eth0\" = the gateway.",
+      "tr": "\"default via 192.168.10.1 dev eth0\" = gateway."
     },
     "examRefs": [
       {
@@ -257,10 +281,12 @@
     "example": "ip neigh",
     "title": "Show the neighbor (ARP/NDP) cache (Linux)",
     "purpose": {
-      "en": "Lists the IPv4 (ARP) and IPv6 (NDP) neighbors with their MAC addresses."
+      "en": "Lists the IPv4 (ARP) and IPv6 (NDP) neighbors with their MAC addresses.",
+      "tr": "IPv4 (ARP) ve IPv6 (NDP) komşularını MAC adresleriyle listeler."
     },
     "lookFor": {
-      "en": "\"192.168.10.1 dev eth0 lladdr 00:50:79:66:68:fe REACHABLE\"."
+      "en": "\"192.168.10.1 dev eth0 lladdr 00:50:79:66:68:fe REACHABLE\".",
+      "tr": "\"192.168.10.1 dev eth0 lladdr 00:50:79:66:68:fe REACHABLE\"."
     },
     "examRefs": [
       {
@@ -278,7 +304,8 @@
     "example": "ifconfig",
     "title": "Show interfaces with ifconfig (macOS, older Linux)",
     "purpose": {
-      "en": "The classic interface command: addresses, mask and MAC. On Linux it is legacy and may not be installed; macOS still uses it."
+      "en": "The classic interface command: addresses, mask and MAC. On Linux it is legacy and may not be installed; macOS still uses it.",
+      "tr": "Klasik interface komutu: adresler, mask ve MAC. Linux'ta eskidir (legacy) ve kurulu olmayabilir; macOS hâlâ kullanır."
     },
     "examRefs": [
       {
@@ -296,7 +323,8 @@
     "example": "netstat -rn",
     "title": "Show the routing table (macOS)",
     "purpose": {
-      "en": "Shows the routing table with numeric addresses; the \"default\" line is the gateway."
+      "en": "Shows the routing table with numeric addresses; the \"default\" line is the gateway.",
+      "tr": "Routing table'ı sayısal adreslerle gösterir; \"default\" satırı gateway'dir."
     },
     "examRefs": [
       {
@@ -314,7 +342,8 @@
     "example": "traceroute 8.8.8.8",
     "title": "Trace the path (Linux and macOS)",
     "purpose": {
-      "en": "Linux and macOS spelling of the path trace. It sends UDP probes by default, where Windows tracert uses ICMP."
+      "en": "Linux and macOS spelling of the path trace. It sends UDP probes by default, where Windows tracert uses ICMP.",
+      "tr": "Yol izlemenin Linux ve macOS yazılışı. Varsayılan olarak UDP probe gönderir; Windows tracert ise ICMP kullanır."
     },
     "examRefs": [
       {
@@ -332,7 +361,8 @@
     "example": "cat /etc/resolv.conf",
     "title": "See the DNS servers (Linux)",
     "purpose": {
-      "en": "Prints the resolver file; each \"nameserver\" line is a DNS server the host uses."
+      "en": "Prints the resolver file; each \"nameserver\" line is a DNS server the host uses.",
+      "tr": "Resolver dosyasını yazdırır; her \"nameserver\" satırı host'un kullandığı bir DNS server'dır."
     },
     "examRefs": [
       {
@@ -347,7 +377,8 @@
     "kind": "fact",
     "title": "APIPA addresses",
     "purpose": {
-      "en": "A host set to DHCP that gets no answer gives itself an address in 169.254.0.0/16 (APIPA, link-local) with no gateway. Seeing one means the DHCP server could not be reached."
+      "en": "A host set to DHCP that gets no answer gives itself an address in 169.254.0.0/16 (APIPA, link-local) with no gateway. Seeing one means the DHCP server could not be reached.",
+      "tr": "DHCP'ye ayarlı olup cevap alamayan bir host kendine 169.254.0.0/16 içinde (APIPA, link-local) gateway'siz bir adres verir. Bunu görmek DHCP server'a ulaşılamadığı anlamına gelir."
     },
     "examRefs": [
       {
@@ -362,7 +393,8 @@
     "kind": "fact",
     "title": "Checking a host's settings",
     "purpose": {
-      "en": "To verify a client: its IP address and mask (is it in the right subnet?), its default gateway (in the same subnet, reachable by ping), and its DNS server (names resolve with nslookup)."
+      "en": "To verify a client: its IP address and mask (is it in the right subnet?), its default gateway (in the same subnet, reachable by ping), and its DNS server (names resolve with nslookup).",
+      "tr": "Bir client'ı doğrulamak için: IP adresi ve mask'ı (doğru subnet'te mi?), default gateway'i (aynı subnet'te, ping ile ulaşılabilir) ve DNS server'ı (isimler nslookup ile çözülüyor mu)."
     },
     "examRefs": [
       {

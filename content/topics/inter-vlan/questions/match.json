@@ -15,21 +15,39 @@
     "level": 1,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "stem": "Match each command with what it does for inter-VLAN routing.",
     "pairs": [
-      { "left": "interface g0/0.10", "right": "Creates a router subinterface" },
-      { "left": "encapsulation dot1q 10", "right": "Ties a subinterface to VLAN 10" },
-      { "left": "ip routing", "right": "Lets a multilayer switch route" },
+      {
+        "left": "interface g0/0.10",
+        "right": "Creates a router subinterface"
+      },
+      {
+        "left": "encapsulation dot1q 10",
+        "right": "Ties a subinterface to VLAN 10"
+      },
+      {
+        "left": "ip routing",
+        "right": "Lets a multilayer switch route"
+      },
       {
         "left": "interface vlan 10",
         "right": "Creates the layer 3 interface of VLAN 10 on a switch"
       },
-      { "left": "no switchport", "right": "Turns a switch port into a routed port" }
+      {
+        "left": "no switchport",
+        "right": "Turns a switch port into a routed port"
+      }
     ],
     "extraRight": ["Makes a switch port a trunk"],
     "explanation": {
-      "en": "The first two build router-on-a-stick; 'ip routing' and 'interface vlan' build SVI routing on a multilayer switch; 'no switchport' makes a routed port."
+      "en": "The first two build router-on-a-stick; 'ip routing' and 'interface vlan' build SVI routing on a multilayer switch; 'no switchport' makes a routed port.",
+      "tr": "İlk ikisi router-on-a-stick kurar; 'ip routing' ve 'interface vlan' multilayer switch'te SVI routing kurar; 'no switchport' routed port yapar."
     },
     "status": "review"
   },
@@ -47,17 +65,35 @@
     "level": 1,
     "skill": "verify",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "stem": "Match each verify command with what it confirms in a router-on-a-stick setup.",
     "pairs": [
-      { "left": "show vlans (on R1)", "right": "Which VLAN each subinterface uses" },
-      { "left": "show ip route (on R1)", "right": "C and L routes for every VLAN subnet" },
-      { "left": "show ip interface brief (on R1)", "right": "Subinterfaces up/up with their IPs" },
-      { "left": "show interfaces trunk (on SW1)", "right": "The link to R1 is trunking the VLANs" }
+      {
+        "left": "show vlans (on R1)",
+        "right": "Which VLAN each subinterface uses"
+      },
+      {
+        "left": "show ip route (on R1)",
+        "right": "C and L routes for every VLAN subnet"
+      },
+      {
+        "left": "show ip interface brief (on R1)",
+        "right": "Subinterfaces up/up with their IPs"
+      },
+      {
+        "left": "show interfaces trunk (on SW1)",
+        "right": "The link to R1 is trunking the VLANs"
+      }
     ],
     "extraRight": ["The MAC addresses SW1 has learned"],
     "explanation": {
-      "en": "Check both sides: the router's subinterfaces, VLANs and routes, and the switch's trunk toward the router."
+      "en": "Check both sides: the router's subinterfaces, VLANs and routes, and the switch's trunk toward the router.",
+      "tr": "İki tarafı da kontrol et: router'ın subinterface'lerini, VLAN'larını ve route'larını, ve switch'in router'a giden trunk'ını."
     },
     "status": "review"
   }

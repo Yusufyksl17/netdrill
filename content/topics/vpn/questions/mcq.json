@@ -1,0 +1,497 @@
+[
+  {
+    "id": "vpn.types.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vpn",
+    "atoms": ["vpn.types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.5"
+      }
+    ],
+    "stem": "A company connects its branch LAN to the head office over the Internet, and branch PCs need no VPN software. Which VPN type is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Site-to-site VPN"
+      },
+      {
+        "id": "b",
+        "text": "Remote-access VPN"
+      },
+      {
+        "id": "c",
+        "text": "A GRE tunnel without IPsec"
+      },
+      {
+        "id": "d",
+        "text": "A VRF"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "In a site-to-site VPN the two edge devices build the tunnel for whole networks, so the hosts do nothing special.",
+      "tr": "Site-to-site VPN'de iki kenar cihaz tüm ağlar için tunnel'ı kurar, bu yüzden host'lar özel bir şey yapmaz."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vpn.types.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vpn",
+    "atoms": ["vpn.types"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.5"
+      }
+    ],
+    "stem": "An employee works from home and starts Cisco Secure Client on a laptop to reach the office. Which VPN type is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Site-to-site VPN"
+      },
+      {
+        "id": "b",
+        "text": "Remote-access VPN"
+      },
+      {
+        "id": "c",
+        "text": "GRE over IPsec between routers"
+      },
+      {
+        "id": "d",
+        "text": "Port address translation"
+      }
+    ],
+    "correct": ["b"],
+    "explanation": {
+      "en": "A remote-access VPN connects one device, with a VPN client on it, to the company's VPN head-end.",
+      "tr": "Remote-access VPN, üzerinde VPN client olan tek bir cihazı şirketin VPN head-end'ine bağlar."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vpn.ipsec-services.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vpn",
+    "atoms": ["vpn.ipsec-services"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Which IPsec service makes sure a packet was not changed on the way?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Confidentiality"
+      },
+      {
+        "id": "b",
+        "text": "Anti-replay"
+      },
+      {
+        "id": "c",
+        "text": "Integrity"
+      },
+      {
+        "id": "d",
+        "text": "Load balancing"
+      }
+    ],
+    "correct": ["c"],
+    "explanation": {
+      "en": "Integrity uses a hash (such as SHA-256) to detect changes. Confidentiality is encryption; anti-replay stops copied packets from being accepted.",
+      "tr": "Integrity değişiklikleri tespit etmek için hash (SHA-256 gibi) kullanır. Confidentiality şifrelemedir; anti-replay kopyalanmış paketlerin kabul edilmesini engeller."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vpn.ipsec-services.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vpn",
+    "atoms": ["vpn.ipsec-services"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Which IPsec service is provided by encryption algorithms such as AES?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Integrity"
+      },
+      {
+        "id": "b",
+        "text": "Authentication"
+      },
+      {
+        "id": "c",
+        "text": "Anti-replay"
+      },
+      {
+        "id": "d",
+        "text": "Confidentiality"
+      }
+    ],
+    "correct": ["d"],
+    "explanation": {
+      "en": "Encryption keeps the data secret: confidentiality. Hashing gives integrity; pre-shared keys or certificates authenticate the peers.",
+      "tr": "Şifreleme veriyi gizli tutar: confidentiality. Hash integrity sağlar; pre-shared key veya sertifikalar peer'ları authenticate eder."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vpn.esp-ah.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vpn",
+    "atoms": ["vpn.esp-ah"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Which IPsec protocol both encrypts and authenticates the data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ESP (IP protocol 50)"
+      },
+      {
+        "id": "b",
+        "text": "AH (IP protocol 51)"
+      },
+      {
+        "id": "c",
+        "text": "GRE (IP protocol 47)"
+      },
+      {
+        "id": "d",
+        "text": "IKE (UDP 500)"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "ESP encrypts and authenticates. AH only authenticates, GRE only tunnels, and IKE negotiates the keys.",
+      "tr": "ESP şifreler ve authenticate eder. AH sadece authenticate eder, GRE sadece tunnel yapar, IKE de key'leri müzakere eder."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vpn.esp-ah.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vpn",
+    "atoms": ["vpn.esp-ah"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Why is AH rarely used for VPNs today?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It needs TCP port 22"
+      },
+      {
+        "id": "b",
+        "text": "It does not encrypt and it breaks through NAT"
+      },
+      {
+        "id": "c",
+        "text": "It only works with IPv6"
+      },
+      {
+        "id": "d",
+        "text": "It cannot authenticate the packets"
+      }
+    ],
+    "correct": ["b"],
+    "explanation": {
+      "en": "AH authenticates the whole packet including the IP header, so NAT breaks it, and it gives no confidentiality.",
+      "tr": "AH, IP header dahil tüm paketi authenticate eder, bu yüzden NAT onu bozar; confidentiality de sağlamaz."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vpn.ike.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vpn",
+    "atoms": ["vpn.ike"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Which port does IKE use to negotiate an IPsec VPN when there is no NAT between the peers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "TCP 443"
+      },
+      {
+        "id": "b",
+        "text": "UDP 4500"
+      },
+      {
+        "id": "c",
+        "text": "UDP 500"
+      },
+      {
+        "id": "d",
+        "text": "TCP 22"
+      }
+    ],
+    "correct": ["c"],
+    "explanation": {
+      "en": "IKE uses UDP 500. With NAT traversal it moves to UDP 4500.",
+      "tr": "IKE UDP 500 kullanır. NAT traversal ile UDP 4500'e geçer."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vpn.ike.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vpn",
+    "atoms": ["vpn.ike"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.5"
+      }
+    ],
+    "stem": "What does IKE phase 1 build?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The IPsec SAs that carry the user data"
+      },
+      {
+        "id": "b",
+        "text": "A GRE tunnel"
+      },
+      {
+        "id": "c",
+        "text": "A DHCP binding"
+      },
+      {
+        "id": "d",
+        "text": "A secure tunnel between the two peers (the IKE SA)"
+      }
+    ],
+    "correct": ["d"],
+    "explanation": {
+      "en": "Phase 1 authenticates the peers and builds the IKE SA; phase 2 then builds the IPsec SAs for the data.",
+      "tr": "Phase 1 peer'ları authenticate eder ve IKE SA'yı kurar; phase 2 sonra veri için IPsec SA'ları kurar."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vpn.modes.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vpn",
+    "atoms": ["vpn.modes"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.5"
+      }
+    ],
+    "stem": "In which IPsec mode is the whole original packet encrypted and a new IP header added?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tunnel mode"
+      },
+      {
+        "id": "b",
+        "text": "Transport mode"
+      },
+      {
+        "id": "c",
+        "text": "Aggressive mode"
+      },
+      {
+        "id": "d",
+        "text": "Passive mode"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Tunnel mode wraps the entire original packet; site-to-site VPNs use it. Transport mode keeps the original header.",
+      "tr": "Tunnel mode orijinal paketin tamamını sarar; site-to-site VPN'ler bunu kullanır. Transport mode orijinal header'ı korur."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vpn.gre-tls.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vpn",
+    "atoms": ["vpn.gre-tls"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Two routers must run OSPF across an encrypted tunnel over the Internet. Which solution fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "GRE alone"
+      },
+      {
+        "id": "b",
+        "text": "GRE over IPsec"
+      },
+      {
+        "id": "c",
+        "text": "AH alone"
+      },
+      {
+        "id": "d",
+        "text": "A remote-access TLS VPN"
+      }
+    ],
+    "correct": ["b"],
+    "explanation": {
+      "en": "GRE carries the OSPF multicast traffic and IPsec encrypts it. GRE alone is not encrypted.",
+      "tr": "GRE OSPF multicast trafiğini taşır, IPsec de onu şifreler. GRE tek başına şifreli değildir."
+    },
+    "status": "review"
+  },
+  {
+    "id": "vpn.gre-tls.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "vpn",
+    "atoms": ["vpn.gre-tls"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.5"
+      }
+    ],
+    "stem": "What does a plain GRE tunnel NOT provide?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Carrying multicast traffic"
+      },
+      {
+        "id": "b",
+        "text": "Carrying routing protocols"
+      },
+      {
+        "id": "c",
+        "text": "Encryption"
+      },
+      {
+        "id": "d",
+        "text": "A virtual point-to-point link"
+      }
+    ],
+    "correct": ["c"],
+    "explanation": {
+      "en": "GRE (IP protocol 47) only encapsulates; add IPsec to encrypt it.",
+      "tr": "GRE (IP protocol 47) sadece encapsulate eder; şifrelemek için IPsec ekle."
+    },
+    "status": "review"
+  }
+]

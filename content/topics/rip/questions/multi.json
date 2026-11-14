@@ -8,25 +8,58 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "selectCount": 2,
     "stem": "Which two mechanisms does RIP use to prevent routing loops? (Choose two.)",
     "options": [
-      { "id": "a", "text": "Split horizon" },
-      { "id": "b", "text": "Route poisoning" },
-      { "id": "c", "text": "The SPF algorithm" },
-      { "id": "d", "text": "Feasible successors" },
-      { "id": "e", "text": "Spanning Tree Protocol" }
+      {
+        "id": "a",
+        "text": "Split horizon"
+      },
+      {
+        "id": "b",
+        "text": "Route poisoning"
+      },
+      {
+        "id": "c",
+        "text": "The SPF algorithm"
+      },
+      {
+        "id": "d",
+        "text": "Feasible successors"
+      },
+      {
+        "id": "e",
+        "text": "Spanning Tree Protocol"
+      }
     ],
     "correct": ["a", "b"],
     "optionFeedback": {
-      "c": { "en": "SPF is OSPF's link-state calculation." },
-      "d": { "en": "Feasible successors belong to EIGRP's DUAL." },
-      "e": { "en": "STP prevents Layer 2 loops between switches, not routing loops." }
+      "c": {
+        "en": "SPF is OSPF's link-state calculation.",
+        "tr": "SPF, OSPF'in link-state hesaplamasıdır."
+      },
+      "d": {
+        "en": "Feasible successors belong to EIGRP's DUAL.",
+        "tr": "Feasible successor'lar EIGRP'nin DUAL'ına aittir."
+      },
+      "e": {
+        "en": "STP prevents Layer 2 loops between switches, not routing loops.",
+        "tr": "STP routing loop'larını değil, switch'ler arasındaki Layer 2 loop'larını engeller."
+      }
     },
-    "hint": { "en": "RIP is a distance-vector protocol." },
+    "hint": {
+      "en": "RIP is a distance-vector protocol.",
+      "tr": "RIP bir distance-vector protokolüdür."
+    },
     "explanation": {
-      "en": "Split horizon stops a router from advertising a route back out of the interface it was learned on, and route poisoning advertises a failed route with metric 16. RIP also uses poison reverse, hold-down timers and triggered updates."
+      "en": "Split horizon stops a router from advertising a route back out of the interface it was learned on, and route poisoning advertises a failed route with metric 16. RIP also uses poison reverse, hold-down timers and triggered updates.",
+      "tr": "Split horizon bir router'ın bir route'u öğrendiği interface'ten geri duyurmasını engeller; route poisoning çöken bir route'u metric 16 ile duyurur. RIP ayrıca poison reverse, hold-down timer'ları ve triggered update'ler kullanır."
     },
     "status": "review"
   },
@@ -39,28 +72,58 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "selectCount": 2,
     "stem": "Which two statements about RIPv2 are true? (Choose two.)",
     "options": [
-      { "id": "a", "text": "Its updates include the subnet mask of each route" },
+      {
+        "id": "a",
+        "text": "Its updates include the subnet mask of each route"
+      },
       {
         "id": "b",
         "text": "'no auto-summary' lets it advertise subnets across major network boundaries"
       },
-      { "id": "c", "text": "It uses bandwidth to calculate its metric" },
-      { "id": "d", "text": "Its 'network' command takes a wildcard mask" },
-      { "id": "e", "text": "It needs a process ID such as 'router rip 1'" }
+      {
+        "id": "c",
+        "text": "It uses bandwidth to calculate its metric"
+      },
+      {
+        "id": "d",
+        "text": "Its 'network' command takes a wildcard mask"
+      },
+      {
+        "id": "e",
+        "text": "It needs a process ID such as 'router rip 1'"
+      }
     ],
     "correct": ["a", "b"],
     "optionFeedback": {
-      "c": { "en": "Every RIP version uses hop count." },
-      "d": { "en": "RIP's network command is classful and has no wildcard." },
-      "e": { "en": "'router rip' takes no number." }
+      "c": {
+        "en": "Every RIP version uses hop count.",
+        "tr": "Her RIP versiyonu hop count kullanır."
+      },
+      "d": {
+        "en": "RIP's network command is classful and has no wildcard.",
+        "tr": "RIP'in network komutu classful'dur ve wildcard almaz."
+      },
+      "e": {
+        "en": "'router rip' takes no number.",
+        "tr": "'router rip' numara almaz."
+      }
     },
-    "hint": { "en": "What makes a protocol classless?" },
+    "hint": {
+      "en": "What makes a protocol classless?",
+      "tr": "Bir protokolü classless yapan nedir?"
+    },
     "explanation": {
-      "en": "RIPv2 carries a mask with each route, so it supports VLSM. With 'no auto-summary' it stops summarising to the classful network; check both in 'show ip protocols'."
+      "en": "RIPv2 carries a mask with each route, so it supports VLSM. With 'no auto-summary' it stops summarising to the classful network; check both in 'show ip protocols'.",
+      "tr": "RIPv2 her route ile bir mask taşır, bu yüzden VLSM destekler. 'no auto-summary' ile classful network'e özetlemeyi bırakır; ikisini de 'show ip protocols'te kontrol et."
     },
     "status": "review"
   }

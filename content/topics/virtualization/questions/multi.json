@@ -1,0 +1,52 @@
+[
+  {
+    "id": "virtualization.container.multi.101",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "virtualization",
+    "atoms": ["virtualization.container"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two are true about containers compared with VMs? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "They start in seconds"
+      },
+      {
+        "id": "b",
+        "text": "They need a type 2 hypervisor"
+      },
+      {
+        "id": "c",
+        "text": "They share the host OS kernel"
+      },
+      {
+        "id": "d",
+        "text": "They cannot run on Linux"
+      },
+      {
+        "id": "e",
+        "text": "Each one boots its own OS"
+      }
+    ],
+    "correct": ["a", "c"],
+    "explanation": {
+      "en": "Containers share the kernel, so they are small and quick to start. They do not boot their own OS and do not need a hypervisor.",
+      "tr": "Container'lar kernel'i paylaşır, bu yüzden küçüktür ve hızlı başlar. Kendi OS'larını boot etmezler ve hypervisor'e ihtiyaç duymazlar."
+    },
+    "status": "review"
+  }
+]

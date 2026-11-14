@@ -30,7 +30,8 @@
     "blocks": [[0], [1], [2], [3]],
     "distractors": ["standby 1 priority 90", "ip default-gateway 192.168.1.1"],
     "explanation": {
-      "en": "Enter the interface first, then the virtual IP, the priority and preempt (the usual order)."
+      "en": "Enter the interface first, then the virtual IP, the priority and preempt (the usual order).",
+      "tr": "Önce interface'e gir, sonra sanal IP, priority ve preempt (olağan sıra)."
     },
     "status": "review"
   }

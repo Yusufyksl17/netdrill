@@ -32,7 +32,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ip name-server names the DNS server."
+      "en": "ip name-server names the DNS server.",
+      "tr": "ip name-server DNS server'ı belirtir."
     },
     "status": "review"
   },
@@ -73,7 +74,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Several servers can be listed on one line, in the order they are tried."
+      "en": "Several servers can be listed on one line, in the order they are tried.",
+      "tr": "Tek satırda birden fazla server yazılabilir, denenecekleri sırayla."
     },
     "status": "review"
   },
@@ -121,7 +123,8 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "ip host <name> <address> is a static entry."
+      "en": "ip host <name> <address> is a static entry.",
+      "tr": "ip host <name> <address> static bir kayıttır."
     },
     "status": "review"
   },
@@ -152,7 +155,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ip dns server turns on the router's own DNS service."
+      "en": "ip dns server turns on the router's own DNS service.",
+      "tr": "ip dns server router'ın kendi DNS servisini açar."
     },
     "status": "review"
   },
@@ -183,7 +187,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show hosts lists the name servers and the static (perm) and learned (temp) entries."
+      "en": "show hosts lists the name servers and the static (perm) and learned (temp) entries.",
+      "tr": "show hosts name server'ları, static (perm) ve öğrenilmiş (temp) kayıtları listeler."
     },
     "status": "review"
   },
@@ -214,7 +219,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ip domain-lookup is the default; it is often turned off in labs."
+      "en": "ip domain-lookup is the default; it is often turned off in labs.",
+      "tr": "ip domain-lookup default'tur; lab'larda sık sık kapatılır."
     },
     "status": "review"
   }

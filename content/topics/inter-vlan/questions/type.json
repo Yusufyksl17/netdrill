@@ -42,7 +42,8 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "Create the subinterface, tie it to the VLAN, then give it the gateway address; IOS refuses the address before the encapsulation. Verify with 'show vlans' and 'show ip interface brief'."
+      "en": "Create the subinterface, tie it to the VLAN, then give it the gateway address; IOS refuses the address before the encapsulation. Verify with 'show vlans' and 'show ip interface brief'.",
+      "tr": "Subinterface'i oluştur, VLAN'a bağla, sonra gateway adresini ver; IOS encapsulation'dan önce adresi reddeder. 'show vlans' ve 'show ip interface brief' ile doğrula."
     },
     "misconceptions": ["M-SUBIF-IP-BEFORE-ENCAP"],
     "status": "review"
@@ -99,10 +100,12 @@
       "allowExtra": "navigation"
     },
     "hint": {
-      "en": "A new router's interfaces are shut down, and the subinterfaces depend on the physical one."
+      "en": "A new router's interfaces are shut down, and the subinterfaces depend on the physical one.",
+      "tr": "Yeni bir router'ın interface'leri shut'tır, subinterface'ler de fiziksel olana bağlıdır."
     },
     "explanation": {
-      "en": "The physical port needs only 'no shutdown'; each VLAN gets a subinterface with encapsulation first, then the IP. 'show ip interface brief' should list G0/1.{a} and G0/1.{b} up/up."
+      "en": "The physical port needs only 'no shutdown'; each VLAN gets a subinterface with encapsulation first, then the IP. 'show ip interface brief' should list G0/1.{a} and G0/1.{b} up/up.",
+      "tr": "Fiziksel port sadece 'no shutdown' ister; her VLAN bir subinterface alır, önce encapsulation, sonra IP. 'show ip interface brief' G0/1.{a} ve G0/1.{b}'yi up/up listelemeli."
     },
     "misconceptions": ["M-NOSHUT", "M-SUBIF-IP-BEFORE-ENCAP"],
     "status": "review"
@@ -146,10 +149,12 @@
       "allowExtra": "navigation"
     },
     "hint": {
-      "en": "Add the subinterface number after the full port number, with a dot."
+      "en": "Add the subinterface number after the full port number, with a dot.",
+      "tr": "Subinterface numarasını tam port numarasından sonra nokta ile ekle."
     },
     "explanation": {
-      "en": "On a 4321 the port is G0/0/0, so the subinterface is G0/0/0.{vid}. Encapsulation first, then the IP; verify with 'show vlans'."
+      "en": "On a 4321 the port is G0/0/0, so the subinterface is G0/0/0.{vid}. Encapsulation first, then the IP; verify with 'show vlans'.",
+      "tr": "4321'de port G0/0/0'dır, bu yüzden subinterface G0/0/0.{vid}'dir. Önce encapsulation, sonra IP; 'show vlans' ile doğrula."
     },
     "misconceptions": ["M-SUBIF-IP-BEFORE-ENCAP"],
     "status": "review"
@@ -189,7 +194,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'encapsulation dot1q {vid}' binds the subinterface to VLAN {vid}. Check with 'show vlans'."
+      "en": "'encapsulation dot1q {vid}' binds the subinterface to VLAN {vid}. Check with 'show vlans'.",
+      "tr": "'encapsulation dot1q {vid}' subinterface'i VLAN {vid}'e bağlar. 'show vlans' ile kontrol et."
     },
     "status": "review"
   },
@@ -262,7 +268,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Multilayer switches route only after 'ip routing'. 'show ip route' then lists the SVI subnets as connected."
+      "en": "Multilayer switches route only after 'ip routing'. 'show ip route' then lists the SVI subnets as connected.",
+      "tr": "Multilayer switch'ler sadece 'ip routing' sonrası routing yapar. 'show ip route' sonra SVI subnet'lerini connected olarak listeler."
     },
     "misconceptions": ["M-IP-ROUTING-MISSING"],
     "status": "review"
@@ -302,7 +309,8 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "The SVI is the VLAN's gateway; a new SVI is shut, so add 'no shutdown'. 'show ip interface brief' shows Vlan{vid} up/up once a port in VLAN {vid} is active."
+      "en": "The SVI is the VLAN's gateway; a new SVI is shut, so add 'no shutdown'. 'show ip interface brief' shows Vlan{vid} up/up once a port in VLAN {vid} is active.",
+      "tr": "SVI VLAN'ın gateway'idir; yeni bir SVI kapalıdır, 'no shutdown' ekle. VLAN {vid}'de bir port aktif olunca 'show ip interface brief' Vlan{vid}'i up/up gösterir."
     },
     "misconceptions": ["M-SVI-DOWN"],
     "status": "review"
@@ -358,10 +366,12 @@
       "allowExtra": "navigation"
     },
     "hint": {
-      "en": "Three parts: routing on, one SVI per VLAN, each SVI enabled."
+      "en": "Three parts: routing on, one SVI per VLAN, each SVI enabled.",
+      "tr": "Üç parça: routing açık, her VLAN için bir SVI, her SVI enabled."
     },
     "explanation": {
-      "en": "Each VLAN needs an enabled SVI with its gateway address, and the switch needs 'ip routing' to route between them. 'show ip route' should show both subnets as connected."
+      "en": "Each VLAN needs an enabled SVI with its gateway address, and the switch needs 'ip routing' to route between them. 'show ip route' should show both subnets as connected.",
+      "tr": "Her VLAN'ın gateway adresiyle açılmış bir SVI'a, switch'in de aralarında routing yapmak için 'ip routing'e ihtiyacı vardır. 'show ip route' iki subnet'i de connected göstermeli."
     },
     "misconceptions": ["M-IP-ROUTING-MISSING", "M-SVI-DOWN"],
     "status": "review"
@@ -415,7 +425,8 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "'no switchport' turns the port into a layer 3 interface so it can take an address. Verify with 'show ip interface brief'."
+      "en": "'no switchport' turns the port into a layer 3 interface so it can take an address. Verify with 'show ip interface brief'.",
+      "tr": "'no switchport' portu layer 3 interface'e çevirir, böylece adres alabilir. 'show ip interface brief' ile doğrula."
     },
     "status": "review"
   },
@@ -446,7 +457,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "On a router, 'show vlans' (with an s) lists each VLAN, its subinterface and address. Switches use 'show vlan brief' instead."
+      "en": "On a router, 'show vlans' (with an s) lists each VLAN, its subinterface and address. Switches use 'show vlan brief' instead.",
+      "tr": "Router'da 'show vlans' (s ile) her VLAN'ı, subinterface'ini ve adresini listeler. Switch'ler bunun yerine 'show vlan brief' kullanır."
     },
     "status": "review"
   },
@@ -477,7 +489,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Every up/up subinterface adds a C (connected) and an L (local) route to 'show ip route'."
+      "en": "Every up/up subinterface adds a C (connected) and an L (local) route to 'show ip route'.",
+      "tr": "Up/up olan her subinterface 'show ip route'a bir C (connected) ve bir L (local) route ekler."
     },
     "status": "review"
   },
@@ -508,7 +521,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "On a router, show vlans lists each 802.1Q VLAN ID with its subinterface and address. A subinterface tagged with the wrong VLAN shows up here."
+      "en": "On a router, show vlans lists each 802.1Q VLAN ID with its subinterface and address. A subinterface tagged with the wrong VLAN shows up here.",
+      "tr": "Router'da show vlans her 802.1Q VLAN ID'yi subinterface'i ve adresiyle listeler. Yanlış VLAN ile tag'lenmiş bir subinterface burada görünür."
     },
     "status": "review"
   },
@@ -539,7 +553,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Subinterfaces have their own line in show ip interface brief. A subinterface follows its physical interface: if G0/0 is down, G0/0.20 is down too."
+      "en": "Subinterfaces have their own line in show ip interface brief. A subinterface follows its physical interface: if G0/0 is down, G0/0.20 is down too.",
+      "tr": "Subinterface'lerin show ip interface brief'te kendi satırı vardır. Bir subinterface fiziksel interface'ini takip eder: G0/0 down ise G0/0.20 da down'dır."
     },
     "status": "review"
   },
@@ -570,7 +585,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Router-on-a-stick needs a trunk on the switch port facing the router, carrying every routed VLAN."
+      "en": "Router-on-a-stick needs a trunk on the switch port facing the router, carrying every routed VLAN.",
+      "tr": "Router-on-a-stick, switch'in router'a bakan portunda, route edilen her VLAN'ı taşıyan bir trunk ister."
     },
     "status": "review"
   }

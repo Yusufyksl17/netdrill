@@ -35,7 +35,8 @@
       }
     },
     "explanation": {
-      "en": "ip name-server sets the DNS server to query."
+      "en": "ip name-server sets the DNS server to query.",
+      "tr": "ip name-server sorgulanacak DNS server'ı ayarlar."
     },
     "status": "review"
   },
@@ -85,7 +86,8 @@
       }
     },
     "explanation": {
-      "en": "ip host adds a static entry."
+      "en": "ip host adds a static entry.",
+      "tr": "ip host static bir kayıt ekler."
     },
     "status": "review"
   },
@@ -125,7 +127,8 @@
       }
     },
     "explanation": {
-      "en": "ip domain-lookup re-enables resolving; ip name-server says where to ask."
+      "en": "ip domain-lookup re-enables resolving; ip name-server says where to ask.",
+      "tr": "ip domain-lookup çözümlemeyi tekrar açar; ip name-server nereye sorulacağını söyler."
     },
     "status": "review"
   }

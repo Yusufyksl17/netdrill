@@ -40,7 +40,8 @@
       }
     },
     "explanation": {
-      "en": "ipv6 address <address>/<length>."
+      "en": "ipv6 address <address>/<length>.",
+      "tr": "ipv6 address <address>/<length>."
     },
     "status": "review"
   },
@@ -85,7 +86,8 @@
       }
     },
     "explanation": {
-      "en": "eui-64 fills the interface ID from the MAC."
+      "en": "eui-64 fills the interface ID from the MAC.",
+      "tr": "eui-64, interface ID'yi MAC'ten doldurur."
     },
     "status": "review"
   },
@@ -124,7 +126,8 @@
       }
     },
     "explanation": {
-      "en": "The link-local keyword replaces the automatic FE80:: address."
+      "en": "The link-local keyword replaces the automatic FE80:: address.",
+      "tr": "link-local keyword'ü otomatik FE80:: adresinin yerine geçer."
     },
     "status": "review"
   },
@@ -162,7 +165,8 @@
       }
     },
     "explanation": {
-      "en": "::/0 is the IPv6 default route, like 0.0.0.0 0.0.0.0 in IPv4."
+      "en": "::/0 is the IPv6 default route, like 0.0.0.0 0.0.0.0 in IPv4.",
+      "tr": "::/0, IPv6 default route'udur; IPv4'teki 0.0.0.0 0.0.0.0 gibi."
     },
     "status": "review"
   }

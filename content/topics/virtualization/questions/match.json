@@ -1,0 +1,46 @@
+[
+  {
+    "id": "virtualization.hypervisor.match.101",
+    "rev": 1,
+    "type": "match",
+    "topicId": "virtualization",
+    "atoms": ["virtualization.hypervisor"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ],
+    "stem": "Match each item with what it is.",
+    "pairs": [
+      {
+        "left": "VMware ESXi",
+        "right": "Type 1 hypervisor"
+      },
+      {
+        "left": "VirtualBox",
+        "right": "Type 2 hypervisor"
+      },
+      {
+        "left": "Docker",
+        "right": "Container engine"
+      },
+      {
+        "left": "Kubernetes",
+        "right": "Container orchestrator"
+      }
+    ],
+    "explanation": {
+      "en": "ESXi runs on bare metal, VirtualBox on an OS; Docker runs containers and Kubernetes orchestrates them.",
+      "tr": "ESXi bare metal üzerinde, VirtualBox bir OS üzerinde çalışır; Docker container çalıştırır, Kubernetes de onları yönetir (orchestration)."
+    },
+    "status": "review"
+  }
+]

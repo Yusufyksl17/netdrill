@@ -43,7 +43,8 @@
       }
     },
     "explanation": {
-      "en": "hostname renames the device; enable password stores readable text, which is why real devices use enable secret. Verify with show running-config."
+      "en": "hostname renames the device; enable password stores readable text, which is why real devices use enable secret. Verify with show running-config.",
+      "tr": "hostname cihazın adını değiştirir; enable password okunabilir metin saklar, bu yüzden gerçek cihazlar enable secret kullanır. show running-config ile doğrula."
     },
     "status": "review"
   },
@@ -83,7 +84,8 @@
       }
     },
     "explanation": {
-      "en": "`enable secret` stores a hash; `enable password` would keep it readable. Verify with show running-config | include enable."
+      "en": "`enable secret` stores a hash; `enable password` would keep it readable. Verify with show running-config | include enable.",
+      "tr": "`enable secret` bir hash saklar; `enable password` onu okunabilir tutardı. show running-config | include enable ile doğrula."
     },
     "status": "review"
   },
@@ -131,7 +133,8 @@
       }
     },
     "explanation": {
-      "en": "The console is line console 0; password sets the password and login makes the line ask for it. Verify with show running-config | section line."
+      "en": "The console is line console 0; password sets the password and login makes the line ask for it. Verify with show running-config | section line.",
+      "tr": "Console line console 0'dır; password şifreyi ayarlar, login line'ın onu sormasını sağlar. show running-config | section line ile doğrula."
     },
     "status": "review"
   },
@@ -173,7 +176,8 @@
       }
     },
     "explanation": {
-      "en": "login local checks the username list and transport input ssh blocks Telnet. Verify with show running-config | section line."
+      "en": "login local checks the username list and transport input ssh blocks Telnet. Verify with show running-config | section line.",
+      "tr": "login local kullanıcı listesini kontrol eder, transport input ssh Telnet'i engeller. show running-config | section line ile doğrula."
     },
     "status": "review"
   },
@@ -217,7 +221,8 @@
       }
     },
     "explanation": {
-      "en": "banner motd shows the text before login, and the no form of ip domain-lookup turns DNS lookups off. Check both in show running-config."
+      "en": "banner motd shows the text before login, and the no form of ip domain-lookup turns DNS lookups off. Check both in show running-config.",
+      "tr": "banner motd metni login'den önce gösterir; ip domain-lookup'ın no biçimi DNS sorgularını kapatır. İkisini de show running-config'te kontrol et."
     },
     "status": "review"
   },
@@ -261,7 +266,8 @@
       }
     },
     "explanation": {
-      "en": "exec-timeout takes minutes then seconds; logging synchronous reprints your line after a message. Verify with show running-config | section line."
+      "en": "exec-timeout takes minutes then seconds; logging synchronous reprints your line after a message. Verify with show running-config | section line.",
+      "tr": "exec-timeout önce dakika sonra saniye alır; logging synchronous bir mesajdan sonra satırını yeniden basar. show running-config | section line ile doğrula."
     },
     "status": "review"
   },

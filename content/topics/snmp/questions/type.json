@@ -33,7 +33,8 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "ro allows reading only."
+      "en": "ro allows reading only.",
+      "tr": "ro sadece okumaya izin verir."
     },
     "status": "review"
   },
@@ -71,7 +72,8 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "The ACL at the end limits which managers may use the string."
+      "en": "The ACL at the end limits which managers may use the string.",
+      "tr": "Sondaki ACL, string'i hangi manager'ların kullanabileceğini sınırlar."
     },
     "status": "review"
   },
@@ -103,7 +105,8 @@
       "nameCase": "insensitive"
     },
     "explanation": {
-      "en": "snmp-server location sets sysLocation."
+      "en": "snmp-server location sets sysLocation.",
+      "tr": "snmp-server location sysLocation'ı ayarlar."
     },
     "status": "review"
   },
@@ -151,7 +154,8 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "snmp-server host <address> version 2c <community>."
+      "en": "snmp-server host <address> version 2c <community>.",
+      "tr": "snmp-server host <address> version 2c <community>."
     },
     "status": "review"
   },
@@ -182,7 +186,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Without it, no traps are sent even with a host configured."
+      "en": "Without it, no traps are sent even with a host configured.",
+      "tr": "Bu olmadan host yapılandırılmış olsa bile hiç trap gönderilmez."
     },
     "status": "review"
   },
@@ -213,7 +218,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show snmp shows contact, location and counters."
+      "en": "show snmp shows contact, location and counters.",
+      "tr": "show snmp contact, location ve sayaçları gösterir."
     },
     "status": "review"
   }

@@ -39,7 +39,8 @@
     ],
     "distractors": ["ip dhcp snooping trust vlan {v}"],
     "explanation": {
-      "en": "Two global lines, then the trust inside the uplink interface."
+      "en": "Two global lines, then the trust inside the uplink interface.",
+      "tr": "İki global satır, sonra uplink interface'inin içinde trust."
     },
     "status": "review"
   }

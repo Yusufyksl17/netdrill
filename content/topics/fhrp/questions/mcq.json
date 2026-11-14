@@ -36,17 +36,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "That is a routing protocol's job."
+        "en": "That is a routing protocol's job.",
+        "tr": "Bu bir routing protokolünün işi."
       },
       "c": {
-        "en": "That is STP."
+        "en": "That is STP.",
+        "tr": "Bu STP."
       },
       "d": {
-        "en": "That is DHCP."
+        "en": "That is DHCP.",
+        "tr": "Bu DHCP."
       }
     },
     "explanation": {
-      "en": "An FHRP gives the hosts one virtual gateway that more than one router can serve."
+      "en": "An FHRP gives the hosts one virtual gateway that more than one router can serve.",
+      "tr": "FHRP host'lara birden fazla router'ın hizmet verebileceği tek bir sanal gateway verir."
     },
     "status": "review"
   },
@@ -86,7 +90,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "HSRP priority defaults to 100; the highest priority becomes active."
+      "en": "HSRP priority defaults to 100; the highest priority becomes active.",
+      "tr": "HSRP priority varsayılan olarak 100'dür; en yüksek priority active olur."
     },
     "status": "review"
   },
@@ -126,7 +131,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "On a priority tie, the router with the highest interface IP address wins."
+      "en": "On a priority tie, the router with the highest interface IP address wins.",
+      "tr": "Priority eşitliğinde en yüksek interface IP adresli router kazanır."
     },
     "status": "review"
   },
@@ -167,11 +173,13 @@
     "correct": ["a"],
     "optionFeedback": {
       "c": {
-        "en": "Preempt on R2 would not help R1 take over."
+        "en": "Preempt on R2 would not help R1 take over.",
+        "tr": "R2'de preempt, R1'in devralmasına yardım etmez."
       }
     },
     "explanation": {
-      "en": "Without standby preempt, a higher-priority router does not take the active role back."
+      "en": "Without standby preempt, a higher-priority router does not take the active role back.",
+      "tr": "standby preempt olmadan daha yüksek priority'li bir router active rolü geri almaz."
     },
     "status": "review"
   },
@@ -212,17 +220,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The group is written in hex."
+        "en": "The group is written in hex.",
+        "tr": "Grup hex olarak yazılır."
       },
       "c": {
-        "en": "That is the VRRP format."
+        "en": "That is the VRRP format.",
+        "tr": "Bu VRRP formatı."
       },
       "d": {
-        "en": "That is the version 2 format."
+        "en": "That is the version 2 format.",
+        "tr": "Bu version 2 formatı."
       }
     },
     "explanation": {
-      "en": "Version 1 uses 0000.0c07.acXX, where XX is the group number in hex: 10 = 0a."
+      "en": "Version 1 uses 0000.0c07.acXX, where XX is the group number in hex: 10 = 0a.",
+      "tr": "Version 1, 0000.0c07.acXX kullanır; XX hex olarak group numarasıdır: 10 = 0a."
     },
     "status": "review"
   },
@@ -262,7 +274,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Version 2 uses 224.0.0.102; version 1 uses 224.0.0.2. 224.0.0.18 is VRRP and 224.0.0.10 is EIGRP."
+      "en": "Version 2 uses 224.0.0.102; version 1 uses 224.0.0.2. 224.0.0.18 is VRRP and 224.0.0.10 is EIGRP.",
+      "tr": "Version 2 224.0.0.102, version 1 224.0.0.2 kullanır. 224.0.0.18 VRRP, 224.0.0.10 EIGRP'dir."
     },
     "status": "review"
   },
@@ -302,7 +315,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "VRRP is defined in RFC 5798; HSRP and GLBP are Cisco proprietary."
+      "en": "VRRP is defined in RFC 5798; HSRP and GLBP are Cisco proprietary.",
+      "tr": "VRRP RFC 5798'de tanımlıdır; HSRP ve GLBP Cisco'ya özeldir."
     },
     "status": "review"
   },
@@ -342,7 +356,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "GLBP load-balances: the AVG gives different hosts different virtual MACs, each owned by a forwarding AVF."
+      "en": "GLBP load-balances: the AVG gives different hosts different virtual MACs, each owned by a forwarding AVF.",
+      "tr": "GLBP yük dağıtır: AVG farklı host'lara farklı sanal MAC'ler verir, her birinin sahibi trafik ileten bir AVF'dir."
     },
     "status": "review"
   },
@@ -382,7 +397,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Hosts point at the virtual IP, so nothing changes on them when the active router changes."
+      "en": "Hosts point at the virtual IP, so nothing changes on them when the active router changes.",
+      "tr": "Host'lar sanal IP'yi gösterir, bu yüzden active router değişince onlarda hiçbir şey değişmez."
     },
     "status": "review"
   },
@@ -422,8 +438,188 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Hello every 3 seconds; the peer is declared down after 10 seconds without one."
+      "en": "Hello every 3 seconds; the peer is declared down after 10 seconds without one.",
+      "tr": "Her 3 saniyede hello; 10 saniye hello gelmezse karşı taraf down sayılır."
     },
     "status": "review"
+  },
+  {
+    "id": "fhrp.vrrp-status.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.vrrp-status"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Which router forwards traffic for the virtual IP in a VRRP group?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The master"
+      },
+      {
+        "id": "b",
+        "text": "The active router"
+      },
+      {
+        "id": "c",
+        "text": "The standby router"
+      },
+      {
+        "id": "d",
+        "text": "Every backup router at once"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "VRRP uses master and backup. \"Active\" and \"standby\" are HSRP terms.",
+      "tr": "VRRP master ve backup kullanır. \"Active\" ve \"standby\" HSRP terimleridir."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.vrrp-status.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.vrrp-status"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "3.4"
+      }
+    ],
+    "stem": "What is the default VRRP priority?",
+    "options": [
+      {
+        "id": "a",
+        "text": "255"
+      },
+      {
+        "id": "b",
+        "text": "100"
+      },
+      {
+        "id": "c",
+        "text": "0"
+      },
+      {
+        "id": "d",
+        "text": "1"
+      }
+    ],
+    "correct": ["b"],
+    "explanation": {
+      "en": "The default is 100, like HSRP. 255 is reserved for the router that owns the virtual IP address.",
+      "tr": "Varsayılan HSRP'deki gibi 100'dür. 255, sanal IP adresinin sahibi olan router için ayrılmıştır."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.vrrp-status.mcq.103",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.vrrp-status"],
+    "level": 3,
+    "skill": "concept",
+    "difficulty": 4,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Unlike HSRP, what can the VRRP virtual IP be?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A MAC address"
+      },
+      {
+        "id": "b",
+        "text": "A multicast address"
+      },
+      {
+        "id": "c",
+        "text": "The real interface address of one of the routers"
+      },
+      {
+        "id": "d",
+        "text": "An address in another subnet"
+      }
+    ],
+    "correct": ["c"],
+    "explanation": {
+      "en": "In VRRP the IP address owner uses its own interface address as the virtual IP and gets priority 255.",
+      "tr": "VRRP'de IP address owner kendi interface adresini sanal IP olarak kullanır ve priority 255 alır."
+    },
+    "status": "review"
+  },
+  {
+    "id": "fhrp.vrrp-status.mcq.104",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "fhrp",
+    "atoms": ["fhrp.vrrp-status"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "3.4"
+      }
+    ],
+    "stem": "Which command shows one line per VRRP group with its state and master?",
+    "options": [
+      {
+        "id": "a",
+        "text": "show standby brief"
+      },
+      {
+        "id": "b",
+        "text": "show ip vrrp"
+      },
+      {
+        "id": "c",
+        "text": "show glbp brief"
+      },
+      {
+        "id": "d",
+        "text": "show vrrp brief"
+      }
+    ],
+    "correct": ["d"],
+    "explanation": {
+      "en": "`show vrrp brief` lists the interface, group, priority, own state, master address and virtual IP. `show standby brief` is for HSRP."
+    },
+    "status": "draft"
   }
 ]

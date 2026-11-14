@@ -4,12 +4,22 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, describe, expect, it } from 'vitest';
 import { routes } from '@/app/routes';
 import {
-  findExplainer,
+  DR_BDR,
   ROUTER_IDS,
   type Role,
   type RouterId,
   type RouterView,
-} from '@/features/explainers/explainers';
+} from '@/features/explainers/drBdr';
+import { findExplainer } from '@/features/explainers/explainers';
+import { OSPF_NEIGHBOR, STATE_ORDER } from '@/features/explainers/neighbor';
+import {
+  LINK_COST,
+  LINKS,
+  STP_ROOT,
+  type PortKey,
+  type StpScene,
+  type SwitchId,
+} from '@/features/explainers/stp';
 
 afterEach(cleanup);
 
@@ -28,7 +38,8 @@ function elect(routers: Record<RouterId, RouterView>): Partial<Record<RouterId, 
 }
 
 describe('OSPF DR/BDR explainer content', () => {
-  const ex = findExplainer('ospf-dr-bdr')!;
+  const ex = DR_BDR;
+  expect(findExplainer('ospf-dr-bdr')).toBe(DR_BDR);
   const step = (title: string) => ex.steps.find((s) => s.title === title)!;
   const roles = (title: string) =>
     Object.fromEntries(
@@ -66,7 +77,7 @@ describe('OSPF DR/BDR explainer content', () => {
   it('the quick check answer is DROTHER (not preemptive)', () => {
     const check = step('Quick check').check!;
     expect(check.options[check.answer]).toBe('DROTHER');
-    expect(check.reveal?.R1?.role).toBe('DROTHER');
+    expect(check.reveal!(step('Quick check').scene).routers.R1.role).toBe('DROTHER');
   });
 });
 
@@ -76,6 +87,28 @@ describe('explainer player', () => {
     render(<RouterProvider router={router} />);
     return router;
   }
+
+  it('the STP explainer plays to its quick check', async () => {
+    renderAt('/explain/stp-root');
+    const user = userEvent.setup();
+    expect(
+      await screen.findByRole('heading', { name: 'Why STP?' }, { timeout: 5000 }),
+    ).toBeTruthy();
+    while (!screen.queryByRole('heading', { name: 'Quick check' })) {
+      await user.click(screen.getByRole('button', { name: /Next/ }));
+    }
+    await user.click(screen.getByRole('button', { name: 'SW2 Gi0/1' }));
+    expect(screen.getByText(/Right\./)).toBeTruthy();
+    expect(screen.getByTestId('port-SW2>SW1').getAttribute('data-role')).toBe('blocked');
+  });
+
+  it('the neighbor explainer shows each state', async () => {
+    renderAt('/explain/ospf-neighbor-states');
+    const user = userEvent.setup();
+    expect(await screen.findByRole('heading', { name: 'Down' }, { timeout: 5000 })).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /Next/ }));
+    expect(screen.getByTestId('state-R2').textContent).toBe('Init');
+  });
 
   it('the OSPF topic page links to the explainer', async () => {
     renderAt('/practice/ospf');
@@ -118,5 +151,70 @@ describe('explainer player', () => {
     expect(screen.getByTestId('role-R1').textContent).toBe('DROTHER');
     await user.click(screen.getByRole('button', { name: 'Done' }));
     expect(router.state.location.pathname).toBe('/practice/ospf');
+  });
+});
+
+/** Classic 802.1D on a triangle of equal-cost links: root, root ports, designated, blocked. */
+function stp(scene: StpScene): { root: SwitchId; ports: Record<PortKey, string> } {
+  const ids = Object.keys(scene.switches) as SwitchId[];
+  // Compare priority first, then the MAC (as a number, kept apart to stay exact).
+  const mac = (id: SwitchId) => parseInt(scene.switches[id].mac.replace(/\./g, ''), 16);
+  const cmp = (a: SwitchId, b: SwitchId) =>
+    scene.switches[a].priority - scene.switches[b].priority || mac(a) - mac(b);
+  const root = [...ids].sort(cmp)[0]!;
+  // Every switch is one link from the root in a triangle, so cost to root is LINK_COST.
+  const cost = (id: SwitchId) => (id === root ? 0 : LINK_COST);
+  const ports = {} as Record<PortKey, string>;
+  for (const [a, b] of LINKS) {
+    if (a === root || b === root) {
+      const other = a === root ? b : a;
+      ports[`${root}>${other}` as PortKey] = 'designated';
+      ports[`${other}>${root}` as PortKey] = 'root';
+    } else {
+      const [win, lose] =
+        cost(a) < cost(b) || (cost(a) === cost(b) && cmp(a, b) < 0) ? [a, b] : [b, a];
+      ports[`${win}>${lose}` as PortKey] = 'designated';
+      ports[`${lose}>${win}` as PortKey] = 'blocked';
+    }
+  }
+  return { root, ports };
+}
+
+describe('STP explainer content', () => {
+  const step = (title: string) => STP_ROOT.steps.find((s) => s.title === title)!;
+
+  it('the first election matches the 802.1D rules', () => {
+    const scene = step('One designated port per link, the other blocks').scene;
+    const want = stp(scene);
+    expect(scene.switches[want.root].root).toBe(true);
+    expect(scene.ports).toEqual(want.ports);
+  });
+
+  it('after the priority change, the revealed answer matches the rules', () => {
+    const s = step('Quick check');
+    const revealed = s.check!.reveal!(s.scene);
+    const want = stp(revealed);
+    expect(want.root).toBe('SW3');
+    expect(revealed.ports).toEqual(want.ports);
+    expect(s.check!.options[s.check!.answer]).toBe('SW2 Gi0/1');
+    // PVST+: configured 4096 + VLAN 1.
+    expect(revealed.switches.SW3.priority).toBe(4097);
+  });
+});
+
+describe('OSPF neighbor explainer content', () => {
+  it('states only move forward until the quick check', () => {
+    const steps = OSPF_NEIGHBOR.steps.filter((s) => !s.check);
+    let prev = 0;
+    for (const s of steps) {
+      const at = Math.max(...Object.values(s.scene.states).map((x) => STATE_ORDER.indexOf(x)));
+      expect(at).toBeGreaterThanOrEqual(prev);
+      prev = at;
+    }
+    expect(prev).toBe(STATE_ORDER.indexOf('FULL'));
+  });
+
+  it('the master is the higher router ID', () => {
+    for (const s of OSPF_NEIGHBOR.steps) if (s.scene.master) expect(s.scene.master).toBe('R2');
   });
 });

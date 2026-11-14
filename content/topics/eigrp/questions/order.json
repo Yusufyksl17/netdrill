@@ -52,7 +52,8 @@
     "blocks": [[1, 2]],
     "distractors": ["network {net} {wc} area 0", "router-id 1.1.1.1"],
     "explanation": {
-      "en": "router eigrp enters router mode, where network and no auto-summary belong. show ip protocols then shows the AS, the networks and that summarisation is off."
+      "en": "router eigrp enters router mode, where network and no auto-summary belong. show ip protocols then shows the AS, the networks and that summarisation is off.",
+      "tr": "router eigrp, network ve no auto-summary'nin ait olduğu router moduna girer. show ip protocols sonra AS'i, network'leri ve özetlemenin kapalı olduğunu gösterir."
     },
     "status": "review"
   },
@@ -75,7 +76,8 @@
     "lines": ["router eigrp 10", "passive-interface g0/2", "end", "show ip eigrp interfaces"],
     "distractors": ["shutdown", "no network g0/2"],
     "explanation": {
-      "en": "passive-interface is a router-mode command. The LAN subnet is still advertised; shutting the interface would remove it."
+      "en": "passive-interface is a router-mode command. The LAN subnet is still advertised; shutting the interface would remove it.",
+      "tr": "passive-interface bir router modu komutudur. LAN subnet'i yine duyurulur; interface'i kapatmak onu kaldırırdı."
     },
     "status": "review"
   }

@@ -124,10 +124,12 @@
       }
     ],
     "hint": {
-      "en": "Secure-shutdown means the shutdown action has fired."
+      "en": "Secure-shutdown means the shutdown action has fired.",
+      "tr": "Secure-shutdown shutdown action'ının devreye girdiği anlamına gelir."
     },
     "explanation": {
-      "en": "Secure-shutdown = err-disabled by a violation. The last source address is the one that broke the rule (the maximum is 1 and one sticky address is already learned). shutdown / no shutdown recovers the port."
+      "en": "Secure-shutdown = err-disabled by a violation. The last source address is the one that broke the rule (the maximum is 1 and one sticky address is already learned). shutdown / no shutdown recovers the port.",
+      "tr": "Secure-shutdown = bir violation ile err-disabled. Son source adres kuralı bozan adrestir (maximum 1 ve bir sticky adres zaten öğrenilmiş). shutdown / no shutdown port'u geri getirir."
     },
     "status": "review"
   },
@@ -240,7 +242,8 @@
       }
     ],
     "explanation": {
-      "en": "Fa0/2 (restrict) counted 14 violations. Fa0/1 is full (2 of 2) in shutdown mode, so a third MAC err-disables it. protect never increases the counter."
+      "en": "Fa0/2 (restrict) counted 14 violations. Fa0/1 is full (2 of 2) in shutdown mode, so a third MAC err-disables it. protect never increases the counter.",
+      "tr": "Fa0/2 (restrict) 14 violation saydı. Fa0/1 shutdown modunda ve dolu (2/2), bu yüzden üçüncü bir MAC onu err-disable eder. protect sayacı hiç artırmaz."
     },
     "status": "review"
   }

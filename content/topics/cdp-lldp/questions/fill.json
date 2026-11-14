@@ -30,7 +30,8 @@
       }
     },
     "explanation": {
-      "en": "\"no cdp enable\" works per interface; \"no cdp run\" would stop CDP everywhere."
+      "en": "\"no cdp enable\" works per interface; \"no cdp run\" would stop CDP everywhere.",
+      "tr": "\"no cdp enable\" interface bazında çalışır; \"no cdp run\" CDP'yi her yerde durdururdu."
     },
     "status": "review"
   },
@@ -64,7 +65,8 @@
       }
     },
     "explanation": {
-      "en": "lldp run is the global switch, like cdp run. Verify with show lldp."
+      "en": "lldp run is the global switch, like cdp run. Verify with show lldp.",
+      "tr": "lldp run, cdp run gibi global anahtardır. show lldp ile doğrula."
     },
     "status": "review"
   },
@@ -99,7 +101,8 @@
       }
     },
     "explanation": {
-      "en": "LLDP sending and receiving are separate: \"no lldp transmit\" stops advertising only."
+      "en": "LLDP sending and receiving are separate: \"no lldp transmit\" stops advertising only.",
+      "tr": "LLDP'de gönderme ve alma ayrıdır: \"no lldp transmit\" sadece duyurmayı durdurur."
     },
     "status": "review"
   },
@@ -137,7 +140,8 @@
       }
     },
     "explanation": {
-      "en": "timer is how often CDP sends; holdtime how long a silent neighbor is kept."
+      "en": "timer is how often CDP sends; holdtime how long a silent neighbor is kept.",
+      "tr": "timer CDP'nin ne sıklıkla gönderdiği; holdtime sessiz bir komşunun ne kadar tutulduğu."
     },
     "status": "review"
   }

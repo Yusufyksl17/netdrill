@@ -1,0 +1,102 @@
+[
+  {
+    "id": "virtualization.hypervisor",
+    "topicId": "virtualization",
+    "kind": "fact",
+    "title": "Hypervisors: type 1 and type 2",
+    "purpose": {
+      "en": "A hypervisor runs virtual machines and shares the server's CPU, memory, storage and network between them. Type 1 (bare metal) runs directly on the hardware, e.g. VMware ESXi, Microsoft Hyper-V, KVM. Type 2 (hosted) runs as an application on a normal OS, e.g. VMware Workstation, Oracle VirtualBox.",
+      "tr": "Hypervisor sanal makineleri çalıştırır ve sunucunun CPU, bellek, depolama ve network kaynaklarını aralarında paylaştırır. Type 1 (bare metal) doğrudan donanım üzerinde çalışır, örn. VMware ESXi, Microsoft Hyper-V, KVM. Type 2 (hosted) normal bir işletim sistemi üzerinde uygulama olarak çalışır, örn. VMware Workstation, Oracle VirtualBox."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ]
+  },
+  {
+    "id": "virtualization.vm",
+    "topicId": "virtualization",
+    "kind": "fact",
+    "title": "Virtual machines",
+    "purpose": {
+      "en": "A virtual machine (VM) has its own virtual hardware (vCPU, vRAM, vNIC, virtual disk) and its own complete guest OS, kernel included. Many isolated VMs share one physical server; a VM can be moved to another server.",
+      "tr": "Sanal makinenin (VM) kendi sanal donanımı (vCPU, vRAM, vNIC, sanal disk) ve kernel dahil kendi tam guest OS'u vardır. Birbirinden izole birçok VM tek bir fiziksel sunucuyu paylaşır; bir VM başka bir sunucuya taşınabilir."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ]
+  },
+  {
+    "id": "virtualization.container",
+    "topicId": "virtualization",
+    "kind": "fact",
+    "title": "Containers",
+    "purpose": {
+      "en": "A container packages an application with its libraries but shares the host OS kernel, so it is much smaller than a VM (megabytes, not gigabytes) and starts in seconds. Docker builds and runs containers; Kubernetes orchestrates many containers across many hosts.",
+      "tr": "Container bir uygulamayı kütüphaneleriyle paketler ama host OS'un kernel'ini paylaşır; bu yüzden VM'den çok daha küçüktür (gigabyte değil megabyte) ve saniyeler içinde açılır. Docker container oluşturur ve çalıştırır; Kubernetes birçok host üzerindeki birçok container'ı yönetir (orchestration)."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ]
+  },
+  {
+    "id": "virtualization.vswitch",
+    "topicId": "virtualization",
+    "kind": "fact",
+    "title": "Virtual switches and virtualized hosts",
+    "purpose": {
+      "en": "VMs connect to a virtual switch (vSwitch) inside the hypervisor. The vSwitch connects them to each other and, through the server's physical NICs, to the network. The physical switch port toward a virtualized host is usually an 802.1Q trunk that carries the VMs' VLANs.",
+      "tr": "VM'ler hypervisor içindeki bir sanal switch'e (vSwitch) bağlanır. vSwitch onları birbirine ve sunucunun fiziksel NIC'leri üzerinden network'e bağlar. Sanallaştırılmış bir host'a bakan fiziksel switch portu genelde VM'lerin VLAN'larını taşıyan bir 802.1Q trunk'tır."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ]
+  },
+  {
+    "id": "virtualization.vrf",
+    "topicId": "virtualization",
+    "kind": "fact",
+    "title": "VRFs",
+    "purpose": {
+      "en": "VRF (Virtual Routing and Forwarding) splits one router into several separate routing tables. Interfaces in different VRFs cannot reach each other unless routes are leaked, so two customers can even use the same addresses.",
+      "tr": "VRF (Virtual Routing and Forwarding) tek bir router'ı birden fazla ayrı routing table'a böler. Farklı VRF'lerdeki interface'ler, route sızdırılmadıkça (route leaking) birbirine ulaşamaz; bu yüzden iki müşteri aynı adresleri bile kullanabilir."
+    },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ]
+  }
+]

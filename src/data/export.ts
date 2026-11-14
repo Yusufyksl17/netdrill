@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { getSettings, type Settings } from '@/app/settings';
 import { db, notifyAttemptsChanged, type Attempt } from './db';
+import { DRILL_KEYS } from './drills';
 
 /**
  * "Download my data" (spec §8.5): every answer and the settings as one JSON file. Works for
@@ -85,9 +86,11 @@ export async function importData(text: string): Promise<{ added: number; skipped
 
 /** Remove every answer from this device (the learner asked, after a confirmation). */
 export async function eraseDevice(): Promise<void> {
-  await db.transaction('rw', db.attempts, db.cards, async () => {
+  await db.transaction('rw', db.attempts, db.cards, db.kv, async () => {
     await db.attempts.clear();
     await db.cards.clear();
+    // Drill progress (port cards, subnetting best scores) is progress too.
+    await db.kv.bulkDelete(DRILL_KEYS);
   });
   notifyAttemptsChanged();
 }

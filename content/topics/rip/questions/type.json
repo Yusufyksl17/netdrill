@@ -8,15 +8,26 @@
     "level": 3,
     "skill": "config",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "stem": "Start RIP on R1 and make it use version 2.",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
     "answer": {
       "lines": ["router rip", "version 2"],
       "order": "mode-aware"
     },
     "explanation": {
-      "en": "'router rip' needs no number and enters router configuration mode, where 'version 2' is set. 'show ip protocols' then shows send and receive version 2."
+      "en": "'router rip' needs no number and enters router configuration mode, where 'version 2' is set. 'show ip protocols' then shows send and receive version 2.",
+      "tr": "'router rip' numara istemez ve 'version 2'nin ayarlandığı router configuration moduna girer. 'show ip protocols' sonra send ve receive version 2 gösterir."
     },
     "status": "review"
   },
@@ -29,13 +40,31 @@
     "level": 3,
     "skill": "config",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "params": {
-      "o2": { "kind": "int", "min": 1, "max": 254 },
-      "o3": { "kind": "int", "min": 1, "max": 254 }
+      "o2": {
+        "kind": "int",
+        "min": 1,
+        "max": 254
+      },
+      "o3": {
+        "kind": "int",
+        "min": 1,
+        "max": 254
+      }
     },
     "stem": "SW1 (a Catalyst 3650 with ip routing) has addresses 10.{o2}.1.1/24 and 192.168.{o3}.1/24. Configure RIPv2 without automatic summarisation on both networks.",
-    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c3650" },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c3650"
+    },
     "answer": {
       "lines": [
         "router rip",
@@ -63,7 +92,12 @@
     "level": 3,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "stem": "R1's RIP advertises 10.0.0.0/8 instead of its 10.1.1.0/24 subnet. Turn off automatic summarisation.",
     "context": {
       "device": "R1",
@@ -77,7 +111,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "With auto-summary on, RIP advertises the classful network at major network boundaries. 'show ip protocols' should then say automatic summarisation is not in effect."
+      "en": "With auto-summary on, RIP advertises the classful network at major network boundaries. 'show ip protocols' should then say automatic summarisation is not in effect.",
+      "tr": "auto-summary açıkken RIP major network sınırlarında classful network'ü duyurur. 'show ip protocols' sonra automatic summarisation'ın geçerli olmadığını söylemeli."
     },
     "status": "review"
   },
@@ -90,9 +125,18 @@
     "level": 3,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "params": {
-      "o3": { "kind": "int", "min": 1, "max": 254 }
+      "o3": {
+        "kind": "int",
+        "min": 1,
+        "max": 254
+      }
     },
     "stem": "R1 already runs RIP. Enable it on R1's LAN interface 192.168.{o3}.1/24.",
     "context": {
@@ -107,7 +151,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "192.168.{o3}.1 is a class C address, so the classful network is 192.168.{o3}.0. Verify with 'show ip protocols'."
+      "en": "192.168.{o3}.1 is a class C address, so the classful network is 192.168.{o3}.0. Verify with 'show ip protocols'.",
+      "tr": "192.168.{o3}.1 bir class C adresidir, bu yüzden classful network 192.168.{o3}.0'dır. 'show ip protocols' ile doğrula."
     },
     "status": "review"
   },
@@ -121,9 +166,17 @@
     "skill": "config",
     "difficulty": 2,
     "params": {
-      "intf": { "kind": "choice", "values": ["g0/0", "g0/1", "g0/2"] }
+      "intf": {
+        "kind": "choice",
+        "values": ["g0/0", "g0/1", "g0/2"]
+      }
     },
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "stem": "{intf} on R1 connects only to PCs. Stop RIP from sending updates out of it.",
     "context": {
       "device": "R1",
@@ -137,7 +190,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "A passive interface sends no updates, but its subnet is still advertised to RIP neighbours. 'show ip protocols' lists it under 'Passive Interface(s)'."
+      "en": "A passive interface sends no updates, but its subnet is still advertised to RIP neighbours. 'show ip protocols' lists it under 'Passive Interface(s)'.",
+      "tr": "Passive interface update göndermez ama subnet'i RIP komşularına yine duyurulur. 'show ip protocols' onu 'Passive Interface(s)' altında listeler."
     },
     "status": "review"
   },
@@ -150,7 +204,12 @@
     "level": 3,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "stem": "R1 has a static default route to the ISP. Make RIP advertise a default route to the other routers.",
     "context": {
       "device": "R1",
@@ -164,7 +223,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The neighbours then learn 0.0.0.0/0 from R1 and show it as 'R*' in 'show ip route rip'."
+      "en": "The neighbours then learn 0.0.0.0/0 from R1 and show it as 'R*' in 'show ip route rip'.",
+      "tr": "Komşular sonra 0.0.0.0/0'ı R1'den öğrenir ve 'show ip route rip' içinde 'R*' olarak gösterir."
     },
     "status": "review"
   },
@@ -177,15 +237,26 @@
     "level": 3,
     "skill": "verify",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "stem": "List only the routes R1 learned through RIP.",
-    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
     "answer": {
       "lines": ["show ip route rip"],
       "order": "strict"
     },
     "explanation": {
-      "en": "Each R entry shows [120/hops]: AD 120 and the hop count, then the next hop."
+      "en": "Each R entry shows [120/hops]: AD 120 and the hop count, then the next hop.",
+      "tr": "Her R kaydı [120/hops] gösterir: AD 120 ve hop sayısı, sonra next hop."
     },
     "status": "review"
   },
@@ -198,7 +269,12 @@
     "level": 3,
     "skill": "verify",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "stem": "You just finished the RIP configuration. Without leaving router configuration mode, list the RIP routes.",
     "context": {
       "device": "R1",
@@ -212,7 +288,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'do' runs an EXEC command from any configuration mode. Look for R entries with [120/hops]."
+      "en": "'do' runs an EXEC command from any configuration mode. Look for R entries with [120/hops].",
+      "tr": "'do' herhangi bir konfigürasyon modundan bir EXEC komutu çalıştırır. [120/hops] ile R kayıtlarına bak."
     },
     "status": "review"
   }

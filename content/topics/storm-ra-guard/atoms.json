@@ -1,0 +1,34 @@
+[
+  {
+    "id": "storm-ra-guard.storm-control",
+    "topicId": "storm-ra-guard",
+    "kind": "fact",
+    "title": "Storm control",
+    "purpose": {
+      "en": "Storm control watches broadcast, multicast or unknown unicast traffic arriving on a port. Above the level you set (a percentage of the bandwidth, or bits or packets per second) the switch drops that kind of traffic until it falls below the level again. It can also shut the port down (err-disabled) or send an SNMP trap instead.",
+      "tr": "Storm control bir porta gelen broadcast, multicast veya unknown unicast trafiğini izler. Ayarladığın seviyenin (bandwidth yüzdesi veya saniyede bit ya da paket) üstünde switch o tür trafiği seviyenin altına düşene kadar düşürür. Bunun yerine portu kapatabilir (err-disabled) veya bir SNMP trap gönderebilir."
+    },
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "4.7"
+      }
+    ]
+  },
+  {
+    "id": "storm-ra-guard.ra-guard",
+    "topicId": "storm-ra-guard",
+    "kind": "fact",
+    "title": "IPv6 RA guard",
+    "purpose": {
+      "en": "Hosts take their IPv6 default gateway from Router Advertisements. RA guard drops RAs that arrive on ports facing hosts, so a rogue device cannot announce itself as the router (a man-in-the-middle). Ports toward real routers are allowed to send RAs.",
+      "tr": "Host'lar IPv6 default gateway'lerini Router Advertisement'lardan alır. RA guard host'lara bakan portlara gelen RA'ları düşürür; böylece sahte (rogue) bir cihaz kendini router olarak duyuramaz (man-in-the-middle). Gerçek router'lara bakan portların RA göndermesine izin verilir."
+    },
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "4.7"
+      }
+    ]
+  }
+]

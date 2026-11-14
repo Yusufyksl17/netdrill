@@ -1,0 +1,76 @@
+[
+  {
+    "id": "automation.ansible.multi.101",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "automation",
+    "atoms": ["automation.ansible"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "6.1"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.2"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.3"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.5"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.6"
+      },
+      {
+        "version": "v1.1",
+        "code": "6.7"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.3"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.5"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two describe Puppet and Chef rather than Ansible? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nodes pull their configuration from a server"
+      },
+      {
+        "id": "b",
+        "text": "Playbooks written in YAML"
+      },
+      {
+        "id": "c",
+        "text": "An agent runs on each managed node"
+      },
+      {
+        "id": "d",
+        "text": "Inventory file of hosts"
+      },
+      {
+        "id": "e",
+        "text": "Agentless over SSH"
+      }
+    ],
+    "correct": ["a", "c"],
+    "explanation": {
+      "en": "Puppet and Chef are normally agent-based and pull; Ansible is agentless, pushes over SSH and uses YAML playbooks and an inventory.",
+      "tr": "Puppet ve Chef normalde agent tabanlıdır ve pull yapar; Ansible agentless'tır, SSH üzerinden push yapar, YAML playbook'lar ve bir inventory kullanır."
+    },
+    "status": "review"
+  }
+]

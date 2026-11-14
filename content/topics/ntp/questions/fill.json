@@ -41,7 +41,8 @@
       }
     },
     "explanation": {
-      "en": "ntp server makes R2 a client of that server. Verify with show ntp associations."
+      "en": "ntp server makes R2 a client of that server. Verify with show ntp associations.",
+      "tr": "ntp server, R2'yi o server'ın client'ı yapar. show ntp associations ile doğrula."
     },
     "status": "review"
   },
@@ -75,7 +76,8 @@
       }
     },
     "explanation": {
-      "en": "ntp master 3 serves time at stratum 3; its clients will be stratum 4."
+      "en": "ntp master 3 serves time at stratum 3; its clients will be stratum 4.",
+      "tr": "ntp master 3 zamanı stratum 3'ten sunar; client'ları stratum 4 olur."
     },
     "status": "review"
   },
@@ -109,7 +111,8 @@
       }
     },
     "explanation": {
-      "en": "clock set is entered in privileged EXEC mode."
+      "en": "clock set is entered in privileged EXEC mode.",
+      "tr": "clock set privileged EXEC modunda girilir."
     },
     "status": "review"
   },
@@ -164,7 +167,8 @@
       }
     },
     "explanation": {
-      "en": "Define the key, trust it, turn authentication on, and tell the server line to use the key."
+      "en": "Define the key, trust it, turn authentication on, and tell the server line to use the key.",
+      "tr": "Key'i tanımla, ona güven, authentication'ı aç ve server satırına key'i kullanmasını söyle."
     },
     "status": "review"
   }

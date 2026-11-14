@@ -1,0 +1,452 @@
+[
+  {
+    "id": "virtualization.hypervisor.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "virtualization",
+    "atoms": ["virtualization.hypervisor"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ],
+    "stem": "Which hypervisor type runs directly on the server hardware, without a host operating system?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Type 1 (bare metal)"
+      },
+      {
+        "id": "b",
+        "text": "Type 2 (hosted)"
+      },
+      {
+        "id": "c",
+        "text": "A container engine"
+      },
+      {
+        "id": "d",
+        "text": "A virtual switch"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "A type 1 hypervisor such as VMware ESXi, Hyper-V or KVM runs on the hardware itself. A type 2 hypervisor runs as an application on a normal OS.",
+      "tr": "VMware ESXi, Hyper-V veya KVM gibi type 1 hypervisor doğrudan donanım üzerinde çalışır. Type 2 hypervisor normal bir OS'ta uygulama olarak çalışır."
+    },
+    "status": "review"
+  },
+  {
+    "id": "virtualization.hypervisor.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "virtualization",
+    "atoms": ["virtualization.hypervisor"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ],
+    "stem": "An engineer runs VirtualBox on a Windows laptop to test a Linux VM. What kind of hypervisor is VirtualBox?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Type 1 (bare metal)"
+      },
+      {
+        "id": "b",
+        "text": "Type 2 (hosted)"
+      },
+      {
+        "id": "c",
+        "text": "A container orchestrator"
+      },
+      {
+        "id": "d",
+        "text": "A VRF"
+      }
+    ],
+    "correct": ["b"],
+    "explanation": {
+      "en": "VirtualBox and VMware Workstation run on top of an existing OS, so they are type 2 (hosted) hypervisors.",
+      "tr": "VirtualBox ve VMware Workstation mevcut bir OS'un üstünde çalışır, bu yüzden type 2 (hosted) hypervisor'dür."
+    },
+    "status": "review"
+  },
+  {
+    "id": "virtualization.hypervisor.mcq.103",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "virtualization",
+    "atoms": ["virtualization.hypervisor"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ],
+    "stem": "Which is a type 1 hypervisor?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Oracle VirtualBox"
+      },
+      {
+        "id": "b",
+        "text": "VMware Workstation"
+      },
+      {
+        "id": "c",
+        "text": "VMware ESXi"
+      },
+      {
+        "id": "d",
+        "text": "Docker"
+      }
+    ],
+    "correct": ["c"],
+    "explanation": {
+      "en": "ESXi installs directly on the server. VirtualBox and Workstation are type 2; Docker runs containers, not VMs.",
+      "tr": "ESXi doğrudan server'a kurulur. VirtualBox ve Workstation type 2'dir; Docker VM değil container çalıştırır."
+    },
+    "status": "review"
+  },
+  {
+    "id": "virtualization.vm.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "virtualization",
+    "atoms": ["virtualization.vm"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ],
+    "stem": "What does every virtual machine have that a container does not?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An IP address"
+      },
+      {
+        "id": "b",
+        "text": "Access to the network"
+      },
+      {
+        "id": "c",
+        "text": "An application"
+      },
+      {
+        "id": "d",
+        "text": "Its own full guest OS kernel"
+      }
+    ],
+    "correct": ["d"],
+    "explanation": {
+      "en": "Each VM boots its own complete OS. Containers share the host kernel; both have addresses, network access and applications.",
+      "tr": "Her VM kendi tam OS'unu boot eder. Container'lar host kernel'ini paylaşır; ikisinin de adresi, ağ erişimi ve uygulamaları vardır."
+    },
+    "status": "review"
+  },
+  {
+    "id": "virtualization.vm.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "virtualization",
+    "atoms": ["virtualization.vm"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ],
+    "stem": "Which statement about VMs on one physical server is true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "They are isolated from each other and share the server's hardware"
+      },
+      {
+        "id": "b",
+        "text": "They must all run the same operating system"
+      },
+      {
+        "id": "c",
+        "text": "They share one IP address"
+      },
+      {
+        "id": "d",
+        "text": "They cannot reach the network"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "The hypervisor gives each VM its own virtual hardware, so VMs are isolated and can run different OSes with their own addresses.",
+      "tr": "Hypervisor her VM'e kendi sanal donanımını verir, bu yüzden VM'ler izoledir ve kendi adresleriyle farklı OS'lar çalıştırabilir."
+    },
+    "status": "review"
+  },
+  {
+    "id": "virtualization.container.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "virtualization",
+    "atoms": ["virtualization.container"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ],
+    "stem": "Why does a container start faster and use less disk than a VM?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It runs on a type 1 hypervisor"
+      },
+      {
+        "id": "b",
+        "text": "It shares the host OS kernel instead of booting its own OS"
+      },
+      {
+        "id": "c",
+        "text": "It has no network access"
+      },
+      {
+        "id": "d",
+        "text": "It is stored in NVRAM"
+      }
+    ],
+    "correct": ["b"],
+    "explanation": {
+      "en": "A container holds only the application and its libraries; the kernel is the host's, so there is no OS to boot.",
+      "tr": "Container sadece uygulamayı ve kütüphanelerini tutar; kernel host'unkidir, yani boot edilecek bir OS yoktur."
+    },
+    "status": "review"
+  },
+  {
+    "id": "virtualization.container.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "virtualization",
+    "atoms": ["virtualization.container"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ],
+    "stem": "Which tool orchestrates (deploys, scales and restarts) containers across many hosts?",
+    "options": [
+      {
+        "id": "a",
+        "text": "VirtualBox"
+      },
+      {
+        "id": "b",
+        "text": "ESXi"
+      },
+      {
+        "id": "c",
+        "text": "Kubernetes"
+      },
+      {
+        "id": "d",
+        "text": "Ansible Vault"
+      }
+    ],
+    "correct": ["c"],
+    "explanation": {
+      "en": "Kubernetes orchestrates containers. Docker builds and runs them on one host; VirtualBox and ESXi are hypervisors.",
+      "tr": "Kubernetes container'ları yönetir (orchestration). Docker onları tek bir host'ta build eder ve çalıştırır; VirtualBox ve ESXi hypervisor'dür."
+    },
+    "status": "review"
+  },
+  {
+    "id": "virtualization.vswitch.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "virtualization",
+    "atoms": ["virtualization.vswitch"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ],
+    "stem": "Inside a virtualized server, what connects the VMs to each other and to the physical NICs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A VRF"
+      },
+      {
+        "id": "b",
+        "text": "A container"
+      },
+      {
+        "id": "c",
+        "text": "The management SVI"
+      },
+      {
+        "id": "d",
+        "text": "A virtual switch (vSwitch)"
+      }
+    ],
+    "correct": ["d"],
+    "explanation": {
+      "en": "The hypervisor's vSwitch works like a layer 2 switch for the VMs and uplinks through the server's physical NICs.",
+      "tr": "Hypervisor'ün vSwitch'i VM'ler için layer 2 switch gibi çalışır ve server'ın fiziksel NIC'leri üzerinden uplink yapar."
+    },
+    "status": "review"
+  },
+  {
+    "id": "virtualization.vswitch.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "virtualization",
+    "atoms": ["virtualization.vswitch"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ],
+    "stem": "VMs in VLANs 10, 20 and 30 run on one server. How is the physical switch port toward that server usually configured?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As an 802.1Q trunk carrying VLANs 10, 20 and 30"
+      },
+      {
+        "id": "b",
+        "text": "As an access port in VLAN 1"
+      },
+      {
+        "id": "c",
+        "text": "As a routed port"
+      },
+      {
+        "id": "d",
+        "text": "Shut down, the vSwitch routes the traffic"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "One physical link carries the traffic of several VMs in different VLANs, so it is a trunk; the vSwitch tags and untags the frames.",
+      "tr": "Tek bir fiziksel link farklı VLAN'lardaki birden fazla VM'in trafiğini taşır, yani bir trunk'tır; vSwitch frame'leri tag'ler ve tag'i kaldırır."
+    },
+    "status": "review"
+  },
+  {
+    "id": "virtualization.vrf.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "virtualization",
+    "atoms": ["virtualization.vrf"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.12"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.2"
+      }
+    ],
+    "stem": "What does a VRF give one router?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Several hypervisors"
+      },
+      {
+        "id": "b",
+        "text": "Several separate routing tables"
+      },
+      {
+        "id": "c",
+        "text": "A faster CPU"
+      },
+      {
+        "id": "d",
+        "text": "One shared routing table for all interfaces"
+      }
+    ],
+    "correct": ["b"],
+    "explanation": {
+      "en": "Each VRF has its own routing table; interfaces in different VRFs are kept apart, and overlapping addresses are possible.",
+      "tr": "Her VRF'in kendi routing tablosu vardır; farklı VRF'lerdeki interface'ler ayrı tutulur ve çakışan adresler mümkündür."
+    },
+    "status": "review"
+  }
+]

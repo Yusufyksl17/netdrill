@@ -36,17 +36,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "TCP 23 is Telnet."
+        "en": "TCP 23 is Telnet.",
+        "tr": "TCP 23 Telnet'tir."
       },
       "c": {
-        "en": "UDP 67 is the DHCP server."
+        "en": "UDP 67 is the DHCP server.",
+        "tr": "UDP 67 DHCP server'dır."
       },
       "d": {
-        "en": "UDP 123 is NTP."
+        "en": "UDP 123 is NTP.",
+        "tr": "UDP 123 NTP'dir."
       }
     },
     "explanation": {
-      "en": "DNS queries go to UDP 53 (TCP 53 for large answers). 67 is DHCP, 123 is NTP."
+      "en": "DNS queries go to UDP 53 (TCP 53 for large answers). 67 is DHCP, 123 is NTP.",
+      "tr": "DNS sorguları UDP 53'e gider (büyük cevaplar için TCP 53). 67 DHCP, 123 NTP'dir."
     },
     "status": "review"
   },
@@ -87,17 +91,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "A holds an IPv4 address."
+        "en": "A holds an IPv4 address.",
+        "tr": "A bir IPv4 adresi tutar."
       },
       "c": {
-        "en": "PTR maps an address back to a name."
+        "en": "PTR maps an address back to a name.",
+        "tr": "PTR bir adresi tekrar isme eşler."
       },
       "d": {
-        "en": "MX names the mail server."
+        "en": "MX names the mail server.",
+        "tr": "MX mail server'ı belirtir."
       }
     },
     "explanation": {
-      "en": "AAAA is the IPv6 record; A is IPv4."
+      "en": "AAAA is the IPv6 record; A is IPv4.",
+      "tr": "AAAA IPv6 kaydıdır; A IPv4'tür."
     },
     "status": "review"
   },
@@ -138,11 +146,13 @@
     "correct": ["a"],
     "optionFeedback": {
       "c": {
-        "en": "With no DNS server set, IOS broadcasts the query (255.255.255.255)."
+        "en": "With no DNS server set, IOS broadcasts the query (255.255.255.255).",
+        "tr": "DNS server ayarlı değilse IOS sorguyu broadcast yapar (255.255.255.255)."
       }
     },
     "explanation": {
-      "en": "With domain lookup on, an unknown single word is treated as a host to Telnet to. no ip domain-lookup stops the lookup."
+      "en": "With domain lookup on, an unknown single word is treated as a host to Telnet to. no ip domain-lookup stops the lookup.",
+      "tr": "Domain lookup açıkken, bilinmeyen tek bir kelime Telnet yapılacak bir host gibi algılanır. no ip domain-lookup bu aramayı durdurur."
     },
     "status": "review"
   },
@@ -182,7 +192,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "ip host is a local, static entry; ip name-server points to a server that answers queries for any name."
+      "en": "ip host is a local, static entry; ip name-server points to a server that answers queries for any name.",
+      "tr": "ip host local, static bir kayıttır; ip name-server her isim için sorgulara cevap veren bir server'ı gösterir."
     },
     "status": "review"
   },
@@ -223,17 +234,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "ip dns server is for answering queries, not asking."
+        "en": "ip dns server is for answering queries, not asking.",
+        "tr": "ip dns server sorulara cevap vermek içindir, sormak için değil."
       },
       "c": {
-        "en": "A domain name is not needed to resolve a full name."
+        "en": "A domain name is not needed to resolve a full name.",
+        "tr": "Tam bir ismi çözmek için domain name gerekmez."
       },
       "d": {
-        "en": "A static entry is only for one name."
+        "en": "A static entry is only for one name.",
+        "tr": "Static bir kayıt sadece tek bir isim içindir."
       }
     },
     "explanation": {
-      "en": "Lookups need ip domain-lookup. Many lab configs turn it off to stop the typo delay, and then names never resolve."
+      "en": "Lookups need ip domain-lookup. Many lab configs turn it off to stop the typo delay, and then names never resolve.",
+      "tr": "Arama için ip domain-lookup gerekir. Birçok lab config'i typo beklemesini önlemek için bunu kapatır, o zaman isimler hiç çözülmez."
     },
     "status": "review"
   },
@@ -273,7 +288,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "PTR records map an IP address back to a name."
+      "en": "PTR records map an IP address back to a name.",
+      "tr": "PTR kayıtları bir IP adresini tekrar isme eşler."
     },
     "status": "review"
   }

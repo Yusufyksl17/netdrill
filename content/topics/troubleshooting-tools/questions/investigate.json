@@ -99,7 +99,7 @@
       {
         "id": "i3",
         "type": "mcq",
-        "stem": "Which router is the DR on the R1\u2013R2 link?",
+        "stem": "Which router is the DR on the R1–R2 link?",
         "options": [
           {
             "id": "a",
@@ -118,7 +118,8 @@
       }
     ],
     "explanation": {
-      "en": "'show ip protocols' names the protocol and process ('ospf 1'). In 'show ip ospf neighbor' the State column shows the neighbor's role: on R1, 2.2.2.2 is FULL/DR, so R2 is the DR."
+      "en": "'show ip protocols' names the protocol and process ('ospf 1'). In 'show ip ospf neighbor' the State column shows the neighbor's role: on R1, 2.2.2.2 is FULL/DR, so R2 is the DR.",
+      "tr": "'show ip protocols' protokolü ve process'i ('ospf 1') belirtir. 'show ip ospf neighbor'da State sütunu komşunun rolünü gösterir: R1'de 2.2.2.2 FULL/DR, yani R2 DR'dır."
     },
     "status": "review"
   },
@@ -268,7 +269,8 @@
       }
     ],
     "explanation": {
-      "en": "Code R and the first line 'Routing Protocol is \"rip\"' mark RIP; 'send version 2' makes it RIPv2. In [120/1] the 120 is RIP's administrative distance and the 1 is the metric: one hop."
+      "en": "Code R and the first line 'Routing Protocol is \"rip\"' mark RIP; 'send version 2' makes it RIPv2. In [120/1] the 120 is RIP's administrative distance and the 1 is the metric: one hop.",
+      "tr": "R kodu ve ilk satırdaki 'Routing Protocol is \"rip\"' RIP'i işaretler; 'send version 2' onu RIPv2 yapar. [120/1]'de 120 RIP'in administrative distance'ı, 1 metric'tir: bir hop."
     },
     "status": "review"
   },
@@ -447,7 +449,8 @@
       }
     ],
     "explanation": {
-      "en": "'Routing Protocol is \"eigrp 10\"' gives the protocol and the AS number, and the routes have code D with AD 90. R2's neighbor table lists two neighbors, one on each link."
+      "en": "'Routing Protocol is \"eigrp 10\"' gives the protocol and the AS number, and the routes have code D with AD 90. R2's neighbor table lists two neighbors, one on each link.",
+      "tr": "'Routing Protocol is \"eigrp 10\"' protokolü ve AS numarasını verir, route'lar da AD 90 ile D kodlu. R2'nin neighbor tablosunda her link'te bir tane olmak üzere iki komşu var."
     },
     "status": "review"
   },
@@ -624,7 +627,8 @@
       }
     ],
     "explanation": {
-      "en": "On R1 the default route has code S*: it is static (AD 1), and the * makes it the gateway of last resort. 172.16.2.0 has code O: OSPF learned it from R2. R2 got its default route from OSPF too (O*E2), because R1 advertises it into OSPF."
+      "en": "On R1 the default route has code S*: it is static (AD 1), and the * makes it the gateway of last resort. 172.16.2.0 has code O: OSPF learned it from R2. R2 got its default route from OSPF too (O*E2), because R1 advertises it into OSPF.",
+      "tr": "R1'de default route'un kodu S*: static'tir (AD 1), * da onu gateway of last resort yapar. 172.16.2.0'ın kodu O: OSPF onu R2'den öğrenmiş. R2 default route'unu da OSPF'ten aldı (O*E2), çünkü R1 onu OSPF'e duyuruyor."
     },
     "status": "review"
   },
@@ -837,7 +841,8 @@
       }
     ],
     "explanation": {
-      "en": "Read the code letter of each route: R is RIP (AD 120), D is EIGRP (AD 90), O is OSPF (AD 110). The 'via' address and the interface tell you which neighbor sent it."
+      "en": "Read the code letter of each route: R is RIP (AD 120), D is EIGRP (AD 90), O is OSPF (AD 110). The 'via' address and the interface tell you which neighbor sent it.",
+      "tr": "Her route'un kod harfini oku: R RIP (AD 120), D EIGRP (AD 90), O OSPF (AD 110). 'via' adresi ve interface onu hangi komşunun gönderdiğini söyler."
     },
     "status": "review"
   },
@@ -864,7 +869,8 @@
     "topologyId": "topo.three-routers",
     "startDevice": "R2",
     "hint": {
-      "en": "Compare the neighbor tables, then look at R3's `show ip protocols`."
+      "en": "Compare the neighbor tables, then look at R3's `show ip protocols`.",
+      "tr": "Neighbor tablolarını karşılaştır, sonra R3'ün `show ip protocols` çıktısına bak."
     },
     "misconceptions": ["M-PASSIVE-TOWARD-NEIGHBOR"],
     "devices": {
@@ -1007,7 +1013,8 @@
       }
     ],
     "explanation": {
-      "en": "R3 lists GigabitEthernet0/0, its link to R2, as a passive interface. A passive interface sends no hellos, so no neighbor can form on it. Only the LAN interface toward hosts should be passive."
+      "en": "R3 lists GigabitEthernet0/0, its link to R2, as a passive interface. A passive interface sends no hellos, so no neighbor can form on it. Only the LAN interface toward hosts should be passive.",
+      "tr": "R3, R2'ye giden link'i GigabitEthernet0/0'ı passive interface olarak listeliyor. Passive interface hello göndermez, bu yüzden üzerinde komşuluk kurulamaz. Sadece host'lara bakan LAN interface'i passive olmalı."
     },
     "status": "review"
   }

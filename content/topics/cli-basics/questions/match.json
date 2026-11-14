@@ -35,7 +35,8 @@
     ],
     "extraRight": ["VLAN configuration"],
     "explanation": {
-      "en": "The prompt always tells you the mode: > is user EXEC, # is privileged EXEC, and the text in brackets names the configuration mode."
+      "en": "The prompt always tells you the mode: > is user EXEC, # is privileged EXEC, and the text in brackets names the configuration mode.",
+      "tr": "Prompt her zaman modu söyler: > user EXEC, # privileged EXEC, parantez içindeki metin ise konfigürasyon modunun adıdır."
     },
     "status": "review"
   },
@@ -113,7 +114,8 @@
       }
     ],
     "explanation": {
-      "en": "RAM holds the running configuration, NVRAM the startup configuration and flash the IOS image. ROM holds the bootstrap code that starts the device."
+      "en": "RAM holds the running configuration, NVRAM the startup configuration and flash the IOS image. ROM holds the bootstrap code that starts the device.",
+      "tr": "RAM running configuration'ı, NVRAM startup configuration'ı, flash IOS image'ını tutar. ROM cihazı başlatan bootstrap kodunu tutar."
     },
     "status": "review"
   }

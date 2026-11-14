@@ -33,7 +33,8 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "hostname changes the name, and the prompt at once. Verify with show running-config | include hostname."
+      "en": "hostname changes the name, and the prompt at once. Verify with show running-config | include hostname.",
+      "tr": "hostname adı ve aynı anda prompt'u değiştirir. show running-config | include hostname ile doğrula."
     },
     "status": "review"
   },
@@ -72,7 +73,8 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "hostname is a global command, so enter configure terminal first. The prompt changes to {name}(config)#."
+      "en": "hostname is a global command, so enter configure terminal first. The prompt changes to {name}(config)#.",
+      "tr": "hostname global bir komuttur, bu yüzden önce configure terminal'e gir. Prompt {name}(config)# olur."
     },
     "status": "review"
   },
@@ -109,7 +111,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "enable secret stores the password as a hash and wins over any enable password. Verify with show running-config | include enable."
+      "en": "enable secret stores the password as a hash and wins over any enable password. Verify with show running-config | include enable.",
+      "tr": "enable secret şifreyi hash olarak saklar ve her enable password'ü yener. show running-config | include enable ile doğrula."
     },
     "status": "review"
   },
@@ -146,7 +149,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "enable password stores the text as type 0 (or 7 with service password-encryption). Real devices should use enable secret instead."
+      "en": "enable password stores the text as type 0 (or 7 with service password-encryption). Real devices should use enable secret instead.",
+      "tr": "enable password metni type 0 olarak (service password-encryption ile type 7) saklar. Gerçek cihazlar bunun yerine enable secret kullanmalı."
     },
     "misconceptions": ["M-ENABLE-PASSWORD-VS-SECRET"],
     "status": "review"
@@ -178,7 +182,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "service password-encryption turns plain-text passwords into type 7. Verify with show running-config | section line: the lines show password 7."
+      "en": "service password-encryption turns plain-text passwords into type 7. Verify with show running-config | section line: the lines show password 7.",
+      "tr": "service password-encryption düz metin şifreleri type 7'ye çevirir. show running-config | section line ile doğrula: line'larda password 7 görünür."
     },
     "status": "review"
   },
@@ -220,10 +225,12 @@
       "allowExtra": "navigation"
     },
     "hint": {
-      "en": "Two commands under the line: one sets the password, one makes the line ask for it."
+      "en": "Two commands under the line: one sets the password, one makes the line ask for it.",
+      "tr": "Line altında iki komut: biri password'ü ayarlar, diğeri line'ın onu sormasını sağlar."
     },
     "explanation": {
-      "en": "Enter line console 0, set the password and add login so the line asks for it. Verify with show running-config | section line."
+      "en": "Enter line console 0, set the password and add login so the line asks for it. Verify with show running-config | section line.",
+      "tr": "line console 0'a gir, password'ü ayarla ve line'ın sorması için login ekle. show running-config | section line ile doğrula."
     },
     "misconceptions": ["M-LOGIN-NO-PASSWORD"],
     "status": "review"
@@ -266,7 +273,8 @@
       "nameCase": "insensitive"
     },
     "explanation": {
-      "en": "username … secret stores the password as a hash, ready for login local. Verify with show running-config | include username."
+      "en": "username … secret stores the password as a hash, ready for login local. Verify with show running-config | include username.",
+      "tr": "username … secret şifreyi hash olarak saklar, login local için hazırdır. show running-config | include username ile doğrula."
     },
     "status": "review"
   },
@@ -302,10 +310,12 @@
       "allowExtra": "navigation"
     },
     "hint": {
-      "en": "Lines 0 to 15; then two line commands."
+      "en": "Lines 0 to 15; then two line commands.",
+      "tr": "Line 0'dan 15'e; sonra iki line komutu."
     },
     "explanation": {
-      "en": "line vty 0 15 selects every VTY line; login local checks the username list and transport input ssh blocks Telnet. Verify with show running-config | section line."
+      "en": "line vty 0 15 selects every VTY line; login local checks the username list and transport input ssh blocks Telnet. Verify with show running-config | section line.",
+      "tr": "line vty 0 15 tüm VTY line'larını seçer; login local kullanıcı listesini kontrol eder, transport input ssh Telnet'i engeller. show running-config | section line ile doğrula."
     },
     "status": "review"
   },
@@ -345,7 +355,8 @@
       "alternatives": [["exec-timeout {min}", "logging synchronous"]]
     },
     "explanation": {
-      "en": "exec-timeout takes minutes then seconds (the seconds are optional); logging synchronous reprints your line after a message. Verify with show running-config | section line."
+      "en": "exec-timeout takes minutes then seconds (the seconds are optional); logging synchronous reprints your line after a message. Verify with show running-config | section line.",
+      "tr": "exec-timeout önce dakika sonra saniye alır (saniye isteğe bağlı); logging synchronous bir mesajdan sonra satırını yeniden basar. show running-config | section line ile doğrula."
     },
     "status": "review"
   },
@@ -383,7 +394,8 @@
       "nameCase": "insensitive"
     },
     "explanation": {
-      "en": "The text sits between two copies of the delimiter. Verify with show running-config | begin banner."
+      "en": "The text sits between two copies of the delimiter. Verify with show running-config | begin banner.",
+      "tr": "Metin ayracın iki kopyası arasında durur. show running-config | begin banner ile doğrula."
     },
     "status": "review"
   },
@@ -414,7 +426,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "no ip domain-lookup turns off DNS lookups, so a typo fails at once. Verify with show running-config | include domain."
+      "en": "no ip domain-lookup turns off DNS lookups, so a typo fails at once. Verify with show running-config | include domain.",
+      "tr": "no ip domain-lookup DNS sorgularını kapatır, böylece bir yazım hatası hemen hata verir. show running-config | include domain ile doğrula."
     },
     "status": "review"
   },

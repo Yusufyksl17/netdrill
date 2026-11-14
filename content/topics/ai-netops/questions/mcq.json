@@ -1,0 +1,362 @@
+[
+  {
+    "id": "ai-netops.generative.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ai-netops",
+    "atoms": ["ai-netops.generative"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ],
+    "stem": "An AI assistant suggests an IOS command you have never seen. What should you do before using it in production?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Check it in a lab or in the vendor documentation"
+      },
+      {
+        "id": "b",
+        "text": "Paste it into every device at once"
+      },
+      {
+        "id": "c",
+        "text": "Trust it because AI does not make mistakes"
+      },
+      {
+        "id": "d",
+        "text": "Ask the AI to confirm it, then apply it"
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "Language models can invent commands (hallucinate). Asking the same AI again is not a check; a lab or the documentation is.",
+      "tr": "Dil modelleri komut uydurabilir (hallucination). Aynı AI'a tekrar sormak bir kontrol değildir; lab veya dokümantasyon kontroldür."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ai-netops.generative.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ai-netops",
+    "atoms": ["ai-netops.generative"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ],
+    "stem": "What is an AI \"hallucination\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A slow answer"
+      },
+      {
+        "id": "b",
+        "text": "A confident answer that is wrong or made up"
+      },
+      {
+        "id": "c",
+        "text": "An answer in another language"
+      },
+      {
+        "id": "d",
+        "text": "An answer that includes a citation"
+      }
+    ],
+    "correct": ["b"],
+    "explanation": {
+      "en": "A hallucination is output that sounds right but is false, such as a command that does not exist.",
+      "tr": "Hallucination doğru gibi duran ama yanlış olan çıktıdır, örneğin var olmayan bir komut."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ai-netops.agentic.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ai-netops",
+    "atoms": ["ai-netops.agentic"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ],
+    "stem": "What makes an AI system \"agentic\"?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It only answers one question at a time"
+      },
+      {
+        "id": "b",
+        "text": "It runs on a type 1 hypervisor"
+      },
+      {
+        "id": "c",
+        "text": "It plans steps and uses tools to act toward a goal"
+      },
+      {
+        "id": "d",
+        "text": "It needs no data"
+      }
+    ],
+    "correct": ["c"],
+    "explanation": {
+      "en": "An agent can run tools (show commands, API calls), read the results and decide the next step on its own.",
+      "tr": "Bir agent araçları çalıştırabilir (show komutları, API çağrıları), sonuçları okuyabilir ve sonraki adıma kendisi karar verebilir."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ai-netops.agentic.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ai-netops",
+    "atoms": ["ai-netops.agentic"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ],
+    "stem": "Which practice makes an AI agent safer in network operations?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Give it the enable secret of every device"
+      },
+      {
+        "id": "b",
+        "text": "Let it push changes without logging"
+      },
+      {
+        "id": "c",
+        "text": "Turn off syslog so it is not distracted"
+      },
+      {
+        "id": "d",
+        "text": "Limit what it may change and require human approval for changes"
+      }
+    ],
+    "correct": ["d"],
+    "explanation": {
+      "en": "Least privilege, logging and a human approving changes keep an agent's mistakes small.",
+      "tr": "Least privilege, logging ve değişiklikleri onaylayan bir insan, agent'ın hatalarını küçük tutar."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ai-netops.prompts.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ai-netops",
+    "atoms": ["ai-netops.prompts"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ],
+    "stem": "Which prompt is most likely to get a useful answer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "\"OSPF neighbors on two IOS XE routers stay in EXSTART. List likely causes and a show command for each.\""
+      },
+      {
+        "id": "b",
+        "text": "\"Fix my network.\""
+      },
+      {
+        "id": "c",
+        "text": "\"OSPF?\""
+      },
+      {
+        "id": "d",
+        "text": "\"Write something about routers.\""
+      }
+    ],
+    "correct": ["a"],
+    "explanation": {
+      "en": "A good prompt gives context (OSPF, IOS XE, EXSTART), a clear task and the format wanted.",
+      "tr": "İyi bir prompt bağlam (OSPF, IOS XE, EXSTART), net bir görev ve istenen formatı verir."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ai-netops.prompts.mcq.102",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ai-netops",
+    "atoms": ["ai-netops.prompts"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ],
+    "stem": "What should a good network troubleshooting prompt include?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only the word \"help\""
+      },
+      {
+        "id": "b",
+        "text": "The device type, software version, the symptom and what you already checked"
+      },
+      {
+        "id": "c",
+        "text": "The enable secret of the device"
+      },
+      {
+        "id": "d",
+        "text": "As little context as possible"
+      }
+    ],
+    "correct": ["b"],
+    "explanation": {
+      "en": "Context lets the model narrow the answer; secrets never belong in a prompt.",
+      "tr": "Bağlam modelin cevabı daraltmasını sağlar; secret'lar asla prompt'a girmez."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ai-netops.privacy.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ai-netops",
+    "atoms": ["ai-netops.privacy"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ],
+    "stem": "Before pasting a running-config into a public AI chat, what must you do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add more passwords"
+      },
+      {
+        "id": "b",
+        "text": "Nothing, configs are public"
+      },
+      {
+        "id": "c",
+        "text": "Remove passwords, keys and community strings"
+      },
+      {
+        "id": "d",
+        "text": "Convert it to JSON"
+      }
+    ],
+    "correct": ["c"],
+    "explanation": {
+      "en": "Configs contain secrets (enable secret, SNMP communities, keys). Remove or replace them, or use an approved private model.",
+      "tr": "Config'lerde secret'lar vardır (enable secret, SNMP community'leri, key'ler). Onları sil veya değiştir, ya da onaylı private bir model kullan."
+    },
+    "status": "review"
+  },
+  {
+    "id": "ai-netops.aiops.mcq.101",
+    "rev": 1,
+    "type": "mcq",
+    "topicId": "ai-netops",
+    "atoms": ["ai-netops.aiops"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ],
+    "stem": "An ML system learns normal traffic for each link and alerts when one suddenly behaves differently. What is this called?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Port security"
+      },
+      {
+        "id": "b",
+        "text": "Route summarisation"
+      },
+      {
+        "id": "c",
+        "text": "Hallucination"
+      },
+      {
+        "id": "d",
+        "text": "Anomaly detection against a baseline"
+      }
+    ],
+    "correct": ["d"],
+    "explanation": {
+      "en": "Learning a baseline and flagging what does not fit it is anomaly detection.",
+      "tr": "Bir baseline öğrenip ona uymayanı işaretlemek anomaly detection'dır."
+    },
+    "status": "review"
+  }
+]

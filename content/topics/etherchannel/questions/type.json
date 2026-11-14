@@ -34,7 +34,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "active starts LACP. Verify with 'show etherchannel summary'."
+      "en": "active starts LACP. Verify with 'show etherchannel summary'.",
+      "tr": "active LACP'yi başlatır. 'show etherchannel summary' ile doğrula."
     },
     "status": "review"
   },
@@ -73,7 +74,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "passive answers an active neighbor, so the channel forms. Verify with 'show lacp neighbor'."
+      "en": "passive answers an active neighbor, so the channel forms. Verify with 'show lacp neighbor'.",
+      "tr": "passive, active bir komşuya cevap verir, böylece channel oluşur. 'show lacp neighbor' ile doğrula."
     },
     "misconceptions": ["M-LACP-PASSIVE-PASSIVE"],
     "status": "review"
@@ -126,10 +128,12 @@
       "allowExtra": "navigation"
     },
     "hint": {
-      "en": "Use interface range with a comma between the two ports."
+      "en": "Use interface range with a comma between the two ports.",
+      "tr": "İki port'un arasında virgülle interface range kullan."
     },
     "explanation": {
-      "en": "Select both ports with interface range, then use PAgP desirable. Verify with 'show pagp neighbor'."
+      "en": "Select both ports with interface range, then use PAgP desirable. Verify with 'show pagp neighbor'.",
+      "tr": "İki portu interface range ile seç, sonra PAgP desirable kullan. 'show pagp neighbor' ile doğrula."
     },
     "status": "review"
   },
@@ -168,7 +172,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Mode on needs mode on at the other end too. Verify with 'show etherchannel summary'."
+      "en": "Mode on needs mode on at the other end too. Verify with 'show etherchannel summary'.",
+      "tr": "Mode on karşı uçta da mode on ister. 'show etherchannel summary' ile doğrula."
     },
     "status": "review"
   },
@@ -207,7 +212,8 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "Configure the logical interface; IOS copies the setting to the members. Verify with 'show interfaces trunk' (Po{grp} listed)."
+      "en": "Configure the logical interface; IOS copies the setting to the members. Verify with 'show interfaces trunk' (Po{grp} listed).",
+      "tr": "Mantıksal interface'i ayarla; IOS ayarı üyelere kopyalar. 'show interfaces trunk' ile doğrula (Po{grp} listelenir)."
     },
     "misconceptions": ["M-EC-ORDER"],
     "status": "review"
@@ -245,7 +251,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "One global command sets the method for every EtherChannel. Verify with 'show etherchannel load-balance'."
+      "en": "One global command sets the method for every EtherChannel. Verify with 'show etherchannel load-balance'.",
+      "tr": "Tek bir global komut her EtherChannel için yöntemi ayarlar. 'show etherchannel load-balance' ile doğrula."
     },
     "status": "review"
   },
@@ -277,7 +284,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "channel-protocol lacp only limits the protocol; channel-group still bundles the port. Verify with 'show etherchannel port-channel'."
+      "en": "channel-protocol lacp only limits the protocol; channel-group still bundles the port. Verify with 'show etherchannel port-channel'.",
+      "tr": "channel-protocol lacp sadece protokolü sınırlar; portu yine channel-group bundle'a ekler. 'show etherchannel port-channel' ile doğrula."
     },
     "misconceptions": ["M-CHANNEL-PROTOCOL"],
     "status": "review"
@@ -317,10 +325,12 @@
       "order": "strict"
     },
     "hint": {
-      "en": "The members must stop being switch ports first."
+      "en": "The members must stop being switch ports first.",
+      "tr": "Üyeler önce switch port olmaktan çıkmalı."
     },
     "explanation": {
-      "en": "Routed members first, then channel-group, so the Port-channel is created as a Layer 3 interface. Verify with 'show etherchannel summary' (RU)."
+      "en": "Routed members first, then channel-group, so the Port-channel is created as a Layer 3 interface. Verify with 'show etherchannel summary' (RU).",
+      "tr": "Önce routed üyeler, sonra channel-group; böylece Port-channel Layer 3 interface olarak oluşturulur. 'show etherchannel summary' ile doğrula (RU)."
     },
     "status": "review"
   },
@@ -351,7 +361,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show etherchannel summary' is the first check: SU/RU and (P) members mean a working bundle."
+      "en": "'show etherchannel summary' is the first check: SU/RU and (P) members mean a working bundle.",
+      "tr": "'show etherchannel summary' ilk kontroldür: SU/RU ve (P) üyeler çalışan bir bundle demektir."
     },
     "status": "review"
   },
@@ -382,7 +393,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "If no partner is listed, the other end is not running LACP."
+      "en": "If no partner is listed, the other end is not running LACP.",
+      "tr": "Hiç partner listelenmiyorsa karşı uç LACP çalıştırmıyordur."
     },
     "status": "review"
   },
@@ -413,7 +425,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The PAgP neighbor view lists the partner's hostname and port."
+      "en": "The PAgP neighbor view lists the partner's hostname and port.",
+      "tr": "PAgP neighbor görünümü partner'ın hostname'ini ve portunu listeler."
     },
     "status": "review"
   },
@@ -444,7 +457,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The load-balance view shows the method; the port-channel view shows the protocol and members."
+      "en": "The load-balance view shows the method; the port-channel view shows the protocol and members.",
+      "tr": "load-balance görünümü yöntemi, port-channel görünümü protokolü ve üyeleri gösterir."
     },
     "status": "review"
   },
@@ -475,7 +489,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The flags next to each member tell the story: (P) bundled, (I) stand-alone, (s) suspended. A Port-channel with no (P) member is down."
+      "en": "The flags next to each member tell the story: (P) bundled, (I) stand-alone, (s) suspended. A Port-channel with no (P) member is down.",
+      "tr": "Her üyenin yanındaki flag'ler durumu anlatır: (P) bundle'da, (I) stand-alone, (s) suspended. Hiç (P) üyesi olmayan bir Port-channel down'dır."
     },
     "status": "review"
   },
@@ -506,7 +521,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show lacp neighbor lists the partner of each member port. No partner means the other side is not negotiating LACP with this port."
+      "en": "show lacp neighbor lists the partner of each member port. No partner means the other side is not negotiating LACP with this port.",
+      "tr": "show lacp neighbor her üye portun partner'ını listeler. Partner yoksa karşı taraf bu portla LACP pazarlığı yapmıyordur."
     },
     "status": "review"
   }

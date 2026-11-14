@@ -8,10 +8,12 @@
     "example": "no cdp run",
     "title": "Turn CDP on or off for the whole device",
     "purpose": {
-      "en": "CDP runs on every interface by default. \"no cdp run\" stops it everywhere; \"cdp run\" turns it back on."
+      "en": "CDP runs on every interface by default. \"no cdp run\" stops it everywhere; \"cdp run\" turns it back on.",
+      "tr": "CDP varsayılan olarak her interface'te çalışır. \"no cdp run\" her yerde durdurur; \"cdp run\" tekrar açar."
     },
     "defaults": {
-      "en": "On."
+      "en": "On.",
+      "tr": "Açık."
     },
     "verifyWith": ["cdp-lldp.show-cdp"],
     "examRefs": [
@@ -30,10 +32,12 @@
     "example": "no cdp enable",
     "title": "Turn CDP on or off on one interface",
     "purpose": {
-      "en": "Stops (or restarts) CDP on a single interface, e.g. a port facing the Internet or an untrusted user."
+      "en": "Stops (or restarts) CDP on a single interface, e.g. a port facing the Internet or an untrusted user.",
+      "tr": "CDP'yi tek bir interface'te durdurur (veya yeniden başlatır), örneğin internete veya güvenilmeyen bir kullanıcıya bakan bir port."
     },
     "defaults": {
-      "en": "On on every interface."
+      "en": "On on every interface.",
+      "tr": "Her interface'te açık."
     },
     "verifyWith": ["cdp-lldp.show-cdp-interface"],
     "examRefs": [
@@ -52,10 +56,12 @@
     "example": "cdp timer 30",
     "title": "Change the CDP timers",
     "purpose": {
-      "en": "Sets how often CDP advertisements are sent (timer) and how long a neighbor is kept without one (holdtime)."
+      "en": "Sets how often CDP advertisements are sent (timer) and how long a neighbor is kept without one (holdtime).",
+      "tr": "CDP advertisement'larının ne sıklıkla gönderileceğini (timer) ve advertisement gelmezse bir komşunun ne kadar tutulacağını (holdtime) ayarlar."
     },
     "defaults": {
-      "en": "timer 60 seconds, holdtime 180 seconds."
+      "en": "timer 60 seconds, holdtime 180 seconds.",
+      "tr": "timer 60 saniye, holdtime 180 saniye."
     },
     "verifyWith": ["cdp-lldp.show-cdp"],
     "examRefs": [
@@ -74,10 +80,12 @@
     "example": "lldp run",
     "title": "Turn LLDP on for the whole device",
     "purpose": {
-      "en": "Starts LLDP, the IEEE neighbor discovery protocol. It is off by default on Cisco devices."
+      "en": "Starts LLDP, the IEEE neighbor discovery protocol. It is off by default on Cisco devices.",
+      "tr": "IEEE komşu keşif protokolü LLDP'yi başlatır. Cisco cihazlarda varsayılan olarak kapalıdır."
     },
     "defaults": {
-      "en": "Off on Cisco devices."
+      "en": "Off on Cisco devices.",
+      "tr": "Cisco cihazlarda kapalı."
     },
     "verifyWith": ["cdp-lldp.show-lldp"],
     "examRefs": [
@@ -96,10 +104,12 @@
     "example": "no lldp transmit",
     "title": "Control LLDP sending and receiving on an interface",
     "purpose": {
-      "en": "LLDP can send and receive separately on each interface; \"no lldp transmit\" keeps listening but stops advertising."
+      "en": "LLDP can send and receive separately on each interface; \"no lldp transmit\" keeps listening but stops advertising.",
+      "tr": "LLDP her interface'te gönderme ve almayı ayrı ayrı yapabilir; \"no lldp transmit\" dinlemeye devam eder ama duyurmayı durdurur."
     },
     "defaults": {
-      "en": "Both on once lldp run is set."
+      "en": "Both on once lldp run is set.",
+      "tr": "lldp run ayarlanınca ikisi de açık."
     },
     "verifyWith": ["cdp-lldp.show-lldp-neighbors"],
     "examRefs": [
@@ -118,10 +128,12 @@
     "example": "lldp timer 10",
     "title": "Change the LLDP timers",
     "purpose": {
-      "en": "Sets how often LLDP advertisements are sent (timer), how long neighbors are kept (holdtime), and the wait before LLDP starts on an interface (reinit)."
+      "en": "Sets how often LLDP advertisements are sent (timer), how long neighbors are kept (holdtime), and the wait before LLDP starts on an interface (reinit).",
+      "tr": "LLDP advertisement'larının ne sıklıkla gönderileceğini (timer), komşuların ne kadar tutulacağını (holdtime) ve bir interface'te LLDP başlamadan önceki bekleme süresini (reinit) ayarlar."
     },
     "defaults": {
-      "en": "timer 30, holdtime 120, reinit 2 seconds."
+      "en": "timer 30, holdtime 120, reinit 2 seconds.",
+      "tr": "timer 30, holdtime 120, reinit 2 saniye."
     },
     "verifyWith": ["cdp-lldp.show-lldp"],
     "examRefs": [
@@ -140,18 +152,21 @@
     "example": "show cdp neighbors",
     "title": "List the CDP neighbors",
     "purpose": {
-      "en": "One line per directly connected Cisco device: its name, your local port, its port, its platform and capabilities. Add detail for its IP address and IOS version."
+      "en": "One line per directly connected Cisco device: its name, your local port, its port, its platform and capabilities. Add detail for its IP address and IOS version.",
+      "tr": "Doğrudan bağlı her Cisco cihazı için bir satır: adı, senin yerel portun, onun portu, platformu ve yetenekleri. IP adresi ve IOS sürümü için detail ekle."
     },
     "anatomy": [
       {
         "token": "detail",
         "meaning": {
-          "en": "Adds the neighbor's IP address, IOS version and more"
+          "en": "Adds the neighbor's IP address, IOS version and more",
+          "tr": "Komşunun IP adresini, IOS sürümünü ve fazlasını ekler"
         }
       }
     ],
     "lookFor": {
-      "en": "Local Intrfce = your port, Port ID = the neighbor's port. Capability R = router, S = switch."
+      "en": "Local Intrfce = your port, Port ID = the neighbor's port. Capability R = router, S = switch.",
+      "tr": "Local Intrfce = senin portun, Port ID = komşunun portu. Capability R = router, S = switch."
     },
     "examRefs": [
       {
@@ -169,10 +184,12 @@
     "example": "show cdp entry R2",
     "title": "Show the details of one CDP neighbor",
     "purpose": {
-      "en": "Shows the detailed CDP information (IP address, platform, IOS version) for one neighbor by name."
+      "en": "Shows the detailed CDP information (IP address, platform, IOS version) for one neighbor by name.",
+      "tr": "İsmiyle tek bir komşu için ayrıntılı CDP bilgisini (IP adresi, platform, IOS sürümü) gösterir."
     },
     "lookFor": {
-      "en": "\"IP address:\" under Entry address(es), and the Version text."
+      "en": "\"IP address:\" under Entry address(es), and the Version text.",
+      "tr": "Entry address(es) altında \"IP address:\" ve Version metni."
     },
     "examRefs": [
       {
@@ -190,10 +207,12 @@
     "example": "show cdp",
     "title": "Show the global CDP settings",
     "purpose": {
-      "en": "Shows whether CDP is running, how often it sends and the holdtime."
+      "en": "Shows whether CDP is running, how often it sends and the holdtime.",
+      "tr": "CDP'nin çalışıp çalışmadığını, ne sıklıkla gönderdiğini ve holdtime'ı gösterir."
     },
     "lookFor": {
-      "en": "\"Sending CDP packets every 60 seconds\", \"holdtime value of 180 seconds\". \"CDP is not enabled\" after no cdp run."
+      "en": "\"Sending CDP packets every 60 seconds\", \"holdtime value of 180 seconds\". \"CDP is not enabled\" after no cdp run.",
+      "tr": "\"Sending CDP packets every 60 seconds\", \"holdtime value of 180 seconds\". no cdp run sonrası \"CDP is not enabled\"."
     },
     "examRefs": [
       {
@@ -211,10 +230,12 @@
     "example": "show cdp interface",
     "title": "Show CDP per interface",
     "purpose": {
-      "en": "Lists the interfaces CDP runs on, with their timers."
+      "en": "Lists the interfaces CDP runs on, with their timers.",
+      "tr": "CDP'nin çalıştığı interface'leri timer'larıyla listeler."
     },
     "lookFor": {
-      "en": "An interface missing from the list has CDP turned off (no cdp enable)."
+      "en": "An interface missing from the list has CDP turned off (no cdp enable).",
+      "tr": "Listede olmayan bir interface'te CDP kapatılmıştır (no cdp enable)."
     },
     "examRefs": [
       {
@@ -232,10 +253,12 @@
     "example": "show lldp neighbors",
     "title": "List the LLDP neighbors",
     "purpose": {
-      "en": "One line per directly connected LLDP device, including non-Cisco devices. Add detail for addresses and system descriptions."
+      "en": "One line per directly connected LLDP device, including non-Cisco devices. Add detail for addresses and system descriptions.",
+      "tr": "Doğrudan bağlı her LLDP cihazı için bir satır, Cisco olmayan cihazlar dahil. Adresler ve sistem açıklamaları için detail ekle."
     },
     "lookFor": {
-      "en": "Device ID, Local Intf, Hold-time, Capability and Port ID, as with CDP."
+      "en": "Device ID, Local Intf, Hold-time, Capability and Port ID, as with CDP.",
+      "tr": "CDP'deki gibi Device ID, Local Intf, Hold-time, Capability ve Port ID."
     },
     "examRefs": [
       {
@@ -253,10 +276,12 @@
     "example": "show lldp",
     "title": "Show the global LLDP settings",
     "purpose": {
-      "en": "Shows whether LLDP is running and its timers."
+      "en": "Shows whether LLDP is running and its timers.",
+      "tr": "LLDP'nin çalışıp çalışmadığını ve timer'larını gösterir."
     },
     "lookFor": {
-      "en": "\"% LLDP is not enabled\" until lldp run; then the advertisement, hold time and reinit timers."
+      "en": "\"% LLDP is not enabled\" until lldp run; then the advertisement, hold time and reinit timers.",
+      "tr": "lldp run'a kadar \"% LLDP is not enabled\"; sonra advertisement, hold time ve reinit timer'ları."
     },
     "examRefs": [
       {
@@ -271,7 +296,8 @@
     "kind": "fact",
     "title": "CDP basics",
     "purpose": {
-      "en": "Cisco Discovery Protocol: Cisco-proprietary, Layer 2, sent to multicast 0100.0CCC.CCCC every 60 s, neighbors kept 180 s. On by default."
+      "en": "Cisco Discovery Protocol: Cisco-proprietary, Layer 2, sent to multicast 0100.0CCC.CCCC every 60 s, neighbors kept 180 s. On by default.",
+      "tr": "Cisco Discovery Protocol: Cisco'ya özel, Layer 2, her 60 sn'de multicast 0100.0CCC.CCCC'ye gönderilir, komşular 180 sn tutulur. Varsayılan olarak açık."
     },
     "examRefs": [
       {
@@ -286,7 +312,8 @@
     "kind": "fact",
     "title": "LLDP basics",
     "purpose": {
-      "en": "Link Layer Discovery Protocol: IEEE 802.1AB, vendor-neutral, Layer 2, sent to multicast 0180.C200.000E every 30 s, kept 120 s. Off by default on Cisco devices."
+      "en": "Link Layer Discovery Protocol: IEEE 802.1AB, vendor-neutral, Layer 2, sent to multicast 0180.C200.000E every 30 s, kept 120 s. Off by default on Cisco devices.",
+      "tr": "Link Layer Discovery Protocol: IEEE 802.1AB, üreticiden bağımsız, Layer 2, her 30 sn'de multicast 0180.C200.000E'ye gönderilir, 120 sn tutulur. Cisco cihazlarda varsayılan olarak kapalı."
     },
     "examRefs": [
       {
@@ -301,7 +328,8 @@
     "kind": "fact",
     "title": "Why turn discovery off on some ports",
     "purpose": {
-      "en": "CDP and LLDP tell anyone on the link the device name, model, IOS version and addresses. Turn them off on ports facing the Internet or untrusted users."
+      "en": "CDP and LLDP tell anyone on the link the device name, model, IOS version and addresses. Turn them off on ports facing the Internet or untrusted users.",
+      "tr": "CDP ve LLDP bağlantıdaki herkese cihazın adını, modelini, IOS sürümünü ve adreslerini söyler. İnternete veya güvenilmeyen kullanıcılara bakan portlarda kapat."
     },
     "examRefs": [
       {

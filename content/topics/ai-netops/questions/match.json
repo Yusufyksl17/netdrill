@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ai-netops.agentic.match.101",
+    "rev": 1,
+    "type": "match",
+    "topicId": "ai-netops",
+    "atoms": ["ai-netops.agentic"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ],
+    "stem": "Match each term with its meaning.",
+    "pairs": [
+      {
+        "left": "Prompt",
+        "right": "The instruction and context you give the model"
+      },
+      {
+        "left": "Hallucination",
+        "right": "A confident but wrong answer"
+      },
+      {
+        "left": "Agent",
+        "right": "AI that plans and uses tools toward a goal"
+      },
+      {
+        "left": "Baseline",
+        "right": "Normal behaviour learned from data"
+      }
+    ],
+    "explanation": {
+      "en": "These are the basic terms of AI in network operations.",
+      "tr": "Bunlar network operasyonlarında AI'ın temel terimleri."
+    },
+    "status": "review"
+  }
+]

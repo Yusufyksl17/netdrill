@@ -52,7 +52,8 @@
     "blockOrder": "any",
     "distractors": ["ip routing", "switchport access vlan 1"],
     "explanation": {
-      "en": "ip default-gateway is a global command; the address and no shutdown belong under interface vlan 1. Verify with show ip interface brief."
+      "en": "ip default-gateway is a global command; the address and no shutdown belong under interface vlan 1. Verify with show ip interface brief.",
+      "tr": "ip default-gateway global bir komuttur; adres ve no shutdown interface vlan 1 altına aittir. show ip interface brief ile doğrula."
     },
     "status": "review"
   }

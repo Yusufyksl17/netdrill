@@ -8,19 +8,22 @@
     "example": "ip dhcp excluded-address 192.168.10.1 192.168.10.10",
     "title": "Keep addresses out of DHCP",
     "purpose": {
-      "en": "Stops the DHCP server from handing out an address or a range, e.g. the gateway and static servers."
+      "en": "Stops the DHCP server from handing out an address or a range, e.g. the gateway and static servers.",
+      "tr": "DHCP server'ın bir adresi veya aralığı dağıtmasını engeller, örneğin gateway ve static server'lar."
     },
     "anatomy": [
       {
         "token": "192.168.10.1 192.168.10.10",
         "meaning": {
-          "en": "First and last address of the excluded range"
+          "en": "First and last address of the excluded range",
+          "tr": "Hariç tutulan aralığın ilk ve son adresi"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "It is a global command, not a pool command."
+        "en": "It is a global command, not a pool command.",
+        "tr": "Bir pool komutu değil, global bir komuttur."
       }
     ],
     "verifyWith": ["dhcp.show-pool"],
@@ -44,7 +47,8 @@
     "example": "ip dhcp pool LAN10",
     "title": "Create a DHCP pool",
     "purpose": {
-      "en": "Creates (or enters) a named DHCP pool and moves to DHCP pool configuration mode."
+      "en": "Creates (or enters) a named DHCP pool and moves to DHCP pool configuration mode.",
+      "tr": "İsimli bir DHCP pool oluşturur (veya ona girer) ve DHCP pool configuration moduna geçer."
     },
     "verifyWith": ["dhcp.show-pool"],
     "examRefs": [
@@ -67,7 +71,8 @@
     "example": "network 192.168.10.0 255.255.255.0",
     "title": "Set the pool's subnet",
     "purpose": {
-      "en": "Tells the pool which subnet it hands addresses from."
+      "en": "Tells the pool which subnet it hands addresses from.",
+      "tr": "Pool'a hangi subnet'ten adres dağıtacağını söyler."
     },
     "verifyWith": ["dhcp.show-pool"],
     "examRefs": [
@@ -90,11 +95,13 @@
     "example": "default-router 192.168.10.1",
     "title": "Give clients a default gateway",
     "purpose": {
-      "en": "Sets the default gateway (option 3) that clients receive."
+      "en": "Sets the default gateway (option 3) that clients receive.",
+      "tr": "Client'ların aldığı default gateway'i (option 3) ayarlar."
     },
     "gotchas": [
       {
-        "en": "Exclude the gateway address too, or it may be handed to a client."
+        "en": "Exclude the gateway address too, or it may be handed to a client.",
+        "tr": "Gateway adresini de hariç tut, yoksa bir client'a verilebilir."
       }
     ],
     "verifyWith": ["dhcp.show-binding"],
@@ -118,7 +125,8 @@
     "example": "dns-server 8.8.8.8",
     "title": "Give clients a DNS server",
     "purpose": {
-      "en": "Sets the DNS server address(es) clients receive."
+      "en": "Sets the DNS server address(es) clients receive.",
+      "tr": "Client'ların aldığı DNS server adres(ler)ini ayarlar."
     },
     "verifyWith": ["dhcp.show-pool"],
     "examRefs": [
@@ -141,7 +149,8 @@
     "example": "domain-name netdrill.local",
     "title": "Give clients a domain name",
     "purpose": {
-      "en": "Sets the DNS domain clients receive."
+      "en": "Sets the DNS domain clients receive.",
+      "tr": "Client'ların aldığı DNS domain'ini ayarlar."
     },
     "verifyWith": ["dhcp.show-pool"],
     "examRefs": [
@@ -164,18 +173,21 @@
     "example": "lease 0 8",
     "title": "Set the lease time",
     "purpose": {
-      "en": "Sets how long a client may keep its address: days, then optional hours and minutes, or infinite."
+      "en": "Sets how long a client may keep its address: days, then optional hours and minutes, or infinite.",
+      "tr": "Bir client'ın adresini ne kadar tutabileceğini ayarlar: gün, sonra isteğe bağlı saat ve dakika, veya infinite."
     },
     "anatomy": [
       {
         "token": "0 8",
         "meaning": {
-          "en": "0 days 8 hours"
+          "en": "0 days 8 hours",
+          "tr": "0 gün 8 saat"
         }
       }
     ],
     "defaults": {
-      "en": "1 day."
+      "en": "1 day.",
+      "tr": "1 gün."
     },
     "verifyWith": ["dhcp.show-binding"],
     "examRefs": [
@@ -198,11 +210,13 @@
     "example": "ip helper-address 10.0.0.10",
     "title": "Relay DHCP to a server in another subnet",
     "purpose": {
-      "en": "Makes the router forward DHCP broadcasts it receives on this interface, as unicasts, to the DHCP server."
+      "en": "Makes the router forward DHCP broadcasts it receives on this interface, as unicasts, to the DHCP server.",
+      "tr": "Router'ın bu interface'te aldığı DHCP broadcast'lerini unicast olarak DHCP server'a iletmesini sağlar."
     },
     "gotchas": [
       {
-        "en": "Configure it on the interface that faces the clients, not the one toward the server."
+        "en": "Configure it on the interface that faces the clients, not the one toward the server.",
+        "tr": "Server'a bakan interface'te değil, client'lara bakan interface'te ayarla."
       }
     ],
     "verifyWith": ["interfaces-ipv4.show-ip-interface"],
@@ -226,7 +240,8 @@
     "example": "ip address dhcp",
     "title": "Get an interface address from DHCP",
     "purpose": {
-      "en": "Makes the interface a DHCP client, e.g. a router's Internet link that gets its address from the ISP."
+      "en": "Makes the interface a DHCP client, e.g. a router's Internet link that gets its address from the ISP.",
+      "tr": "Interface'i bir DHCP client yapar, örneğin adresini ISP'den alan bir router'ın internet bağlantısı."
     },
     "verifyWith": ["interfaces-ipv4.show-ip-interface-brief"],
     "examRefs": [
@@ -249,10 +264,12 @@
     "example": "show ip dhcp binding",
     "title": "Show the addresses handed out",
     "purpose": {
-      "en": "Lists each leased address with the client's ID or MAC address and when the lease ends."
+      "en": "Lists each leased address with the client's ID or MAC address and when the lease ends.",
+      "tr": "Kiralanan her adresi client'ın ID'si veya MAC adresi ve kiranın ne zaman bittiğiyle listeler."
     },
     "lookFor": {
-      "en": "One row per client: IP address, client ID/hardware address, lease expiration, type (Automatic)."
+      "en": "One row per client: IP address, client ID/hardware address, lease expiration, type (Automatic).",
+      "tr": "Her client için bir satır: IP adresi, client ID/hardware address, lease expiration, type (Automatic)."
     },
     "examRefs": [
       {
@@ -274,10 +291,12 @@
     "example": "show ip dhcp pool",
     "title": "Show the DHCP pools",
     "purpose": {
-      "en": "Shows each pool's subnet, how many addresses it has and how many are leased."
+      "en": "Shows each pool's subnet, how many addresses it has and how many are leased.",
+      "tr": "Her pool'un subnet'ini, kaç adresi olduğunu ve kaçının kiralandığını gösterir."
     },
     "lookFor": {
-      "en": "\"Total addresses\", \"Leased addresses\" and the current index (next address to offer)."
+      "en": "\"Total addresses\", \"Leased addresses\" and the current index (next address to offer).",
+      "tr": "\"Total addresses\", \"Leased addresses\" ve current index (sunulacak sonraki adres)."
     },
     "examRefs": [
       {
@@ -299,10 +318,12 @@
     "example": "show ip dhcp conflict",
     "title": "Show DHCP address conflicts",
     "purpose": {
-      "en": "Lists addresses the server found already in use (by ping or gratuitous ARP) and so did not hand out."
+      "en": "Lists addresses the server found already in use (by ping or gratuitous ARP) and so did not hand out.",
+      "tr": "Server'ın zaten kullanımda bulduğu (ping veya gratuitous ARP ile) ve bu yüzden dağıtmadığı adresleri listeler."
     },
     "lookFor": {
-      "en": "Addresses with a detection method (Ping, Gratuitous ARP); usually a static address missing from the exclusions."
+      "en": "Addresses with a detection method (Ping, Gratuitous ARP); usually a static address missing from the exclusions.",
+      "tr": "Algılama yöntemiyle (Ping, Gratuitous ARP) adresler; genelde hariç tutulmayı unutulmuş bir static adres."
     },
     "examRefs": [
       {
@@ -321,7 +342,8 @@
     "kind": "fact",
     "title": "DORA",
     "purpose": {
-      "en": "Discover (client broadcast) → Offer (server) → Request (client broadcast) → Ack (server). Discover and Request are broadcasts because the client has no address yet."
+      "en": "Discover (client broadcast) → Offer (server) → Request (client broadcast) → Ack (server). Discover and Request are broadcasts because the client has no address yet.",
+      "tr": "Discover (client broadcast) → Offer (server) → Request (client broadcast) → Ack (server). Discover ve Request broadcast'tir çünkü client'ın henüz adresi yoktur."
     },
     "examRefs": [
       {
@@ -340,7 +362,8 @@
     "kind": "fact",
     "title": "DHCP ports",
     "purpose": {
-      "en": "The DHCP server listens on UDP 67; the client on UDP 68."
+      "en": "The DHCP server listens on UDP 67; the client on UDP 68.",
+      "tr": "DHCP server UDP 67'yi, client UDP 68'i dinler."
     },
     "examRefs": [
       {
@@ -359,7 +382,8 @@
     "kind": "fact",
     "title": "Why a relay agent is needed",
     "purpose": {
-      "en": "Routers do not forward broadcasts, so a Discover never leaves the client's subnet. A relay (ip helper-address) on the client-facing interface forwards it to the server as a unicast."
+      "en": "Routers do not forward broadcasts, so a Discover never leaves the client's subnet. A relay (ip helper-address) on the client-facing interface forwards it to the server as a unicast.",
+      "tr": "Router'lar broadcast iletmez, bu yüzden bir Discover asla client'ın subnet'inden çıkmaz. Client'a bakan interface'teki bir relay (ip helper-address) onu server'a unicast olarak iletir."
     },
     "examRefs": [
       {

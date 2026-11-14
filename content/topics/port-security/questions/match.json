@@ -31,7 +31,8 @@
     ],
     "extraRight": ["Clears the MAC table"],
     "explanation": {
-      "en": "protect < restrict < shutdown, from quietest to strongest."
+      "en": "protect < restrict < shutdown, from quietest to strongest.",
+      "tr": "protect < restrict < shutdown, en sessizden en sert olana."
     },
     "status": "review"
   },
@@ -70,7 +71,8 @@
       }
     ],
     "explanation": {
-      "en": "Configured = static, Sticky = learned and written to the config, Dynamic = learned only in memory."
+      "en": "Configured = static, Sticky = learned and written to the config, Dynamic = learned only in memory.",
+      "tr": "Configured = static, Sticky = öğrenilmiş ve config'e yazılmış, Dynamic = öğrenilmiş, sadece memory'de."
     },
     "status": "review"
   }

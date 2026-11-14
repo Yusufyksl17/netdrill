@@ -30,7 +30,8 @@
       }
     },
     "explanation": {
-      "en": "The LAN side is inside."
+      "en": "The LAN side is inside.",
+      "tr": "LAN tarafı inside'dır."
     },
     "misconceptions": ["M-NAT-INSIDE-OUTSIDE-SWAP"],
     "status": "review"
@@ -81,7 +82,8 @@
       }
     },
     "explanation": {
-      "en": "static creates the one-to-one mapping."
+      "en": "static creates the one-to-one mapping.",
+      "tr": "static bire bir eşlemeyi oluşturur."
     },
     "status": "review"
   },
@@ -115,7 +117,8 @@
       }
     },
     "explanation": {
-      "en": "overload turns the mapping into PAT."
+      "en": "overload turns the mapping into PAT.",
+      "tr": "overload eşlemeyi PAT'a çevirir."
     },
     "status": "review"
   },
@@ -162,7 +165,8 @@
       }
     },
     "explanation": {
-      "en": "The pool needs a netmask (or prefix-length); then list + pool makes dynamic NAT."
+      "en": "The pool needs a netmask (or prefix-length); then list + pool makes dynamic NAT.",
+      "tr": "Pool bir netmask (veya prefix-length) ister; sonra list + pool dynamic NAT yapar."
     },
     "status": "review"
   }

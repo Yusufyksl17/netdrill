@@ -1,5 +1,5 @@
-import type { CSSProperties } from 'react';
 import { cn } from '@/lib/utils';
+import { CYCLE, Dot, type Point } from './sceneParts';
 import {
   adjacency,
   describeScene,
@@ -7,18 +7,13 @@ import {
   type Packet,
   type RouterId,
   type RouterView,
-  type Scene,
-} from './explainers';
+  type DrBdrScene as Scene,
+} from './drBdr';
 
 /**
  * The DR/BDR explainer scene: four routers around one switch, as our own SVG (no Cisco icons,
  * spec §7.6). Roles, neighbor states and moving packets come from the step's scene.
  */
-
-interface Point {
-  x: number;
-  y: number;
-}
 
 const W = 400;
 const H = 300;
@@ -31,8 +26,6 @@ const POS: Record<RouterId, Point> = {
 };
 const IDS = Object.keys(POS) as RouterId[];
 const R = 22;
-/** One packet cycle (two legs each take a fifth of it, see `nd-packet` in globals.css). */
-const CYCLE = 3.6;
 
 const isTop = (id: RouterId) => POS[id].y < SW.y;
 const isLeft = (id: RouterId) => POS[id].x < SW.x;
@@ -148,25 +141,6 @@ function RouterNode({
   );
 }
 
-/** One leg of a packet as a dot moving from `a` to `b`. */
-function Dot({ a, b, delay, late }: { a: Point; b: Point; delay: number; late: boolean }) {
-  const style = {
-    '--x0': `${a.x}px`,
-    '--y0': `${a.y}px`,
-    '--x1': `${b.x}px`,
-    '--y1': `${b.y}px`,
-    animation: `nd-packet ${CYCLE}s linear ${delay}s infinite both`,
-  } as CSSProperties;
-  return (
-    <circle
-      r={6}
-      style={style}
-      strokeWidth={2}
-      className={cn('stroke-surface opacity-0', late ? 'fill-warning' : 'fill-accent')}
-    />
-  );
-}
-
 function PacketDots({ packet, index }: { packet: Packet; index: number }) {
   const base = (packet.late ? CYCLE / 2 : 0) + (index % 2) * 0.08;
   const leg = CYCLE / 5;
@@ -234,7 +208,7 @@ function Adjacencies({ routers }: { routers: Scene['routers'] }) {
   );
 }
 
-export function DrBdrScene({ scene }: { scene: Scene }) {
+export function DrBdrPicture({ scene }: { scene: Scene }) {
   const focus = new Set(scene.focus ?? []);
   return (
     <svg

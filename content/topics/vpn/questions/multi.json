@@ -1,0 +1,52 @@
+[
+  {
+    "id": "vpn.ipsec-services.multi.101",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "vpn",
+    "atoms": ["vpn.ipsec-services"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.5"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two can authenticate IPsec peers? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Digital certificates"
+      },
+      {
+        "id": "b",
+        "text": "An SNMP community"
+      },
+      {
+        "id": "c",
+        "text": "A pre-shared key"
+      },
+      {
+        "id": "d",
+        "text": "The TTL value"
+      },
+      {
+        "id": "e",
+        "text": "A VLAN ID"
+      }
+    ],
+    "correct": ["a", "c"],
+    "explanation": {
+      "en": "IPsec peers prove who they are with a pre-shared key or certificates (RSA signatures).",
+      "tr": "IPsec peer'ları kim olduklarını pre-shared key veya sertifikalarla (RSA imzaları) kanıtlar."
+    },
+    "status": "review"
+  }
+]

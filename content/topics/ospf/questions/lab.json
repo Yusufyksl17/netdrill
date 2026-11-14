@@ -159,7 +159,8 @@
     ],
     "commandProfile": ["cli-basics", "ospf"],
     "explanation": {
-      "en": "`network <address> <wildcard> area <area>` enables OSPF on every interface whose address matches; `ip ospf 1 area 0` on the interface works too. A passive interface still advertises its network but sends no hellos, which is right toward PCs and wrong toward a neighbor. Set `router-id` first: on a real router, changing it once OSPF has chosen one only takes effect after `clear ip ospf process` (NetDrill applies it at once). Check with `show ip ospf neighbor` (FULL) and `show ip route ospf`."
+      "en": "`network <address> <wildcard> area <area>` enables OSPF on every interface whose address matches; `ip ospf 1 area 0` on the interface works too. A passive interface still advertises its network but sends no hellos, which is right toward PCs and wrong toward a neighbor. Set `router-id` first: on a real router, changing it once OSPF has chosen one only takes effect after `clear ip ospf process` (NetDrill applies it at once). Check with `show ip ospf neighbor` (FULL) and `show ip route ospf`.",
+      "tr": "`network <address> <wildcard> area <area>` adresi eşleşen her interface'te OSPF'i açar; interface'te `ip ospf 1 area 0` da çalışır. Passive bir interface network'ünü yine duyurur ama hello göndermez; bu PC'lere doğru doğru, komşuya doğru yanlıştır. Önce `router-id` ayarla: gerçek bir router'da OSPF bir ID seçtikten sonra onu değiştirmek ancak `clear ip ospf process` sonrası geçerli olur (NetDrill hemen uygular). `show ip ospf neighbor` (FULL) ve `show ip route ospf` ile kontrol et."
     },
     "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
@@ -301,7 +302,8 @@
     ],
     "commandProfile": ["cli-basics", "ospf"],
     "explanation": {
-      "en": "R2 sits in the middle, so both of its links need OSPF; one statement such as `network 10.0.0.0 0.255.255.255 area 0` would also match both. Check on R1 with `show ip route ospf`: 192.168.3.0/24 appears as `O` with cost 3 (three Gigabit hops)."
+      "en": "R2 sits in the middle, so both of its links need OSPF; one statement such as `network 10.0.0.0 0.255.255.255 area 0` would also match both. Check on R1 with `show ip route ospf`: 192.168.3.0/24 appears as `O` with cost 3 (three Gigabit hops).",
+      "tr": "R2 ortada durur, bu yüzden iki bağlantısının da OSPF'e ihtiyacı var; `network 10.0.0.0 0.255.255.255 area 0` gibi tek bir komut da ikisiyle eşleşirdi. R1'de `show ip route ospf` ile kontrol et: 192.168.3.0/24, cost 3 ile (üç Gigabit hop) `O` olarak görünür."
     },
     "status": "review"
   }

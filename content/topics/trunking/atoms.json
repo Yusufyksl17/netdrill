@@ -8,12 +8,14 @@
     "example": "switchport mode trunk",
     "title": "Make a port a static trunk",
     "purpose": {
-      "en": "Sets the port to trunk mode permanently, so it carries frames of many VLANs with 802.1Q tags."
+      "en": "Sets the port to trunk mode permanently, so it carries frames of many VLANs with 802.1Q tags.",
+      "tr": "Portu kalıcı olarak trunk moduna alır; port 802.1Q tag'li olarak birçok VLAN'ın frame'lerini taşır."
     },
     "verifyWith": ["trunking.show-interfaces-trunk"],
     "gotchas": [
       {
-        "en": "On a 3560 the trunk encapsulation must be set to dot1q first."
+        "en": "On a 3560 the trunk encapsulation must be set to dot1q first.",
+        "tr": "3560'ta önce trunk encapsulation dot1q olarak ayarlanmalıdır."
       }
     ],
     "examRefs": [
@@ -32,18 +34,22 @@
     "example": "switchport trunk encapsulation dot1q",
     "title": "Choose the trunk encapsulation",
     "purpose": {
-      "en": "Selects 802.1Q (or ISL) on switches that support both, such as the 3560."
+      "en": "Selects 802.1Q (or ISL) on switches that support both, such as the 3560.",
+      "tr": "İkisini de destekleyen switch'lerde (örn. 3560) 802.1Q (veya ISL) seçer."
     },
     "verifyWith": ["trunking.show-interfaces-trunk"],
     "defaults": {
-      "en": "negotiate on the 3560."
+      "en": "negotiate on the 3560.",
+      "tr": "3560'ta negotiate."
     },
     "gotchas": [
       {
-        "en": "Must come before `switchport mode trunk` on a 3560."
+        "en": "Must come before `switchport mode trunk` on a 3560.",
+        "tr": "3560'ta `switchport mode trunk`'tan önce gelmelidir."
       },
       {
-        "en": "Does not exist on the 2960 or 3650: they support only 802.1Q."
+        "en": "Does not exist on the 2960 or 3650: they support only 802.1Q.",
+        "tr": "2960 ve 3650'de yoktur: onlar sadece 802.1Q destekler."
       }
     ],
     "examRefs": [
@@ -62,15 +68,18 @@
     "example": "switchport trunk native vlan 999",
     "title": "Set the native VLAN",
     "purpose": {
-      "en": "Sets the VLAN whose frames cross the trunk untagged."
+      "en": "Sets the VLAN whose frames cross the trunk untagged.",
+      "tr": "Frame'leri trunk'tan tag'siz (untagged) geçen VLAN'ı ayarlar."
     },
     "verifyWith": ["trunking.show-interfaces-trunk"],
     "defaults": {
-      "en": "VLAN 1."
+      "en": "VLAN 1.",
+      "tr": "VLAN 1."
     },
     "gotchas": [
       {
-        "en": "Must match on both ends of the trunk."
+        "en": "Must match on both ends of the trunk.",
+        "tr": "Trunk'ın iki ucunda aynı olmalıdır."
       }
     ],
     "examRefs": [
@@ -89,18 +98,22 @@
     "example": "switchport trunk allowed vlan 10,20,30",
     "title": "Set the allowed VLAN list",
     "purpose": {
-      "en": "Replaces the list of VLANs allowed on the trunk."
+      "en": "Replaces the list of VLANs allowed on the trunk.",
+      "tr": "Trunk'ta izin verilen VLAN listesini değiştirir (yenisiyle değiştirir)."
     },
     "verifyWith": ["trunking.show-interfaces-trunk"],
     "defaults": {
-      "en": "All VLANs are allowed."
+      "en": "All VLANs are allowed.",
+      "tr": "Tüm VLAN'lara izin verilir."
     },
     "gotchas": [
       {
-        "en": "The list replaces the old one."
+        "en": "The list replaces the old one.",
+        "tr": "Yeni liste eskisinin yerine geçer."
       },
       {
-        "en": "No spaces after commas; ranges like 10-20 are allowed."
+        "en": "No spaces after commas; ranges like 10-20 are allowed.",
+        "tr": "Virgülden sonra boşluk yok; 10-20 gibi aralıklar kullanılabilir."
       }
     ],
     "examRefs": [
@@ -119,26 +132,30 @@
     "example": "switchport trunk allowed vlan add 30",
     "title": "Edit the allowed VLAN list",
     "purpose": {
-      "en": "Adds VLANs to, removes VLANs from, or allows all except some VLANs on a trunk, without retyping the whole list."
+      "en": "Adds VLANs to, removes VLANs from, or allows all except some VLANs on a trunk, without retyping the whole list.",
+      "tr": "Tüm listeyi yeniden yazmadan trunk'a VLAN ekler, VLAN çıkarır veya bazıları hariç tüm VLAN'lara izin verir."
     },
     "verifyWith": ["trunking.show-interfaces-trunk"],
     "anatomy": [
       {
         "token": "add",
         "meaning": {
-          "en": "Append VLANs to the current list"
+          "en": "Append VLANs to the current list",
+          "tr": "VLAN'ları mevcut listeye ekle"
         }
       },
       {
         "token": "remove",
         "meaning": {
-          "en": "Take VLANs out of the current list"
+          "en": "Take VLANs out of the current list",
+          "tr": "VLAN'ları mevcut listeden çıkar"
         }
       },
       {
         "token": "except",
         "meaning": {
-          "en": "Allow every VLAN except these"
+          "en": "Allow every VLAN except these",
+          "tr": "Bunlar hariç her VLAN'a izin ver"
         }
       }
     ],
@@ -158,7 +175,8 @@
     "example": "switchport nonegotiate",
     "title": "Turn off DTP",
     "purpose": {
-      "en": "Stops the port from sending DTP frames. Used with static trunk or access ports."
+      "en": "Stops the port from sending DTP frames. Used with static trunk or access ports.",
+      "tr": "Portun DTP frame'i göndermesini durdurur. Static trunk veya access portlarla kullanılır."
     },
     "verifyWith": ["vlans.show-interfaces-switchport"],
     "examRefs": [
@@ -177,7 +195,8 @@
     "example": "switchport mode dynamic desirable",
     "title": "Negotiate trunking with DTP",
     "purpose": {
-      "en": "Lets the port negotiate trunking with DTP: desirable actively asks to trunk, auto only answers."
+      "en": "Lets the port negotiate trunking with DTP: desirable actively asks to trunk, auto only answers.",
+      "tr": "Portun DTP ile trunk pazarlığı yapmasını sağlar: desirable aktif olarak trunk ister, auto sadece cevap verir."
     },
     "verifyWith": ["vlans.show-interfaces-switchport"],
     "examRefs": [
@@ -196,18 +215,22 @@
     "example": "vtp mode transparent",
     "title": "Set the VTP mode",
     "purpose": {
-      "en": "Sets the switch's VTP role: server, client or transparent."
+      "en": "Sets the switch's VTP role: server, client or transparent.",
+      "tr": "Switch'in VTP rolünü ayarlar: server, client veya transparent."
     },
     "verifyWith": ["trunking.show-vtp-status"],
     "defaults": {
-      "en": "Server."
+      "en": "Server.",
+      "tr": "Server."
     },
     "gotchas": [
       {
-        "en": "A client cannot create, change or delete VLANs."
+        "en": "A client cannot create, change or delete VLANs.",
+        "tr": "Client VLAN oluşturamaz, değiştiremez veya silemez."
       },
       {
-        "en": "A transparent switch keeps its own VLANs and does not sync from the domain."
+        "en": "A transparent switch keeps its own VLANs and does not sync from the domain.",
+        "tr": "Transparent switch kendi VLAN'larını tutar ve domain'den senkronize olmaz."
       }
     ],
     "examRefs": [
@@ -226,15 +249,18 @@
     "example": "vtp domain LAB",
     "title": "Set the VTP domain name",
     "purpose": {
-      "en": "Sets the VTP domain the switch belongs to."
+      "en": "Sets the VTP domain the switch belongs to.",
+      "tr": "Switch'in ait olduğu VTP domain'ini ayarlar."
     },
     "verifyWith": ["trunking.show-vtp-status"],
     "defaults": {
-      "en": "No domain name (null)."
+      "en": "No domain name (null).",
+      "tr": "Domain adı yok (null)."
     },
     "gotchas": [
       {
-        "en": "The domain name is case-sensitive."
+        "en": "The domain name is case-sensitive.",
+        "tr": "Domain adı büyük/küçük harfe duyarlıdır (case-sensitive)."
       }
     ],
     "examRefs": [
@@ -253,7 +279,8 @@
     "example": "vtp password Secr3t",
     "title": "Set the VTP password",
     "purpose": {
-      "en": "Sets the password that VTP advertisements in the domain must carry."
+      "en": "Sets the password that VTP advertisements in the domain must carry.",
+      "tr": "Domain'deki VTP advertisement'larının taşıması gereken şifreyi ayarlar."
     },
     "verifyWith": ["trunking.show-vtp-status"],
     "examRefs": [
@@ -272,11 +299,13 @@
     "example": "vtp version 2",
     "title": "Set the VTP version",
     "purpose": {
-      "en": "Selects the VTP version used in the domain."
+      "en": "Selects the VTP version used in the domain.",
+      "tr": "Domain'de kullanılan VTP sürümünü seçer."
     },
     "verifyWith": ["trunking.show-vtp-status"],
     "defaults": {
-      "en": "Version 1."
+      "en": "Version 1.",
+      "tr": "Version 1."
     },
     "examRefs": [
       {
@@ -294,10 +323,12 @@
     "example": "sh int trunk",
     "title": "Show trunk ports",
     "purpose": {
-      "en": "Lists the ports that are trunking, with their mode, encapsulation, native VLAN and VLAN lists."
+      "en": "Lists the ports that are trunking, with their mode, encapsulation, native VLAN and VLAN lists.",
+      "tr": "Trunk yapan portları modları, encapsulation'ları, native VLAN'ları ve VLAN listeleriyle listeler."
     },
     "lookFor": {
-      "en": "Status `trunking`, the native VLAN, VLANs allowed, allowed and active, and forwarding (not pruned)."
+      "en": "Status `trunking`, the native VLAN, VLANs allowed, allowed and active, and forwarding (not pruned).",
+      "tr": "Status `trunking`, native VLAN, izin verilen VLAN'lar, izin verilen ve aktif olanlar, ve iletilenler (prune edilmemiş)."
     },
     "examRefs": [
       {
@@ -315,10 +346,12 @@
     "example": "show vtp status",
     "title": "Show VTP settings",
     "purpose": {
-      "en": "Shows the VTP version, domain name, mode and configuration revision."
+      "en": "Shows the VTP version, domain name, mode and configuration revision.",
+      "tr": "VTP sürümünü, domain adını, modu ve configuration revision'ı gösterir."
     },
     "lookFor": {
-      "en": "VTP operating mode, domain name and configuration revision number."
+      "en": "VTP operating mode, domain name and configuration revision number.",
+      "tr": "VTP operating mode, domain adı ve configuration revision numarası."
     },
     "examRefs": [
       {
@@ -333,7 +366,8 @@
     "kind": "fact",
     "title": "DTP results",
     "purpose": {
-      "en": "trunk + trunk/desirable/auto → trunk; desirable + desirable/auto → trunk; auto + auto → access; access + anything except trunk → access; trunk + access is a misconfiguration."
+      "en": "trunk + trunk/desirable/auto → trunk; desirable + desirable/auto → trunk; auto + auto → access; access + anything except trunk → access; trunk + access is a misconfiguration.",
+      "tr": "trunk + trunk/desirable/auto → trunk; desirable + desirable/auto → trunk; auto + auto → access; access + trunk dışında her şey → access; trunk + access yanlış bir konfigürasyondur."
     }
   },
   {
@@ -342,7 +376,8 @@
     "kind": "fact",
     "title": "Native VLAN default",
     "purpose": {
-      "en": "The native VLAN is VLAN 1 by default, and it must match on both ends of a trunk."
+      "en": "The native VLAN is VLAN 1 by default, and it must match on both ends of a trunk.",
+      "tr": "Native VLAN varsayılan olarak VLAN 1'dir ve trunk'ın iki ucunda aynı olmalıdır."
     }
   },
   {
@@ -351,7 +386,8 @@
     "kind": "fact",
     "title": "VTP defaults",
     "purpose": {
-      "en": "VTP defaults: server mode, version 1, no domain name."
+      "en": "VTP defaults: server mode, version 1, no domain name.",
+      "tr": "VTP varsayılanları: server modu, version 1, domain adı yok."
     }
   },
   {
@@ -360,7 +396,8 @@
     "kind": "fact",
     "title": "VTP configuration revision",
     "purpose": {
-      "en": "Each VLAN change on a VTP server raises the configuration revision. A switch with a higher revision in the same domain can overwrite the VLANs of every switch in it."
+      "en": "Each VLAN change on a VTP server raises the configuration revision. A switch with a higher revision in the same domain can overwrite the VLANs of every switch in it.",
+      "tr": "VTP server'daki her VLAN değişikliği configuration revision'ı artırır. Aynı domain'de daha yüksek revision'lı bir switch, domain'deki tüm switch'lerin VLAN'larının üzerine yazabilir."
     }
   }
 ]

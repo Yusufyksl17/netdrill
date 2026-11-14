@@ -87,7 +87,8 @@
       }
     ],
     "explanation": {
-      "en": "The Virtual IP is the gateway. 192.168.1.2 is active and R2 is standby with priority 90; with no P in the column, R2 has no preempt and would not take over."
+      "en": "The Virtual IP is the gateway. 192.168.1.2 is active and R2 is standby with priority 90; with no P in the column, R2 has no preempt and would not take over.",
+      "tr": "Virtual IP gateway'dir. 192.168.1.2 active, R2 ise priority 90 ile standby'dır; sütunda P olmadığı için R2'de preempt yok ve devralmazdı."
     },
     "status": "review"
   },
@@ -186,7 +187,8 @@
       }
     ],
     "explanation": {
-      "en": "\"v1 default\" and the 0000.0c07.acXX format show version 1; XX is the group in hex (0a = 10). R1 has priority 110 and is active."
+      "en": "\"v1 default\" and the 0000.0c07.acXX format show version 1; XX is the group in hex (0a = 10). R1 has priority 110 and is active.",
+      "tr": "\"v1 default\" ve 0000.0c07.acXX formatı version 1'i gösterir; XX hex olarak group'tur (0a = 10). R1'in priority'si 110'dur ve active'dir."
     },
     "status": "review"
   }

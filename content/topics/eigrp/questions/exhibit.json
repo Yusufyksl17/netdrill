@@ -99,10 +99,12 @@
       }
     ],
     "hint": {
-      "en": "In each via line the numbers are (FD through that neighbor / RD of that neighbor)."
+      "en": "In each via line the numbers are (FD through that neighbor / RD of that neighbor).",
+      "tr": "Her via satırında sayılar (o komşu üzerinden FD / o komşunun RD'si)."
     },
     "explanation": {
-      "en": "The successor is the lowest-FD path (via 10.0.12.2, 3328). The other path's RD 3072 is below 3328, so it meets the feasibility condition and is a loop-free backup even though its own FD is much higher."
+      "en": "The successor is the lowest-FD path (via 10.0.12.2, 3328). The other path's RD 3072 is below 3328, so it meets the feasibility condition and is a loop-free backup even though its own FD is much higher.",
+      "tr": "Successor en düşük FD'li yoldur (10.0.12.2 üzerinden, 3328). Diğer yolun RD'si 3072, 3328'in altında; bu yüzden kendi FD'si çok daha yüksek olsa da feasibility condition'ı sağlar ve loop'suz bir yedektir."
     },
     "status": "review"
   },
@@ -176,7 +178,8 @@
       }
     ],
     "explanation": {
-      "en": "In [AD/metric] the first number is the administrative distance: 90 for internal EIGRP (D) and 170 for external EIGRP (D EX). External routes entered EIGRP by redistribution."
+      "en": "In [AD/metric] the first number is the administrative distance: 90 for internal EIGRP (D) and 170 for external EIGRP (D EX). External routes entered EIGRP by redistribution.",
+      "tr": "[AD/metric]'te ilk sayı administrative distance'tır: internal EIGRP (D) için 90, external EIGRP (D EX) için 170. External route'lar EIGRP'ye redistribution ile girmiştir."
     },
     "status": "review"
   }

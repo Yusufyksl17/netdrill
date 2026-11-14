@@ -8,12 +8,33 @@
     "level": 1,
     "skill": "config",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "params": {
-      "net": { "kind": "ipv4Subnet", "prefix": 30, "pool": "10.0.0.0/8" },
-      "ip": { "kind": "derived", "of": "net", "expr": "firstHost" },
-      "mask": { "kind": "derived", "of": "net", "expr": "mask" },
-      "wild": { "kind": "derived", "of": "net", "expr": "wildcard" }
+      "net": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "firstHost"
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "mask"
+      },
+      "wild": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "wildcard"
+      }
     },
     "stem": "Which command gives G0/0 on R1 the address {ip} with a /30 mask?",
     "context": {
@@ -23,19 +44,41 @@
       "model": "isr2911"
     },
     "options": [
-      { "id": "a", "text": "ip address {ip} {mask}" },
-      { "id": "b", "text": "ip address {ip}/30" },
-      { "id": "c", "text": "ip address {ip} {wild}" },
-      { "id": "d", "text": "ipv4 address {ip} {mask}" }
+      {
+        "id": "a",
+        "text": "ip address {ip} {mask}"
+      },
+      {
+        "id": "b",
+        "text": "ip address {ip}/30"
+      },
+      {
+        "id": "c",
+        "text": "ip address {ip} {wild}"
+      },
+      {
+        "id": "d",
+        "text": "ipv4 address {ip} {mask}"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "IOS interfaces take a dotted-decimal mask, not a prefix length." },
-      "c": { "en": "That is the wildcard mask (used in ACLs and OSPF), not the subnet mask." },
-      "d": { "en": "The command is 'ip address'; there is no 'ipv4 address' on IOS." }
+      "b": {
+        "en": "IOS interfaces take a dotted-decimal mask, not a prefix length.",
+        "tr": "IOS interface'leri prefix uzunluğu değil, noktalı ondalık mask alır."
+      },
+      "c": {
+        "en": "That is the wildcard mask (used in ACLs and OSPF), not the subnet mask.",
+        "tr": "Bu wildcard mask (ACL'lerde ve OSPF'te kullanılır), subnet mask değil."
+      },
+      "d": {
+        "en": "The command is 'ip address'; there is no 'ipv4 address' on IOS.",
+        "tr": "Komut 'ip address'; IOS'ta 'ipv4 address' yoktur."
+      }
     },
     "explanation": {
-      "en": "'ip address' takes the address followed by a dotted-decimal subnet mask; /30 is {mask}. Verify with 'show ip interface brief'."
+      "en": "'ip address' takes the address followed by a dotted-decimal subnet mask; /30 is {mask}. Verify with 'show ip interface brief'.",
+      "tr": "'ip address' adresi ve ardından noktalı ondalık subnet mask'ı alır; /30, {mask} demektir. 'show ip interface brief' ile doğrula."
     },
     "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
@@ -49,26 +92,49 @@
     "level": 1,
     "skill": "troubleshoot",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "stem": "You gave G0/1 on a new router an IP address. 'show ip interface brief' shows it as 'administratively down down'. What is missing?",
     "options": [
-      { "id": "a", "text": "no shutdown on G0/1" },
-      { "id": "b", "text": "A cable in G0/1" },
-      { "id": "c", "text": "The ip routing command" },
-      { "id": "d", "text": "A description on G0/1" }
+      {
+        "id": "a",
+        "text": "no shutdown on G0/1"
+      },
+      {
+        "id": "b",
+        "text": "A cable in G0/1"
+      },
+      {
+        "id": "c",
+        "text": "The ip routing command"
+      },
+      {
+        "id": "d",
+        "text": "A description on G0/1"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "A missing cable gives 'down down'. 'administratively down' means the interface is shut."
+        "en": "A missing cable gives 'down down'. 'administratively down' means the interface is shut.",
+        "tr": "Kablo yoksa 'down down' olur. 'administratively down' interface'in shut olduğu anlamına gelir."
       },
       "c": {
-        "en": "Routers route by default, and 'ip routing' does not change an interface's status."
+        "en": "Routers route by default, and 'ip routing' does not change an interface's status.",
+        "tr": "Router'lar default olarak route eder, 'ip routing' de bir interface'in durumunu değiştirmez."
       },
-      "d": { "en": "A description is only a label; it never changes the interface status." }
+      "d": {
+        "en": "A description is only a label; it never changes the interface status.",
+        "tr": "Description sadece bir etikettir; interface durumunu asla değiştirmez."
+      }
     },
     "explanation": {
-      "en": "Router interfaces are shut down by default, which shows as 'administratively down'. 'no shutdown' enables the interface."
+      "en": "Router interfaces are shut down by default, which shows as 'administratively down'. 'no shutdown' enables the interface.",
+      "tr": "Router interface'leri varsayılan olarak kapalıdır; bu 'administratively down' olarak görünür. 'no shutdown' interface'i açar."
     },
     "misconceptions": ["M-NOSHUT"],
     "status": "review"
@@ -82,24 +148,49 @@
     "level": 1,
     "skill": "troubleshoot",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
     "stem": "In 'show ip interface brief', an interface shows Status 'up' and Protocol 'down'. Where is the problem most likely?",
     "options": [
-      { "id": "a", "text": "Layer 2, for example an encapsulation mismatch" },
-      { "id": "b", "text": "Layer 1, for example an unplugged cable" },
-      { "id": "c", "text": "The interface is shut down" },
-      { "id": "d", "text": "A wrong IP address" }
+      {
+        "id": "a",
+        "text": "Layer 2, for example an encapsulation mismatch"
+      },
+      {
+        "id": "b",
+        "text": "Layer 1, for example an unplugged cable"
+      },
+      {
+        "id": "c",
+        "text": "The interface is shut down"
+      },
+      {
+        "id": "d",
+        "text": "A wrong IP address"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "A physical problem takes the Status column down too: 'down down'." },
-      "c": { "en": "A shut interface shows 'administratively down' in the Status column." },
+      "b": {
+        "en": "A physical problem takes the Status column down too: 'down down'.",
+        "tr": "Fiziksel bir sorun Status sütununu da düşürür: 'down down'."
+      },
+      "c": {
+        "en": "A shut interface shows 'administratively down' in the Status column.",
+        "tr": "Shut olan bir interface Status sütununda 'administratively down' gösterir."
+      },
       "d": {
-        "en": "A wrong address does not change Status or Protocol; the interface can be up/up with a bad IP."
+        "en": "A wrong address does not change Status or Protocol; the interface can be up/up with a bad IP.",
+        "tr": "Yanlış adres Status'u veya Protocol'ü değiştirmez; interface kötü bir IP ile up/up olabilir."
       }
     },
     "explanation": {
-      "en": "Status is layer 1 and Protocol is layer 2. With layer 1 up but the line protocol down, look at layer 2 settings such as encapsulation or keepalives."
+      "en": "Status is layer 1 and Protocol is layer 2. With layer 1 up but the line protocol down, look at layer 2 settings such as encapsulation or keepalives.",
+      "tr": "Status layer 1, Protocol layer 2'dir. Layer 1 up ama line protocol down ise encapsulation veya keepalive gibi layer 2 ayarlarına bak."
     },
     "status": "review"
   },
@@ -112,23 +203,53 @@
     "level": 1,
     "skill": "troubleshoot",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
     "stem": "'show interfaces f0/5' on SW1 shows the late collision counter rising. What is the most likely cause?",
     "options": [
-      { "id": "a", "text": "A duplex mismatch with the connected device" },
-      { "id": "b", "text": "The wrong VLAN on the port" },
-      { "id": "c", "text": "A wrong IP address on the PC" },
-      { "id": "d", "text": "The port is shut down" }
+      {
+        "id": "a",
+        "text": "A duplex mismatch with the connected device"
+      },
+      {
+        "id": "b",
+        "text": "The wrong VLAN on the port"
+      },
+      {
+        "id": "c",
+        "text": "A wrong IP address on the PC"
+      },
+      {
+        "id": "d",
+        "text": "The port is shut down"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "A wrong VLAN breaks reachability but does not cause collisions." },
-      "c": { "en": "IP settings are layer 3; collisions are a layer 1/2 symptom." },
-      "d": { "en": "A shut port sends nothing, so its counters do not rise." }
+      "b": {
+        "en": "A wrong VLAN breaks reachability but does not cause collisions.",
+        "tr": "Yanlış VLAN erişimi bozar ama collision'a yol açmaz."
+      },
+      "c": {
+        "en": "IP settings are layer 3; collisions are a layer 1/2 symptom.",
+        "tr": "IP ayarları layer 3'tür; collision'lar layer 1/2 belirtisidir."
+      },
+      "d": {
+        "en": "A shut port sends nothing, so its counters do not rise.",
+        "tr": "Shut olan port hiçbir şey göndermez, bu yüzden sayaçları artmaz."
+      }
     },
-    "hint": { "en": "Collisions only happen on a half-duplex end." },
+    "hint": {
+      "en": "Collisions only happen on a half-duplex end.",
+      "tr": "Collision'lar sadece half-duplex uçta olur."
+    },
     "explanation": {
-      "en": "Late collisions on a link that should be full duplex mean one end runs half duplex while the other sends at will. Match speed and duplex (or set both ends to auto) and check 'show interfaces' again."
+      "en": "Late collisions on a link that should be full duplex mean one end runs half duplex while the other sends at will. Match speed and duplex (or set both ends to auto) and check 'show interfaces' again.",
+      "tr": "Full duplex olması gereken bir bağlantıda late collision, bir ucun half duplex çalıştığını, diğerinin ise istediği zaman gönderdiğini gösterir. Speed ve duplex'i eşleştir (veya iki ucu da auto yap) ve 'show interfaces'i tekrar kontrol et."
     },
     "misconceptions": ["M-DUPLEX-MISMATCH"],
     "status": "review"
@@ -142,24 +263,49 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "stem": "R1 runs 'interface loopback0' and 'ip address 1.1.1.1 255.255.255.255', and nothing else. What does 'show ip interface brief' show for Loopback0?",
     "options": [
-      { "id": "a", "text": "up up" },
-      { "id": "b", "text": "administratively down down" },
-      { "id": "c", "text": "down down" },
-      { "id": "d", "text": "up down" }
+      {
+        "id": "a",
+        "text": "up up"
+      },
+      {
+        "id": "b",
+        "text": "administratively down down"
+      },
+      {
+        "id": "c",
+        "text": "down down"
+      },
+      {
+        "id": "d",
+        "text": "up down"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Unlike physical router interfaces, a new loopback is not shut down."
+        "en": "Unlike physical router interfaces, a new loopback is not shut down.",
+        "tr": "Fiziksel router interface'lerinin aksine, yeni bir loopback shut değildir."
       },
-      "c": { "en": "A loopback has no cable, so it cannot have a layer 1 failure." },
-      "d": { "en": "A loopback has no layer 2 peer to disagree with." }
+      "c": {
+        "en": "A loopback has no cable, so it cannot have a layer 1 failure.",
+        "tr": "Loopback'in kablosu yoktur, bu yüzden layer 1 arızası olamaz."
+      },
+      "d": {
+        "en": "A loopback has no layer 2 peer to disagree with.",
+        "tr": "Loopback'in anlaşmazlık yaşayacağı bir layer 2 karşı tarafı yoktur."
+      }
     },
     "explanation": {
-      "en": "A loopback is virtual and created enabled, so it is up/up unless you shut it down. That makes it a stable address for the router."
+      "en": "A loopback is virtual and created enabled, so it is up/up unless you shut it down. That makes it a stable address for the router.",
+      "tr": "Loopback sanaldır ve açık olarak oluşturulur, bu yüzden sen kapatmadıkça up/up'tır. Bu onu router için sabit bir adres yapar."
     },
     "status": "review"
   },
@@ -172,22 +318,49 @@
     "level": 1,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "stem": "R1 and R2 are joined by a back-to-back serial cable. Where must 'clock rate 64000' be configured?",
     "options": [
-      { "id": "a", "text": "On the router with the DCE end of the cable" },
-      { "id": "b", "text": "On the router with the DTE end of the cable" },
-      { "id": "c", "text": "On both routers, with the same value" },
-      { "id": "d", "text": "On neither: serial links clock themselves" }
+      {
+        "id": "a",
+        "text": "On the router with the DCE end of the cable"
+      },
+      {
+        "id": "b",
+        "text": "On the router with the DTE end of the cable"
+      },
+      {
+        "id": "c",
+        "text": "On both routers, with the same value"
+      },
+      {
+        "id": "d",
+        "text": "On neither: serial links clock themselves"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "The DTE end receives the clock; it does not provide it." },
-      "c": { "en": "Only the DCE end provides the clock." },
-      "d": { "en": "In a lab without a CSU/DSU, the DCE end of the cable must provide the clock." }
+      "b": {
+        "en": "The DTE end receives the clock; it does not provide it.",
+        "tr": "DTE ucu clock'u alır; sağlamaz."
+      },
+      "c": {
+        "en": "Only the DCE end provides the clock.",
+        "tr": "Clock'u sadece DCE ucu sağlar."
+      },
+      "d": {
+        "en": "In a lab without a CSU/DSU, the DCE end of the cable must provide the clock.",
+        "tr": "CSU/DSU olmayan bir lab'da clock'u kablonun DCE ucu sağlamalı."
+      }
     },
     "explanation": {
-      "en": "The DCE end supplies the clock for the link. 'show controllers serial0/0/0' tells you whether that router has the DCE or DTE end."
+      "en": "The DCE end supplies the clock for the link. 'show controllers serial0/0/0' tells you whether that router has the DCE or DTE end.",
+      "tr": "Bağlantının clock'unu DCE ucu sağlar. 'show controllers serial0/0/0' o router'da DCE ucunun mu DTE ucunun mu olduğunu söyler."
     },
     "status": "review"
   },
@@ -200,22 +373,42 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
     "stem": "What does 'mdix auto' do on a switch port?",
     "options": [
       {
         "id": "a",
         "text": "Detects the cable type and swaps transmit and receive pairs when needed"
       },
-      { "id": "b", "text": "Negotiates speed and duplex with the other end" },
-      { "id": "c", "text": "Makes the port a trunk when the other end asks" },
-      { "id": "d", "text": "Turns the port off when it sees errors" }
+      {
+        "id": "b",
+        "text": "Negotiates speed and duplex with the other end"
+      },
+      {
+        "id": "c",
+        "text": "Makes the port a trunk when the other end asks"
+      },
+      {
+        "id": "d",
+        "text": "Turns the port off when it sees errors"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "That is autonegotiation ('speed auto' and 'duplex auto')." },
-      "c": { "en": "That is DTP ('switchport mode dynamic …')." },
-      "d": { "en": "That describes err-disable, not MDI-X." }
+      "b": {
+        "en": "That is autonegotiation ('speed auto' and 'duplex auto')."
+      },
+      "c": {
+        "en": "That is DTP ('switchport mode dynamic …')."
+      },
+      "d": {
+        "en": "That describes err-disable, not MDI-X."
+      }
     },
     "explanation": {
       "en": "Auto MDI-X lets a straight-through or a crossover cable work between any two devices, because the port swaps its pairs when needed."
@@ -231,22 +424,49 @@
     "level": 1,
     "skill": "verify",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
     "stem": "On SW1 you want one line per port showing connected or notconnect, the VLAN, duplex and speed. Which command?",
     "options": [
-      { "id": "a", "text": "show interfaces status" },
-      { "id": "b", "text": "show ip interface brief" },
-      { "id": "c", "text": "show interfaces" },
-      { "id": "d", "text": "show vlan brief" }
+      {
+        "id": "a",
+        "text": "show interfaces status"
+      },
+      {
+        "id": "b",
+        "text": "show ip interface brief"
+      },
+      {
+        "id": "c",
+        "text": "show interfaces"
+      },
+      {
+        "id": "d",
+        "text": "show vlan brief"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "It shows IP address, Status and Protocol, but no VLAN, duplex or speed." },
-      "c": { "en": "It shows every detail of every interface, many lines each." },
-      "d": { "en": "It lists VLANs and their ports, without status, duplex or speed." }
+      "b": {
+        "en": "It shows IP address, Status and Protocol, but no VLAN, duplex or speed.",
+        "tr": "IP adresi, Status ve Protocol'ü gösterir ama VLAN, duplex veya speed göstermez."
+      },
+      "c": {
+        "en": "It shows every detail of every interface, many lines each.",
+        "tr": "Her interface'in her detayını, her biri için birçok satırla gösterir."
+      },
+      "d": {
+        "en": "It lists VLANs and their ports, without status, duplex or speed.",
+        "tr": "VLAN'ları ve port'larını listeler; status, duplex veya speed olmadan."
+      }
     },
     "explanation": {
-      "en": "'show interfaces status' is the switch's one-line-per-port summary, with the VLAN, duplex and speed of each port."
+      "en": "'show interfaces status' is the switch's one-line-per-port summary, with the VLAN, duplex and speed of each port.",
+      "tr": "'show interfaces status' switch'in port başına tek satırlık özetidir; her portun VLAN'ı, duplex'i ve speed'i ile."
     },
     "status": "review"
   }

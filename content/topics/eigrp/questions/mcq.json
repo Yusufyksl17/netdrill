@@ -36,17 +36,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "EIGRP internal routes have AD 90, which loses to a static route's AD of 1."
+        "en": "EIGRP internal routes have AD 90, which loses to a static route's AD of 1.",
+        "tr": "EIGRP internal route'larının AD'si 90'dır; static route'un AD'si 1'e kaybeder."
       },
       "c": {
-        "en": "Load balancing happens only between paths of the same source; different sources are compared by AD."
+        "en": "Load balancing happens only between paths of the same source; different sources are compared by AD.",
+        "tr": "Load balancing sadece aynı kaynaktan gelen yollar arasında olur; farklı kaynaklar AD ile karşılaştırılır."
       },
       "d": {
-        "en": "Metrics are only compared inside one protocol; between protocols the AD decides."
+        "en": "Metrics are only compared inside one protocol; between protocols the AD decides.",
+        "tr": "Metric'ler sadece tek bir protokol içinde karşılaştırılır; protokoller arasında AD karar verir."
       }
     },
     "explanation": {
-      "en": "When two sources offer the same prefix, the lower administrative distance wins. A static route has AD 1 and internal EIGRP 90, so the static route is installed."
+      "en": "When two sources offer the same prefix, the lower administrative distance wins. A static route has AD 1 and internal EIGRP 90, so the static route is installed.",
+      "tr": "İki kaynak aynı prefix'i sunarsa düşük administrative distance kazanır. Static route'un AD'si 1, internal EIGRP'ninki 90'dır, bu yüzden static route kurulur."
     },
     "status": "review"
   },
@@ -81,17 +85,21 @@
     "correct": ["b"],
     "optionFeedback": {
       "a": {
-        "en": "That is true for the OSPF process ID, not for the EIGRP AS number."
+        "en": "That is true for the OSPF process ID, not for the EIGRP AS number.",
+        "tr": "Bu EIGRP AS numarası için değil, OSPF process ID için doğru."
       },
       "c": {
-        "en": "With different AS numbers no neighbor relationship forms at all."
+        "en": "With different AS numbers no neighbor relationship forms at all.",
+        "tr": "AS numaraları farklıysa hiç komşuluk kurulmaz."
       },
       "d": {
-        "en": "IOS never changes the AS number by itself."
+        "en": "IOS never changes the AS number by itself.",
+        "tr": "IOS AS numarasını asla kendiliğinden değiştirmez."
       }
     },
     "explanation": {
-      "en": "EIGRP hellos carry the AS number, and a router ignores hellos from another AS. Both routers must use the same AS; check with show ip protocols."
+      "en": "EIGRP hellos carry the AS number, and a router ignores hellos from another AS. Both routers must use the same AS; check with show ip protocols.",
+      "tr": "EIGRP hello'ları AS numarasını taşır ve router başka bir AS'ten gelen hello'ları yok sayar. İki router da aynı AS'i kullanmalı; show ip protocols ile kontrol et."
     },
     "status": "review"
   },
@@ -153,17 +161,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "0.0.0.255 is the wildcard of a /24, so any other interface in that /24 matches too."
+        "en": "0.0.0.255 is the wildcard of a /24, so any other interface in that /24 matches too.",
+        "tr": "0.0.0.255 bir /24'ün wildcard'ı, bu yüzden o /24'teki başka her interface de eşleşir."
       },
       "c": {
-        "en": "Without a wildcard, EIGRP uses the classful network (10.0.0.0), so every 10.x interface matches."
+        "en": "Without a wildcard, EIGRP uses the classful network (10.0.0.0), so every 10.x interface matches.",
+        "tr": "Wildcard olmadan EIGRP classful network'ü (10.0.0.0) kullanır, yani her 10.x interface'i eşleşir."
       },
       "d": {
-        "en": "{bc} is the subnet's broadcast address. No interface has it, so nothing matches."
+        "en": "{bc} is the subnet's broadcast address. No interface has it, so nothing matches.",
+        "tr": "{bc} subnet'in broadcast adresi. Hiçbir interface'te bu adres yok, yani hiçbir şey eşleşmez."
       }
     },
     "explanation": {
-      "en": "A /30 holds four addresses, {net} to {bc}; G0/0's {ip} is one of them, and {net} names the subnet. The /30 wildcard is 0.0.0.3, so only that subnet matches. network {ip} 0.0.0.0 also works: it matches G0/0's own address only. Check with show ip eigrp interfaces."
+      "en": "A /30 holds four addresses, {net} to {bc}; G0/0's {ip} is one of them, and {net} names the subnet. The /30 wildcard is 0.0.0.3, so only that subnet matches. network {ip} 0.0.0.0 also works: it matches G0/0's own address only. Check with show ip eigrp interfaces.",
+      "tr": "Bir /30 dört adres tutar, {net} ile {bc} arası; G0/0'ın {ip} adresi bunlardan biridir, {net} ise subnet'in adıdır. /30 wildcard'ı 0.0.0.3'tür, bu yüzden sadece o subnet eşleşir. network {ip} 0.0.0.0 da çalışır: sadece G0/0'ın kendi adresiyle eşleşir. show ip eigrp interfaces ile kontrol et."
     },
     "status": "review"
   },
@@ -204,20 +216,25 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Its RD (3584) is higher than the successor's FD, so the path could loop back through R1."
+        "en": "Its RD (3584) is higher than the successor's FD, so the path could loop back through R1.",
+        "tr": "RD'si (3584) successor'ın FD'sinden yüksek, bu yüzden yol R1 üzerinden geri dönüp loop yapabilir."
       },
       "c": {
-        "en": "The condition is strictly lower: an RD equal to the FD does not qualify."
+        "en": "The condition is strictly lower: an RD equal to the FD does not qualify.",
+        "tr": "Koşul kesinlikle daha düşük olmak: FD'ye eşit bir RD yetmez."
       },
       "d": {
-        "en": "A backup can have a much higher FD; only its RD is compared."
+        "en": "A backup can have a much higher FD; only its RD is compared.",
+        "tr": "Bir yedeğin FD'si çok daha yüksek olabilir; sadece RD'si karşılaştırılır."
       }
     },
     "hint": {
-      "en": "Compare the neighbor's reported distance with the successor's feasible distance."
+      "en": "Compare the neighbor's reported distance with the successor's feasible distance.",
+      "tr": "Komşunun reported distance'ını successor'ın feasible distance'ıyla karşılaştır."
     },
     "explanation": {
-      "en": "The feasibility condition is RD < FD of the successor. An RD of 3072 means that neighbor is closer to the destination than R1 is, so its path cannot loop through R1."
+      "en": "The feasibility condition is RD < FD of the successor. An RD of 3072 means that neighbor is closer to the destination than R1 is, so its path cannot loop through R1.",
+      "tr": "Feasibility condition: RD < successor'ın FD'si. 3072'lik RD, o komşunun hedefe R1'den daha yakın olduğu anlamına gelir; bu yüzden yolu R1 üzerinden loop yapamaz."
     },
     "status": "review"
   },
@@ -252,17 +269,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Passive does the opposite: the subnet is still advertised, but no hellos are sent."
+        "en": "Passive does the opposite: the subnet is still advertised, but no hellos are sent.",
+        "tr": "Passive tam tersini yapar: subnet hâlâ duyurulur ama hello gönderilmez."
       },
       "c": {
-        "en": "passive-interface also works in EIGRP: as in OSPF, it stops hellos, so no neighbor can form."
+        "en": "passive-interface also works in EIGRP: as in OSPF, it stops hellos, so no neighbor can form.",
+        "tr": "passive-interface EIGRP'de de çalışır: OSPF'teki gibi hello'ları durdurur, yani komşuluk kurulamaz."
       },
       "d": {
-        "en": "The interface stays up and keeps forwarding traffic."
+        "en": "The interface stays up and keeps forwarding traffic.",
+        "tr": "Interface up kalır ve trafik iletmeye devam eder."
       }
     },
     "explanation": {
-      "en": "A passive interface sends no hellos, so the neighbor on it is lost. Use passive-interface only toward networks with no routers, such as user LANs."
+      "en": "A passive interface sends no hellos, so the neighbor on it is lost. Use passive-interface only toward networks with no routers, such as user LANs.",
+      "tr": "Passive interface hello göndermez, bu yüzden üzerindeki komşu kaybolur. passive-interface'i sadece kullanıcı LAN'ları gibi router olmayan network'lere doğru kullan."
     },
     "misconceptions": ["M-PASSIVE-TOWARD-NEIGHBOR"],
     "status": "review"
@@ -304,17 +325,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "224.0.0.5 is the OSPF all-routers address."
+        "en": "224.0.0.5 is the OSPF all-routers address.",
+        "tr": "224.0.0.5 OSPF all-routers adresidir."
       },
       "c": {
-        "en": "224.0.0.9 is the RIPv2 address."
+        "en": "224.0.0.9 is the RIPv2 address.",
+        "tr": "224.0.0.9 RIPv2 adresidir."
       },
       "d": {
-        "en": "EIGRP uses multicast, not broadcast. RIPv1 broadcasts."
+        "en": "EIGRP uses multicast, not broadcast. RIPv1 broadcasts.",
+        "tr": "EIGRP broadcast değil multicast kullanır. RIPv1 broadcast yapar."
       }
     },
     "explanation": {
-      "en": "EIGRP sends hellos to 224.0.0.10 and runs directly over IP as protocol 88. Remember: RIPv2 .9, EIGRP .10, OSPF .5 and .6."
+      "en": "EIGRP sends hellos to 224.0.0.10 and runs directly over IP as protocol 88. Remember: RIPv2 .9, EIGRP .10, OSPF .5 and .6.",
+      "tr": "EIGRP hello'larını 224.0.0.10'a gönderir ve doğrudan IP üzerinde protocol 88 olarak çalışır. Hatırla: RIPv2 .9, EIGRP .10, OSPF .5 ve .6."
     },
     "status": "review"
   }

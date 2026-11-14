@@ -42,17 +42,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Passive is LACP but only answers; it does not start the negotiation."
+        "en": "Passive is LACP but only answers; it does not start the negotiation.",
+        "tr": "Passive LACP'dir ama sadece cevap verir; müzakereyi başlatmaz."
       },
       "c": {
-        "en": "Desirable is a PAgP mode."
+        "en": "Desirable is a PAgP mode.",
+        "tr": "Desirable bir PAgP modudur."
       },
       "d": {
-        "en": "channel-protocol only restricts the protocol; it does not bundle the ports."
+        "en": "channel-protocol only restricts the protocol; it does not bundle the ports.",
+        "tr": "channel-protocol sadece protokolü kısıtlar; port'ları bundle etmez."
       }
     },
     "explanation": {
-      "en": "Active mode sends LACP packets; passive only answers. Verify with 'show etherchannel summary'."
+      "en": "Active mode sends LACP packets; passive only answers. Verify with 'show etherchannel summary'.",
+      "tr": "Active mod LACP paketleri gönderir; passive sadece cevap verir. 'show etherchannel summary' ile doğrula."
     },
     "misconceptions": ["M-CHANNEL-PROTOCOL"],
     "status": "review"
@@ -94,17 +98,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "At least one side must be active."
+        "en": "At least one side must be active.",
+        "tr": "En az bir taraf active olmalı."
       },
       "c": {
-        "en": "Only mode on builds a static channel."
+        "en": "Only mode on builds a static channel.",
+        "tr": "Sadece mode on static bir channel kurar."
       },
       "d": {
-        "en": "The ports simply do not bundle; STP still blocks redundant links."
+        "en": "The ports simply do not bundle; STP still blocks redundant links.",
+        "tr": "Port'lar sadece bundle olmaz; STP yedek link'leri yine bloklar."
       }
     },
     "explanation": {
-      "en": "Passive only answers LACP packets, so with no active side nobody starts the negotiation. The ports stay separate links (stand-alone)."
+      "en": "Passive only answers LACP packets, so with no active side nobody starts the negotiation. The ports stay separate links (stand-alone).",
+      "tr": "Passive sadece LACP paketlerine cevap verir, bu yüzden active bir taraf yoksa kimse pazarlığı başlatmaz. Portlar ayrı bağlantılar olarak kalır (stand-alone)."
     },
     "misconceptions": ["M-LACP-PASSIVE-PASSIVE"],
     "status": "review"
@@ -146,14 +154,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "No channel-group number was given, so no Port-channel exists."
+        "en": "No channel-group number was given, so no Port-channel exists.",
+        "tr": "channel-group numarası verilmedi, yani hiç Port-channel yok."
       },
       "c": {
-        "en": "Static bundling needs channel-group … mode on."
+        "en": "Static bundling needs channel-group … mode on.",
+        "tr": "Static bundling için channel-group … mode on gerekir."
       }
     },
     "explanation": {
-      "en": "channel-protocol only limits which protocol the ports may use. The ports are bundled only by channel-group."
+      "en": "channel-protocol only limits which protocol the ports may use. The ports are bundled only by channel-group.",
+      "tr": "channel-protocol sadece portların hangi protokolü kullanabileceğini sınırlar. Portları sadece channel-group bundle'a ekler."
     },
     "misconceptions": ["M-CHANNEL-PROTOCOL"],
     "status": "review"
@@ -195,20 +206,25 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Members that join with settings different from the Port-channel are suspended (s)."
+        "en": "Members that join with settings different from the Port-channel are suspended (s).",
+        "tr": "Port-channel'dan farklı ayarlarla katılan üyeler suspended (s) olur."
       },
       "c": {
-        "en": "channel-protocol does not create the bundle."
+        "en": "channel-protocol does not create the bundle.",
+        "tr": "channel-protocol bundle'ı oluşturmaz."
       },
       "d": {
-        "en": "Gi0/1 and Gi0/2 would have different settings, so one is suspended."
+        "en": "Gi0/1 and Gi0/2 would have different settings, so one is suspended.",
+        "tr": "Gi0/1 ve Gi0/2'nin ayarları farklı olurdu, bu yüzden biri suspended olur."
       }
     },
     "hint": {
-      "en": "Settings on the Port-channel are pushed to its members."
+      "en": "Settings on the Port-channel are pushed to its members.",
+      "tr": "Port-channel'daki ayarlar üyelerine aktarılır."
     },
     "explanation": {
-      "en": "Bundle the members first so they join with identical settings; then trunk settings on the Port-channel are copied to every member. Verify with 'show etherchannel summary'."
+      "en": "Bundle the members first so they join with identical settings; then trunk settings on the Port-channel are copied to every member. Verify with 'show etherchannel summary'.",
+      "tr": "Önce üyeleri bundle'a ekle ki aynı ayarlarla katılsınlar; sonra Port-channel'daki trunk ayarları her üyeye kopyalanır. 'show etherchannel summary' ile doğrula."
     },
     "misconceptions": ["M-EC-ORDER", "M-CHANNEL-PROTOCOL"],
     "status": "review"
@@ -256,17 +272,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Load balancing is not set per channel group."
+        "en": "Load balancing is not set per channel group.",
+        "tr": "Load balancing channel group bazında ayarlanmaz."
       },
       "c": {
-        "en": "src-mac uses only the source MAC; one server still maps to one link."
+        "en": "src-mac uses only the source MAC; one server still maps to one link.",
+        "tr": "src-mac sadece source MAC'i kullanır; tek bir server yine tek bir link'e düşer."
       },
       "d": {
-        "en": "Not an IOS command."
+        "en": "Not an IOS command.",
+        "tr": "Bir IOS komutu değil."
       }
     },
     "explanation": {
-      "en": "The hash is a global setting. Verify with 'show etherchannel load-balance'."
+      "en": "The hash is a global setting. Verify with 'show etherchannel load-balance'.",
+      "tr": "Hash global bir ayardır. 'show etherchannel load-balance' ile doğrula."
     },
     "status": "review"
   },
@@ -307,20 +327,25 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "That builds an L2 trunk channel."
+        "en": "That builds an L2 trunk channel.",
+        "tr": "Bu bir L2 trunk channel kurar."
       },
       "c": {
-        "en": "The IP address belongs on interface Port-channel."
+        "en": "The IP address belongs on interface Port-channel.",
+        "tr": "IP adresi interface Port-channel'a girer."
       },
       "d": {
-        "en": "channel-protocol does not make a port routed."
+        "en": "channel-protocol does not make a port routed.",
+        "tr": "channel-protocol bir port'u routed yapmaz."
       }
     },
     "hint": {
-      "en": "The members must stop being switch ports."
+      "en": "The members must stop being switch ports.",
+      "tr": "Üyeler switch port olmaktan çıkmalı."
     },
     "explanation": {
-      "en": "Members of a routed EtherChannel must be routed ports, so they need 'no switchport'. The IP address then goes on the Port-channel, not on the members."
+      "en": "Members of a routed EtherChannel must be routed ports, so they need 'no switchport'. The IP address then goes on the Port-channel, not on the members.",
+      "tr": "Routed bir EtherChannel'ın üyeleri routed port olmalıdır, bu yüzden 'no switchport' gerekir. IP adresi sonra üyelere değil, Port-channel'a verilir."
     },
     "misconceptions": ["M-CHANNEL-PROTOCOL"],
     "status": "review"
@@ -362,17 +387,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "A single flow still uses one member link."
+        "en": "A single flow still uses one member link.",
+        "tr": "Tek bir flow yine tek bir üye link kullanır."
       },
       "c": {
-        "en": "STP still runs on the Port-channel."
+        "en": "STP still runs on the Port-channel.",
+        "tr": "STP Port-channel üzerinde çalışmaya devam eder."
       },
       "d": {
-        "en": "Only no switchport makes a routed EtherChannel."
+        "en": "Only no switchport makes a routed EtherChannel.",
+        "tr": "Sadece no switchport routed EtherChannel yapar."
       }
     },
     "explanation": {
-      "en": "Without a bundle STP blocks one link. As an EtherChannel, STP sees one logical link, so both members forward."
+      "en": "Without a bundle STP blocks one link. As an EtherChannel, STP sees one logical link, so both members forward.",
+      "tr": "Bundle olmadan STP bir bağlantıyı bloklar. EtherChannel olarak STP tek bir mantıksal bağlantı görür, bu yüzden iki üye de trafik iletir."
     },
     "status": "review"
   }

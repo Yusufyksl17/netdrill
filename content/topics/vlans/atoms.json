@@ -8,12 +8,14 @@
     "example": "vlan 10",
     "title": "Create a VLAN",
     "purpose": {
-      "en": "Creates the VLAN (if it does not exist) and enters VLAN configuration mode, `(config-vlan)#`."
+      "en": "Creates the VLAN (if it does not exist) and enters VLAN configuration mode, `(config-vlan)#`.",
+      "tr": "VLAN'ı oluşturur (yoksa) ve VLAN configuration moduna, `(config-vlan)#`, girer."
     },
     "verifyWith": ["vlans.show-vlan-brief"],
     "gotchas": [
       {
-        "en": "VLANs 1002–1005 are reserved and cannot be created or deleted."
+        "en": "VLANs 1002–1005 are reserved and cannot be created or deleted.",
+        "tr": "VLAN 1002–1005 ayrılmıştır; oluşturulamaz ve silinemez."
       }
     ],
     "examRefs": [
@@ -32,11 +34,13 @@
     "example": "name SALES",
     "title": "Name a VLAN",
     "purpose": {
-      "en": "Gives the VLAN a name, shown by `show vlan brief`."
+      "en": "Gives the VLAN a name, shown by `show vlan brief`.",
+      "tr": "VLAN'a bir isim verir; `show vlan brief` bu ismi gösterir."
     },
     "verifyWith": ["vlans.show-vlan-brief"],
     "defaults": {
-      "en": "An unnamed VLAN is called VLANxxxx, e.g. VLAN0010."
+      "en": "An unnamed VLAN is called VLANxxxx, e.g. VLAN0010.",
+      "tr": "İsimsiz bir VLAN'ın adı VLANxxxx'tir, örneğin VLAN0010."
     },
     "examRefs": [
       {
@@ -54,15 +58,18 @@
     "example": "no vlan 10",
     "title": "Delete a VLAN",
     "purpose": {
-      "en": "Deletes the VLAN from the switch."
+      "en": "Deletes the VLAN from the switch.",
+      "tr": "VLAN'ı switch'ten siler."
     },
     "verifyWith": ["vlans.show-vlan-brief"],
     "gotchas": [
       {
-        "en": "Ports assigned to the deleted VLAN keep that assignment and become inactive: they forward no traffic until you move them or create the VLAN again."
+        "en": "Ports assigned to the deleted VLAN keep that assignment and become inactive: they forward no traffic until you move them or create the VLAN again.",
+        "tr": "Silinen VLAN'a atanmış portlar bu atamayı korur ve inactive olur: sen onları taşıyana veya VLAN'ı yeniden oluşturana kadar trafik iletmezler."
       },
       {
-        "en": "VLAN 1 cannot be deleted."
+        "en": "VLAN 1 cannot be deleted.",
+        "tr": "VLAN 1 silinemez."
       }
     ],
     "examRefs": [
@@ -81,12 +88,14 @@
     "example": "switchport mode access",
     "title": "Make a port a static access port",
     "purpose": {
-      "en": "Sets the port to access mode permanently, so it carries one data VLAN and does not become a trunk."
+      "en": "Sets the port to access mode permanently, so it carries one data VLAN and does not become a trunk.",
+      "tr": "Portu kalıcı olarak access moduna alır; tek bir data VLAN taşır ve trunk olmaz."
     },
     "verifyWith": ["vlans.show-interfaces-switchport"],
     "gotchas": [
       {
-        "en": "Without it the port stays in a dynamic (DTP) mode."
+        "en": "Without it the port stays in a dynamic (DTP) mode.",
+        "tr": "Bu olmadan port dinamik (DTP) modda kalır."
       }
     ],
     "examRefs": [
@@ -105,15 +114,18 @@
     "example": "switchport access vlan 10",
     "title": "Put an access port in a VLAN",
     "purpose": {
-      "en": "Sets the data VLAN of an access port."
+      "en": "Sets the data VLAN of an access port.",
+      "tr": "Bir access portun data VLAN'ını ayarlar."
     },
     "verifyWith": ["vlans.show-vlan-brief", "vlans.show-interfaces-switchport"],
     "defaults": {
-      "en": "Every port starts in VLAN 1."
+      "en": "Every port starts in VLAN 1.",
+      "tr": "Her port VLAN 1'de başlar."
     },
     "gotchas": [
       {
-        "en": "If the VLAN does not exist yet, IOS creates it with the default name (e.g. VLAN0040) and prints \"% Access VLAN does not exist. Creating vlan …\"."
+        "en": "If the VLAN does not exist yet, IOS creates it with the default name (e.g. VLAN0040) and prints \"% Access VLAN does not exist. Creating vlan …\".",
+        "tr": "VLAN henüz yoksa IOS onu varsayılan isimle (örn. VLAN0040) oluşturur ve \"% Access VLAN does not exist. Creating vlan …\" yazar."
       }
     ],
     "examRefs": [
@@ -132,7 +144,8 @@
     "example": "switchport voice vlan 20",
     "title": "Set the voice VLAN of a port",
     "purpose": {
-      "en": "Adds a voice VLAN for an IP phone on an access port; the PC behind the phone stays in the access (data) VLAN."
+      "en": "Adds a voice VLAN for an IP phone on an access port; the PC behind the phone stays in the access (data) VLAN.",
+      "tr": "Access porta IP telefon için bir voice VLAN ekler; telefonun arkasındaki PC access (data) VLAN'da kalır."
     },
     "verifyWith": ["vlans.show-interfaces-switchport"],
     "examRefs": [
@@ -151,12 +164,14 @@
     "example": "interface range f0/1 - 12",
     "title": "Configure several ports at once",
     "purpose": {
-      "en": "Selects a range of interfaces; the commands that follow apply to every port in it. The prompt becomes `(config-if-range)#`."
+      "en": "Selects a range of interfaces; the commands that follow apply to every port in it. The prompt becomes `(config-if-range)#`.",
+      "tr": "Bir interface aralığı seçer; sonraki komutlar aralıktaki her porta uygulanır. Prompt `(config-if-range)#` olur."
     },
     "verifyWith": ["vlans.show-vlan-brief"],
     "gotchas": [
       {
-        "en": "Ranges stay within one module: `f0/1 - 12` means f0/1 to f0/12."
+        "en": "Ranges stay within one module: `f0/1 - 12` means f0/1 to f0/12.",
+        "tr": "Aralıklar tek bir modül içinde kalır: `f0/1 - 12`, f0/1'den f0/12'ye demektir."
       }
     ],
     "examRefs": [
@@ -175,10 +190,12 @@
     "example": "sh vlan br",
     "title": "List VLANs and their access ports",
     "purpose": {
-      "en": "Lists every VLAN with its name, status and the access ports in it."
+      "en": "Lists every VLAN with its name, status and the access ports in it.",
+      "tr": "Her VLAN'ı ismi, durumu ve içindeki access portlarla listeler."
     },
     "lookFor": {
-      "en": "VLAN ID, name, status (active) and the access ports of each VLAN. Trunk ports are not listed."
+      "en": "VLAN ID, name, status (active) and the access ports of each VLAN. Trunk ports are not listed.",
+      "tr": "VLAN ID, isim, durum (active) ve her VLAN'ın access portları. Trunk portlar listelenmez."
     },
     "examRefs": [
       {
@@ -196,10 +213,12 @@
     "example": "show vlan id 10",
     "title": "Show one VLAN",
     "purpose": {
-      "en": "Shows the name, status and ports of a single VLAN."
+      "en": "Shows the name, status and ports of a single VLAN.",
+      "tr": "Tek bir VLAN'ın ismini, durumunu ve portlarını gösterir."
     },
     "lookFor": {
-      "en": "Whether the VLAN exists and which ports are in it."
+      "en": "Whether the VLAN exists and which ports are in it.",
+      "tr": "VLAN'ın var olup olmadığı ve içinde hangi portların olduğu."
     },
     "examRefs": [
       {
@@ -217,10 +236,12 @@
     "example": "show interfaces f0/1 switchport",
     "title": "Show a port's switchport settings",
     "purpose": {
-      "en": "Shows the administrative and operational mode of a port, its access VLAN, voice VLAN and trunk settings."
+      "en": "Shows the administrative and operational mode of a port, its access VLAN, voice VLAN and trunk settings.",
+      "tr": "Bir portun administrative ve operational modunu, access VLAN'ını, voice VLAN'ını ve trunk ayarlarını gösterir."
     },
     "lookFor": {
-      "en": "Administrative Mode vs Operational Mode, Access Mode VLAN and Voice VLAN."
+      "en": "Administrative Mode vs Operational Mode, Access Mode VLAN and Voice VLAN.",
+      "tr": "Administrative Mode ve Operational Mode karşılaştırması, Access Mode VLAN ve Voice VLAN."
     },
     "examRefs": [
       {
@@ -235,7 +256,8 @@
     "kind": "fact",
     "title": "VLAN ranges",
     "purpose": {
-      "en": "VLAN 1 is the default VLAN. The normal range is 1–1005, with 1002–1005 reserved; the extended range is 1006–4094."
+      "en": "VLAN 1 is the default VLAN. The normal range is 1–1005, with 1002–1005 reserved; the extended range is 1006–4094.",
+      "tr": "VLAN 1 varsayılan VLAN'dır. Normal aralık 1–1005'tir (1002–1005 ayrılmış); extended aralık 1006–4094'tür."
     }
   },
   {
@@ -244,7 +266,8 @@
     "kind": "fact",
     "title": "Where VLANs are stored",
     "purpose": {
-      "en": "In VTP server and client mode, VLANs are stored in vlan.dat in flash, not in the running configuration."
+      "en": "In VTP server and client mode, VLANs are stored in vlan.dat in flash, not in the running configuration.",
+      "tr": "VTP server ve client modunda VLAN'lar running configuration'da değil, flash'taki vlan.dat dosyasında saklanır."
     }
   }
 ]

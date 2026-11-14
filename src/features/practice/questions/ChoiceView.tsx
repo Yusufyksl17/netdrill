@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { QuestionOf } from '@/core/content';
 import { cn } from '@/lib/utils';
 import { seededShuffle } from './shuffle';
+import { LocText } from '@/components/LocText';
 import type { QuestionViewProps } from './types';
 
 type ChoiceQuestion = QuestionOf<'mcq' | 'multi-select'>;
@@ -67,7 +68,7 @@ export function ChoiceView({
               : isSel
                 ? 'border-danger bg-danger/10'
                 : 'opacity-60';
-          const fb = checked && isSel && !isRight ? q.optionFeedback?.[o.id]?.en : undefined;
+          const fb = checked && isSel && !isRight ? q.optionFeedback?.[o.id] : undefined;
           return (
             <button
               key={o.id}
@@ -97,7 +98,11 @@ export function ChoiceView({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block break-words">{o.text}</span>
-                {fb && <span className="mt-1 block text-sm text-muted">{fb}</span>}
+                {fb && (
+                  <span className="mt-1 block text-sm text-muted">
+                    <LocText text={fb} />
+                  </span>
+                )}
               </span>
             </button>
           );

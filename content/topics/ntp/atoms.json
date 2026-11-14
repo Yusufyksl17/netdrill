@@ -8,19 +8,22 @@
     "example": "ntp server 10.0.0.1",
     "title": "Use an NTP server",
     "purpose": {
-      "en": "Makes the device an NTP client of the given server, so its clock follows the server."
+      "en": "Makes the device an NTP client of the given server, so its clock follows the server.",
+      "tr": "Cihazı verilen server'ın NTP client'ı yapar; saati server'ı takip eder."
     },
     "anatomy": [
       {
         "token": "prefer",
         "meaning": {
-          "en": "Use this server first when several are configured"
+          "en": "Use this server first when several are configured",
+          "tr": "Birden fazla server varsa önce bunu kullan"
         }
       },
       {
         "token": "key 1",
         "meaning": {
-          "en": "Authenticate the server with key 1"
+          "en": "Authenticate the server with key 1",
+          "tr": "Server'ı key 1 ile doğrula (authenticate)"
         }
       }
     ],
@@ -41,10 +44,12 @@
     "example": "ntp master 3",
     "title": "Act as an NTP server from the local clock",
     "purpose": {
-      "en": "Makes the device an authoritative NTP source using its own clock, for a lab or a network with no outside time source."
+      "en": "Makes the device an authoritative NTP source using its own clock, for a lab or a network with no outside time source.",
+      "tr": "Cihazı kendi saatini kullanan yetkili bir NTP kaynağı yapar; lab veya dış zaman kaynağı olmayan bir network için."
     },
     "defaults": {
-      "en": "Stratum 8 when no number is given."
+      "en": "Stratum 8 when no number is given.",
+      "tr": "Numara verilmezse stratum 8."
     },
     "verifyWith": ["ntp.show-ntp-status"],
     "examRefs": [
@@ -63,7 +68,8 @@
     "example": "ntp peer 10.0.0.2",
     "title": "Peer with another NTP device",
     "purpose": {
-      "en": "Symmetric mode: the two devices can sync to each other, whichever has the better time."
+      "en": "Symmetric mode: the two devices can sync to each other, whichever has the better time.",
+      "tr": "Symmetric mod: iki cihaz, hangisinin saati daha iyiyse, birbirine senkronize olabilir."
     },
     "verifyWith": ["ntp.show-ntp-associations"],
     "examRefs": [
@@ -82,7 +88,8 @@
     "example": "ntp source loopback0",
     "title": "Choose the source interface for NTP",
     "purpose": {
-      "en": "Sends NTP packets from the address of this interface, usually a loopback that stays up."
+      "en": "Sends NTP packets from the address of this interface, usually a loopback that stays up.",
+      "tr": "NTP paketlerini bu interface'in adresinden gönderir; genelde hep up kalan bir loopback."
     },
     "verifyWith": ["ntp.show-ntp-associations"],
     "examRefs": [
@@ -101,7 +108,8 @@
     "example": "ntp update-calendar",
     "title": "Keep the hardware calendar in sync",
     "purpose": {
-      "en": "Copies the NTP time into the hardware calendar, so the right time survives a reload."
+      "en": "Copies the NTP time into the hardware calendar, so the right time survives a reload.",
+      "tr": "NTP saatini donanım takvimine (hardware calendar) kopyalar; doğru saat reload sonrası da korunur."
     },
     "verifyWith": ["ntp.show-clock"],
     "examRefs": [
@@ -120,11 +128,13 @@
     "example": "ntp authentication-key 1 md5 N3tDr1ll",
     "title": "Authenticate NTP servers",
     "purpose": {
-      "en": "Accepts time only from servers that sign their packets with a shared key: define the key, trust it, turn authentication on, and name the key on the server line."
+      "en": "Accepts time only from servers that sign their packets with a shared key: define the key, trust it, turn authentication on, and name the key on the server line.",
+      "tr": "Sadece paketlerini ortak bir key ile imzalayan server'lardan zaman kabul eder: key'i tanımla, ona güven (trust), authentication'ı aç ve server satırında key'i belirt."
     },
     "gotchas": [
       {
-        "en": "The client must also say which key the server uses: ntp server 10.0.0.1 key 1."
+        "en": "The client must also say which key the server uses: ntp server 10.0.0.1 key 1.",
+        "tr": "Client, server'ın hangi key'i kullandığını da söylemelidir: ntp server 10.0.0.1 key 1."
       }
     ],
     "verifyWith": ["ntp.show-ntp-associations"],
@@ -144,11 +154,13 @@
     "example": "clock set 14:30:00 24 Oct 2026",
     "title": "Set the clock by hand",
     "purpose": {
-      "en": "Sets the software clock manually, from privileged EXEC mode (not configuration mode)."
+      "en": "Sets the software clock manually, from privileged EXEC mode (not configuration mode).",
+      "tr": "Yazılım saatini elle ayarlar; privileged EXEC modundan (configuration modundan değil)."
     },
     "gotchas": [
       {
-        "en": "It is an EXEC command: in configuration mode it fails unless you add do."
+        "en": "It is an EXEC command: in configuration mode it fails unless you add do.",
+        "tr": "Bir EXEC komutudur: configuration modunda do eklemezsen hata verir."
       }
     ],
     "verifyWith": ["ntp.show-clock"],
@@ -168,7 +180,8 @@
     "example": "clock timezone TRT 3",
     "title": "Set the time zone",
     "purpose": {
-      "en": "Gives the clock a time zone name and its offset from UTC, so times are shown in local time."
+      "en": "Gives the clock a time zone name and its offset from UTC, so times are shown in local time.",
+      "tr": "Saate bir time zone adı ve UTC'den farkını verir; saatler yerel saatle gösterilir."
     },
     "verifyWith": ["ntp.show-clock"],
     "examRefs": [
@@ -187,10 +200,12 @@
     "example": "show ntp associations",
     "title": "Show the NTP servers and their state",
     "purpose": {
-      "en": "Lists the configured NTP servers and peers with their stratum, reachability and which one is selected."
+      "en": "Lists the configured NTP servers and peers with their stratum, reachability and which one is selected.",
+      "tr": "Ayarlı NTP server'larını ve peer'larını stratum'ları, ulaşılabilirlikleri ve hangisinin seçildiğiyle listeler."
     },
     "lookFor": {
-      "en": "\"*\" before an address = the server the clock is synced to (sys.peer); st = its stratum; reach 377 = all of the last 8 polls answered, 0 = none."
+      "en": "\"*\" before an address = the server the clock is synced to (sys.peer); st = its stratum; reach 377 = all of the last 8 polls answered, 0 = none.",
+      "tr": "Adresin önünde \"*\" = saatin senkronize olduğu server (sys.peer); st = stratum'u; reach 377 = son 8 sorgunun hepsine cevap geldi, 0 = hiçbirine."
     },
     "examRefs": [
       {
@@ -208,10 +223,12 @@
     "example": "show ntp status",
     "title": "Show whether the clock is synchronized",
     "purpose": {
-      "en": "One summary: synchronized or not, the device's own stratum and its reference."
+      "en": "One summary: synchronized or not, the device's own stratum and its reference.",
+      "tr": "Tek bir özet: senkronize mi değil mi, cihazın kendi stratum'u ve referansı."
     },
     "lookFor": {
-      "en": "\"Clock is synchronized, stratum 4, reference is 10.0.0.1\" (or \"Clock is unsynchronized\")."
+      "en": "\"Clock is synchronized, stratum 4, reference is 10.0.0.1\" (or \"Clock is unsynchronized\").",
+      "tr": "\"Clock is synchronized, stratum 4, reference is 10.0.0.1\" (veya \"Clock is unsynchronized\")."
     },
     "examRefs": [
       {
@@ -229,10 +246,12 @@
     "example": "show clock detail",
     "title": "Show the time",
     "purpose": {
-      "en": "Shows the current time and date; detail adds where the time comes from."
+      "en": "Shows the current time and date; detail adds where the time comes from.",
+      "tr": "Şu anki saati ve tarihi gösterir; detail zamanın nereden geldiğini ekler."
     },
     "lookFor": {
-      "en": "\"Time source is NTP\" (or \"user configuration\"). A leading * means the time is not authoritative."
+      "en": "\"Time source is NTP\" (or \"user configuration\"). A leading * means the time is not authoritative.",
+      "tr": "\"Time source is NTP\" (veya \"user configuration\"). Baştaki * zamanın yetkili (authoritative) olmadığını gösterir."
     },
     "examRefs": [
       {
@@ -247,7 +266,8 @@
     "kind": "fact",
     "title": "NTP stratum",
     "purpose": {
-      "en": "Stratum is the distance from a reference clock: 1 is next to it, each hop adds 1, so a client is its server's stratum + 1. Up to 15 is usable; 16 means unsynchronized."
+      "en": "Stratum is the distance from a reference clock: 1 is next to it, each hop adds 1, so a client is its server's stratum + 1. Up to 15 is usable; 16 means unsynchronized.",
+      "tr": "Stratum bir referans saate olan uzaklıktır: 1 ona en yakındır, her hop 1 ekler; yani bir client, server'ının stratum'u + 1'dir. 15'e kadar kullanılabilir; 16 senkronize değil demektir."
     },
     "examRefs": [
       {
@@ -262,7 +282,8 @@
     "kind": "fact",
     "title": "Why NTP, and its port",
     "purpose": {
-      "en": "NTP uses UDP port 123. Accurate, matching clocks make logs from different devices line up and keep time-based features (certificates, time-based ACLs) working."
+      "en": "NTP uses UDP port 123. Accurate, matching clocks make logs from different devices line up and keep time-based features (certificates, time-based ACLs) working.",
+      "tr": "NTP UDP port 123 kullanır. Doğru ve aynı saatler, farklı cihazların log'larının sıralanmasını sağlar ve zamana bağlı özelliklerin (sertifikalar, time-based ACL'ler) çalışmasını korur."
     },
     "examRefs": [
       {

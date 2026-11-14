@@ -4,7 +4,7 @@ import { DONT_KNOW, LAB_TYPES, MAX_REVIEWS_PER_DAY } from '@/core/srs/config';
 import { computeMastery, isUnlocked, topicMastery, type AtomMastery } from '@/core/srs/mastery';
 import { deriveCards, dueForecast, isDue, overdueDays, type Card } from '@/core/srs/scheduler';
 import { computeStreak, type StreakInfo } from '@/core/stats/streak';
-import { localDate } from '@/core/stats/stats';
+import { localDate, solvedQuestions } from '@/core/stats/stats';
 import type { ReviewCandidate, SessionCandidate } from '@/core/practice/session';
 import { useAttempts, type Attempt } from './db';
 import { practiceContent, type PracticeContent, type PracticeQuestion } from './practice';
@@ -137,6 +137,7 @@ export function topicCandidates(
 ): SessionCandidate[] {
   const seen = new Map<string, number>();
   for (const a of state.attempts) seen.set(a.questionId, (seen.get(a.questionId) ?? 0) + 1);
+  const solved = solvedQuestions(state.attempts);
   return questions.map((q) => {
     const card = state.cards.get(q.id);
     return {
@@ -148,6 +149,7 @@ export function topicCandidates(
       due: card && isDue(card, now) ? overdueDays(card, now) : undefined,
       varies: 'params' in q && q.params !== undefined && Object.keys(q.params).length > 0,
       needs: practiceContent().prereqs.get(q.id),
+      solved: solved.has(q.id),
     };
   });
 }

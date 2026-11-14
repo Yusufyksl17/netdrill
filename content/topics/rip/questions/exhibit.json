@@ -90,10 +90,12 @@
       }
     ],
     "hint": {
-      "en": "In [x/y], x is the administrative distance and y the metric."
+      "en": "In [x/y], x is the administrative distance and y the metric.",
+      "tr": "[x/y]'de x administrative distance, y metric'tir."
     },
     "explanation": {
-      "en": "Code R marks RIP routes. In [120/2], 120 is RIP's administrative distance and 2 the hop count, so the network is two routers beyond R1."
+      "en": "Code R marks RIP routes. In [120/2], 120 is RIP's administrative distance and 2 the hop count, so the network is two routers beyond R1.",
+      "tr": "R kodu RIP route'larını işaretler. [120/2]'de 120 RIP'in administrative distance'ı, 2 hop sayısıdır; yani network R1'in iki router ötesindedir."
     },
     "status": "review"
   },
@@ -221,10 +223,12 @@
       }
     ],
     "hint": {
-      "en": "Look at 'Routing for Networks'."
+      "en": "Look at 'Routing for Networks'.",
+      "tr": "'Routing for Networks' kısmına bak."
     },
     "explanation": {
-      "en": "Only 10.0.0.0 is listed under 'Routing for Networks', so 192.168.10.0/24 is never advertised. Adding 'network 192.168.10.0' fixes it, and Gi0/0 can stay passive."
+      "en": "Only 10.0.0.0 is listed under 'Routing for Networks', so 192.168.10.0/24 is never advertised. Adding 'network 192.168.10.0' fixes it, and Gi0/0 can stay passive.",
+      "tr": "'Routing for Networks' altında sadece 10.0.0.0 listeleniyor, bu yüzden 192.168.10.0/24 hiç duyurulmuyor. 'network 192.168.10.0' eklemek bunu düzeltir; Gi0/0 passive kalabilir."
     },
     "status": "review"
   }

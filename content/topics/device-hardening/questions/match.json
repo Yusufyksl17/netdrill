@@ -35,7 +35,8 @@
     ],
     "extraRight": ["Encryption of the whole startup-config file"],
     "explanation": {
-      "en": "Type 0 is clear text and type 7 is reversible, so neither is safe in a shared configuration. Types 5 and 9 are one-way hashes from the secret commands."
+      "en": "Type 0 is clear text and type 7 is reversible, so neither is safe in a shared configuration. Types 5 and 9 are one-way hashes from the secret commands.",
+      "tr": "Type 0 düz metin, type 7 geri çözülebilir; ikisi de paylaşılan bir konfigürasyonda güvenli değildir. Type 5 ve 9, secret komutlarından gelen tek yönlü hash'lerdir."
     },
     "status": "review"
   },
@@ -80,7 +81,8 @@
     ],
     "extraRight": ["Encrypts the line password"],
     "explanation": {
-      "en": "These four are the usual hardening set for console and VTY lines. Check them with show running-config | section line."
+      "en": "These four are the usual hardening set for console and VTY lines. Check them with show running-config | section line.",
+      "tr": "Bu dördü console ve VTY line'ları için olağan güçlendirme (hardening) setidir. show running-config | section line ile kontrol et."
     },
     "status": "review"
   },
@@ -129,7 +131,8 @@
       }
     ],
     "explanation": {
-      "en": "Each command hardens or tidies one part of a new device. All of them show up in show running-config."
+      "en": "Each command hardens or tidies one part of a new device. All of them show up in show running-config.",
+      "tr": "Her komut yeni bir cihazın bir kısmını güçlendirir veya düzenler. Hepsi show running-config'te görünür."
     },
     "status": "review"
   }

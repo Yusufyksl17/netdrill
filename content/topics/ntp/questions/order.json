@@ -38,7 +38,8 @@
     "blockOrder": "any",
     "distractors": ["ntp master", "clock set {ip}"],
     "explanation": {
-      "en": "All three are global commands; any order works on a router, but this is the usual one."
+      "en": "All three are global commands; any order works on a router, but this is the usual one.",
+      "tr": "Üçü de global komuttur; router'da her sıra çalışır, ama genelde bu sıra kullanılır."
     },
     "status": "review"
   }

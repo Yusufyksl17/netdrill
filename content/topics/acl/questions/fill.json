@@ -51,7 +51,8 @@
       }
     },
     "explanation": {
-      "en": "The wildcard is the inverse of the mask."
+      "en": "The wildcard is the inverse of the mask.",
+      "tr": "Wildcard, mask'in tersidir."
     },
     "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
@@ -98,7 +99,8 @@
       }
     },
     "explanation": {
-      "en": "host <address> matches exactly one address."
+      "en": "host <address> matches exactly one address.",
+      "tr": "host <address> tam olarak tek bir adresle eşleşir."
     },
     "status": "review"
   },
@@ -142,7 +144,8 @@
       }
     },
     "explanation": {
-      "en": "HTTP is TCP port 80, called www in IOS."
+      "en": "HTTP is TCP port 80, called www in IOS.",
+      "tr": "HTTP, TCP port 80'dir; IOS'ta adı www."
     },
     "status": "review"
   },
@@ -181,7 +184,8 @@
       }
     },
     "explanation": {
-      "en": "ip access-group on interfaces; access-class is for VTY lines."
+      "en": "ip access-group on interfaces; access-class is for VTY lines.",
+      "tr": "ip access-group interface'lerde; access-class VTY line'ları için."
     },
     "status": "review"
   },
@@ -216,7 +220,8 @@
       }
     },
     "explanation": {
-      "en": "\"no <seq>\" deletes one line of a named ACL."
+      "en": "\"no <seq>\" deletes one line of a named ACL.",
+      "tr": "\"no <seq>\" named ACL'in tek bir satırını siler."
     },
     "status": "review"
   },
@@ -269,7 +274,8 @@
       }
     },
     "explanation": {
-      "en": "Without the final permit, the implicit deny would block everything else."
+      "en": "Without the final permit, the implicit deny would block everything else.",
+      "tr": "Sondaki permit olmasaydı implicit deny geri kalan her şeyi engellerdi."
     },
     "misconceptions": ["M-ACL-IMPLICIT-DENY"],
     "status": "review"

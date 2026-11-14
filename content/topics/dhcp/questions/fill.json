@@ -63,7 +63,8 @@
       }
     },
     "explanation": {
-      "en": "ip dhcp pool enters pool mode; default-router is the gateway option."
+      "en": "ip dhcp pool enters pool mode; default-router is the gateway option.",
+      "tr": "ip dhcp pool pool moduna girer; default-router gateway option'ıdır."
     },
     "status": "review"
   },
@@ -101,7 +102,8 @@
       }
     },
     "explanation": {
-      "en": "ip dhcp excluded-address takes the first and last address of the range."
+      "en": "ip dhcp excluded-address takes the first and last address of the range.",
+      "tr": "ip dhcp excluded-address aralığın ilk ve son adresini alır."
     },
     "status": "review"
   },
@@ -146,7 +148,8 @@
       }
     },
     "explanation": {
-      "en": "ip helper-address on the client-facing interface forwards their broadcasts to the server."
+      "en": "ip helper-address on the client-facing interface forwards their broadcasts to the server.",
+      "tr": "Client'lara bakan interface'teki ip helper-address onların broadcast'lerini server'a iletir."
     },
     "status": "review"
   },
@@ -185,7 +188,8 @@
       }
     },
     "explanation": {
-      "en": "lease days hours minutes."
+      "en": "lease days hours minutes.",
+      "tr": "lease gün saat dakika."
     },
     "status": "review"
   }

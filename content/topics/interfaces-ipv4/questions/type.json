@@ -8,11 +8,28 @@
     "level": 3,
     "skill": "config",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "params": {
-      "net": { "kind": "ipv4Subnet", "prefix": 30, "pool": "10.0.0.0/8" },
-      "ip": { "kind": "derived", "of": "net", "expr": "firstHost" },
-      "mask": { "kind": "derived", "of": "net", "expr": "mask" }
+      "net": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "firstHost"
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "mask"
+      }
     },
     "stem": "Give G0/0 on R1 the address {ip}/30.",
     "context": {
@@ -22,9 +39,13 @@
       "model": "isr2911",
       "enter": ["interface g0/0"]
     },
-    "answer": { "lines": ["ip address {ip} {mask}"], "order": "strict" },
+    "answer": {
+      "lines": ["ip address {ip} {mask}"],
+      "order": "strict"
+    },
     "explanation": {
-      "en": "/30 is {mask} in dotted decimal. Verify with 'show ip interface brief'."
+      "en": "/30 is {mask} in dotted decimal. Verify with 'show ip interface brief'.",
+      "tr": "/30, noktalı ondalık olarak {mask} demektir. 'show ip interface brief' ile doğrula."
     },
     "status": "review"
   },
@@ -37,22 +58,47 @@
     "level": 3,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "params": {
-      "intf": { "kind": "choice", "values": ["g0/0", "g0/1", "g0/2"] },
-      "net": { "kind": "ipv4Subnet", "prefix": 24 },
-      "ip": { "kind": "derived", "of": "net", "expr": "firstHost" },
-      "mask": { "kind": "derived", "of": "net", "expr": "mask" }
+      "intf": {
+        "kind": "choice",
+        "values": ["g0/0", "g0/1", "g0/2"]
+      },
+      "net": {
+        "kind": "ipv4Subnet",
+        "prefix": 24
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "firstHost"
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "mask"
+      }
     },
     "stem": "R1 is a new router. Give {intf} the address {ip}/24 and make it usable.",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
     "answer": {
       "lines": ["interface {intf}", "ip address {ip} {mask}", "no shutdown"],
       "order": "mode-aware",
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "Router interfaces are shut down by default, so the address alone is not enough. Verify with 'show ip interface brief': {intf} should be up/up."
+      "en": "Router interfaces are shut down by default, so the address alone is not enough. Verify with 'show ip interface brief': {intf} should be up/up.",
+      "tr": "Router interface'leri varsayılan olarak kapalıdır, bu yüzden sadece adres yetmez. 'show ip interface brief' ile doğrula: {intf} up/up olmalı."
     },
     "misconceptions": ["M-NOSHUT"],
     "status": "review"
@@ -70,22 +116,48 @@
     "level": 3,
     "skill": "config",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "params": {
-      "net": { "kind": "ipv4Subnet", "prefix": 30, "pool": "10.0.0.0/8" },
-      "ip": { "kind": "derived", "of": "net", "expr": "lastHost" },
-      "mask": { "kind": "derived", "of": "net", "expr": "mask" }
+      "net": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "ip": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "lastHost"
+      },
+      "mask": {
+        "kind": "derived",
+        "of": "net",
+        "expr": "mask"
+      }
     },
     "stem": "On R2 (an ISR 4321), configure G0/0/1: description TO-R1, address {ip}/30, enabled.",
-    "context": { "device": "R2", "mode": "global", "prompt": "R2(config)#", "model": "isr4321" },
+    "context": {
+      "device": "R2",
+      "mode": "global",
+      "prompt": "R2(config)#",
+      "model": "isr4321"
+    },
     "answer": {
       "lines": ["interface g0/0/1", "description TO-R1", "ip address {ip} {mask}", "no shutdown"],
       "order": "mode-aware",
       "allowExtra": "navigation"
     },
-    "hint": { "en": "ISR 4321 interfaces have three numbers: slot/subslot/port." },
+    "hint": {
+      "en": "ISR 4321 interfaces have three numbers: slot/subslot/port.",
+      "tr": "ISR 4321 interface'lerinde üç numara vardır: slot/subslot/port."
+    },
     "explanation": {
-      "en": "All three commands go under the interface, in any order. 'show ip interface brief' shows the address and status; 'show interfaces g0/0/1' shows the description."
+      "en": "All three commands go under the interface, in any order. 'show ip interface brief' shows the address and status; 'show interfaces g0/0/1' shows the description.",
+      "tr": "Üç komut da interface altına, herhangi bir sırayla girer. 'show ip interface brief' adresi ve durumu, 'show interfaces g0/0/1' description'ı gösterir."
     },
     "misconceptions": ["M-NOSHUT"],
     "status": "review"
@@ -99,7 +171,12 @@
     "level": 3,
     "skill": "config",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "stem": "G0/1 on R1 shows 'administratively down'. Enable it.",
     "context": {
       "device": "R1",
@@ -108,9 +185,13 @@
       "model": "isr2911",
       "enter": ["interface g0/1"]
     },
-    "answer": { "lines": ["no shutdown"], "order": "strict" },
+    "answer": {
+      "lines": ["no shutdown"],
+      "order": "strict"
+    },
     "explanation": {
-      "en": "'administratively down' means the interface is shut; 'no shutdown' enables it. Check with 'show ip interface brief'."
+      "en": "'administratively down' means the interface is shut; 'no shutdown' enables it. Check with 'show ip interface brief'.",
+      "tr": "'administratively down' interface'in kapatıldığı (shut) anlamına gelir; 'no shutdown' onu açar. 'show ip interface brief' ile kontrol et."
     },
     "misconceptions": ["M-NOSHUT"],
     "status": "review"
@@ -124,17 +205,34 @@
     "level": 3,
     "skill": "config",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
-    "params": { "port": { "kind": "int", "min": 1, "max": 24 } },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
+    "params": {
+      "port": {
+        "kind": "int",
+        "min": 1,
+        "max": 24
+      }
+    },
     "stem": "Nothing should be plugged into F0/{port} on SW1. Disable the port.",
-    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c2960" },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
     "answer": {
       "lines": ["interface f0/{port}", "shutdown"],
       "order": "mode-aware",
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "Switch ports are enabled by default, so an unused port must be shut down by hand. 'show interfaces status' then shows it as disabled."
+      "en": "Switch ports are enabled by default, so an unused port must be shut down by hand. 'show interfaces status' then shows it as disabled.",
+      "tr": "Switch portları varsayılan olarak açıktır, bu yüzden kullanılmayan bir port elle kapatılmalıdır. 'show interfaces status' sonra onu disabled gösterir."
     },
     "status": "review"
   },
@@ -147,9 +245,17 @@
     "level": 3,
     "skill": "config",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "params": {
-      "peer": { "kind": "choice", "values": ["TO-R2", "TO-SW1", "TO-ISP", "LINK-TO-CORE"] }
+      "peer": {
+        "kind": "choice",
+        "values": ["TO-R2", "TO-SW1", "TO-ISP", "LINK-TO-CORE"]
+      }
     },
     "stem": "Label G0/0 on R1 {peer}.",
     "context": {
@@ -159,9 +265,14 @@
       "model": "isr2911",
       "enter": ["interface g0/0"]
     },
-    "answer": { "lines": ["description {peer}"], "order": "strict", "nameCase": "insensitive" },
+    "answer": {
+      "lines": ["description {peer}"],
+      "order": "strict",
+      "nameCase": "insensitive"
+    },
     "explanation": {
-      "en": "'description' adds a label that shows up in 'show interfaces' and 'show running-config'; it does not change how the interface works."
+      "en": "'description' adds a label that shows up in 'show interfaces' and 'show running-config'; it does not change how the interface works.",
+      "tr": "'description', 'show interfaces' ve 'show running-config'te görünen bir etiket ekler; interface'in çalışmasını değiştirmez."
     },
     "status": "review"
   },
@@ -174,10 +285,21 @@
     "level": 3,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
     "params": {
-      "spd": { "kind": "choice", "values": ["10", "100"] },
-      "dpx": { "kind": "choice", "values": ["full", "half"] }
+      "spd": {
+        "kind": "choice",
+        "values": ["10", "100"]
+      },
+      "dpx": {
+        "kind": "choice",
+        "values": ["full", "half"]
+      }
     },
     "stem": "Fix Fa0/3 on SW1 at {spd} Mbit/s, {dpx} duplex.",
     "context": {
@@ -187,9 +309,13 @@
       "model": "c2960",
       "enter": ["interface f0/3"]
     },
-    "answer": { "lines": ["speed {spd}", "duplex {dpx}"], "order": "any" },
+    "answer": {
+      "lines": ["speed {spd}", "duplex {dpx}"],
+      "order": "any"
+    },
     "explanation": {
-      "en": "'speed' and 'duplex' turn off autonegotiation for that setting; the other end must match. Verify with 'show interfaces status'."
+      "en": "'speed' and 'duplex' turn off autonegotiation for that setting; the other end must match. Verify with 'show interfaces status'.",
+      "tr": "'speed' ve 'duplex' o ayar için autonegotiation'ı kapatır; karşı uç da eşleşmelidir. 'show interfaces status' ile doğrula."
     },
     "misconceptions": ["M-DUPLEX-MISMATCH"],
     "status": "review"
@@ -203,7 +329,12 @@
     "level": 3,
     "skill": "troubleshoot",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
     "stem": "G0/1 on R1 was fixed at 100/half and now counts late collisions. The switch on the other end uses auto. Put G0/1 back to autonegotiation for both settings.",
     "context": {
       "device": "R1",
@@ -221,7 +352,9 @@
         ["no speed", "duplex auto"]
       ]
     },
-    "hint": { "en": "Both commands take the same keyword to negotiate." },
+    "hint": {
+      "en": "Both commands take the same keyword to negotiate."
+    },
     "explanation": {
       "en": "With both ends on auto they negotiate the best common speed and full duplex, which ends the late collisions. Check the duplex line in 'show interfaces g0/1'."
     },
@@ -237,20 +370,39 @@
     "level": 3,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "params": {
-      "a": { "kind": "int", "min": 2, "max": 10 },
-      "b": { "kind": "int", "min": 12, "max": 24 }
+      "a": {
+        "kind": "int",
+        "min": 2,
+        "max": 10
+      },
+      "b": {
+        "kind": "int",
+        "min": 12,
+        "max": 24
+      }
     },
     "stem": "Disable ports F0/{a} to F0/{b} on SW1 with one interface command.",
-    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c2960" },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c2960"
+    },
     "answer": {
       "lines": ["interface range f0/{a} - {b}", "shutdown"],
       "order": "mode-aware",
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "'interface range' enters SW1(config-if-range)#, where 'shutdown' applies to every port in the range. Verify with 'show interfaces status'."
+      "en": "'interface range' enters SW1(config-if-range)#, where 'shutdown' applies to every port in the range. Verify with 'show interfaces status'.",
+      "tr": "'interface range' SW1(config-if-range)#'e girer; burada 'shutdown' aralıktaki her porta uygulanır. 'show interfaces status' ile doğrula."
     },
     "status": "review"
   },
@@ -263,18 +415,32 @@
     "level": 3,
     "skill": "config",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "stem": "On SW2 (a Catalyst 3650), label ports G1/0/1 to G1/0/12 as USERS in one go.",
-    "context": { "device": "SW2", "mode": "global", "prompt": "SW2(config)#", "model": "c3650" },
+    "context": {
+      "device": "SW2",
+      "mode": "global",
+      "prompt": "SW2(config)#",
+      "model": "c3650"
+    },
     "answer": {
       "lines": ["interface range g1/0/1 - 12", "description USERS"],
       "order": "mode-aware",
       "allowExtra": "navigation",
       "nameCase": "insensitive"
     },
-    "hint": { "en": "3650 ports have three numbers; the range repeats only the last one." },
+    "hint": {
+      "en": "3650 ports have three numbers; the range repeats only the last one.",
+      "tr": "3650 port'larında üç numara vardır; range sadece sonuncuyu tekrarlar."
+    },
     "explanation": {
-      "en": "The range names the first port in full and then only the last number. 'show interfaces status' (or 'show interfaces description') shows the labels."
+      "en": "The range names the first port in full and then only the last number. 'show interfaces status' (or 'show interfaces description') shows the labels.",
+      "tr": "Aralık ilk portu tam adıyla, sonra sadece son numarayı yazar. 'show interfaces status' (veya 'show interfaces description') etiketleri gösterir."
     },
     "status": "review"
   },
@@ -287,20 +453,39 @@
     "level": 3,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "params": {
-      "n": { "kind": "int", "min": 0, "max": 9 },
-      "h": { "kind": "int", "min": 1, "max": 9 }
+      "n": {
+        "kind": "int",
+        "min": 0,
+        "max": 9
+      },
+      "h": {
+        "kind": "int",
+        "min": 1,
+        "max": 9
+      }
     },
     "stem": "Create Loopback{n} on R1 with the address {h}.{h}.{h}.{h}/32.",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
     "answer": {
       "lines": ["interface loopback{n}", "ip address {h}.{h}.{h}.{h} 255.255.255.255"],
       "order": "mode-aware",
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "A loopback is created up, so it needs no 'no shutdown'. /32 is 255.255.255.255. Check with 'show ip interface brief'."
+      "en": "A loopback is created up, so it needs no 'no shutdown'. /32 is 255.255.255.255. Check with 'show ip interface brief'.",
+      "tr": "Loopback up olarak oluşturulur, 'no shutdown' gerekmez. /32, 255.255.255.255'tir. 'show ip interface brief' ile kontrol et."
     },
     "status": "review"
   },
@@ -313,7 +498,12 @@
     "level": 3,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "stem": "'show controllers' says S0/0/0 on R1 has the DCE cable end. Provide a 64000 bit/s clock.",
     "context": {
       "device": "R1",
@@ -322,7 +512,10 @@
       "model": "isr2911",
       "enter": ["interface s0/0/0"]
     },
-    "answer": { "lines": ["clock rate 64000"], "order": "strict" },
+    "answer": {
+      "lines": ["clock rate 64000"],
+      "order": "strict"
+    },
     "explanation": {
       "en": "The DCE end supplies the clock with 'clock rate'. Verify with 'show controllers serial0/0/0'."
     },
@@ -337,7 +530,12 @@
     "level": 3,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
     "stem": "Turn on Auto MDI-X on Fa0/4 of SW1.",
     "context": {
       "device": "SW1",
@@ -346,7 +544,10 @@
       "model": "c2960",
       "enter": ["interface f0/4"]
     },
-    "answer": { "lines": ["mdix auto"], "order": "strict" },
+    "answer": {
+      "lines": ["mdix auto"],
+      "order": "strict"
+    },
     "explanation": {
       "en": "'mdix auto' lets the port swap its pairs to suit the cable; it only works while speed and duplex are auto."
     },
@@ -361,12 +562,26 @@
     "level": 3,
     "skill": "verify",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "stem": "Show every interface on R1 with its IP address, Status and Protocol, one line each.",
-    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
-    "answer": { "lines": ["show ip interface brief"], "order": "strict" },
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip interface brief"],
+      "order": "strict"
+    },
     "explanation": {
-      "en": "'show ip interface brief' ('sh ip int br') is the quickest health check: up/up is good."
+      "en": "'show ip interface brief' ('sh ip int br') is the quickest health check: up/up is good.",
+      "tr": "'show ip interface brief' ('sh ip int br') en hızlı sağlık kontrolüdür: up/up iyidir."
     },
     "status": "review"
   },
@@ -379,7 +594,12 @@
     "level": 3,
     "skill": "verify",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "stem": "You just typed 'no shutdown' on G0/1. Check the status of all interfaces without leaving this prompt.",
     "context": {
       "device": "R1",
@@ -388,9 +608,13 @@
       "model": "isr2911",
       "from": "config-if"
     },
-    "answer": { "lines": ["do show ip interface brief"], "order": "strict" },
+    "answer": {
+      "lines": ["do show ip interface brief"],
+      "order": "strict"
+    },
     "explanation": {
-      "en": "'do' runs an EXEC command from any configuration mode. G0/1 should now be up/up if the cable is in."
+      "en": "'do' runs an EXEC command from any configuration mode. G0/1 should now be up/up if the cable is in.",
+      "tr": "'do' herhangi bir konfigürasyon modundan bir EXEC komutu çalıştırır. Kablo takılıysa G0/1 şimdi up/up olmalı."
     },
     "misconceptions": ["M-SHOW-IN-CONFIG"],
     "status": "review"
@@ -404,13 +628,32 @@
     "level": 3,
     "skill": "verify",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
-    "params": { "intf": { "kind": "choice", "values": ["g0/0", "g0/1", "g0/2"] } },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
+    "params": {
+      "intf": {
+        "kind": "choice",
+        "values": ["g0/0", "g0/1", "g0/2"]
+      }
+    },
     "stem": "Users on {intf} report a slow link. Show R1's duplex, speed and error counters for that interface only.",
-    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
-    "answer": { "lines": ["show interfaces {intf}"], "order": "strict" },
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show interfaces {intf}"],
+      "order": "strict"
+    },
     "explanation": {
-      "en": "'show interfaces {intf}' shows the duplex and speed line and counters such as CRC, runts and late collisions."
+      "en": "'show interfaces {intf}' shows the duplex and speed line and counters such as CRC, runts and late collisions.",
+      "tr": "'show interfaces {intf}' duplex ve speed satırını ve CRC, runt ve late collision gibi sayaçları gösterir."
     },
     "status": "review"
   },
@@ -423,12 +666,26 @@
     "level": 3,
     "skill": "verify",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "stem": "Show the IPv4 details of G0/0 on R1, including its mask and any ACLs applied to it.",
-    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
-    "answer": { "lines": ["show ip interface g0/0"], "order": "strict" },
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show ip interface g0/0"],
+      "order": "strict"
+    },
     "explanation": {
-      "en": "'show ip interface' (without 'brief') gives the layer 3 detail of an interface: address/prefix and the inbound and outbound access lists."
+      "en": "'show ip interface' (without 'brief') gives the layer 3 detail of an interface: address/prefix and the inbound and outbound access lists.",
+      "tr": "'show ip interface' ('brief' olmadan) bir interface'in layer 3 ayrıntısını verir: adres/prefix ve gelen ve giden access list'ler."
     },
     "status": "review"
   },
@@ -441,12 +698,26 @@
     "level": 3,
     "skill": "verify",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
     "stem": "List SW1's ports with their status, VLAN, duplex and speed, one line each.",
-    "context": { "device": "SW1", "mode": "priv-exec", "prompt": "SW1#", "model": "c2960" },
-    "answer": { "lines": ["show interfaces status"], "order": "strict" },
+    "context": {
+      "device": "SW1",
+      "mode": "priv-exec",
+      "prompt": "SW1#",
+      "model": "c2960"
+    },
+    "answer": {
+      "lines": ["show interfaces status"],
+      "order": "strict"
+    },
     "explanation": {
-      "en": "'show interfaces status' is the switch's port summary; 'a-full' and 'a-100' mean autonegotiated values."
+      "en": "'show interfaces status' is the switch's port summary; 'a-full' and 'a-100' mean autonegotiated values.",
+      "tr": "'show interfaces status' switch'in port özetidir; 'a-full' ve 'a-100' autonegotiation ile seçilmiş değerler demektir."
     },
     "status": "review"
   },
@@ -459,10 +730,23 @@
     "level": 3,
     "skill": "verify",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "stem": "Find out whether R1 has the DCE or the DTE end of the cable on Serial0/0/0.",
-    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
-    "answer": { "lines": ["show controllers serial0/0/0"], "order": "strict" },
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show controllers serial0/0/0"],
+      "order": "strict"
+    },
     "hint": {
       "en": "The cable type is a property of the interface hardware, not of its configuration."
     },
@@ -480,10 +764,23 @@
     "level": 3,
     "skill": "verify",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "stem": "List R1's interfaces with their status and descriptions in a short table.",
-    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
-    "answer": { "lines": ["show interfaces description"], "order": "strict" },
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
+    "answer": {
+      "lines": ["show interfaces description"],
+      "order": "strict"
+    },
     "explanation": {
       "en": "'show interfaces description' prints one line per interface with Status, Protocol and Description."
     },

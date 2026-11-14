@@ -8,11 +8,13 @@
     "example": "enable",
     "title": "Enter privileged EXEC mode",
     "purpose": {
-      "en": "Moves from user EXEC (`>`) to privileged EXEC (`#`), where show, copy and configure commands are available."
+      "en": "Moves from user EXEC (`>`) to privileged EXEC (`#`), where show, copy and configure commands are available.",
+      "tr": "User EXEC'ten (`>`) privileged EXEC'e (`#`) geçer. show, copy ve configure komutları burada kullanılır."
     },
     "gotchas": [
       {
-        "en": "If an enable secret or password is set, IOS asks for it before showing the `#` prompt."
+        "en": "If an enable secret or password is set, IOS asks for it before showing the `#` prompt.",
+        "tr": "Bir enable secret veya password ayarlıysa, IOS `#` prompt'unu göstermeden önce onu sorar."
       }
     ],
     "examRefs": [
@@ -31,7 +33,8 @@
     "example": "disable",
     "title": "Return to user EXEC mode",
     "purpose": {
-      "en": "Leaves privileged EXEC and returns to user EXEC (`>`)."
+      "en": "Leaves privileged EXEC and returns to user EXEC (`>`).",
+      "tr": "Privileged EXEC'ten çıkar ve user EXEC'e (`>`) döner."
     },
     "examRefs": [
       {
@@ -49,25 +52,29 @@
     "example": "conf t",
     "title": "Enter global configuration mode",
     "purpose": {
-      "en": "Starts configuring from the terminal: the prompt changes to `(config)#`."
+      "en": "Starts configuring from the terminal: the prompt changes to `(config)#`.",
+      "tr": "Terminalden konfigürasyonu başlatır: prompt `(config)#` olur."
     },
     "anatomy": [
       {
         "token": "configure",
         "meaning": {
-          "en": "Start configuration mode"
+          "en": "Start configuration mode",
+          "tr": "Konfigürasyon moduna gir"
         }
       },
       {
         "token": "terminal",
         "meaning": {
-          "en": "Read commands from this terminal session"
+          "en": "Read commands from this terminal session",
+          "tr": "Komutları bu terminal oturumundan oku"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "Only works from privileged EXEC: type `enable` first."
+        "en": "Only works from privileged EXEC: type `enable` first.",
+        "tr": "Sadece privileged EXEC'te çalışır: önce `enable` yaz."
       }
     ],
     "examRefs": [
@@ -86,11 +93,13 @@
     "example": "interface g0/1",
     "title": "Enter interface configuration mode",
     "purpose": {
-      "en": "Selects an interface so the following commands apply to it; the prompt becomes `(config-if)#`."
+      "en": "Selects an interface so the following commands apply to it; the prompt becomes `(config-if)#`.",
+      "tr": "Bir interface seçer; sonraki komutlar ona uygulanır. Prompt `(config-if)#` olur."
     },
     "gotchas": [
       {
-        "en": "Interface names can be abbreviated: `int g0/1` is GigabitEthernet0/1."
+        "en": "Interface names can be abbreviated: `int g0/1` is GigabitEthernet0/1.",
+        "tr": "Interface adları kısaltılabilir: `int g0/1` = GigabitEthernet0/1."
       }
     ],
     "verifyWith": ["cli-basics.show-running-config"],
@@ -110,7 +119,8 @@
     "example": "exit",
     "title": "Go up one mode",
     "purpose": {
-      "en": "Leaves the current mode and goes up one level: from an interface to global configuration, from global configuration to privileged EXEC."
+      "en": "Leaves the current mode and goes up one level: from an interface to global configuration, from global configuration to privileged EXEC.",
+      "tr": "Bulunduğun moddan bir üst seviyeye çıkar: interface'ten global configuration'a, global configuration'dan privileged EXEC'e."
     },
     "examRefs": [
       {
@@ -128,7 +138,8 @@
     "example": "end",
     "title": "Return to privileged EXEC",
     "purpose": {
-      "en": "Leaves any configuration mode and goes straight back to privileged EXEC. Ctrl+Z does the same."
+      "en": "Leaves any configuration mode and goes straight back to privileged EXEC. Ctrl+Z does the same.",
+      "tr": "Hangi konfigürasyon modunda olursan ol, doğrudan privileged EXEC'e döner. Ctrl+Z de aynı işi yapar."
     },
     "examRefs": [
       {
@@ -146,11 +157,13 @@
     "example": "do show ip interface brief",
     "title": "Run an EXEC command from configuration mode",
     "purpose": {
-      "en": "Runs a privileged EXEC command (usually a show command) without leaving configuration mode."
+      "en": "Runs a privileged EXEC command (usually a show command) without leaving configuration mode.",
+      "tr": "Konfigürasyon modundan çıkmadan bir privileged EXEC komutu (genelde bir show komutu) çalıştırır."
     },
     "gotchas": [
       {
-        "en": "Without `do`, a show command typed in configuration mode is rejected."
+        "en": "Without `do`, a show command typed in configuration mode is rejected.",
+        "tr": "`do` olmadan, konfigürasyon modunda yazılan show komutu reddedilir."
       }
     ],
     "examRefs": [
@@ -169,12 +182,14 @@
     "example": "copy run start",
     "title": "Save the configuration",
     "purpose": {
-      "en": "Copies the active configuration (RAM) to the startup configuration (NVRAM), so it survives a reload."
+      "en": "Copies the active configuration (RAM) to the startup configuration (NVRAM), so it survives a reload.",
+      "tr": "Aktif konfigürasyonu (RAM) startup configuration'a (NVRAM) kopyalar, böylece reload sonrası kaybolmaz."
     },
     "verifyWith": ["cli-basics.show-startup-config"],
     "gotchas": [
       {
-        "en": "Changes are active immediately but are lost on reload until they are saved."
+        "en": "Changes are active immediately but are lost on reload until they are saved.",
+        "tr": "Değişiklikler hemen aktif olur ama kaydedilmezse reload'da kaybolur."
       }
     ],
     "examRefs": [
@@ -193,7 +208,8 @@
     "example": "wr",
     "title": "Save the configuration (older form)",
     "purpose": {
-      "en": "An older command with the same result as `copy running-config startup-config`."
+      "en": "An older command with the same result as `copy running-config startup-config`.",
+      "tr": "`copy running-config startup-config` ile aynı sonucu veren eski bir komut."
     },
     "verifyWith": ["cli-basics.show-startup-config"],
     "examRefs": [
@@ -212,14 +228,17 @@
     "example": "write erase",
     "title": "Erase the saved configuration",
     "purpose": {
-      "en": "Deletes the startup configuration in NVRAM. After the next reload the device starts with no configuration."
+      "en": "Deletes the startup configuration in NVRAM. After the next reload the device starts with no configuration.",
+      "tr": "NVRAM'deki startup configuration'ı siler. Bir sonraki reload'dan sonra cihaz boş konfigürasyonla açılır."
     },
     "gotchas": [
       {
-        "en": "The running configuration is unchanged until the device reloads."
+        "en": "The running configuration is unchanged until the device reloads.",
+        "tr": "Running configuration cihaz reload olana kadar değişmez."
       },
       {
-        "en": "VLANs live in vlan.dat in flash, so they are not removed by erasing the startup configuration."
+        "en": "VLANs live in vlan.dat in flash, so they are not removed by erasing the startup configuration.",
+        "tr": "VLAN'lar flash'taki vlan.dat dosyasında durur, bu yüzden startup configuration silinince gitmezler."
       }
     ],
     "examRefs": [
@@ -238,11 +257,13 @@
     "example": "reload",
     "title": "Restart the device",
     "purpose": {
-      "en": "Restarts the device; it boots with the startup configuration."
+      "en": "Restarts the device; it boots with the startup configuration.",
+      "tr": "Cihazı yeniden başlatır; cihaz startup configuration ile açılır."
     },
     "gotchas": [
       {
-        "en": "If the configuration changed, IOS first asks 'System configuration has been modified. Save? [yes/no]:'. Answer no and unsaved changes are lost."
+        "en": "If the configuration changed, IOS first asks 'System configuration has been modified. Save? [yes/no]:'. Answer no and unsaved changes are lost.",
+        "tr": "Konfigürasyon değiştiyse IOS önce 'System configuration has been modified. Save? [yes/no]:' diye sorar. no dersen kaydedilmemiş değişiklikler kaybolur."
       }
     ],
     "examRefs": [
@@ -261,14 +282,17 @@
     "example": "show run",
     "title": "Show the active configuration",
     "purpose": {
-      "en": "Displays the configuration the device is using now (RAM)."
+      "en": "Displays the configuration the device is using now (RAM).",
+      "tr": "Cihazın şu an kullandığı konfigürasyonu (RAM) gösterir."
     },
     "lookFor": {
-      "en": "The commands you just entered, under the right interface or section."
+      "en": "The commands you just entered, under the right interface or section.",
+      "tr": "Az önce girdiğin komutlar, doğru interface veya bölümün altında."
     },
     "gotchas": [
       {
-        "en": "Needs privileged EXEC."
+        "en": "Needs privileged EXEC.",
+        "tr": "Privileged EXEC gerekir."
       }
     ],
     "examRefs": [
@@ -287,10 +311,12 @@
     "example": "show start",
     "title": "Show the saved configuration",
     "purpose": {
-      "en": "Displays the configuration saved in NVRAM, used at the next boot."
+      "en": "Displays the configuration saved in NVRAM, used at the next boot.",
+      "tr": "NVRAM'e kaydedilmiş, bir sonraki açılışta kullanılacak konfigürasyonu gösterir."
     },
     "lookFor": {
-      "en": "Whether your latest changes were saved: compare with the running configuration."
+      "en": "Whether your latest changes were saved: compare with the running configuration.",
+      "tr": "Son değişikliklerin kaydedilip kaydedilmediği: running configuration ile karşılaştır."
     },
     "examRefs": [
       {
@@ -308,10 +334,12 @@
     "example": "sh ver",
     "title": "Show IOS version and hardware",
     "purpose": {
-      "en": "Displays the IOS version, uptime, model, memory and the configuration register."
+      "en": "Displays the IOS version, uptime, model, memory and the configuration register.",
+      "tr": "IOS sürümünü, uptime'ı, modeli, belleği ve configuration register'ı gösterir."
     },
     "lookFor": {
-      "en": "IOS version, uptime, model number and the configuration register value."
+      "en": "IOS version, uptime, model number and the configuration register value.",
+      "tr": "IOS sürümü, uptime, model numarası ve configuration register değeri."
     },
     "examRefs": [
       {
@@ -329,13 +357,16 @@
     "example": "show history",
     "title": "Show recent commands",
     "purpose": {
-      "en": "Lists the commands typed recently in this session."
+      "en": "Lists the commands typed recently in this session.",
+      "tr": "Bu oturumda son yazılan komutları listeler."
     },
     "lookFor": {
-      "en": "The last commands you typed (10 by default)."
+      "en": "The last commands you typed (10 by default).",
+      "tr": "Son yazdığın komutlar (varsayılan 10 tane)."
     },
     "defaults": {
-      "en": "The history buffer keeps 10 commands by default."
+      "en": "The history buffer keeps 10 commands by default.",
+      "tr": "History buffer varsayılan olarak 10 komut tutar."
     },
     "examRefs": [
       {
@@ -353,40 +384,47 @@
     "example": "show running-config | include hostname",
     "title": "Filter show output",
     "purpose": {
-      "en": "Pipes the output of a show command through a filter so only the matching lines are shown."
+      "en": "Pipes the output of a show command through a filter so only the matching lines are shown.",
+      "tr": "Bir show komutunun çıktısını bir filtreden geçirir; sadece eşleşen satırlar gösterilir."
     },
     "lookFor": {
-      "en": "Only the lines (or section) that match the text."
+      "en": "Only the lines (or section) that match the text.",
+      "tr": "Sadece metinle eşleşen satırlar (veya bölüm)."
     },
     "anatomy": [
       {
         "token": "include",
         "meaning": {
-          "en": "Lines that contain the text"
+          "en": "Lines that contain the text",
+          "tr": "Metni içeren satırlar"
         }
       },
       {
         "token": "exclude",
         "meaning": {
-          "en": "Lines that do not contain the text"
+          "en": "Lines that do not contain the text",
+          "tr": "Metni içermeyen satırlar"
         }
       },
       {
         "token": "begin",
         "meaning": {
-          "en": "Everything from the first matching line"
+          "en": "Everything from the first matching line",
+          "tr": "İlk eşleşen satırdan itibaren her şey"
         }
       },
       {
         "token": "section",
         "meaning": {
-          "en": "Matching sections with their indented lines"
+          "en": "Matching sections with their indented lines",
+          "tr": "Eşleşen bölümler, girintili satırlarıyla birlikte"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "The filter text is case-sensitive."
+        "en": "The filter text is case-sensitive.",
+        "tr": "Filtre metni büyük/küçük harfe duyarlıdır (case-sensitive)."
       }
     ],
     "examRefs": [
@@ -402,7 +440,8 @@
     "kind": "fact",
     "title": "Where configurations are stored",
     "purpose": {
-      "en": "RAM holds the running configuration, NVRAM the startup configuration, and flash the IOS image (and vlan.dat on switches)."
+      "en": "RAM holds the running configuration, NVRAM the startup configuration, and flash the IOS image (and vlan.dat on switches).",
+      "tr": "RAM running configuration'ı, NVRAM startup configuration'ı, flash ise IOS image'ını (switch'lerde vlan.dat'ı da) tutar."
     }
   },
   {
@@ -411,7 +450,8 @@
     "kind": "fact",
     "title": "Context help and Tab completion",
     "purpose": {
-      "en": "`?` lists the commands or keywords available at this point; Tab completes a partly typed keyword."
+      "en": "`?` lists the commands or keywords available at this point; Tab completes a partly typed keyword.",
+      "tr": "`?` o noktada kullanılabilen komutları veya anahtar kelimeleri listeler; Tab yarım yazılmış bir anahtar kelimeyi tamamlar."
     }
   },
   {
@@ -420,7 +460,8 @@
     "kind": "fact",
     "title": "Abbreviated commands",
     "purpose": {
-      "en": "IOS accepts any prefix of a keyword that matches only one command in the current mode, e.g. `conf t` for `configure terminal`. A prefix that matches several commands is ambiguous."
+      "en": "IOS accepts any prefix of a keyword that matches only one command in the current mode, e.g. `conf t` for `configure terminal`. A prefix that matches several commands is ambiguous.",
+      "tr": "IOS, bulunduğun modda tek bir komuta uyan her kısaltmayı kabul eder, örneğin `configure terminal` için `conf t`. Birden fazla komuta uyan kısaltma belirsizdir (ambiguous)."
     }
   }
 ]

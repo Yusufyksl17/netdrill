@@ -42,13 +42,16 @@
     "correct": ["b"],
     "optionFeedback": {
       "a": {
-        "en": "Without 'add' the command replaces the whole list: the trunk would allow only VLAN 30."
+        "en": "Without 'add' the command replaces the whole list: the trunk would allow only VLAN 30.",
+        "tr": "'add' olmadan komut tüm listeyi değiştirir: trunk sadece VLAN 30'a izin verirdi."
       },
       "c": {
-        "en": "Invalid syntax: 'add' comes after 'allowed vlan'."
+        "en": "Invalid syntax: 'add' comes after 'allowed vlan'.",
+        "tr": "Geçersiz sözdizimi: 'add' 'allowed vlan'dan sonra gelir."
       },
       "d": {
-        "en": "This sets the access VLAN, which is not used while the port operates as a trunk."
+        "en": "This sets the access VLAN, which is not used while the port operates as a trunk.",
+        "tr": "Bu access VLAN'ı ayarlar; port trunk olarak çalışırken kullanılmaz."
       }
     },
     "explanation": {
@@ -95,17 +98,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "A trunk needs at least one end that actively asks for it (trunk or desirable)."
+        "en": "A trunk needs at least one end that actively asks for it (trunk or desirable).",
+        "tr": "Trunk için en az bir ucun aktif olarak istemesi gerekir (trunk veya desirable)."
       },
       "c": {
-        "en": "DTP does not err-disable ports; the link simply stays access."
+        "en": "DTP does not err-disable ports; the link simply stays access.",
+        "tr": "DTP port'ları err-disable etmez; link sadece access kalır."
       },
       "d": {
-        "en": "Both ends reach the same result: access."
+        "en": "Both ends reach the same result: access.",
+        "tr": "İki uç da aynı sonuca varır: access."
       }
     },
     "explanation": {
-      "en": "dynamic auto only answers DTP requests and never starts one, so two auto ports both wait and the link stays an access link. One end must be trunk or dynamic desirable."
+      "en": "dynamic auto only answers DTP requests and never starts one, so two auto ports both wait and the link stays an access link. One end must be trunk or dynamic desirable.",
+      "tr": "dynamic auto sadece DTP isteklerine cevap verir, asla kendisi başlatmaz; bu yüzden iki auto port da bekler ve bağlantı access kalır. Bir uç trunk veya dynamic desirable olmalıdır."
     },
     "misconceptions": ["M-DTP-AUTO-AUTO"],
     "status": "review"
@@ -153,17 +160,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "nonegotiate turns off DTP; it does not choose an encapsulation."
+        "en": "nonegotiate turns off DTP; it does not choose an encapsulation.",
+        "tr": "nonegotiate DTP'yi kapatır; encapsulation seçmez."
       },
       "c": {
-        "en": "The native VLAN is already 1 by default and is not the problem."
+        "en": "The native VLAN is already 1 by default and is not the problem.",
+        "tr": "Native VLAN default olarak zaten 1 ve sorun bu değil."
       },
       "d": {
-        "en": "This makes the port negotiate instead of becoming a static trunk."
+        "en": "This makes the port negotiate instead of becoming a static trunk.",
+        "tr": "Bu port'un static trunk olmak yerine müzakere etmesini sağlar."
       }
     },
     "explanation": {
-      "en": "A 3560 supports ISL and 802.1Q, and its default encapsulation is negotiate, so it cannot become a static trunk yet. Set 'switchport trunk encapsulation dot1q' first, then 'switchport mode trunk'."
+      "en": "A 3560 supports ISL and 802.1Q, and its default encapsulation is negotiate, so it cannot become a static trunk yet. Set 'switchport trunk encapsulation dot1q' first, then 'switchport mode trunk'.",
+      "tr": "3560 ISL ve 802.1Q destekler ve varsayılan encapsulation'ı negotiate'tir, bu yüzden henüz static trunk olamaz. Önce 'switchport trunk encapsulation dot1q', sonra 'switchport mode trunk' ayarla."
     },
     "misconceptions": ["M-TRUNK-ENCAP-AUTO"],
     "status": "review"
@@ -211,17 +222,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Shutting the port changes nothing; the keyword does not exist on this model."
+        "en": "Shutting the port changes nothing; the keyword does not exist on this model.",
+        "tr": "Port'u shut etmek bir şey değiştirmez; bu keyword bu modelde yok."
       },
       "c": {
-        "en": "It is an interface command where it exists (e.g. on a 3560)."
+        "en": "It is an interface command where it exists (e.g. on a 3560).",
+        "tr": "Var olduğu yerde (örneğin 3560'ta) bir interface komutudur."
       },
       "d": {
-        "en": "On a 3560 the order is the other way round; on a 2960 the command does not exist."
+        "en": "On a 3560 the order is the other way round; on a 2960 the command does not exist.",
+        "tr": "3560'ta sıra tam tersi; 2960'ta bu komut yok."
       }
     },
     "explanation": {
-      "en": "The 2960 supports only 802.1Q, so it has no encapsulation command at all. Go straight to 'switchport mode trunk'."
+      "en": "The 2960 supports only 802.1Q, so it has no encapsulation command at all. Go straight to 'switchport mode trunk'.",
+      "tr": "2960 sadece 802.1Q destekler, bu yüzden hiç encapsulation komutu yoktur. Doğrudan 'switchport mode trunk'a geç."
     },
     "misconceptions": ["M-ENCAP-NOT-SUPPORTED"],
     "status": "review"
@@ -263,17 +278,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "1002 is one of the reserved VLANs."
+        "en": "1002 is one of the reserved VLANs.",
+        "tr": "1002 rezerve VLAN'lardan biridir."
       },
       "c": {
-        "en": "4094 is the top of the extended range, not a default."
+        "en": "4094 is the top of the extended range, not a default.",
+        "tr": "4094 extended aralığın tepesidir, default değil."
       },
       "d": {
-        "en": "802.1Q always has a native VLAN; by default it is VLAN 1."
+        "en": "802.1Q always has a native VLAN; by default it is VLAN 1.",
+        "tr": "802.1Q'nun her zaman bir native VLAN'ı vardır; default olarak VLAN 1'dir."
       }
     },
     "explanation": {
-      "en": "The native VLAN is VLAN 1 unless you change it with 'switchport trunk native vlan'. Its frames cross the trunk untagged."
+      "en": "The native VLAN is VLAN 1 unless you change it with 'switchport trunk native vlan'. Its frames cross the trunk untagged.",
+      "tr": "Sen 'switchport trunk native vlan' ile değiştirmedikçe native VLAN, VLAN 1'dir. Frame'leri trunk'tan tag'siz geçer."
     },
     "status": "review"
   },
@@ -314,17 +333,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The mismatch is logged, but the port stays up."
+        "en": "The mismatch is logged, but the port stays up.",
+        "tr": "Uyuşmazlık log'lanır ama port up kalır."
       },
       "c": {
-        "en": "Tagged VLANs are not affected."
+        "en": "Tagged VLANs are not affected.",
+        "tr": "Tag'li VLAN'lar etkilenmez."
       },
       "d": {
-        "en": "The native VLAN must match on both ends."
+        "en": "The native VLAN must match on both ends.",
+        "tr": "Native VLAN iki uçta da aynı olmalı."
       }
     },
     "explanation": {
-      "en": "Untagged frames sent in VLAN 99 arrive in VLAN 1 on the other side (and the other way round), and CDP logs a native VLAN mismatch. Tagged VLANs keep working (on real switches PVST+ may also block the two mismatched VLANs on that link); compare the Native vlan column of 'show interfaces trunk' on both switches."
+      "en": "Untagged frames sent in VLAN 99 arrive in VLAN 1 on the other side (and the other way round), and CDP logs a native VLAN mismatch. Tagged VLANs keep working (on real switches PVST+ may also block the two mismatched VLANs on that link); compare the Native vlan column of 'show interfaces trunk' on both switches.",
+      "tr": "VLAN 99'da gönderilen tag'siz frame'ler karşı tarafta VLAN 1'e düşer (ve tersi), CDP de native VLAN mismatch loglar. Tag'li VLAN'lar çalışmaya devam eder (gerçek switch'lerde PVST+ o bağlantıda uyuşmayan iki VLAN'ı bloklayabilir de); iki switch'te 'show interfaces trunk' çıktısının Native vlan sütununu karşılaştır."
     },
     "misconceptions": ["M-NATIVE-MISMATCH"],
     "status": "review"
@@ -366,17 +389,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "It is the other way round: the higher revision wins and is copied to the others."
+        "en": "It is the other way round: the higher revision wins and is copied to the others.",
+        "tr": "Tam tersi: yüksek revision kazanır ve diğerlerine kopyalanır."
       },
       "c": {
-        "en": "Servers do exchange VLAN information with the domain."
+        "en": "Servers do exchange VLAN information with the domain.",
+        "tr": "Server'lar domain ile VLAN bilgisi alışverişi yapar."
       },
       "d": {
-        "en": "VTP never changes the mode by itself."
+        "en": "VTP never changes the mode by itself.",
+        "tr": "VTP modu asla kendiliğinden değiştirmez."
       }
     },
     "explanation": {
-      "en": "VTP trusts the highest configuration revision in the domain, so the new switch can overwrite the VLANs of every switch. Reset its revision before connecting it, for example by changing its domain name or using transparent mode."
+      "en": "VTP trusts the highest configuration revision in the domain, so the new switch can overwrite the VLANs of every switch. Reset its revision before connecting it, for example by changing its domain name or using transparent mode.",
+      "tr": "VTP domain'deki en yüksek configuration revision'a güvenir, bu yüzden yeni switch tüm switch'lerin VLAN'larının üzerine yazabilir. Bağlamadan önce revision'ını sıfırla, örneğin domain adını değiştirerek veya transparent mod kullanarak."
     },
     "misconceptions": ["M-VTP-REVISION"],
     "status": "review"
@@ -414,14 +441,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "A server shares its VLANs with the domain and accepts newer ones from it."
+        "en": "A server shares its VLANs with the domain and accepts newer ones from it.",
+        "tr": "Server VLAN'larını domain ile paylaşır ve domain'den daha yenilerini kabul eder."
       },
       "c": {
-        "en": "A client takes every VLAN from the domain and cannot change them."
+        "en": "A client takes every VLAN from the domain and cannot change them.",
+        "tr": "Client her VLAN'ı domain'den alır ve onları değiştiremez."
       }
     },
     "explanation": {
-      "en": "A transparent switch manages its own VLANs locally and ignores the domain database. A client takes all VLANs from the server and cannot create its own."
+      "en": "A transparent switch manages its own VLANs locally and ignores the domain database. A client takes all VLANs from the server and cannot create its own.",
+      "tr": "Transparent bir switch kendi VLAN'larını yerel olarak yönetir ve domain veritabanını yok sayar. Client tüm VLAN'ları server'dan alır ve kendi VLAN'ını oluşturamaz."
     },
     "status": "review"
   }

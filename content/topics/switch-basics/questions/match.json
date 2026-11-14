@@ -35,7 +35,8 @@
     ],
     "extraRight": ["MAC addresses of every switch in the VLAN"],
     "explanation": {
-      "en": "The keywords after show mac address-table narrow the output; without them you get every entry."
+      "en": "The keywords after show mac address-table narrow the output; without them you get every entry.",
+      "tr": "show mac address-table'dan sonraki anahtar kelimeler çıktıyı daraltır; onlar olmadan her kaydı görürsün."
     },
     "status": "review"
   },
@@ -75,7 +76,8 @@
     ],
     "extraRight": ["Sends the frame to the default gateway"],
     "explanation": {
-      "en": "Learn the source, then forward, flood or filter on the destination. Every decision stays inside the frame's VLAN."
+      "en": "Learn the source, then forward, flood or filter on the destination. Every decision stays inside the frame's VLAN.",
+      "tr": "Kaynağı öğren, sonra hedefe göre forward, flood veya filter yap. Her karar frame'in VLAN'ı içinde kalır."
     },
     "status": "review"
   }

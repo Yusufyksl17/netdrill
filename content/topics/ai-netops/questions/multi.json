@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ai-netops.aiops.multi.101",
+    "rev": 1,
+    "type": "multi-select",
+    "topicId": "ai-netops",
+    "atoms": ["ai-netops.aiops"],
+    "level": 2,
+    "skill": "concept",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v2.0",
+        "code": "5.1"
+      },
+      {
+        "version": "v2.0",
+        "code": "5.2"
+      }
+    ],
+    "selectCount": 2,
+    "stem": "Which two are typical uses of AI/ML in network operations? (Choose two.)",
+    "options": [
+      {
+        "id": "a",
+        "text": "Predicting that a link will become congested"
+      },
+      {
+        "id": "b",
+        "text": "Making STP unnecessary"
+      },
+      {
+        "id": "c",
+        "text": "Correlating many alerts into one incident"
+      },
+      {
+        "id": "d",
+        "text": "Encrypting packets instead of IPsec"
+      },
+      {
+        "id": "e",
+        "text": "Replacing the need for IP addresses"
+      }
+    ],
+    "correct": ["a", "c"],
+    "explanation": {
+      "en": "AIOps correlates events, detects anomalies and predicts problems; it does not replace protocols.",
+      "tr": "AIOps olayları ilişkilendirir, anomaly'leri tespit eder ve sorunları önceden tahmin eder; protokollerin yerini almaz."
+    },
+    "status": "review"
+  }
+]

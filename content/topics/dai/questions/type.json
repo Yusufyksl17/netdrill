@@ -32,7 +32,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "DAI is enabled per VLAN."
+      "en": "DAI is enabled per VLAN.",
+      "tr": "DAI VLAN bazında açılır."
     },
     "status": "review"
   },
@@ -64,7 +65,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ARP on trusted ports is not inspected."
+      "en": "ARP on trusted ports is not inspected.",
+      "tr": "Trusted port'lardaki ARP incelenmez."
     },
     "status": "review"
   },
@@ -96,7 +98,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "limit rate <pps> on the untrusted port."
+      "en": "limit rate <pps> on the untrusted port.",
+      "tr": "Untrusted port'ta limit rate <pps>."
     },
     "status": "review"
   },
@@ -134,7 +137,8 @@
       ]
     },
     "explanation": {
-      "en": "All three checks in one line."
+      "en": "All three checks in one line.",
+      "tr": "Üç kontrol tek satırda."
     },
     "status": "review"
   },
@@ -165,7 +169,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ip arp inspection vlan <list>."
+      "en": "show ip arp inspection vlan <list>.",
+      "tr": "show ip arp inspection vlan <list>."
     },
     "status": "review"
   },
@@ -196,7 +201,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ip arp inspection interfaces lists trust and rate per port."
+      "en": "show ip arp inspection interfaces lists trust and rate per port.",
+      "tr": "show ip arp inspection interfaces port başına trust ve rate'i listeler."
     },
     "status": "review"
   }

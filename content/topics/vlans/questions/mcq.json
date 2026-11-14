@@ -36,17 +36,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "This is the extended range; those VLANs can be created."
+        "en": "This is the extended range; those VLANs can be created.",
+        "tr": "Bu extended aralık; bu VLAN'lar oluşturulabilir."
       },
       "c": {
-        "en": "This is the normal range for your own VLANs."
+        "en": "This is the normal range for your own VLANs.",
+        "tr": "Bu kendi VLAN'ların için normal aralık."
       },
       "d": {
-        "en": "Nothing special about these IDs; they are ordinary normal-range VLANs."
+        "en": "Nothing special about these IDs; they are ordinary normal-range VLANs.",
+        "tr": "Bu ID'lerin özel bir yanı yok; sıradan normal aralık VLAN'ları."
       }
     },
     "explanation": {
-      "en": "VLANs 1002–1005 are reserved for legacy FDDI and Token Ring and cannot be created or deleted. 2–1001 is the normal range and 1006–4094 the extended range."
+      "en": "VLANs 1002–1005 are reserved for legacy FDDI and Token Ring and cannot be created or deleted. 2–1001 is the normal range and 1006–4094 the extended range.",
+      "tr": "VLAN 1002–1005 eski FDDI ve Token Ring için ayrılmıştır; oluşturulamaz ve silinemez. 2–1001 normal aralık, 1006–4094 extended aralıktır."
     },
     "status": "review"
   },
@@ -93,17 +97,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "IOS never reassigns the port by itself."
+        "en": "IOS never reassigns the port by itself.",
+        "tr": "IOS port'u asla kendiliğinden başka VLAN'a atamaz."
       },
       "c": {
-        "en": "Deleting a VLAN does not change the switchport mode."
+        "en": "Deleting a VLAN does not change the switchport mode.",
+        "tr": "Bir VLAN'ı silmek switchport modunu değiştirmez."
       },
       "d": {
-        "en": "The port is not shut down; it simply has no active VLAN."
+        "en": "The port is not shut down; it simply has no active VLAN.",
+        "tr": "Port shut değil; sadece aktif bir VLAN'ı yok."
       }
     },
     "explanation": {
-      "en": "Deleting a VLAN does not move its ports. They stay assigned to the missing VLAN and become inactive until you create the VLAN again or move them; check with show interfaces f0/5 switchport."
+      "en": "Deleting a VLAN does not move its ports. They stay assigned to the missing VLAN and become inactive until you create the VLAN again or move them; check with show interfaces f0/5 switchport.",
+      "tr": "Bir VLAN'ı silmek portlarını taşımaz. Portlar olmayan VLAN'a atanmış kalır ve sen VLAN'ı yeniden oluşturana veya onları taşıyana kadar inactive olur; show interfaces f0/5 switchport ile kontrol et."
     },
     "status": "review"
   },
@@ -150,17 +158,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The command is accepted; the VLAN is created for you."
+        "en": "The command is accepted; the VLAN is created for you.",
+        "tr": "Komut kabul edilir; VLAN senin için oluşturulur."
       },
       "c": {
-        "en": "The port moves to VLAN 40 right away."
+        "en": "The port moves to VLAN 40 right away.",
+        "tr": "Port hemen VLAN 40'a geçer."
       },
       "d": {
-        "en": "The port stays up."
+        "en": "The port stays up.",
+        "tr": "Port up kalır."
       }
     },
     "explanation": {
-      "en": "IOS creates the missing VLAN automatically, with the default name VLAN0040, and prints \"% Access VLAN does not exist. Creating vlan 40\". Creating and naming the VLAN first keeps show vlan brief readable."
+      "en": "IOS creates the missing VLAN automatically, with the default name VLAN0040, and prints \"% Access VLAN does not exist. Creating vlan 40\". Creating and naming the VLAN first keeps show vlan brief readable.",
+      "tr": "IOS eksik VLAN'ı varsayılan isim VLAN0040 ile otomatik oluşturur ve \"% Access VLAN does not exist. Creating vlan 40\" yazar. VLAN'ı önce oluşturup isim vermek show vlan brief'i okunaklı tutar."
     },
     "misconceptions": ["M-ACCESS-VLAN-AUTOCREATE"],
     "status": "review"
@@ -208,17 +220,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "A trunk is never listed there, up or down."
+        "en": "A trunk is never listed there, up or down.",
+        "tr": "Trunk orada up da olsa down da olsa hiç listelenmez."
       },
       "c": {
-        "en": "A trunk carries every allowed VLAN, and VLAN 1 is listed in show vlan brief."
+        "en": "A trunk carries every allowed VLAN, and VLAN 1 is listed in show vlan brief.",
+        "tr": "Trunk izin verilen her VLAN'ı taşır, VLAN 1 de show vlan brief'te listelenir."
       },
       "d": {
-        "en": "Access ports of any type are listed."
+        "en": "Access ports of any type are listed.",
+        "tr": "Her tipte access port listelenir."
       }
     },
     "explanation": {
-      "en": "'show vlan brief' lists the access ports of each VLAN. Trunk ports carry many VLANs and are shown by 'show interfaces trunk' instead."
+      "en": "'show vlan brief' lists the access ports of each VLAN. Trunk ports carry many VLANs and are shown by 'show interfaces trunk' instead.",
+      "tr": "'show vlan brief' her VLAN'ın access portlarını listeler. Trunk portlar birçok VLAN taşır ve bunun yerine 'show interfaces trunk' ile gösterilir."
     },
     "status": "review"
   },
@@ -265,17 +281,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "VLAN 20 is for the phone itself."
+        "en": "VLAN 20 is for the phone itself.",
+        "tr": "VLAN 20 telefonun kendisi içindir."
       },
       "c": {
-        "en": "The port is no longer in VLAN 1 once an access VLAN is set."
+        "en": "The port is no longer in VLAN 1 once an access VLAN is set.",
+        "tr": "Access VLAN ayarlanınca port artık VLAN 1'de değildir."
       },
       "d": {
-        "en": "Each device uses one VLAN: the PC the data VLAN, the phone the voice VLAN."
+        "en": "Each device uses one VLAN: the PC the data VLAN, the phone the voice VLAN.",
+        "tr": "Her cihaz bir VLAN kullanır: PC data VLAN'ını, telefon voice VLAN'ını."
       }
     },
     "explanation": {
-      "en": "The phone sends its own traffic in the voice VLAN (20). The PC behind it sends untagged frames, which stay in the access VLAN (10)."
+      "en": "The phone sends its own traffic in the voice VLAN (20). The PC behind it sends untagged frames, which stay in the access VLAN (10).",
+      "tr": "Telefon kendi trafiğini voice VLAN'da (20) gönderir. Arkasındaki PC tag'siz frame'ler gönderir; bunlar access VLAN'da (10) kalır."
     },
     "status": "review"
   },
@@ -316,17 +336,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "In server and client mode the VLANs are not part of the running configuration."
+        "en": "In server and client mode the VLANs are not part of the running configuration.",
+        "tr": "Server ve client modunda VLAN'lar running configuration'ın parçası değildir."
       },
       "c": {
-        "en": "The startup configuration does not hold them, so erase startup-config alone does not delete the VLANs."
+        "en": "The startup configuration does not hold them, so erase startup-config alone does not delete the VLANs.",
+        "tr": "Startup configuration onları tutmaz, bu yüzden tek başına erase startup-config VLAN'ları silmez."
       },
       "d": {
-        "en": "ROM holds the bootstrap program; it cannot be written by the switch."
+        "en": "ROM holds the bootstrap program; it cannot be written by the switch.",
+        "tr": "ROM bootstrap programını tutar; switch ona yazamaz."
       }
     },
     "explanation": {
-      "en": "In VTP server and client mode, VLANs live in vlan.dat in flash. That is why a switch keeps its VLANs after erase startup-config and reload."
+      "en": "In VTP server and client mode, VLANs live in vlan.dat in flash. That is why a switch keeps its VLANs after erase startup-config and reload.",
+      "tr": "VTP server ve client modunda VLAN'lar flash'taki vlan.dat'ta durur. Bu yüzden bir switch erase startup-config ve reload sonrası VLAN'larını korur."
     },
     "status": "review"
   }

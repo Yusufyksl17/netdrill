@@ -36,7 +36,8 @@
       }
     },
     "explanation": {
-      "en": "standby <group> ip <virtual-ip>."
+      "en": "standby <group> ip <virtual-ip>.",
+      "tr": "standby <group> ip <virtual-ip>."
     },
     "status": "review"
   },
@@ -75,7 +76,8 @@
       }
     },
     "explanation": {
-      "en": "A priority above 100 makes R1 preferred, and preempt lets it take over again."
+      "en": "A priority above 100 makes R1 preferred, and preempt lets it take over again.",
+      "tr": "100'ün üstünde bir priority R1'i tercih edilen yapar, preempt de onun tekrar devralmasını sağlar."
     },
     "status": "review"
   },
@@ -110,7 +112,8 @@
       }
     },
     "explanation": {
-      "en": "standby version 2, on both routers."
+      "en": "standby version 2, on both routers.",
+      "tr": "standby version 2, iki router'da da."
     },
     "status": "review"
   }

@@ -12,26 +12,54 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "1.6" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.6"
+      }
+    ],
     "selectCount": 2,
     "stem": "Which two statements about interface defaults are true? (Choose two.)",
     "options": [
-      { "id": "a", "text": "Router interfaces are shut down until 'no shutdown'" },
-      { "id": "b", "text": "Switch ports are enabled by default" },
-      { "id": "c", "text": "Switch ports are shut down until 'no shutdown'" },
-      { "id": "d", "text": "A new loopback needs 'no shutdown'" },
-      { "id": "e", "text": "Router interfaces come up once they have an IP address" }
+      {
+        "id": "a",
+        "text": "Router interfaces are shut down until 'no shutdown'"
+      },
+      {
+        "id": "b",
+        "text": "Switch ports are enabled by default"
+      },
+      {
+        "id": "c",
+        "text": "Switch ports are shut down until 'no shutdown'"
+      },
+      {
+        "id": "d",
+        "text": "A new loopback needs 'no shutdown'"
+      },
+      {
+        "id": "e",
+        "text": "Router interfaces come up once they have an IP address"
+      }
     ],
     "correct": ["a", "b"],
     "optionFeedback": {
-      "c": { "en": "Switch ports start enabled so plugged-in hosts work at once." },
-      "d": { "en": "Loopbacks are created enabled." },
+      "c": {
+        "en": "Switch ports start enabled so plugged-in hosts work at once.",
+        "tr": "Switch port'ları enabled başlar ki takılan host'lar hemen çalışsın."
+      },
+      "d": {
+        "en": "Loopbacks are created enabled.",
+        "tr": "Loopback'ler enabled olarak oluşturulur."
+      },
       "e": {
-        "en": "An address alone does not enable the interface; it stays administratively down."
+        "en": "An address alone does not enable the interface; it stays administratively down.",
+        "tr": "Tek başına adres interface'i açmaz; administratively down kalır."
       }
     },
     "explanation": {
-      "en": "Routers start with every physical interface shut down, while switches start with every port enabled. Check with 'show ip interface brief'."
+      "en": "Routers start with every physical interface shut down, while switches start with every port enabled. Check with 'show ip interface brief'.",
+      "tr": "Router'lar her fiziksel interface'i kapalı olarak başlatır, switch'ler ise her portu açık başlatır. 'show ip interface brief' ile kontrol et."
     },
     "misconceptions": ["M-NOSHUT"],
     "status": "review"
@@ -45,27 +73,58 @@
     "level": 1,
     "skill": "troubleshoot",
     "difficulty": 4,
-    "examRefs": [{ "version": "v1.1", "code": "1.4" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.4"
+      }
+    ],
     "selectCount": 2,
     "stem": "SW1 F0/1 is set to 'duplex full'. The PC on it autonegotiates and ends up at half duplex. Which two symptoms do you expect? (Choose two.)",
     "options": [
-      { "id": "a", "text": "Late collisions counted on the PC's half-duplex end" },
-      { "id": "b", "text": "CRC errors and runts counted on SW1 F0/1" },
-      { "id": "c", "text": "F0/1 shows 'administratively down'" },
-      { "id": "d", "text": "Giants counted on SW1 F0/1" },
-      { "id": "e", "text": "The link stays down/down" }
+      {
+        "id": "a",
+        "text": "Late collisions counted on the PC's half-duplex end"
+      },
+      {
+        "id": "b",
+        "text": "CRC errors and runts counted on SW1 F0/1"
+      },
+      {
+        "id": "c",
+        "text": "F0/1 shows 'administratively down'"
+      },
+      {
+        "id": "d",
+        "text": "Giants counted on SW1 F0/1"
+      },
+      {
+        "id": "e",
+        "text": "The link stays down/down"
+      }
     ],
     "correct": ["a", "b"],
     "optionFeedback": {
-      "c": { "en": "Only 'shutdown' makes an interface administratively down." },
-      "d": { "en": "Giants are oversized frames (often an MTU problem), not a duplex symptom." },
-      "e": { "en": "A duplex mismatch leaves the link up/up; it just performs badly." }
+      "c": {
+        "en": "Only 'shutdown' makes an interface administratively down.",
+        "tr": "Bir interface'i sadece 'shutdown' administratively down yapar."
+      },
+      "d": {
+        "en": "Giants are oversized frames (often an MTU problem), not a duplex symptom.",
+        "tr": "Giant'lar fazla büyük frame'lerdir (genelde bir MTU sorunu), duplex belirtisi değil."
+      },
+      "e": {
+        "en": "A duplex mismatch leaves the link up/up; it just performs badly.",
+        "tr": "Duplex mismatch link'i up/up bırakır; sadece kötü performans verir."
+      }
     },
     "hint": {
-      "en": "The half-duplex end stops sending when it hears the other side; the full-duplex end never stops."
+      "en": "The half-duplex end stops sending when it hears the other side; the full-duplex end never stops.",
+      "tr": "Half-duplex uç karşı tarafı duyunca göndermeyi keser; full-duplex uç hiç durmaz."
     },
     "explanation": {
-      "en": "The full-duplex end sends whenever it likes, so the half-duplex end sees late collisions, and the frames it aborts arrive at the full-duplex end as runts and CRC errors. 'show interfaces' shows these counters."
+      "en": "The full-duplex end sends whenever it likes, so the half-duplex end sees late collisions, and the frames it aborts arrive at the full-duplex end as runts and CRC errors. 'show interfaces' shows these counters.",
+      "tr": "Full-duplex uç istediği zaman gönderir, bu yüzden half-duplex uç late collision görür; yarıda kestiği frame'ler full-duplex uca runt ve CRC hatası olarak ulaşır. 'show interfaces' bu sayaçları gösterir."
     },
     "misconceptions": ["M-DUPLEX-MISMATCH"],
     "status": "review"

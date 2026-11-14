@@ -36,17 +36,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "UDP 161 is the agent on the device."
+        "en": "UDP 161 is the agent on the device.",
+        "tr": "UDP 161 cihazdaki agent'tır."
       },
       "c": {
-        "en": "SNMP uses UDP."
+        "en": "SNMP uses UDP.",
+        "tr": "SNMP UDP kullanır."
       },
       "d": {
-        "en": "UDP 514 is syslog."
+        "en": "UDP 514 is syslog.",
+        "tr": "UDP 514 syslog'dur."
       }
     },
     "explanation": {
-      "en": "Traps and informs go to the manager on UDP 162. Gets and Sets go to the agent on UDP 161."
+      "en": "Traps and informs go to the manager on UDP 162. Gets and Sets go to the agent on UDP 161.",
+      "tr": "Trap ve inform'lar UDP 162'den manager'a gider. Get ve Set'ler UDP 161'den agent'a gider."
     },
     "status": "review"
   },
@@ -86,7 +90,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Both are alerts sent by the agent. An Inform is acknowledged, so the agent can resend it if lost."
+      "en": "Both are alerts sent by the agent. An Inform is acknowledged, so the agent can resend it if lost.",
+      "tr": "İkisi de agent'ın gönderdiği uyarılardır. Inform'a acknowledge gelir, bu yüzden kaybolursa agent tekrar gönderebilir."
     },
     "status": "review"
   },
@@ -126,7 +131,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Set writes a value; Get and GetNext read; Trap is an alert from the agent."
+      "en": "Set writes a value; Get and GetNext read; Trap is an alert from the agent.",
+      "tr": "Set bir değer yazar; Get ve GetNext okur; Trap agent'tan gelen bir uyarıdır."
     },
     "status": "review"
   },
@@ -166,7 +172,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "v1 and v2c send community strings in clear text. v3 adds authentication and, at authPriv, encryption."
+      "en": "v1 and v2c send community strings in clear text. v3 adds authentication and, at authPriv, encryption.",
+      "tr": "v1 ve v2c community string'leri açık metin gönderir. v3 authentication ekler, authPriv seviyesinde de şifreleme."
     },
     "status": "review"
   },
@@ -206,7 +213,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "ro is read-only: Get, GetNext and GetBulk work, Set does not. rw would allow Set."
+      "en": "ro is read-only: Get, GetNext and GetBulk work, Set does not. rw would allow Set.",
+      "tr": "ro read-only'dir: Get, GetNext ve GetBulk çalışır, Set çalışmaz. rw Set'e izin verirdi."
     },
     "status": "review"
   },
@@ -246,7 +254,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Each MIB variable has an OID, a numbered path such as 1.3.6.1.2.1.1.5 (sysName)."
+      "en": "Each MIB variable has an OID, a numbered path such as 1.3.6.1.2.1.1.5 (sysName).",
+      "tr": "Her MIB değişkeninin bir OID'si vardır, 1.3.6.1.2.1.1.5 (sysName) gibi numaralı bir yol."
     },
     "status": "review"
   },
@@ -286,7 +295,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The agent answers the manager's requests and sends alerts. The manager (NMS) is the monitoring station."
+      "en": "The agent answers the manager's requests and sends alerts. The manager (NMS) is the monitoring station.",
+      "tr": "Agent manager'ın isteklerine cevap verir ve uyarı gönderir. Manager (NMS) izleme istasyonudur."
     },
     "status": "review"
   }

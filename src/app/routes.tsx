@@ -36,6 +36,12 @@ const PrivacyPage = lazyPage(() =>
 const ExplainerPage = lazyPage(() =>
   import('@/features/explainers/ExplainerPage').then((m) => m.ExplainerPage),
 );
+const SubnetDrillPage = lazyPage(() =>
+  import('@/features/drills/SubnetDrillPage').then((m) => m.SubnetDrillPage),
+);
+const PortsDrillPage = lazyPage(() =>
+  import('@/features/drills/PortsDrillPage').then((m) => m.PortsDrillPage),
+);
 const AtomPage = lazyPage(() => import('@/features/library/AtomPage').then((m) => m.AtomPage));
 
 export const routes: RouteObject[] = [
@@ -50,6 +56,8 @@ export const routes: RouteObject[] = [
       { path: 'review/exam', element: <ExamPage /> },
       { path: 'welcome', element: <WelcomePage /> },
       { path: 'explain/:explainerId', element: <ExplainerPage /> },
+      { path: 'drill/subnetting', element: <SubnetDrillPage /> },
+      { path: 'drill/ports', element: <PortsDrillPage /> },
       {
         element: <AppLayout />,
         children: [

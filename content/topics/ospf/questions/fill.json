@@ -32,7 +32,8 @@
       }
     },
     "explanation": {
-      "en": "'passive-interface default' stops hellos on all OSPF interfaces; 'no passive-interface <int>' re-enables them only where a neighbor exists. Passive networks are still advertised."
+      "en": "'passive-interface default' stops hellos on all OSPF interfaces; 'no passive-interface <int>' re-enables them only where a neighbor exists. Passive networks are still advertised.",
+      "tr": "'passive-interface default' tüm OSPF interface'lerinde hello'ları durdurur; 'no passive-interface <int>' onları sadece bir komşunun olduğu yerde tekrar açar. Passive network'ler yine duyurulur."
     },
     "status": "review"
   },
@@ -92,7 +93,8 @@
       }
     },
     "explanation": {
-      "en": "The wildcard is the inverted mask (/30 → 0.0.0.3), and single-area OSPF uses area 0. Check with show ip ospf interface brief."
+      "en": "The wildcard is the inverted mask (/30 → 0.0.0.3), and single-area OSPF uses area 0. Check with show ip ospf interface brief.",
+      "tr": "Wildcard ters çevrilmiş mask'tır (/30 → 0.0.0.3), single-area OSPF area 0 kullanır. show ip ospf interface brief ile kontrol et."
     },
     "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
@@ -131,7 +133,8 @@
       }
     },
     "explanation": {
-      "en": "The value is in Mbps, so 10 Gbps is 10000. Use the same value on every router; show ip ospf shows it."
+      "en": "The value is in Mbps, so 10 Gbps is 10000. Use the same value on every router; show ip ospf shows it.",
+      "tr": "Değer Mbps cinsindendir, yani 10 Gbps 10000'dir. Her router'da aynı değeri kullan; show ip ospf onu gösterir."
     },
     "misconceptions": ["M-REFBW-INCONSISTENT"],
     "status": "review"
@@ -177,7 +180,8 @@
       }
     },
     "explanation": {
-      "en": "ip ospf cost overrides the bandwidth-based cost; priority 0 keeps the router out of the DR/BDR election. Both show in show ip ospf interface."
+      "en": "ip ospf cost overrides the bandwidth-based cost; priority 0 keeps the router out of the DR/BDR election. Both show in show ip ospf interface.",
+      "tr": "ip ospf cost bandwidth'e dayalı cost'un yerine geçer; priority 0 router'ı DR/BDR seçiminin dışında tutar. İkisi de show ip ospf interface'te görünür."
     },
     "status": "review"
   },
@@ -215,7 +219,8 @@
       }
     },
     "explanation": {
-      "en": "The neighbor must use the same hello and dead intervals or the adjacency drops. Check the Timer intervals line in show ip ospf interface."
+      "en": "The neighbor must use the same hello and dead intervals or the adjacency drops. Check the Timer intervals line in show ip ospf interface.",
+      "tr": "Komşu aynı hello ve dead interval'larını kullanmalı, yoksa adjacency düşer. show ip ospf interface'teki Timer intervals satırını kontrol et."
     },
     "misconceptions": ["M-OSPF-TIMER-MISMATCH"],
     "status": "review"
@@ -250,7 +255,8 @@
       }
     },
     "explanation": {
-      "en": "point-to-point has no DR/BDR. Configure the same type on R2, then check Network Type in show ip ospf interface."
+      "en": "point-to-point has no DR/BDR. Configure the same type on R2, then check Network Type in show ip ospf interface.",
+      "tr": "point-to-point'te DR/BDR yoktur. R2'de de aynı tipi ayarla, sonra show ip ospf interface'te Network Type'ı kontrol et."
     },
     "misconceptions": ["M-OSPF-NETTYPE-MISMATCH"],
     "status": "review"
@@ -289,7 +295,8 @@
       }
     },
     "explanation": {
-      "en": "always advertises the default regardless of R1's own table. Other routers show it as O*E2 in show ip route ospf."
+      "en": "always advertises the default regardless of R1's own table. Other routers show it as O*E2 in show ip route ospf.",
+      "tr": "always, R1'in kendi tablosundan bağımsız olarak default'u duyurur. Diğer router'lar onu show ip route ospf içinde O*E2 olarak gösterir."
     },
     "status": "review"
   },
@@ -323,7 +330,8 @@
       }
     },
     "explanation": {
-      "en": "maximum-paths sets the number of equal-cost paths (default 4). variance is EIGRP's unequal-cost feature."
+      "en": "maximum-paths sets the number of equal-cost paths (default 4). variance is EIGRP's unequal-cost feature.",
+      "tr": "maximum-paths eşit maliyetli yol sayısını ayarlar (varsayılan 4). variance EIGRP'nin eşit olmayan maliyet özelliğidir."
     },
     "status": "review"
   },
@@ -361,7 +369,8 @@
       }
     },
     "explanation": {
-      "en": "Adjacencies must be FULL (or 2WAY between DROTHERs) before routes appear; show ip route ospf then lists the O routes."
+      "en": "Adjacencies must be FULL (or 2WAY between DROTHERs) before routes appear; show ip route ospf then lists the O routes.",
+      "tr": "Route'lar görünmeden önce adjacency'ler FULL (veya DROTHER'lar arasında 2WAY) olmalıdır; show ip route ospf sonra O route'larını listeler."
     },
     "status": "review"
   },
@@ -395,7 +404,8 @@
       }
     },
     "explanation": {
-      "en": "The link-state database holds the LSAs; all routers in an area have the same one. topology is an EIGRP keyword."
+      "en": "The link-state database holds the LSAs; all routers in an area have the same one. topology is an EIGRP keyword.",
+      "tr": "Link-state database LSA'ları tutar; bir area'daki tüm router'larda aynıdır. topology bir EIGRP anahtar kelimesidir."
     },
     "status": "review"
   }

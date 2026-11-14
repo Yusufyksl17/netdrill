@@ -30,7 +30,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ipv6 unicast-routing turns on IPv6 forwarding and Router Advertisements."
+      "en": "ipv6 unicast-routing turns on IPv6 forwarding and Router Advertisements.",
+      "tr": "ipv6 unicast-routing, IPv6 forwarding'i ve Router Advertisement'ları açar."
     },
     "status": "review"
   },
@@ -72,7 +73,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ipv6 address with the prefix length after a slash."
+      "en": "ipv6 address with the prefix length after a slash.",
+      "tr": "ipv6 address, prefix uzunluğu slash'tan sonra."
     },
     "status": "review"
   },
@@ -114,7 +116,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Only the prefix is typed; eui-64 adds the interface ID."
+      "en": "Only the prefix is typed; eui-64 adds the interface ID.",
+      "tr": "Sadece prefix yazılır; interface ID'yi eui-64 ekler."
     },
     "status": "review"
   },
@@ -150,7 +153,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "link-local replaces the automatic address."
+      "en": "link-local replaces the automatic address.",
+      "tr": "link-local otomatik adresin yerine geçer."
     },
     "status": "review"
   },
@@ -186,7 +190,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ipv6 enable creates the link-local address only."
+      "en": "ipv6 enable creates the link-local address only.",
+      "tr": "ipv6 enable sadece link-local adresi oluşturur."
     },
     "status": "review"
   },
@@ -223,7 +228,8 @@
       "alternatives": [["ipv6 address autoconfig default"]]
     },
     "explanation": {
-      "en": "autoconfig = SLAAC on a router interface."
+      "en": "autoconfig = SLAAC on a router interface.",
+      "tr": "autoconfig = router interface'inde SLAAC."
     },
     "status": "review"
   },
@@ -264,7 +270,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ipv6 route <prefix>/<length> <next hop>."
+      "en": "ipv6 route <prefix>/<length> <next hop>.",
+      "tr": "ipv6 route <prefix>/<length> <next hop>."
     },
     "status": "review"
   },
@@ -299,7 +306,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "::/0 matches every IPv6 destination."
+      "en": "::/0 matches every IPv6 destination.",
+      "tr": "::/0 her IPv6 hedefiyle eşleşir."
     },
     "status": "review"
   },
@@ -334,7 +342,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "With a link-local next hop the exit interface comes first."
+      "en": "With a link-local next hop the exit interface comes first.",
+      "tr": "Link-local next hop'ta önce çıkış interface'i gelir."
     },
     "status": "review"
   },
@@ -369,7 +378,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ipv6 interface brief is the IPv6 version of show ip interface brief."
+      "en": "show ipv6 interface brief is the IPv6 version of show ip interface brief.",
+      "tr": "show ipv6 interface brief, show ip interface brief'in IPv6 versiyonudur."
     },
     "status": "review"
   },
@@ -405,7 +415,8 @@
       "alternatives": [["show ipv6 interface gigabitethernet0/0"]]
     },
     "explanation": {
-      "en": "show ipv6 interface <interface> lists addresses and joined groups."
+      "en": "show ipv6 interface <interface> lists addresses and joined groups.",
+      "tr": "show ipv6 interface <interface> adresleri ve katılınan grupları listeler."
     },
     "status": "review"
   },
@@ -440,7 +451,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ipv6 route lists C, L, S and dynamic routes."
+      "en": "show ipv6 route lists C, L, S and dynamic routes.",
+      "tr": "show ipv6 route C, L, S ve dynamic route'ları listeler."
     },
     "status": "review"
   },
@@ -475,7 +487,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The neighbor table is the IPv6 ARP table."
+      "en": "The neighbor table is the IPv6 ARP table.",
+      "tr": "Neighbor tablosu IPv6'nın ARP tablosudur."
     },
     "status": "review"
   }

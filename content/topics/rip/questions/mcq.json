@@ -8,24 +8,49 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.2" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ],
     "stem": "R1 learns 10.5.0.0/16 from both RIP and OSPF. Which route does R1 install?",
     "options": [
-      { "id": "a", "text": "The OSPF route, because its AD (110) is lower than RIP's (120)" },
-      { "id": "b", "text": "The RIP route, because its AD (120) is higher" },
-      { "id": "c", "text": "The route with the lower metric, whichever protocol it comes from" },
-      { "id": "d", "text": "Both, and R1 load-balances between them" }
+      {
+        "id": "a",
+        "text": "The OSPF route, because its AD (110) is lower than RIP's (120)"
+      },
+      {
+        "id": "b",
+        "text": "The RIP route, because its AD (120) is higher"
+      },
+      {
+        "id": "c",
+        "text": "The route with the lower metric, whichever protocol it comes from"
+      },
+      {
+        "id": "d",
+        "text": "Both, and R1 load-balances between them"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "A lower AD is preferred, not a higher one." },
-      "c": {
-        "en": "Metrics of different protocols cannot be compared; AD decides between protocols."
+      "b": {
+        "en": "A lower AD is preferred, not a higher one.",
+        "tr": "Yüksek değil, düşük AD tercih edilir."
       },
-      "d": { "en": "Load balancing happens only between routes from the same source." }
+      "c": {
+        "en": "Metrics of different protocols cannot be compared; AD decides between protocols.",
+        "tr": "Farklı protokollerin metric'leri karşılaştırılamaz; protokoller arasında AD karar verir."
+      },
+      "d": {
+        "en": "Load balancing happens only between routes from the same source.",
+        "tr": "Load balancing sadece aynı kaynaktan gelen route'lar arasında olur."
+      }
     },
     "explanation": {
-      "en": "When two protocols offer the same prefix, the lower administrative distance wins. RIP's AD is 120, so OSPF (110) and EIGRP (90) are preferred."
+      "en": "When two protocols offer the same prefix, the lower administrative distance wins. RIP's AD is 120, so OSPF (110) and EIGRP (90) are preferred.",
+      "tr": "İki protokol aynı prefix'i sunarsa düşük administrative distance kazanır. RIP'in AD'si 120'dir, bu yüzden OSPF (110) ve EIGRP (90) tercih edilir."
     },
     "status": "review"
   },
@@ -38,22 +63,49 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.2" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.2"
+      }
+    ],
     "stem": "A RIP update advertises a network with a metric of 16. What does that mean?",
     "options": [
-      { "id": "a", "text": "The network is unreachable" },
-      { "id": "b", "text": "The network is 16 routers away and usable" },
-      { "id": "c", "text": "The link to the network is 16 Mbps" },
-      { "id": "d", "text": "The route has administrative distance 16" }
+      {
+        "id": "a",
+        "text": "The network is unreachable"
+      },
+      {
+        "id": "b",
+        "text": "The network is 16 routers away and usable"
+      },
+      {
+        "id": "c",
+        "text": "The link to the network is 16 Mbps"
+      },
+      {
+        "id": "d",
+        "text": "The route has administrative distance 16"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "The largest usable hop count is 15." },
-      "c": { "en": "RIP's metric is hop count; bandwidth is ignored." },
-      "d": { "en": "RIP's AD is 120; the metric is a separate number." }
+      "b": {
+        "en": "The largest usable hop count is 15.",
+        "tr": "Kullanılabilir en büyük hop count 15'tir."
+      },
+      "c": {
+        "en": "RIP's metric is hop count; bandwidth is ignored.",
+        "tr": "RIP'in metric'i hop count'tur; bandwidth yok sayılır."
+      },
+      "d": {
+        "en": "RIP's AD is 120; the metric is a separate number.",
+        "tr": "RIP'in AD'si 120'dir; metric ayrı bir sayıdır."
+      }
     },
     "explanation": {
-      "en": "RIP counts hops and treats 16 as infinity, so a network advertised with 16 is unreachable. This is how route poisoning works."
+      "en": "RIP counts hops and treats 16 as infinity, so a network advertised with 16 is unreachable. This is how route poisoning works.",
+      "tr": "RIP hop sayar ve 16'yı sonsuz kabul eder, bu yüzden 16 ile duyurulan bir network'e ulaşılamaz. Route poisoning böyle çalışır."
     },
     "status": "review"
   },
@@ -66,10 +118,23 @@
     "level": 1,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "params": {
-      "o2": { "kind": "int", "min": 16, "max": 31 },
-      "o3": { "kind": "int", "min": 1, "max": 254 }
+      "o2": {
+        "kind": "int",
+        "min": 16,
+        "max": 31
+      },
+      "o3": {
+        "kind": "int",
+        "min": 1,
+        "max": 254
+      }
     },
     "stem": "R1's Gi0/0 is 172.{o2}.{o3}.1/24. Which command, typed in RIP router mode, enables RIP on it?",
     "context": {
@@ -79,19 +144,41 @@
       "model": "isr2911"
     },
     "options": [
-      { "id": "a", "text": "network 172.{o2}.0.0" },
-      { "id": "b", "text": "network 172.{o2}.{o3}.0 0.0.0.255" },
-      { "id": "c", "text": "network 172.{o2}.{o3}.0 255.255.255.0" },
-      { "id": "d", "text": "network 172.{o2}.{o3}.0 area 0" }
+      {
+        "id": "a",
+        "text": "network 172.{o2}.0.0"
+      },
+      {
+        "id": "b",
+        "text": "network 172.{o2}.{o3}.0 0.0.0.255"
+      },
+      {
+        "id": "c",
+        "text": "network 172.{o2}.{o3}.0 255.255.255.0"
+      },
+      {
+        "id": "d",
+        "text": "network 172.{o2}.{o3}.0 area 0"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "RIP's network command takes no wildcard; that form is for OSPF and EIGRP." },
-      "c": { "en": "RIP's network command takes no mask at all." },
-      "d": { "en": "Areas belong to OSPF." }
+      "b": {
+        "en": "RIP's network command takes no wildcard; that form is for OSPF and EIGRP.",
+        "tr": "RIP'in network komutu wildcard almaz; o format OSPF ve EIGRP içindir."
+      },
+      "c": {
+        "en": "RIP's network command takes no mask at all.",
+        "tr": "RIP'in network komutu hiç mask almaz."
+      },
+      "d": {
+        "en": "Areas belong to OSPF.",
+        "tr": "Area'lar OSPF'e aittir."
+      }
     },
     "explanation": {
-      "en": "RIP's network command takes a classful network only: 172.{o2}.0.0 is the class B network that holds the interface. Check the 'Routing for Networks' list in 'show ip protocols'."
+      "en": "RIP's network command takes a classful network only: 172.{o2}.0.0 is the class B network that holds the interface. Check the 'Routing for Networks' list in 'show ip protocols'.",
+      "tr": "RIP'in network komutu sadece classful network alır: 172.{o2}.0.0, interface'i içeren class B network'tür. 'show ip protocols'teki 'Routing for Networks' listesini kontrol et."
     },
     "status": "review"
   },
@@ -104,28 +191,53 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "stem": "R1 runs RIP with 'network 192.168.1.0' and 'passive-interface g0/0'. Gi0/0 is the LAN 192.168.1.0/24. What is the effect?",
     "options": [
       {
         "id": "a",
         "text": "No RIP updates are sent out of Gi0/0, but 192.168.1.0/24 is still advertised to neighbours"
       },
-      { "id": "b", "text": "192.168.1.0/24 is no longer advertised to any neighbour" },
-      { "id": "c", "text": "Gi0/0 is shut down" },
-      { "id": "d", "text": "RIP updates are sent out of Gi0/0 only" }
+      {
+        "id": "b",
+        "text": "192.168.1.0/24 is no longer advertised to any neighbour"
+      },
+      {
+        "id": "c",
+        "text": "Gi0/0 is shut down"
+      },
+      {
+        "id": "d",
+        "text": "RIP updates are sent out of Gi0/0 only"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The network command still includes the interface, so its subnet is advertised out of the other RIP interfaces."
+        "en": "The network command still includes the interface, so its subnet is advertised out of the other RIP interfaces.",
+        "tr": "network komutu interface'i yine kapsar, bu yüzden subnet'i diğer RIP interface'lerinden duyurulur."
       },
-      "c": { "en": "Passive affects only routing updates; the interface still forwards traffic." },
-      "d": { "en": "It is the opposite: Gi0/0 is the one interface that sends nothing." }
+      "c": {
+        "en": "Passive affects only routing updates; the interface still forwards traffic.",
+        "tr": "Passive sadece routing update'lerini etkiler; interface yine trafik iletir."
+      },
+      "d": {
+        "en": "It is the opposite: Gi0/0 is the one interface that sends nothing.",
+        "tr": "Tam tersi: Gi0/0 hiçbir şey göndermeyen tek interface'tir."
+      }
     },
-    "hint": { "en": "Passive controls what is sent, not what is advertised." },
+    "hint": {
+      "en": "Passive controls what is sent, not what is advertised.",
+      "tr": "Passive neyin duyurulduğunu değil, neyin gönderildiğini kontrol eder."
+    },
     "explanation": {
-      "en": "A passive interface sends no RIP updates, which keeps routing traffic off a host LAN, while its subnet is still advertised. 'show ip protocols' lists it under 'Passive Interface(s)'."
+      "en": "A passive interface sends no RIP updates, which keeps routing traffic off a host LAN, while its subnet is still advertised. 'show ip protocols' lists it under 'Passive Interface(s)'.",
+      "tr": "Passive interface RIP update'i göndermez; bu routing trafiğini host LAN'ından uzak tutar, subnet'i ise yine duyurulur. 'show ip protocols' onu 'Passive Interface(s)' altında listeler."
     },
     "status": "review"
   },
@@ -138,22 +250,49 @@
     "level": 1,
     "skill": "concept",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.1"
+      }
+    ],
     "stem": "Where does a router running RIPv2 send its updates?",
     "options": [
-      { "id": "a", "text": "To multicast 224.0.0.9" },
-      { "id": "b", "text": "To broadcast 255.255.255.255" },
-      { "id": "c", "text": "To multicast 224.0.0.5" },
-      { "id": "d", "text": "As unicast to each neighbour only" }
+      {
+        "id": "a",
+        "text": "To multicast 224.0.0.9"
+      },
+      {
+        "id": "b",
+        "text": "To broadcast 255.255.255.255"
+      },
+      {
+        "id": "c",
+        "text": "To multicast 224.0.0.5"
+      },
+      {
+        "id": "d",
+        "text": "As unicast to each neighbour only"
+      }
     ],
     "correct": ["a"],
     "optionFeedback": {
-      "b": { "en": "Broadcast updates are RIPv1." },
-      "c": { "en": "224.0.0.5 is used by OSPF." },
-      "d": { "en": "Unicast is used only when neighbours are configured by hand." }
+      "b": {
+        "en": "Broadcast updates are RIPv1.",
+        "tr": "Broadcast update'ler RIPv1'dir."
+      },
+      "c": {
+        "en": "224.0.0.5 is used by OSPF.",
+        "tr": "224.0.0.5'i OSPF kullanır."
+      },
+      "d": {
+        "en": "Unicast is used only when neighbours are configured by hand.",
+        "tr": "Unicast sadece komşular elle yapılandırıldığında kullanılır."
+      }
     },
     "explanation": {
-      "en": "RIPv2 sends its updates to 224.0.0.9 on UDP port 520 and includes the subnet mask, which makes it classless. RIPv1 broadcasts and carries no mask."
+      "en": "RIPv2 sends its updates to 224.0.0.9 on UDP port 520 and includes the subnet mask, which makes it classless. RIPv1 broadcasts and carries no mask.",
+      "tr": "RIPv2 update'lerini UDP port 520 üzerinden 224.0.0.9'a gönderir ve subnet mask'ı ekler; bu onu classless yapar. RIPv1 broadcast eder ve mask taşımaz."
     },
     "status": "review"
   }

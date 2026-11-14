@@ -8,15 +8,40 @@
     "level": 2,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
     "params": {
-      "lan": { "kind": "ipv4Subnet", "prefix": 24 },
-      "net": { "kind": "derived", "of": "lan", "expr": "network" },
-      "link": { "kind": "ipv4Subnet", "prefix": 30, "pool": "10.0.0.0/8" },
-      "nh": { "kind": "derived", "of": "link", "expr": "lastHost" }
+      "lan": {
+        "kind": "ipv4Subnet",
+        "prefix": 24
+      },
+      "net": {
+        "kind": "derived",
+        "of": "lan",
+        "expr": "network"
+      },
+      "link": {
+        "kind": "ipv4Subnet",
+        "prefix": 30,
+        "pool": "10.0.0.0/8"
+      },
+      "nh": {
+        "kind": "derived",
+        "of": "link",
+        "expr": "lastHost"
+      }
     },
     "stem": "Complete the static route to {net}/24 via {nh}.",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
     "template": ["ip route {net} {{1}} {nh}"],
     "blanks": {
       "1": {
@@ -25,7 +50,8 @@
       }
     },
     "explanation": {
-      "en": "A /24 network uses mask 255.255.255.0. A wildcard is not accepted, and a different mask creates a route to a different prefix; check with 'show ip route static'."
+      "en": "A /24 network uses mask 255.255.255.0. A wildcard is not accepted, and a different mask creates a route to a different prefix; check with 'show ip route static'.",
+      "tr": "/24 network 255.255.255.0 mask'ını kullanır. Wildcard kabul edilmez, farklı bir mask ise farklı bir prefix'e route oluşturur; 'show ip route static' ile kontrol et."
     },
     "misconceptions": ["M-STATIC-WRONG-MASK"],
     "status": "review"
@@ -39,12 +65,25 @@
     "level": 2,
     "skill": "config",
     "difficulty": 1,
-    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
     "params": {
-      "isp": { "kind": "choice", "values": ["203.0.113.1", "198.51.100.1", "192.0.2.1"] }
+      "isp": {
+        "kind": "choice",
+        "values": ["203.0.113.1", "198.51.100.1", "192.0.2.1"]
+      }
     },
     "stem": "Complete the default route toward the ISP at {isp}.",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr4321" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr4321"
+    },
     "template": ["ip route {{1}} {{2}} {isp}"],
     "blanks": {
       "1": {
@@ -57,7 +96,8 @@
       }
     },
     "explanation": {
-      "en": "Network 0.0.0.0 with mask 0.0.0.0 matches every address. It shows as 'S*' and as the gateway of last resort in 'show ip route'."
+      "en": "Network 0.0.0.0 with mask 0.0.0.0 matches every address. It shows as 'S*' and as the gateway of last resort in 'show ip route'.",
+      "tr": "0.0.0.0 network'ü 0.0.0.0 mask'ı ile her adresle eşleşir. 'show ip route'ta 'S*' ve gateway of last resort olarak görünür."
     },
     "misconceptions": ["M-DEFAULT-ROUTE-MASK"],
     "status": "review"
@@ -71,19 +111,38 @@
     "level": 2,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
     "params": {
-      "intf": { "kind": "choice", "values": ["g0/0", "g0/1", "g0/2"] }
+      "intf": {
+        "kind": "choice",
+        "values": ["g0/0", "g0/1", "g0/2"]
+      }
     },
     "stem": "R2 (10.0.12.2) is connected to R1's {intf}. Complete a fully specified route to 192.168.2.0/24.",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
     "template": ["ip route 192.168.2.0 255.255.255.0 {{1}} {{2}}"],
     "blanks": {
-      "1": { "accept": ["{intf}"] },
-      "2": { "accept": ["10.0.12.2"], "choices": ["10.0.12.2", "10.0.12.1", "192.168.2.1"] }
+      "1": {
+        "accept": ["{intf}"]
+      },
+      "2": {
+        "accept": ["10.0.12.2"],
+        "choices": ["10.0.12.2", "10.0.12.1", "192.168.2.1"]
+      }
     },
     "explanation": {
-      "en": "A fully specified route names the exit interface first and then the next hop, so no proxy ARP or recursive lookup is needed. 'show ip route' shows it with both the next hop and the interface."
+      "en": "A fully specified route names the exit interface first and then the next hop, so no proxy ARP or recursive lookup is needed. 'show ip route' shows it with both the next hop and the interface.",
+      "tr": "Fully specified bir route önce çıkış interface'ini sonra next hop'u belirtir, böylece proxy ARP veya recursive lookup gerekmez. 'show ip route' onu hem next hop hem interface ile gösterir."
     },
     "status": "review"
   },
@@ -96,22 +155,39 @@
     "level": 2,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "3.3" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.3"
+      }
+    ],
     "params": {
-      "x": { "kind": "int", "min": 2, "max": 9 }
+      "x": {
+        "kind": "int",
+        "min": 2,
+        "max": 9
+      }
     },
     "stem": "Add a route to R{x}'s loopback 10.{x}.{x}.{x} only, via 10.0.12.2, then check that entry.",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
     "template": ["ip route 10.{x}.{x}.{x} {{1}} 10.0.12.2", "do show ip route {{2}}"],
     "blanks": {
       "1": {
         "accept": ["255.255.255.255"],
         "choices": ["255.255.255.255", "255.255.255.0", "0.0.0.0"]
       },
-      "2": { "accept": ["10.{x}.{x}.{x}"] }
+      "2": {
+        "accept": ["10.{x}.{x}.{x}"]
+      }
     },
     "explanation": {
-      "en": "Mask 255.255.255.255 (/32) matches exactly one address. 'show ip route <address>' then shows the entry that matches it."
+      "en": "Mask 255.255.255.255 (/32) matches exactly one address. 'show ip route <address>' then shows the entry that matches it.",
+      "tr": "255.255.255.255 (/32) mask'ı tam olarak tek bir adresle eşleşir. 'show ip route <address>' sonra onunla eşleşen kaydı gösterir."
     },
     "status": "review"
   }

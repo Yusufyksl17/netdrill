@@ -8,11 +8,13 @@
     "example": "logging host 10.0.0.5",
     "title": "Send log messages to a syslog server",
     "purpose": {
-      "en": "Sends the device's log messages to a syslog server, where messages from all devices are kept together."
+      "en": "Sends the device's log messages to a syslog server, where messages from all devices are kept together.",
+      "tr": "Cihazın log mesajlarını bir syslog server'a gönderir; tüm cihazların mesajları orada bir arada tutulur."
     },
     "gotchas": [
       {
-        "en": "The older form `logging 10.0.0.5` does the same."
+        "en": "The older form `logging 10.0.0.5` does the same.",
+        "tr": "Eski biçim `logging 10.0.0.5` aynı işi yapar."
       }
     ],
     "verifyWith": ["syslog.show-logging"],
@@ -32,18 +34,21 @@
     "example": "logging trap warnings",
     "title": "Choose which messages go to the syslog server",
     "purpose": {
-      "en": "Sets the most detailed severity sent to the syslog server. That level and every more severe (lower-numbered) level are sent."
+      "en": "Sets the most detailed severity sent to the syslog server. That level and every more severe (lower-numbered) level are sent.",
+      "tr": "Syslog server'a gönderilen en ayrıntılı severity'yi ayarlar. O seviye ve daha ciddi (daha düşük numaralı) her seviye gönderilir."
     },
     "anatomy": [
       {
         "token": "warnings",
         "meaning": {
-          "en": "Level 4: sends levels 0 to 4"
+          "en": "Level 4: sends levels 0 to 4",
+          "tr": "Seviye 4: 0'dan 4'e kadar seviyeleri gönderir"
         }
       }
     ],
     "defaults": {
-      "en": "informational (6)."
+      "en": "informational (6).",
+      "tr": "informational (6)."
     },
     "verifyWith": ["syslog.show-logging"],
     "examRefs": [
@@ -62,10 +67,12 @@
     "example": "logging console warnings",
     "title": "Choose which messages appear on the console",
     "purpose": {
-      "en": "Sets the most detailed severity shown on the console line."
+      "en": "Sets the most detailed severity shown on the console line.",
+      "tr": "Console line'da gösterilen en ayrıntılı severity'yi ayarlar."
     },
     "defaults": {
-      "en": "debugging (7): everything."
+      "en": "debugging (7): everything.",
+      "tr": "debugging (7): her şey."
     },
     "verifyWith": ["syslog.show-logging"],
     "examRefs": [
@@ -84,19 +91,22 @@
     "example": "logging buffered 16384 informational",
     "title": "Keep log messages in memory",
     "purpose": {
-      "en": "Stores log messages in a buffer in RAM, so show logging can display them later."
+      "en": "Stores log messages in a buffer in RAM, so show logging can display them later.",
+      "tr": "Log mesajlarını RAM'deki bir buffer'da saklar; show logging onları sonra gösterebilir."
     },
     "anatomy": [
       {
         "token": "16384",
         "meaning": {
-          "en": "Buffer size in bytes"
+          "en": "Buffer size in bytes",
+          "tr": "Byte olarak buffer boyutu"
         }
       },
       {
         "token": "informational",
         "meaning": {
-          "en": "Most detailed level kept"
+          "en": "Most detailed level kept",
+          "tr": "Tutulan en ayrıntılı seviye"
         }
       }
     ],
@@ -117,7 +127,8 @@
     "example": "logging monitor debugging",
     "title": "Choose which messages appear on SSH/Telnet sessions",
     "purpose": {
-      "en": "Sets the severity for VTY sessions. A user also has to type terminal monitor in the session to see them."
+      "en": "Sets the severity for VTY sessions. A user also has to type terminal monitor in the session to see them.",
+      "tr": "VTY oturumları için severity'yi ayarlar. Kullanıcının onları görmesi için oturumda terminal monitor da yazması gerekir."
     },
     "verifyWith": ["syslog.show-logging"],
     "examRefs": [
@@ -136,11 +147,13 @@
     "example": "terminal monitor",
     "title": "See log messages in an SSH or Telnet session",
     "purpose": {
-      "en": "Shows log messages in the current VTY session; by default they appear only on the console."
+      "en": "Shows log messages in the current VTY session; by default they appear only on the console.",
+      "tr": "Log mesajlarını mevcut VTY oturumunda gösterir; varsayılan olarak sadece console'da görünürler."
     },
     "gotchas": [
       {
-        "en": "It lasts only for this session; terminal no monitor turns it off."
+        "en": "It lasts only for this session; terminal no monitor turns it off.",
+        "tr": "Sadece bu oturum için geçerlidir; terminal no monitor kapatır."
       }
     ],
     "examRefs": [
@@ -159,7 +172,8 @@
     "example": "service timestamps log datetime msec",
     "title": "Add the date and time to log messages",
     "purpose": {
-      "en": "Stamps each log message with the date and time (msec adds milliseconds), so events can be put in order."
+      "en": "Stamps each log message with the date and time (msec adds milliseconds), so events can be put in order.",
+      "tr": "Her log mesajına tarih ve saat damgası ekler (msec milisaniye ekler); olaylar sıraya konabilir."
     },
     "verifyWith": ["syslog.show-logging"],
     "examRefs": [
@@ -178,7 +192,8 @@
     "example": "service sequence-numbers",
     "title": "Number the log messages",
     "purpose": {
-      "en": "Adds a sequence number in front of each log message, so a missing message is noticed."
+      "en": "Adds a sequence number in front of each log message, so a missing message is noticed.",
+      "tr": "Her log mesajının önüne bir sıra numarası ekler; eksik bir mesaj fark edilir."
     },
     "verifyWith": ["syslog.show-logging"],
     "examRefs": [
@@ -197,10 +212,12 @@
     "example": "show logging",
     "title": "Show the logging settings and buffer",
     "purpose": {
-      "en": "Shows each logging destination with its level, the syslog servers, and the messages kept in the buffer."
+      "en": "Shows each logging destination with its level, the syslog servers, and the messages kept in the buffer.",
+      "tr": "Her logging hedefini seviyesiyle, syslog server'larını ve buffer'da tutulan mesajları gösterir."
     },
     "lookFor": {
-      "en": "Console/Monitor/Buffer logging levels, \"Trap logging: level …\", \"Logging to 10.0.0.5\", then the buffered messages."
+      "en": "Console/Monitor/Buffer logging levels, \"Trap logging: level …\", \"Logging to 10.0.0.5\", then the buffered messages.",
+      "tr": "Console/Monitor/Buffer logging seviyeleri, \"Trap logging: level …\", \"Logging to 10.0.0.5\", sonra buffer'daki mesajlar."
     },
     "examRefs": [
       {
@@ -215,7 +232,8 @@
     "kind": "fact",
     "title": "Syslog severity levels",
     "purpose": {
-      "en": "0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging. Lower = more severe. Mnemonic: Every Awesome Cisco Engineer Will Need Ice cream Daily."
+      "en": "0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging. Lower = more severe. Mnemonic: Every Awesome Cisco Engineer Will Need Ice cream Daily.",
+      "tr": "0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging. Düşük = daha ciddi. Akılda tutmak için (İngilizce): Every Awesome Cisco Engineer Will Need Ice cream Daily."
     },
     "examRefs": [
       {
@@ -230,7 +248,8 @@
     "kind": "fact",
     "title": "Log message format",
     "purpose": {
-      "en": "seq: timestamp: %FACILITY-SEVERITY-MNEMONIC: description, e.g. \"000045: *Oct 24 14:02:11.317: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down\"."
+      "en": "seq: timestamp: %FACILITY-SEVERITY-MNEMONIC: description, e.g. \"000045: *Oct 24 14:02:11.317: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down\".",
+      "tr": "seq: timestamp: %FACILITY-SEVERITY-MNEMONIC: açıklama, örn. \"000045: *Oct 24 14:02:11.317: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down\"."
     },
     "examRefs": [
       {
@@ -245,7 +264,8 @@
     "kind": "fact",
     "title": "Syslog transport",
     "purpose": {
-      "en": "Syslog sends messages to the server over UDP port 514. A level setting includes all more severe levels."
+      "en": "Syslog sends messages to the server over UDP port 514. A level setting includes all more severe levels.",
+      "tr": "Syslog mesajları server'a UDP port 514 üzerinden gönderir. Bir seviye ayarı daha ciddi tüm seviyeleri içerir."
     },
     "examRefs": [
       {

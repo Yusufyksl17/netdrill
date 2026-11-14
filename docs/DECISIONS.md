@@ -2,6 +2,87 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-11-14 — Phase 9: drills, more explainers, v2.0 tags (overnight, Joseph's full go-ahead)
+
+Joseph went to sleep and said: do everything, decide yourself, don't ask. These are the choices
+made without him; each can be changed after his check.
+
+**D-QA-11 · While an activity has unsolved questions, a session asks only those, each once.**
+Joseph saw 18/23 on the Quiz card (5 left) but the session counted 1/20: it filled up with
+solved questions and parameter repeats (D-UX-05). Now the count on the card and the session
+agree: 5 left → 5 questions (plus wrong ones again at the end, D-UX-01). Once every question of
+the activity is solved, sessions are normal reviews of the chosen length. Library "Practise this
+command" is unchanged.
+
+**D-P9-02 · Subnetting drill: generated, no IOS, method shown after every answer.**
+Practice → Quick drills → Subnetting. Ten questions a round, ten kinds (network, broadcast,
+first and last host, usable hosts, prefix → mask, mask → prefix, wildcard, smallest subnet for N
+hosts, same subnet yes/no), three levels by where the boundary falls (/24–/30, /16–/23,
+/8–/15). Addresses come from the private ranges. After each answer the block-size method is
+shown step by step; a cheat sheet (mask values and block sizes) is on the start screen. /31 and
+/32 are left out. Tests recompute every generated answer independently. The best score per level
+is kept on the device.
+
+**D-P9-03 · Port number flash cards: two-way, self-graded, FSRS.**
+Practice → Quick drills → Port numbers. 27 well-known ports (FTP 20/21 … RDP 3389, IANA
+numbers, transport noted), each as two cards (service → port, port → service). Tap to flip,
+then "I knew it" (FSRS Good) or "I didn't know" (Again). A round is everything due plus up to 8
+new cards; a missed card comes back 4 cards later (at most twice). When nothing is due or new,
+"Keep going" runs the whole deck again (Joseph wanted an endless loop). The reviews are kept in
+the device's key-value table, not the attempt log, so they do not mix with question statistics
+and are not synced; "Erase progress" removes them too. The buttons are in English like the rest
+of the app (Joseph's idea said Bildim / Bilemedim).
+
+**D-P9-04 · Two more explainers: STP root bridge and port roles, OSPF neighbor states.**
+Same player as D-P9-01, each explainer kind with its own picture. STP: three switches, bridge
+ID = priority + MAC, lowest wins, root ports by cost (1 Gbps = 4), designated by tie-break on
+bridge ID, the blocked port, then `spanning-tree vlan 1 priority 4096` on SW3 (shown as 4097)
+takes over (preemptive, unlike the OSPF DR) and a quick check on the new blocked port. OSPF
+neighbors: Down → Init → 2-Way → ExStart (higher router ID is master) → Exchange (DBD, MTU
+mismatch sticks here) → Loading (LSR/LSU/LSAck) → Full, with what must match in Hellos, and a
+quick check on a Hello timer mismatch (`ip ospf hello-interval 5`). Both commands are already in
+the content. Tests check the STP roles against the 802.1D rules.
+
+**D-P9-05 · CCNA 200-301 v2.0 exam codes on every topic.**
+From Cisco's v2.0 exam topics PDF (the exam starts 3 Feb 2027). The schema allows top-level
+codes only (`2.1`, not `2.1.c`), so sub-points map to their parent. The topic page shows both
+versions; RIP, EIGRP and NTP have no v2.0 topic and say "Not in CCNA v2.0". v2.0 adds topics
+NetDrill does not cover yet: wireless, virtualization, OSPFv3, VRRP status, SFTP/SCP, IPsec VPNs,
+storm control, RA guard, Ansible and AI in network operations. Writing them needs Packet Tracer
+checks, so they are proposed to Joseph, not written overnight.
+
+**D-P9-06 · Wireless principles as a concept quiz.**
+The one v2.0 gap that needs no IOS commands (v1.1 1.11, v2.0 1.5): 8 fact atoms (2.4/5/6 GHz
+bands, channels 1/6/11, SSID/BSSID/BSS/ESS, WPA/WPA2/WPA3, interference, RSSI/SNR,
+autonomous and lightweight APs, 802.11 standards) and 19 Quiz questions (MCQ, multi-select, matching). No Commands mode, so nothing
+needs a Packet Tracer check. Status `review`, like the other content.
+
+**D-P9-07 · Turkish explanations: a Profile setting, Learn cards first.**
+Profile → Learning → **Explanations: English / Türkçe** (`explainLang`, synced with the account).
+Only the localisable fields of spec §4.8 change; stems, options, commands, outputs and the UI stay
+English. The Turkish text sits next to the English one in the same field (`{ "en": …, "tr": … }`),
+which the schema already allowed, instead of separate `content/i18n/` packs: one file to edit, and
+`content:check` sees both. All 397 Learn cards (purpose, anatomy, default, watch out, look for) are
+translated, with technical terms kept in English (Joseph's preference, spec §4.8). A text with no
+translation yet shows the English one with a small **EN** badge. A test checks that every Learn
+card has a Turkish text with the same `code` spans.
+Addendum (same night): every answer explanation (1,004 published questions), every hint, every
+wrong-option feedback and every misconception message is translated too. A second test checks
+each one exists and keeps the English text's `code` spans and `{param}` placeholders. Draft
+questions stay English until they are verified.
+
+**D-P9-08 · The CCNA v2.0 gaps as concept quizzes; commands stay draft.**
+Five new topics: Virtualization (v1.1 1.12, v2.0 1.2), IPsec and VPNs (5.5 / 4.5), Storm control
+and RA guard (v2.0 4.7), Network management and automation (v1.1 6.x, v2.0 5.3 and 5.5) and AI in
+network operations (v2.0 5.1 and 5.2). New facts in existing topics: OSPFv3 (ospf), VRRP states
+(fhrp), SCP and SFTP (ssh). 27 fact atoms (with Turkish text) and about 70 questions. Questions
+about concepts are `review`, like the rest of the content. The five questions whose answer is an
+IOS command (OSPFv3 interface command and router ID, `show vrrp brief`, `ip scp server enable`,
+`storm-control broadcast level`) are `draft`, so the app does not show them, and wait in
+docs/VERIFY.md (V-500 … V-504). No new typed-command practice: that needs grammar for the engine
+and Packet Tracer checks first. A topic page says "Exam v2.0: … (new in v2.0)" when the topic has
+no v1.1 code.
+
 ## 2026-11-07 — Phase 9: explainer pilot
 
 **D-P9-01 · Step-by-step explainers, piloted with the OSPF DR/BDR election.**

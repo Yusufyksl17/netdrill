@@ -36,17 +36,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "CDP is Cisco-proprietary."
+        "en": "CDP is Cisco-proprietary.",
+        "tr": "CDP Cisco'ya özeldir."
       },
       "c": {
-        "en": "VTP shares VLANs between Cisco switches."
+        "en": "VTP shares VLANs between Cisco switches.",
+        "tr": "VTP Cisco switch'leri arasında VLAN paylaşır."
       },
       "d": {
-        "en": "DTP negotiates trunks between Cisco switches."
+        "en": "DTP negotiates trunks between Cisco switches.",
+        "tr": "DTP Cisco switch'leri arasında trunk müzakere eder."
       }
     },
     "explanation": {
-      "en": "LLDP (IEEE 802.1AB) is vendor-neutral. CDP is Cisco-proprietary."
+      "en": "LLDP (IEEE 802.1AB) is vendor-neutral. CDP is Cisco-proprietary.",
+      "tr": "LLDP (IEEE 802.1AB) vendor-neutral'dır. CDP Cisco'ya özeldir."
     },
     "status": "review"
   },
@@ -87,17 +91,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "LLDP runs on access ports too."
+        "en": "LLDP runs on access ports too.",
+        "tr": "LLDP access port'larda da çalışır."
       },
       "c": {
-        "en": "LLDP is Layer 2; no IP is needed."
+        "en": "LLDP is Layer 2; no IP is needed.",
+        "tr": "LLDP Layer 2'dir; IP gerekmez."
       },
       "d": {
-        "en": "The protocols are independent."
+        "en": "The protocols are independent.",
+        "tr": "Protokoller birbirinden bağımsızdır."
       }
     },
     "explanation": {
-      "en": "Cisco devices ship with CDP on and LLDP off. lldp run turns it on."
+      "en": "Cisco devices ship with CDP on and LLDP off. lldp run turns it on.",
+      "tr": "Cisco cihazlar CDP açık, LLDP kapalı gelir. lldp run onu açar."
     },
     "status": "review"
   },
@@ -138,17 +146,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "60 s is how often CDP sends."
+        "en": "60 s is how often CDP sends.",
+        "tr": "60 s CDP'nin ne sıklıkla gönderdiğidir."
       },
       "c": {
-        "en": "120 s is the LLDP holdtime."
+        "en": "120 s is the LLDP holdtime.",
+        "tr": "120 s LLDP holdtime'ıdır."
       },
       "d": {
-        "en": "30 s is the LLDP timer."
+        "en": "30 s is the LLDP timer.",
+        "tr": "30 s LLDP timer'ıdır."
       }
     },
     "explanation": {
-      "en": "CDP sends every 60 seconds and keeps a neighbor for a holdtime of 180 seconds."
+      "en": "CDP sends every 60 seconds and keeps a neighbor for a holdtime of 180 seconds.",
+      "tr": "CDP 60 saniyede bir gönderir ve bir komşuyu 180 saniyelik holdtime boyunca tutar."
     },
     "status": "review"
   },
@@ -189,17 +201,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "CDP does not affect routing."
+        "en": "CDP does not affect routing.",
+        "tr": "CDP routing'i etkilemez."
       },
       "c": {
-        "en": "CDP traffic is tiny."
+        "en": "CDP traffic is tiny.",
+        "tr": "CDP trafiği çok küçüktür."
       },
       "d": {
-        "en": "CDP has nothing to do with OSPF."
+        "en": "CDP has nothing to do with OSPF.",
+        "tr": "CDP'nin OSPF ile ilgisi yok."
       }
     },
     "explanation": {
-      "en": "CDP advertises details an attacker can use. \"no cdp enable\" on G0/1 stops it there while CDP keeps working inside."
+      "en": "CDP advertises details an attacker can use. \"no cdp enable\" on G0/1 stops it there while CDP keeps working inside.",
+      "tr": "CDP, saldırganın kullanabileceği detaylar yayınlar. G0/1'de \"no cdp enable\" orada durdurur, CDP içeride çalışmaya devam eder."
     },
     "status": "review"
   },
@@ -240,17 +256,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "This lists your own interfaces running CDP."
+        "en": "This lists your own interfaces running CDP.",
+        "tr": "Bu, CDP çalıştıran kendi interface'lerini listeler."
       },
       "c": {
-        "en": "This shows the timers."
+        "en": "This shows the timers.",
+        "tr": "Bu timer'ları gösterir."
       },
       "d": {
-        "en": "This shows your own addresses, not R2's."
+        "en": "This shows your own addresses, not R2's.",
+        "tr": "Bu R2'nin değil, senin kendi adreslerini gösterir."
       }
     },
     "explanation": {
-      "en": "The detail form (or show cdp entry R2) adds the neighbor's IP address and IOS version."
+      "en": "The detail form (or show cdp entry R2) adds the neighbor's IP address and IOS version.",
+      "tr": "detail formu (veya show cdp entry R2) komşunun IP adresini ve IOS versiyonunu ekler."
     },
     "status": "review"
   },
@@ -291,17 +311,21 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "That is Local Intrfce."
+        "en": "That is Local Intrfce.",
+        "tr": "Bu Local Intrfce."
       },
       "c": {
-        "en": "CDP does not show the VLAN here."
+        "en": "CDP does not show the VLAN here.",
+        "tr": "CDP burada VLAN'ı göstermez."
       },
       "d": {
-        "en": "It is the connected port."
+        "en": "It is the connected port.",
+        "tr": "Bağlı olan port'tur."
       }
     },
     "explanation": {
-      "en": "Local Intrfce is your own port; Port ID is the port on the neighbor. Together they tell you both ends of the cable."
+      "en": "Local Intrfce is your own port; Port ID is the port on the neighbor. Together they tell you both ends of the cable.",
+      "tr": "Local Intrfce senin kendi port'un; Port ID komşudaki port. Birlikte kablonun iki ucunu söylerler."
     },
     "status": "review"
   },
@@ -341,7 +365,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "cdp run is the global switch; cdp enable is per interface."
+      "en": "cdp run is the global switch; cdp enable is per interface.",
+      "tr": "cdp run global anahtar; cdp enable interface bazında."
     },
     "status": "review"
   }

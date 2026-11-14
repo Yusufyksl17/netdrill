@@ -41,14 +41,17 @@
     "correct": ["b", "c"],
     "optionFeedback": {
       "a": {
-        "en": "The process ID is locally significant; neighbors may use different process IDs."
+        "en": "The process ID is locally significant; neighbors may use different process IDs.",
+        "tr": "Process ID local olarak anlamlıdır; komşular farklı process ID'ler kullanabilir."
       }
     },
     "hint": {
-      "en": "Think about what an OSPF hello packet carries."
+      "en": "Think about what an OSPF hello packet carries.",
+      "tr": "Bir OSPF hello paketinin neler taşıdığını düşün."
     },
     "explanation": {
-      "en": "Hello packets carry the area ID and the hello/dead intervals; both must match for the routers to become neighbors. Process ID, hostname and description are local only."
+      "en": "Hello packets carry the area ID and the hello/dead intervals; both must match for the routers to become neighbors. Process ID, hostname and description are local only.",
+      "tr": "Hello paketleri area ID'yi ve hello/dead interval'larını taşır; router'ların komşu olması için ikisi de eşleşmelidir. Process ID, hostname ve description sadece yereldir."
     },
     "misconceptions": ["M-OSPF-PID-MATCH"],
     "status": "review"

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "vpn.esp-ah.match.101",
+    "rev": 1,
+    "type": "match",
+    "topicId": "vpn",
+    "atoms": ["vpn.esp-ah"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "5.5"
+      },
+      {
+        "version": "v2.0",
+        "code": "4.5"
+      }
+    ],
+    "stem": "Match each protocol with its number or port.",
+    "pairs": [
+      {
+        "left": "ESP",
+        "right": "IP protocol 50"
+      },
+      {
+        "left": "AH",
+        "right": "IP protocol 51"
+      },
+      {
+        "left": "GRE",
+        "right": "IP protocol 47"
+      },
+      {
+        "left": "IKE",
+        "right": "UDP 500"
+      }
+    ],
+    "explanation": {
+      "en": "ESP 50 and AH 51 are IP protocol numbers, as is GRE 47; IKE runs over UDP 500 (4500 with NAT-T).",
+      "tr": "ESP 50 ve AH 51, GRE 47 gibi IP protocol numaralarıdır; IKE UDP 500 üzerinde çalışır (NAT-T ile 4500)."
+    },
+    "status": "review"
+  }
+]

@@ -42,7 +42,8 @@
     "blockOrder": "any",
     "distractors": ["logging trap debugging"],
     "explanation": {
-      "en": "The three global commands can go in any order."
+      "en": "The three global commands can go in any order.",
+      "tr": "Üç global komut herhangi bir sırayla girilebilir."
     },
     "status": "review"
   }

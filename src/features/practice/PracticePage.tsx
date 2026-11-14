@@ -1,4 +1,4 @@
-import { ChevronRight, Lock, PlayCircle } from 'lucide-react';
+import { Binary, ChevronRight, Hash, Lock, PlayCircle } from 'lucide-react';
 import { Link } from 'react-router';
 import { solvedQuestions } from '@/core/stats/stats';
 import { useAttempts } from '@/data/db';
@@ -6,6 +6,21 @@ import { practiceContent } from '@/data/practice';
 import { explainersForTopic } from '@/features/explainers/explainers';
 import { DOMAIN_COLOR } from './domain';
 import { Ring } from './ui';
+
+const DRILLS = [
+  {
+    to: '/drill/subnetting',
+    title: 'Subnetting',
+    text: 'Network, broadcast, hosts, masks',
+    icon: Binary,
+  },
+  {
+    to: '/drill/ports',
+    title: 'Port numbers',
+    text: 'Flash cards: SSH 22, HTTPS 443…',
+    icon: Hash,
+  },
+];
 
 /** Topic grid (spec §7.1 Practice). Topics without questions yet are listed as coming. */
 export function PracticePage() {
@@ -20,6 +35,29 @@ export function PracticePage() {
       <h1 id="page-title" className="text-2xl font-semibold tracking-tight">
         Practice
       </h1>
+      <section aria-labelledby="drills-title" className="space-y-2">
+        <h2 id="drills-title" className="font-semibold">
+          Quick drills
+        </h2>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {DRILLS.map(({ to, title, text, icon: Icon }) => (
+            <li key={to} className="flex">
+              <Link
+                to={to}
+                className="flex w-full items-center gap-4 rounded-2xl border-2 border-b-4 bg-surface p-4 transition-colors duration-150 hover:border-accent"
+              >
+                <Icon className="size-8 shrink-0 text-accent" aria-hidden="true" />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-semibold">{title}</span>
+                  <span className="block text-sm text-muted">{text}</span>
+                </span>
+                <ChevronRight className="size-5 text-muted" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <h2 className="font-semibold">Topics</h2>
       <ul className="grid gap-3 sm:grid-cols-2">
         {ready.map((t) => {
           const questions = content.byTopic.get(t.id)!;

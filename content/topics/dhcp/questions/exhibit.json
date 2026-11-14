@@ -112,10 +112,12 @@
       }
     ],
     "hint": {
-      "en": "The server starts at the lowest free address that is not excluded."
+      "en": "The server starts at the lowest free address that is not excluded.",
+      "tr": "Server, exclude edilmemiş en düşük boş adresten başlar."
     },
     "explanation": {
-      "en": "Three bindings, starting at .11 because the first ten addresses are excluded; each expires one day after it was given, the default lease."
+      "en": "Three bindings, starting at .11 because the first ten addresses are excluded; each expires one day after it was given, the default lease.",
+      "tr": "Üç binding var, .11'den başlıyor çünkü ilk on adres exclude edilmiş; her biri verildikten bir gün sonra biter, bu default lease'dir."
     },
     "status": "review"
   }

@@ -40,7 +40,8 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "shutdown err-disables the port, logs and counts the violation."
+      "en": "shutdown err-disables the port, logs and counts the violation.",
+      "tr": "shutdown port'u err-disable eder, violation'ı log'lar ve sayar."
     },
     "status": "review"
   },
@@ -88,7 +89,8 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "The interface view shows counts and the last address; the address view lists every secure MAC."
+      "en": "The interface view shows counts and the last address; the address view lists every secure MAC.",
+      "tr": "Interface görünümü sayıları ve son adresi gösterir; address görünümü her secure MAC'i listeler."
     },
     "status": "review"
   }

@@ -35,7 +35,8 @@
     ],
     "extraRight": ["Trust DHCP offers"],
     "explanation": {
-      "en": "vlan turns it on, trust skips, limit rate guards, validate adds checks."
+      "en": "vlan turns it on, trust skips, limit rate guards, validate adds checks.",
+      "tr": "vlan açar, trust atlatır, limit rate korur, validate kontrol ekler."
     },
     "status": "review"
   }

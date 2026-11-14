@@ -35,7 +35,8 @@
       }
     },
     "explanation": {
-      "en": "ip arp inspection vlan <list>."
+      "en": "ip arp inspection vlan <list>.",
+      "tr": "ip arp inspection vlan <list>."
     },
     "status": "review"
   },
@@ -70,7 +71,8 @@
       }
     },
     "explanation": {
-      "en": "Trust the uplink."
+      "en": "Trust the uplink.",
+      "tr": "Uplink'e trust ver."
     },
     "status": "review"
   }

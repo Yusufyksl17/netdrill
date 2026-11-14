@@ -8,20 +8,40 @@
     "level": 2,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
-    "params": { "vid": { "kind": "vlanId", "min": 2, "max": 254 } },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 254
+      }
+    },
     "stem": "Make R1 the gateway 192.168.{vid}.1/24 for VLAN {vid} on G0/0.",
-    "context": { "device": "R1", "mode": "global", "prompt": "R1(config)#", "model": "isr2911" },
+    "context": {
+      "device": "R1",
+      "mode": "global",
+      "prompt": "R1(config)#",
+      "model": "isr2911"
+    },
     "template": [
       "interface g0/0.{vid}",
       "encapsulation {{1}} {vid}",
       "ip address 192.168.{vid}.1 255.255.255.0"
     ],
     "blanks": {
-      "1": { "accept": ["dot1q"], "choices": ["dot1q", "isl", "trunk", "vlan"] }
+      "1": {
+        "accept": ["dot1q"],
+        "choices": ["dot1q", "isl", "trunk", "vlan"]
+      }
     },
     "explanation": {
-      "en": "'encapsulation dot1q {vid}' ties the subinterface to VLAN {vid}'s 802.1Q tag and must come before the IP address. Verify with 'show vlans'."
+      "en": "'encapsulation dot1q {vid}' ties the subinterface to VLAN {vid}'s 802.1Q tag and must come before the IP address. Verify with 'show vlans'.",
+      "tr": "'encapsulation dot1q {vid}' subinterface'i VLAN {vid}'in 802.1Q tag'ine bağlar ve IP adresinden önce gelmelidir. 'show vlans' ile doğrula."
     },
     "misconceptions": ["M-SUBIF-IP-BEFORE-ENCAP"],
     "status": "review"
@@ -35,10 +55,26 @@
     "level": 2,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
-    "params": { "vid": { "kind": "vlanId", "min": 2, "max": 254 } },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "vid": {
+        "kind": "vlanId",
+        "min": 2,
+        "max": 254
+      }
+    },
     "stem": "On multilayer switch SW1, turn on routing and make 192.168.{vid}.1/24 the gateway for VLAN {vid}.",
-    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c3560" },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c3560"
+    },
     "template": [
       "ip {{1}}",
       "interface {{2}} {vid}",
@@ -46,11 +82,18 @@
       "no shutdown"
     ],
     "blanks": {
-      "1": { "accept": ["routing"], "choices": ["routing", "forward", "route", "enable"] },
-      "2": { "accept": ["vlan"], "choices": ["vlan", "svi", "routed", "loopback"] }
+      "1": {
+        "accept": ["routing"],
+        "choices": ["routing", "forward", "route", "enable"]
+      },
+      "2": {
+        "accept": ["vlan"],
+        "choices": ["vlan", "svi", "routed", "loopback"]
+      }
     },
     "explanation": {
-      "en": "'ip routing' enables routing on the switch, and 'interface vlan {vid}' creates the SVI that acts as the VLAN's gateway. Verify with 'show ip route'."
+      "en": "'ip routing' enables routing on the switch, and 'interface vlan {vid}' creates the SVI that acts as the VLAN's gateway. Verify with 'show ip route'.",
+      "tr": "'ip routing' switch'te routing'i açar, 'interface vlan {vid}' VLAN'ın gateway'i olan SVI'ı oluşturur. 'show ip route' ile doğrula."
     },
     "misconceptions": ["M-IP-ROUTING-MISSING"],
     "status": "review"
@@ -64,15 +107,29 @@
     "level": 2,
     "skill": "config",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "stem": "Make G0/2 on SW1 (a 3560) a routed uplink with address 10.0.0.1/30.",
-    "context": { "device": "SW1", "mode": "global", "prompt": "SW1(config)#", "model": "c3560" },
+    "context": {
+      "device": "SW1",
+      "mode": "global",
+      "prompt": "SW1(config)#",
+      "model": "c3560"
+    },
     "template": ["interface g0/2", "no {{1}}", "ip address 10.0.0.1 255.255.255.252"],
     "blanks": {
-      "1": { "accept": ["switchport"], "choices": ["switchport", "shutdown", "trunk", "vlan"] }
+      "1": {
+        "accept": ["switchport"],
+        "choices": ["switchport", "shutdown", "trunk", "vlan"]
+      }
     },
     "explanation": {
-      "en": "'no switchport' makes the port layer 3 so it can take an IP address. Check with 'show ip interface brief'."
+      "en": "'no switchport' makes the port layer 3 so it can take an IP address. Check with 'show ip interface brief'.",
+      "tr": "'no switchport' portu layer 3 yapar, böylece IP adresi alabilir. 'show ip interface brief' ile kontrol et."
     },
     "status": "review"
   },
@@ -85,8 +142,18 @@
     "level": 2,
     "skill": "config",
     "difficulty": 3,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
-    "params": { "nat": { "kind": "choice", "values": ["99", "999", "100", "500"] } },
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "params": {
+      "nat": {
+        "kind": "choice",
+        "values": ["99", "999", "100", "500"]
+      }
+    },
     "stem": "The switch trunk's native VLAN is {nat}. Make this subinterface handle that untagged VLAN.",
     "context": {
       "device": "R1",
@@ -96,9 +163,14 @@
     },
     "template": ["encapsulation dot1q {nat} {{1}}"],
     "blanks": {
-      "1": { "accept": ["native"], "choices": ["native", "untagged", "default", "access"] }
+      "1": {
+        "accept": ["native"],
+        "choices": ["native", "untagged", "default", "access"]
+      }
     },
-    "hint": { "en": "The keyword matches the switch's 'switchport trunk … vlan' command." },
+    "hint": {
+      "en": "The keyword matches the switch's 'switchport trunk … vlan' command."
+    },
     "explanation": {
       "en": "'native' makes the subinterface send and receive the native VLAN's frames untagged, as the switch does. Check with 'show vlans'."
     },
@@ -114,16 +186,33 @@
     "level": 2,
     "skill": "verify",
     "difficulty": 2,
-    "examRefs": [{ "version": "v1.1", "code": "2.1" }],
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
     "stem": "On router R1, check which VLAN each subinterface serves, then check the connected routes.",
-    "context": { "device": "R1", "mode": "priv-exec", "prompt": "R1#", "model": "isr2911" },
+    "context": {
+      "device": "R1",
+      "mode": "priv-exec",
+      "prompt": "R1#",
+      "model": "isr2911"
+    },
     "template": ["show {{1}}", "show ip {{2}}"],
     "blanks": {
-      "1": { "accept": ["vlans"], "choices": ["vlans", "vlan brief", "trunk", "subinterfaces"] },
-      "2": { "accept": ["route"], "choices": ["route", "routing", "protocols", "vlan"] }
+      "1": {
+        "accept": ["vlans"],
+        "choices": ["vlans", "vlan brief", "trunk", "subinterfaces"]
+      },
+      "2": {
+        "accept": ["route"],
+        "choices": ["route", "routing", "protocols", "vlan"]
+      }
     },
     "explanation": {
-      "en": "Routers use 'show vlans' (switches use 'show vlan brief'); 'show ip route' should list a C and an L route per VLAN subnet."
+      "en": "Routers use 'show vlans' (switches use 'show vlan brief'); 'show ip route' should list a C and an L route per VLAN subnet.",
+      "tr": "Router'lar 'show vlans' kullanır (switch'ler 'show vlan brief'); 'show ip route' her VLAN subnet'i için bir C ve bir L route listelemeli."
     },
     "status": "review"
   }

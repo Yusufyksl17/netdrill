@@ -19,6 +19,8 @@ export interface SessionCandidate {
   varies?: boolean;
   /** Atoms typed on the way to the answer (`router ospf 1`), taught before it (D-QA-08). */
   needs?: string[];
+  /** Answered right at least once: counts as solved on the topic page. */
+  solved?: boolean;
 }
 
 export interface SessionItem {
@@ -122,17 +124,22 @@ export function teachFirst<T extends { atoms: string[]; needs?: string[] }>(item
  * values; the others are asked once. A template is asked at most SESSION_MAX_REPEATS times, never
  * close to itself (D-QA-07), so a small pool gives a shorter session. A question that practises a
  * command comes before the questions that need it on the way to their answer (D-QA-08).
+ * While an activity still has unsolved questions, a session asks only those, each once, so the
+ * counter matches "N left" on the topic page (D-QA-11); once all are solved it reviews them all.
  */
 export function buildSession(candidates: SessionCandidate[], opts: BuildOptions): SessionItem[] {
   const rng = createRng(opts.seed);
-  const pool = candidates.filter(
+  const all = candidates.filter(
     (c) =>
       (!opts.atom || c.atoms.includes(opts.atom)) && (!opts.types || opts.types.includes(c.type)),
   );
+  const unsolved = opts.atom ? [] : all.filter((c) => c.solved === false);
+  const pool = unsolved.length > 0 ? unsolved : all;
+  const maxRounds = unsolved.length > 0 ? 1 : SESSION_MAX_REPEATS;
   if (pool.length === 0 || opts.length <= 0) return [];
 
   const picked: (SessionCandidate & { round: number })[] = [];
-  for (let round = 0; picked.length < opts.length && round < SESSION_MAX_REPEATS; round++) {
+  for (let round = 0; picked.length < opts.length && round < maxRounds; round++) {
     // Repeat rounds only use templates that show new values; an identical question is no practice.
     const roundPool = round === 0 ? pool : pool.filter((c) => c.varies !== false);
     if (roundPool.length === 0) break;

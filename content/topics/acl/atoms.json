@@ -8,37 +8,43 @@
     "example": "access-list 10 permit 192.168.10.0 0.0.0.255",
     "title": "Create a numbered standard ACL entry",
     "purpose": {
-      "en": "Adds a permit or deny line to a standard ACL. Standard ACLs match the source address only."
+      "en": "Adds a permit or deny line to a standard ACL. Standard ACLs match the source address only.",
+      "tr": "Standard bir ACL'e permit veya deny satırı ekler. Standard ACL'ler sadece kaynak adresi eşler."
     },
     "anatomy": [
       {
         "token": "10",
         "meaning": {
-          "en": "ACL number: 1–99 (or 1300–1999) = standard"
+          "en": "ACL number: 1–99 (or 1300–1999) = standard",
+          "tr": "ACL numarası: 1–99 (veya 1300–1999) = standard"
         }
       },
       {
         "token": "192.168.10.0 0.0.0.255",
         "meaning": {
-          "en": "Source network and wildcard mask"
+          "en": "Source network and wildcard mask",
+          "tr": "Kaynak network ve wildcard mask"
         }
       },
       {
         "token": "host 10.0.0.5",
         "meaning": {
-          "en": "One address (same as 10.0.0.5 0.0.0.0)"
+          "en": "One address (same as 10.0.0.5 0.0.0.0)",
+          "tr": "Tek bir adres (10.0.0.5 0.0.0.0 ile aynı)"
         }
       },
       {
         "token": "any",
         "meaning": {
-          "en": "Every address (0.0.0.0 255.255.255.255)"
+          "en": "Every address (0.0.0.0 255.255.255.255)",
+          "tr": "Her adres (0.0.0.0 255.255.255.255)"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "New lines are added at the end. Every ACL ends with an invisible deny any."
+        "en": "New lines are added at the end. Every ACL ends with an invisible deny any.",
+        "tr": "Yeni satırlar sona eklenir. Her ACL görünmez bir deny any ile biter."
       }
     ],
     "verifyWith": ["acl.show-access-lists"],
@@ -58,37 +64,43 @@
     "example": "access-list 110 deny tcp 192.168.20.0 0.0.0.255 host 10.0.0.80 eq www",
     "title": "Create a numbered extended ACL entry",
     "purpose": {
-      "en": "Adds a line to an extended ACL, which can match protocol, source, destination and port."
+      "en": "Adds a line to an extended ACL, which can match protocol, source, destination and port.",
+      "tr": "Extended bir ACL'e satır ekler; protokol, kaynak, hedef ve port eşleyebilir."
     },
     "anatomy": [
       {
         "token": "110",
         "meaning": {
-          "en": "ACL number: 100–199 (or 2000–2699) = extended"
+          "en": "ACL number: 100–199 (or 2000–2699) = extended",
+          "tr": "ACL numarası: 100–199 (veya 2000–2699) = extended"
         }
       },
       {
         "token": "tcp",
         "meaning": {
-          "en": "Protocol: ip, tcp, udp, icmp …"
+          "en": "Protocol: ip, tcp, udp, icmp …",
+          "tr": "Protokol: ip, tcp, udp, icmp …"
         }
       },
       {
         "token": "192.168.20.0 0.0.0.255",
         "meaning": {
-          "en": "Source"
+          "en": "Source",
+          "tr": "Kaynak"
         }
       },
       {
         "token": "host 10.0.0.80",
         "meaning": {
-          "en": "Destination"
+          "en": "Destination",
+          "tr": "Hedef"
         }
       },
       {
         "token": "eq www",
         "meaning": {
-          "en": "Destination port 80 (only with tcp or udp)"
+          "en": "Destination port 80 (only with tcp or udp)",
+          "tr": "Hedef port 80 (sadece tcp veya udp ile)"
         }
       }
     ],
@@ -109,7 +121,8 @@
     "example": "ip access-list standard MGMT",
     "title": "Create a named standard ACL",
     "purpose": {
-      "en": "Creates a standard ACL with a name and enters its mode, where lines can be added, numbered and removed one by one."
+      "en": "Creates a standard ACL with a name and enters its mode, where lines can be added, numbered and removed one by one.",
+      "tr": "İsimli bir standard ACL oluşturur ve onun moduna girer; burada satırlar tek tek eklenebilir, numaralandırılabilir ve silinebilir."
     },
     "verifyWith": ["acl.show-access-lists"],
     "examRefs": [
@@ -128,7 +141,8 @@
     "example": "ip access-list extended WEB-ONLY",
     "title": "Create a named extended ACL",
     "purpose": {
-      "en": "Creates an extended ACL with a name and enters its mode."
+      "en": "Creates an extended ACL with a name and enters its mode.",
+      "tr": "İsimli bir extended ACL oluşturur ve onun moduna girer."
     },
     "verifyWith": ["acl.show-access-lists"],
     "examRefs": [
@@ -147,13 +161,15 @@
     "example": "15 deny host 192.168.10.66",
     "title": "Add or remove a line in a named ACL",
     "purpose": {
-      "en": "In a named ACL's mode, a line can start with a sequence number to place it; \"no <seq>\" deletes one line."
+      "en": "In a named ACL's mode, a line can start with a sequence number to place it; \"no <seq>\" deletes one line.",
+      "tr": "İsimli bir ACL'in modunda, bir satır yerini belirlemek için bir sequence numarasıyla başlayabilir; \"no <seq>\" tek bir satırı siler."
     },
     "anatomy": [
       {
         "token": "15",
         "meaning": {
-          "en": "Sequence number: lines are kept in this order (10, 20, 30 … by default)"
+          "en": "Sequence number: lines are kept in this order (10, 20, 30 … by default)",
+          "tr": "Sequence numarası: satırlar bu sırayla tutulur (varsayılan 10, 20, 30 …)"
         }
       }
     ],
@@ -174,25 +190,29 @@
     "example": "ip access-group 10 out",
     "title": "Apply an ACL to an interface",
     "purpose": {
-      "en": "Filters packets entering (in) or leaving (out) the interface with the ACL."
+      "en": "Filters packets entering (in) or leaving (out) the interface with the ACL.",
+      "tr": "Interface'e giren (in) veya çıkan (out) paketleri ACL ile filtreler."
     },
     "anatomy": [
       {
         "token": "in",
         "meaning": {
-          "en": "Packets arriving on this interface, before routing"
+          "en": "Packets arriving on this interface, before routing",
+          "tr": "Bu interface'e gelen paketler, routing'den önce"
         }
       },
       {
         "token": "out",
         "meaning": {
-          "en": "Packets leaving through it, after routing"
+          "en": "Packets leaving through it, after routing",
+          "tr": "Buradan çıkan paketler, routing'den sonra"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "One ACL per interface, per direction, per protocol (IPv4)."
+        "en": "One ACL per interface, per direction, per protocol (IPv4).",
+        "tr": "Interface başına, yön başına, protokol başına (IPv4) bir ACL."
       }
     ],
     "verifyWith": ["interfaces-ipv4.show-ip-interface"],
@@ -212,7 +232,8 @@
     "example": "access-list 10 remark Admin PCs only",
     "title": "Add a comment to an ACL",
     "purpose": {
-      "en": "Adds a remark line that documents the ACL; it does not match anything."
+      "en": "Adds a remark line that documents the ACL; it does not match anything.",
+      "tr": "ACL'i belgeleyen bir açıklama (remark) satırı ekler; hiçbir şeyle eşleşmez."
     },
     "verifyWith": ["acl.show-access-lists"],
     "examRefs": [
@@ -231,10 +252,12 @@
     "example": "show access-lists",
     "title": "Show the ACLs",
     "purpose": {
-      "en": "Lists every ACL with its lines, sequence numbers and how many packets each line matched."
+      "en": "Lists every ACL with its lines, sequence numbers and how many packets each line matched.",
+      "tr": "Her ACL'i satırları, sequence numaraları ve her satırın kaç paketle eşleştiğiyle listeler."
     },
     "lookFor": {
-      "en": "\"Standard/Extended IP access list …\", each line with its sequence number and \"(N matches)\"."
+      "en": "\"Standard/Extended IP access list …\", each line with its sequence number and \"(N matches)\".",
+      "tr": "\"Standard/Extended IP access list …\", sequence numarası ve \"(N matches)\" ile her satır."
     },
     "examRefs": [
       {
@@ -249,7 +272,8 @@
     "kind": "fact",
     "title": "Wildcard masks",
     "purpose": {
-      "en": "In a wildcard mask, 0 bits must match and 1 bits are ignored. It is the inverse of the subnet mask: /24 → 0.0.0.255, /26 → 0.0.0.63, /30 → 0.0.0.3."
+      "en": "In a wildcard mask, 0 bits must match and 1 bits are ignored. It is the inverse of the subnet mask: /24 → 0.0.0.255, /26 → 0.0.0.63, /30 → 0.0.0.3.",
+      "tr": "Wildcard mask'ta 0 bitler eşleşmeli, 1 bitler önemsenmez. Subnet mask'ın tersidir: /24 → 0.0.0.255, /26 → 0.0.0.63, /30 → 0.0.0.3."
     },
     "examRefs": [
       {
@@ -264,7 +288,8 @@
     "kind": "fact",
     "title": "How an ACL is read",
     "purpose": {
-      "en": "Lines are checked top-down; the first line that matches decides and the rest are skipped. A packet that matches nothing hits the implicit deny any at the end."
+      "en": "Lines are checked top-down; the first line that matches decides and the rest are skipped. A packet that matches nothing hits the implicit deny any at the end.",
+      "tr": "Satırlar yukarıdan aşağıya kontrol edilir; eşleşen ilk satır karar verir ve kalanı atlanır. Hiçbir şeyle eşleşmeyen paket sondaki gizli (implicit) deny any'ye takılır."
     },
     "examRefs": [
       {
@@ -279,7 +304,8 @@
     "kind": "fact",
     "title": "Where to place an ACL",
     "purpose": {
-      "en": "Standard ACLs (source only) go close to the destination, so they do not block too much. Extended ACLs go close to the source, so unwanted traffic is dropped early."
+      "en": "Standard ACLs (source only) go close to the destination, so they do not block too much. Extended ACLs go close to the source, so unwanted traffic is dropped early.",
+      "tr": "Standard ACL'ler (sadece kaynak) hedefe yakın konur, böylece fazla trafik engellemezler. Extended ACL'ler kaynağa yakın konur, böylece istenmeyen trafik erkenden düşürülür."
     },
     "examRefs": [
       {
@@ -294,7 +320,8 @@
     "kind": "fact",
     "title": "ACL number ranges",
     "purpose": {
-      "en": "Standard: 1–99 and 1300–1999. Extended: 100–199 and 2000–2699."
+      "en": "Standard: 1–99 and 1300–1999. Extended: 100–199 and 2000–2699.",
+      "tr": "Standard: 1–99 ve 1300–1999. Extended: 100–199 ve 2000–2699."
     },
     "examRefs": [
       {

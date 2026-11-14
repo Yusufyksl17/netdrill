@@ -95,10 +95,12 @@
       }
     ],
     "hint": {
-      "en": "Local Intrfce is this switch; Port ID is the other end."
+      "en": "Local Intrfce is this switch; Port ID is the other end.",
+      "tr": "Local Intrfce bu switch; Port ID diğer uç."
     },
     "explanation": {
-      "en": "Local Intrfce is SW1's port and Port ID is the neighbor's. Holdtme counts down from 180; the entry expires when it reaches 0. show cdp entry R1 (or detail) adds the address."
+      "en": "Local Intrfce is SW1's port and Port ID is the neighbor's. Holdtme counts down from 180; the entry expires when it reaches 0. show cdp entry R1 (or detail) adds the address.",
+      "tr": "Local Intrfce SW1'in port'u, Port ID komşununkidir. Holdtme 180'den geri sayar; 0'a gelince kayıt silinir. show cdp entry R1 (veya detail) adresi de ekler."
     },
     "status": "review"
   }

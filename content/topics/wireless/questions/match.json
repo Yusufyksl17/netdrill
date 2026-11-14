@@ -1,0 +1,130 @@
+[
+  {
+    "id": "wireless.ssid-bss.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "wireless",
+    "atoms": ["wireless.ssid-bss"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "Match each term with its meaning.",
+    "pairs": [
+      {
+        "left": "SSID",
+        "right": "The network name"
+      },
+      {
+        "left": "BSSID",
+        "right": "MAC address of an AP radio"
+      },
+      {
+        "left": "ESS",
+        "right": "Several APs with the same SSID"
+      },
+      {
+        "left": "IBSS",
+        "right": "Clients connected without an AP"
+      }
+    ],
+    "explanation": {
+      "en": "BSS = one AP and its clients; ESS = several BSSs for roaming; IBSS = ad hoc.",
+      "tr": "BSS = bir AP ve client'ları; ESS = roaming için birden fazla BSS; IBSS = ad hoc."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.security.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "wireless",
+    "atoms": ["wireless.security"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "Match each security method with what it uses.",
+    "pairs": [
+      {
+        "left": "WEP",
+        "right": "RC4, broken"
+      },
+      {
+        "left": "WPA",
+        "right": "TKIP"
+      },
+      {
+        "left": "WPA2",
+        "right": "AES (CCMP)"
+      },
+      {
+        "left": "WPA3",
+        "right": "SAE instead of the PSK handshake"
+      }
+    ],
+    "explanation": {
+      "en": "Each generation replaced a weaker method: WEP → WPA (TKIP) → WPA2 (AES) → WPA3 (SAE).",
+      "tr": "Her nesil daha zayıf bir yöntemin yerini aldı: WEP → WPA (TKIP) → WPA2 (AES) → WPA3 (SAE)."
+    },
+    "status": "review"
+  },
+  {
+    "id": "wireless.standards.match.001",
+    "rev": 1,
+    "type": "match",
+    "topicId": "wireless",
+    "atoms": ["wireless.standards"],
+    "level": 1,
+    "skill": "concept",
+    "difficulty": 2,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "1.11"
+      },
+      {
+        "version": "v2.0",
+        "code": "1.5"
+      }
+    ],
+    "stem": "Match each standard with its Wi-Fi name.",
+    "pairs": [
+      {
+        "left": "802.11n",
+        "right": "Wi-Fi 4"
+      },
+      {
+        "left": "802.11ac",
+        "right": "Wi-Fi 5"
+      },
+      {
+        "left": "802.11ax",
+        "right": "Wi-Fi 6"
+      }
+    ],
+    "explanation": {
+      "en": "The Wi-Fi Alliance names: n = 4, ac = 5, ax = 6.",
+      "tr": "Wi-Fi Alliance isimleri: n = 4, ac = 5, ax = 6."
+    },
+    "status": "review"
+  }
+]

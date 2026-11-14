@@ -36,7 +36,8 @@
       }
     },
     "explanation": {
-      "en": "switchport port-security turns the feature on."
+      "en": "switchport port-security turns the feature on.",
+      "tr": "switchport port-security özelliği açar."
     },
     "status": "review"
   },
@@ -84,7 +85,8 @@
       }
     },
     "explanation": {
-      "en": "maximum sets the count; sticky learns and keeps the addresses."
+      "en": "maximum sets the count; sticky learns and keeps the addresses.",
+      "tr": "maximum sayıyı ayarlar; sticky adresleri öğrenir ve tutar."
     },
     "status": "review"
   },
@@ -119,7 +121,8 @@
       }
     },
     "explanation": {
-      "en": "restrict drops and logs; protect would not log."
+      "en": "restrict drops and logs; protect would not log.",
+      "tr": "restrict düşürür ve log'lar; protect log'lamazdı."
     },
     "status": "review"
   }

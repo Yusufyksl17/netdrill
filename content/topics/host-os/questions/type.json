@@ -27,7 +27,8 @@
       "alternatives": [["ipconfig /all"]]
     },
     "explanation": {
-      "en": "Plain ipconfig is enough for address, mask and gateway."
+      "en": "Plain ipconfig is enough for address, mask and gateway.",
+      "tr": "Adres, mask ve gateway için düz ipconfig yeterli."
     },
     "status": "review"
   },
@@ -58,7 +59,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "/all adds MAC, DHCP and DNS details."
+      "en": "/all adds MAC, DHCP and DNS details.",
+      "tr": "/all MAC, DHCP ve DNS detaylarını ekler."
     },
     "status": "review"
   },
@@ -89,7 +91,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ipconfig /renew requests an address."
+      "en": "ipconfig /renew requests an address.",
+      "tr": "ipconfig /renew bir adres ister."
     },
     "status": "review"
   },
@@ -120,7 +123,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "flushdns empties the cache."
+      "en": "flushdns empties the cache.",
+      "tr": "flushdns cache'i boşaltır."
     },
     "status": "review"
   },
@@ -151,7 +155,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "arp -a lists IP-to-MAC mappings."
+      "en": "arp -a lists IP-to-MAC mappings.",
+      "tr": "arp -a IP-MAC eşlemelerini listeler."
     },
     "status": "review"
   },
@@ -183,7 +188,8 @@
       "alternatives": [["netstat -r"]]
     },
     "explanation": {
-      "en": "route print, or netstat -r."
+      "en": "route print, or netstat -r.",
+      "tr": "route print veya netstat -r."
     },
     "status": "review"
   },
@@ -220,7 +226,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Windows spells it tracert."
+      "en": "Windows spells it tracert.",
+      "tr": "Windows'ta yazılışı tracert."
     },
     "status": "review"
   },
@@ -251,7 +258,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "nslookup <name>."
+      "en": "nslookup <name>.",
+      "tr": "nslookup <name>."
     },
     "status": "review"
   },
@@ -289,7 +297,8 @@
       "alternatives": [["ping {ip} -t"]]
     },
     "explanation": {
-      "en": "-t keeps pinging."
+      "en": "-t keeps pinging.",
+      "tr": "-t ping atmaya devam eder."
     },
     "status": "review"
   },
@@ -321,7 +330,8 @@
       "alternatives": [["ip addr"], ["ip a"], ["ip addr show"], ["ip address show"]]
     },
     "explanation": {
-      "en": "ip address, or the short forms ip addr and ip a."
+      "en": "ip address, or the short forms ip addr and ip a.",
+      "tr": "ip address, veya kısa halleri ip addr ve ip a."
     },
     "status": "review"
   },
@@ -353,7 +363,8 @@
       "alternatives": [["ip r"], ["ip route show"]]
     },
     "explanation": {
-      "en": "ip route (or ip r)."
+      "en": "ip route (or ip r).",
+      "tr": "ip route (veya ip r)."
     },
     "status": "review"
   },
@@ -385,7 +396,8 @@
       "alternatives": [["ip neighbor"], ["ip neighbour"], ["ip n"], ["ip neigh show"]]
     },
     "explanation": {
-      "en": "ip neigh (or ip n)."
+      "en": "ip neigh (or ip n).",
+      "tr": "ip neigh (veya ip n)."
     },
     "status": "review"
   },
@@ -422,7 +434,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Linux spells it traceroute."
+      "en": "Linux spells it traceroute.",
+      "tr": "Linux'ta yazılışı traceroute."
     },
     "status": "review"
   },
@@ -453,7 +466,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The nameserver lines are the DNS servers."
+      "en": "The nameserver lines are the DNS servers.",
+      "tr": "nameserver satırları DNS server'lardır."
     },
     "status": "review"
   },
@@ -484,7 +498,8 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "macOS still uses ifconfig."
+      "en": "macOS still uses ifconfig.",
+      "tr": "macOS hâlâ ifconfig kullanır."
     },
     "status": "review"
   },
@@ -516,7 +531,8 @@
       "alternatives": [["netstat -nr"]]
     },
     "explanation": {
-      "en": "netstat -rn: r = routes, n = numbers."
+      "en": "netstat -rn: r = routes, n = numbers.",
+      "tr": "netstat -rn: r = route'lar, n = numaralar."
     },
     "status": "review"
   }
