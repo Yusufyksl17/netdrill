@@ -561,3 +561,8 @@ On https://netdrill.vercel.app (Ctrl+Shift+R first), phone and PC:
 4. Tell Claude: is it clear, too fast or slow, too much text? Which topics should get one next?
 
 Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, no more changes.
+
+### 2026-11-13 (explainer easier to find)
+
+- Joseph could not find the DR/BDR explainer. It now sits at the top of the OSPF topic page, and
+  the Practice list shows an **Animation** chip on the topic.

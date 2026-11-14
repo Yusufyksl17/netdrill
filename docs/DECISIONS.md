@@ -23,6 +23,9 @@ takes over, then "R1 comes back: what is its role?".
 - Joseph's first look (2026-11-07): the text felt faint and not clear enough. Now every step has
   plain, short sentences in bigger full-contrast text and one highlighted **rule** box (the one
   thing to remember); labels in the picture use full-contrast text too.
+- Joseph could not find the explainer at the bottom of the topic page (2026-11-07). Now it is the
+  first thing on the topic page (highlighted card), and the topic list marks the topic with an
+  **Animation** chip.
 - Facts are tested: a test computes the election from the priorities and router IDs and compares
   it with the roles the steps show. The only command shown, `ip ospf priority 255`, is already in
   the OSPF content.

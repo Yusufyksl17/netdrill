@@ -1,8 +1,9 @@
-import { ChevronRight, Lock } from 'lucide-react';
+import { ChevronRight, Lock, PlayCircle } from 'lucide-react';
 import { Link } from 'react-router';
 import { solvedQuestions } from '@/core/stats/stats';
 import { useAttempts } from '@/data/db';
 import { practiceContent } from '@/data/practice';
+import { explainersForTopic } from '@/features/explainers/explainers';
 import { DOMAIN_COLOR } from './domain';
 import { Ring } from './ui';
 
@@ -41,6 +42,11 @@ export function PracticePage() {
                     />
                     {done}/{questions.length} solved
                   </span>
+                  {explainersForTopic(t.id).length > 0 && (
+                    <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-accent/15 px-2 py-0.5 text-xs font-semibold text-accent">
+                      <PlayCircle className="size-3.5" aria-hidden="true" /> Animation
+                    </span>
+                  )}
                 </span>
                 <ChevronRight className="size-5 text-muted" aria-hidden="true" />
               </Link>

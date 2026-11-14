@@ -67,6 +67,31 @@ export function TopicPage() {
           </p>
         </div>
       </div>
+      {/* Explainers first: they teach the idea before the drills (Joseph could not find them at the bottom). */}
+      {explainers.length > 0 && (
+        <section aria-labelledby="explainers-title" className="space-y-2">
+          <h2 id="explainers-title" className="flex items-center gap-2 font-semibold">
+            <PlayCircle className="size-5 text-accent" aria-hidden="true" /> How it works
+          </h2>
+          <ul className="grid gap-2">
+            {explainers.map((ex) => (
+              <li key={ex.id}>
+                <Link
+                  to={`/explain/${ex.id}`}
+                  className="flex items-center gap-3 rounded-2xl border-2 border-b-4 border-accent bg-accent/10 p-4 transition-colors duration-150 hover:bg-accent/20"
+                >
+                  <PlayCircle className="size-8 shrink-0 text-accent" aria-hidden="true" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold">{ex.title}</span>
+                    <span className="block text-sm text-muted">{ex.summary}</span>
+                  </span>
+                  <span className="text-sm text-muted tabular-nums">{ex.steps.length} steps</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {questions.length === 0 ? (
         <p className="text-muted">Questions for this topic are coming soon.</p>
       ) : (
@@ -113,29 +138,6 @@ export function TopicPage() {
             onChange={(sessionLength) => updateSettings({ sessionLength })}
           />
         </div>
-      )}
-      {explainers.length > 0 && (
-        <section aria-labelledby="explainers-title" className="space-y-2">
-          <h2 id="explainers-title" className="flex items-center gap-2 font-semibold">
-            <PlayCircle className="size-5 text-accent" aria-hidden="true" /> How it works
-          </h2>
-          <ul className="grid gap-2">
-            {explainers.map((ex) => (
-              <li key={ex.id}>
-                <Link
-                  to={`/explain/${ex.id}`}
-                  className="flex items-center gap-3 rounded-2xl border-2 bg-surface p-4 transition-colors duration-150 hover:border-accent"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{ex.title}</span>
-                    <span className="block text-sm text-muted">{ex.summary}</span>
-                  </span>
-                  <span className="text-sm text-muted tabular-nums">{ex.steps.length} steps</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
       )}
       {scenarios.length > 0 && (
         <section aria-labelledby="scenarios-title" className="space-y-2">
