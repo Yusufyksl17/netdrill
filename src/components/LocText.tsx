@@ -1,4 +1,4 @@
-import { useSettings } from '@/app/settings';
+import { useExplainLang } from '@/data/translations';
 import { RichText } from '@/components/RichText';
 import { pick } from '@/core/content/localize';
 import type { Localized } from '@/core/content';
@@ -8,7 +8,7 @@ import type { Localized } from '@/core/content';
  * yet, the English text shows with a small "EN" badge so the learner knows why.
  */
 export function LocText({ text }: { text: Localized }) {
-  const { explainLang } = useSettings();
+  const explainLang = useExplainLang();
   const p = pick(text, explainLang);
   return (
     <>

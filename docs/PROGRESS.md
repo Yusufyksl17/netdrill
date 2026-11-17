@@ -136,13 +136,15 @@ Joseph's check and this file updated.
   - [x] Subnetting drill (D-P9-02) and port number flash cards (D-P9-03)
   - [x] Explainers: STP root bridge and port roles, OSPF neighbor states (D-P9-04)
   - [x] CCNA v2.0 exam codes on every topic (D-P9-05)
-  - [ ] Joseph's check of the overnight work (below)
+  - [ ] Joseph's check of the overnight work and of 2026-11-16 (below)
   - [x] Wireless principles concept quiz, the first v2.0 gap (D-P9-06)
   - [x] Turkish explanations setting; all Learn cards translated (D-P9-07)
   - [x] v2.0 gaps as concept quizzes: 5 new topics + OSPFv3, VRRP, SCP/SFTP facts (D-P9-08)
   - [ ] v2.0 command items: Packet Tracer checks V-500 … V-504, then typed practice
   - [x] Turkish text for answer explanations, hints and option feedback (D-P9-07 addendum)
-  - [ ] Generated show outputs from lab state, per-topic content packs, reminders
+  - [x] Generated OSPF show outputs in labs; no stored lab outputs left (D-P9-09)
+  - [x] Content split by language: Turkish pack loads only for Türkçe (D-P9-10; per-topic packs not needed)
+  - [x] Daily reminder as a calendar event (D-P9-11)
 
 ## Joseph's check — Phase 7
 
@@ -585,6 +587,17 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
   explainers (D-P9-04) and CCNA v2.0 exam codes on every topic (D-P9-05).
 - Next: Joseph's check (below). Then the v2.0 content gaps, starting with the ones that are
   pure knowledge (wireless, virtualization) and need no Packet Tracer check.
+
+## Joseph's check — Phase 9, 2026-11-16
+
+On https://netdrill.vercel.app (Ctrl+Shift+R first), phone:
+
+1. Practice → **Single-area OSPFv2** → Labs → a troubleshoot lab. Type `show ip ospf interface
+brief` and `show ip protocols`, fix the fault, type them again: the outputs change.
+2. Profile → **Explanations → Türkçe**, then Library → any command: Turkish text (it may take a
+   second the first time).
+3. Profile → **Daily reminder** → pick a time → **Add to calendar**. The phone asks to add the
+   event; check that the alert comes at that time.
 
 ## Joseph's check — Phase 9 overnight work
 

@@ -2,6 +2,37 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-11-16 — Phase 9, continued
+
+**D-P9-11 · Daily reminder through the phone's calendar, not push.**
+Profile → Learning → **Daily reminder**: pick a time, tap **Add to calendar**. NetDrill saves a
+small `.ics` file (a daily 10-minute event with an alert and a link to Review); iPhone and
+Android open it in the calendar app, which does the reminding. Real push needs a server that
+sends at the right time (a Supabase function, a schedule and VAPID keys set up by Joseph) and on
+iPhone works only for the installed app, so it waits until there are users who ask for it. The
+time is kept per device, like sound and theme. Joseph can still choose push on the decision card.
+
+**D-P9-10 · Content splits by language, not by topic.**
+The Turkish texts (D-P9-07) had grown the one content package from about 217 to 317 KB gzip.
+They now build into a separate pack (`virtual:translations/tr`, 93 KB gzip) that loads only when
+the learner picks Türkçe; the English content is 229 KB gzip. A Vite plugin removes `tr` from the
+bundled JSON and maps `textKey(en)` (a 32-bit hash) to the Turkish text; the app writes the pack
+into the loaded content, so `text.tr` works as before. Until the pack arrives the English text
+shows, without EN badges. Content files keep `en` and `tr` side by side, so authors and
+`content:check` see no change. The same plugin takes a third language with one line.
+Per-topic packs (spec §8.11) stay undone: Daily Review, the Exam, the Library and search need
+every topic at once, so splitting by topic would make most screens wait on many requests for
+little gain, and after the first visit the service worker serves the content from the device.
+
+**D-P9-09 · Labs generate every OSPF show output; no stored lab outputs remain.**
+`show ip ospf interface` (all, one interface, `brief`) and `show ip protocols` now come from the
+simulated state, like the Phase 7 outputs, so they change after the learner's fix (spec §4.4
+item 10, v2). The last stored lab output (`show ip ospf interface g0/0` in
+`ospf.passive-interface.troubleshoot.001`) is removed. The long form is the short form NetDrill
+already used in exhibits (no Topology-MTID, NSF or flood lines). Labs have at most two routers per
+segment, so DR/BDR follows the same rule as `show ip ospf neighbor`; a router alone on a broadcast
+segment (passive, or no adjacency) is DR. Formats are V-317 … V-320.
+
 ## 2026-11-14 — Phase 9: drills, more explainers, v2.0 tags (overnight, Joseph's full go-ahead)
 
 Joseph went to sleep and said: do everything, decide yourself, don't ask. These are the choices

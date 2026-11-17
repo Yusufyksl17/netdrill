@@ -16,6 +16,10 @@
   SCP/SFTP questions in their topics.
 - Profile → **Explanations: Türkçe**: every Learn card, answer explanation, hint and wrong-option
   feedback in Turkish (commands, questions and options stay English).
+- Labs: `show ip ospf interface` (also `brief` and one interface) and `show ip protocols` are
+  generated from the lab, so they change after your fix.
+- Faster first load: Turkish texts download only when Explanations is set to Türkçe.
+- Profile → **Daily reminder**: add a daily practice reminder to your phone's calendar.
 - Fixed: a topic session with a few unsolved questions left asks just those.
 
 ## v1.0.0 — 2026-10-24

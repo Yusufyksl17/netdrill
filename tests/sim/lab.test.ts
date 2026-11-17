@@ -219,6 +219,54 @@ describe('OSPF', () => {
   });
 });
 
+describe('generated OSPF outputs (Phase 9)', () => {
+  const ready = () => {
+    const lab = twoRouters(['interface loopback0', 'ip address 1.1.1.1 255.255.255.255']);
+    type(lab, 'R1', [...R1_OSPF.slice(0, -1), 'passive-interface g0/1', 'end']);
+    lab.run('R2', 'enable');
+    return lab;
+  };
+
+  it('lists every OSPF interface with its state in show ip ospf interface brief', () => {
+    const lab = ready();
+    expect(lab.run('R1', 'show ip ospf interface brief').lines).toEqual([
+      'Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C',
+      'Gi0/0        1     0               10.0.12.1/30       1     BDR   1/1',
+      'Gi0/1        1     0               192.168.1.1/24     1     DR    0/0',
+    ]);
+  });
+
+  it('shows DR, BDR, timers and the passive state per interface', () => {
+    const lab = ready();
+    const link = lab.run('R1', 'show ip ospf interface g0/0').lines;
+    expect(link).toContain('  Transmit Delay is 1 sec, State BDR, Priority 1');
+    expect(link).toContain('  Designated Router (ID) 192.168.2.1, Interface address 10.0.12.2');
+    expect(link).toContain('    Adjacent with neighbor 192.168.2.1  (Designated Router)');
+    const lan = lab.run('R1', 'show ip ospf int g0/1').lines;
+    expect(lan).toContain('    No Hellos (Passive interface)');
+    expect(lan).toContain('  Neighbor Count is 0, Adjacent neighbor count is 0');
+    expect(lab.run('R1', 'show ip ospf interface g0/2').lines).toEqual([]);
+  });
+
+  it('changes after a fix: the timers line and the neighbor count follow the configuration', () => {
+    const lab = ready();
+    type(lab, 'R1', ['conf t', 'interface g0/0', 'ip ospf hello-interval 5', 'end']);
+    const out = lab.run('R1', 'show ip ospf interface g0/0').lines;
+    expect(out).toContain('  Timer intervals configured, Hello 5, Dead 20, Wait 20, Retransmit 5');
+    expect(out).toContain('  Neighbor Count is 0, Adjacent neighbor count is 0');
+  });
+
+  it('prints show ip protocols with networks, passive interfaces and sources', () => {
+    const lab = ready();
+    const out = lab.run('R1', 'show ip protocols').lines;
+    expect(out[0]).toBe('Routing Protocol is "ospf 1"');
+    expect(out).toContain('    192.168.1.0 0.0.0.255 area 0');
+    expect(out).toContain('  Passive Interface(s):');
+    expect(out).toContain('    192.168.2.1          110      00:00:12');
+    expect(out.at(-1)).toBe('  Distance: (default is 110)');
+  });
+});
+
 describe('static routes', () => {
   it('installs a route whose next hop is on a connected network, and not one that is not', () => {
     const lab = twoRouters([

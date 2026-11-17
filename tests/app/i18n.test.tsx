@@ -1,13 +1,17 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { routes } from '@/app/routes';
 import { updateSettings } from '@/app/settings';
 import { LocText } from '@/components/LocText';
 import { localized, pick } from '@/core/content/localize';
 import type { Localized } from '@/core/content/schema';
+import { loadBundledContent } from '@/data/content';
 import { practiceContent } from '@/data/practice';
+import { loadTranslations } from '@/data/translations';
+import { eachLocalized, textKey } from '@/core/content/textKey';
+import trPack from 'virtual:translations/tr';
 
 const OPTS = { timeout: 5000 };
 
@@ -21,7 +25,27 @@ afterEach(() => {
   updateSettings({ explainLang: 'en' });
 });
 
+describe('translation packs (D-P9-10)', () => {
+  it('fills the Turkish texts into the loaded content', async () => {
+    expect(Object.keys(trPack).length).toBeGreaterThan(2000);
+    await loadTranslations('tr');
+    expect(practiceContent().atoms.get('cli-basics.enable')!.purpose.tr).toMatch(/privileged/);
+  });
+
+  it('has no two different English texts with the same key', () => {
+    const seen = new Map<string, string>();
+    eachLocalized(loadBundledContent().bundle, (t) => {
+      const k = textKey(t.en);
+      expect(seen.get(k) ?? t.en, k).toBe(t.en);
+      seen.set(k, t.en);
+    });
+    expect(seen.size).toBeGreaterThan(2000);
+  });
+});
+
 describe('explanation language (spec §4.8, D-P9-07)', () => {
+  beforeAll(() => loadTranslations('tr'));
+
   it('falls back to English when a text has no translation', () => {
     expect(pick({ en: 'Hello', tr: 'Merhaba' }, 'tr')).toEqual({
       text: 'Merhaba',

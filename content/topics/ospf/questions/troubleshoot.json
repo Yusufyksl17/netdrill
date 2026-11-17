@@ -32,22 +32,6 @@
           "network 10.0.12.0 0.0.0.3 area 0",
           "network 192.168.1.0 0.0.0.255 area 0",
           "passive-interface g0/0"
-        ],
-        "outputs": [
-          {
-            "command": "show ip ospf interface g0/0",
-            "lines": [
-              "GigabitEthernet0/0 is up, line protocol is up",
-              "  Internet Address 10.0.12.1/30, Area 0",
-              "  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1",
-              "  Transmit Delay is 1 sec, State DR, Priority 1",
-              "  Designated Router (ID) 1.1.1.1, Interface address 10.0.12.1",
-              "  No backup designated router on this network",
-              "  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5",
-              "    No Hellos (Passive interface)",
-              "  Neighbor Count is 0, Adjacent neighbor count is 0"
-            ]
-          }
         ]
       },
       "R2": {

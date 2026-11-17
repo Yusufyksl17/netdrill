@@ -1,12 +1,15 @@
+import { maskToPrefix } from './apply';
 import {
   interfaceStatus,
+  ospfInterfaces,
   ospfNeighbors,
+  ospfRouterId,
   trunkOperational,
   allowedVlans,
   vlanPorts,
 } from './derive';
 import type { Devices, LabLink } from './derive';
-import { showIpRoute } from './routes';
+import { ospfCost, showIpRoute } from './routes';
 import { interfaceOrder, isSwitch, type DeviceState, type InterfaceState } from './state';
 
 /**
@@ -232,6 +235,259 @@ export function showIpOspfNeighbor(devices: Devices, links: LabLink[], device: s
   return out;
 }
 
+// ---------- show ip ospf interface ----------
+
+interface OspfIntfView {
+  name: string;
+  process: number;
+  area: number;
+  address: string;
+  prefix: number;
+  cost: number;
+  up: boolean;
+  status: string;
+  passive: boolean;
+  loopback: boolean;
+  p2p: boolean;
+  priority: number;
+  hello: number;
+  dead: number;
+  /** Interface state as IOS prints it: DR, BDR, DROTHER, POINT_TO_POINT, LOOPBACK or DOWN. */
+  state: string;
+  dr?: { id: string; address: string };
+  bdr?: { id: string; address: string };
+  neighbors: { id: string; role: string; full: boolean }[];
+  routerId: string;
+}
+
+/**
+ * The OSPF view of each interface. Labs have at most two routers on a segment, so the DR is the
+ * higher priority (then router ID) of the two, as in `ospfNeighbors`. A router alone on a
+ * broadcast segment (passive, or no adjacency) is DR itself.
+ */
+function ospfInterfaceViews(devices: Devices, links: LabLink[], device: string): OspfIntfView[] {
+  const state = devices[device]!;
+  const mine = ospfInterfaces(state);
+  const nbrs = ospfNeighbors(devices, links, device);
+  const out: OspfIntfView[] = [];
+  for (const name of interfaceOrder(state)) {
+    const o = mine[name];
+    if (!o) continue;
+    const intf = state.interfaces[name]!;
+    const st = interfaceStatus(devices, links, device, name);
+    const routerId = ospfRouterId(devices, links, device, o.process) ?? '0.0.0.0';
+    const loopback = name.startsWith('Loopback');
+    const p2p = !loopback && intf.ospf?.networkType === 'point-to-point';
+    const priority = intf.ospf?.priority ?? 1;
+    const hello = intf.ospf?.hello ?? 10;
+    const dead = intf.ospf?.dead ?? hello * 4;
+    const here = nbrs.filter((n) => n.intf === name);
+    const view: OspfIntfView = {
+      name,
+      process: o.process,
+      area: o.area,
+      address: o.address,
+      prefix: maskToPrefix(o.mask),
+      cost: ospfCost(state, name, o.process),
+      up: st.protocol,
+      status: st.status,
+      passive: o.passive,
+      loopback,
+      p2p,
+      priority,
+      hello,
+      dead,
+      state: 'DOWN',
+      neighbors: here.map((n) => ({
+        id: n.routerId,
+        role: n.state.split('/')[1]!.trim(),
+        full: n.full,
+      })),
+      routerId,
+    };
+    if (st.protocol) {
+      const self = { id: routerId, address: o.address };
+      const peer = here[0];
+      const other = peer ? { id: peer.routerId, address: peer.address } : undefined;
+      const peerRole = view.neighbors[0]?.role;
+      if (loopback) view.state = 'LOOPBACK';
+      else if (p2p) view.state = 'POINT_TO_POINT';
+      else if (priority === 0 && (!peer || peerRole === 'DROTHER')) view.state = 'DROTHER';
+      else if (priority === 0) {
+        view.state = 'DROTHER';
+        view.dr = other;
+      } else if (!peer || peerRole === 'DROTHER') {
+        view.state = 'DR';
+        view.dr = self;
+      } else if (peerRole === 'DR') {
+        view.state = 'BDR';
+        view.dr = other;
+        view.bdr = self;
+      } else {
+        view.state = 'DR';
+        view.dr = self;
+        view.bdr = other;
+      }
+    }
+    out.push(view);
+  }
+  return out;
+}
+
+function ospfInterfaceLines(v: OspfIntfView): string[] {
+  const out = [
+    `${v.name} is ${v.status}, line protocol is ${v.up ? 'up' : 'down'}`,
+    `  Internet Address ${v.address}/${v.prefix}, Area ${v.area}`,
+  ];
+  const type = v.loopback ? 'LOOPBACK' : v.p2p ? 'POINT_TO_POINT' : 'BROADCAST';
+  out.push(
+    `  Process ID ${v.process}, Router ID ${v.routerId}, Network Type ${type}, Cost: ${v.cost}`,
+  );
+  if (v.loopback) {
+    out.push('  Loopback interface is treated as a stub Host');
+    return out;
+  }
+  out.push(
+    v.p2p
+      ? `  Transmit Delay is 1 sec, State ${v.state}`
+      : `  Transmit Delay is 1 sec, State ${v.state}, Priority ${v.priority}`,
+  );
+  if (!v.p2p) {
+    out.push(
+      v.dr
+        ? `  Designated Router (ID) ${v.dr.id}, Interface address ${v.dr.address}`
+        : '  No designated router on this network',
+      v.bdr
+        ? `  Backup Designated router (ID) ${v.bdr.id}, Interface address ${v.bdr.address}`
+        : '  No backup designated router on this network',
+    );
+  }
+  out.push(
+    `  Timer intervals configured, Hello ${v.hello}, Dead ${v.dead}, Wait ${v.dead}, Retransmit 5`,
+  );
+  if (!v.up) return out;
+  out.push(v.passive ? '    No Hellos (Passive interface)' : '    Hello due in 00:00:05');
+  const adjacent = v.neighbors.filter((n) => n.full);
+  out.push(
+    `  Neighbor Count is ${v.neighbors.length}, Adjacent neighbor count is ${adjacent.length}`,
+  );
+  for (const n of adjacent) {
+    const role =
+      n.role === 'DR'
+        ? '  (Designated Router)'
+        : n.role === 'BDR'
+          ? '  (Backup Designated Router)'
+          : '';
+    out.push(`    Adjacent with neighbor ${n.id}${role}`);
+  }
+  return out;
+}
+
+export function showIpOspfInterface(
+  devices: Devices,
+  links: LabLink[],
+  device: string,
+  only?: string,
+): string[] {
+  const views = ospfInterfaceViews(devices, links, device);
+  if (only !== undefined) {
+    const v = views.find((x) => x.name.toLowerCase() === only);
+    // IOS prints nothing for an interface where OSPF is not enabled (V-320).
+    return v ? ospfInterfaceLines(v) : [];
+  }
+  return views.flatMap((v) => ospfInterfaceLines(v));
+}
+
+export function showIpOspfInterfaceBrief(
+  devices: Devices,
+  links: LabLink[],
+  device: string,
+): string[] {
+  const views = ospfInterfaceViews(devices, links, device);
+  if (views.length === 0) return [];
+  const out = ['Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C'];
+  for (const v of views) {
+    const full = v.neighbors.filter((n) => n.full).length;
+    const state = v.loopback ? 'LOOP' : v.p2p && v.up ? 'P2P' : v.state;
+    out.push(
+      shortName(v.name).padEnd(13) +
+        String(v.process).padEnd(6) +
+        String(v.area).padEnd(16) +
+        `${v.address}/${v.prefix}`.padEnd(19) +
+        String(v.cost).padEnd(6) +
+        state.padEnd(6) +
+        `${full}/${v.neighbors.length}`,
+    );
+  }
+  return out;
+}
+
+// ---------- show ip protocols (OSPF) ----------
+
+/** Router IDs of the other routers in the OSPF domain (reached over FULL adjacencies). */
+function ospfSources(devices: Devices, links: LabLink[], device: string): string[] {
+  const seen = new Set([device]);
+  const queue = [device];
+  while (queue.length > 0) {
+    const d = queue.shift()!;
+    for (const n of ospfNeighbors(devices, links, d)) {
+      if (!n.full || seen.has(n.device)) continue;
+      seen.add(n.device);
+      queue.push(n.device);
+    }
+  }
+  seen.delete(device);
+  const ids: string[] = [];
+  for (const d of seen) {
+    const p = Object.keys(devices[d]!.ospf)[0];
+    const id = p === undefined ? undefined : ospfRouterId(devices, links, d, Number(p));
+    if (id) ids.push(id);
+  }
+  return ids.sort();
+}
+
+export function showIpProtocols(
+  devices: Devices,
+  links: LabLink[],
+  device: string,
+): string[] | undefined {
+  const state = devices[device]!;
+  const processes = Object.entries(state.ospf);
+  if (processes.length === 0) return undefined;
+  const out: string[] = [];
+  for (const [id, p] of processes) {
+    const views = ospfInterfaceViews(devices, links, device).filter(
+      (v) => v.process === Number(id),
+    );
+    const areas = new Set([...p.networks.map((n) => n.area), ...views.map((v) => v.area)]);
+    out.push(
+      `Routing Protocol is "ospf ${id}"`,
+      '  Outgoing update filter list for all interfaces is not set',
+      '  Incoming update filter list for all interfaces is not set',
+      `  Router ID ${ospfRouterId(devices, links, device, Number(id)) ?? '0.0.0.0'}`,
+      `  Number of areas in this router is ${areas.size}. ${areas.size} normal 0 stub 0 nssa`,
+      `  Maximum path: ${p.maximumPaths ?? 4}`,
+      '  Routing for Networks:',
+      ...p.networks.map((n) => `    ${n.addr} ${n.wildcard} area ${n.area}`),
+    );
+    const direct = views.filter((v) => state.interfaces[v.name]!.ospf?.process !== undefined);
+    if (direct.length > 0) {
+      out.push(`  Routing on Interfaces Configured Explicitly (Area ${direct[0]!.area}):`);
+      for (const v of direct) out.push(`    ${v.name}`);
+    }
+    const passive = views.filter((v) => v.passive && !v.loopback);
+    if (passive.length > 0) {
+      out.push('  Passive Interface(s):', ...passive.map((v) => `    ${v.name}`));
+    }
+    out.push('  Routing Information Sources:', '    Gateway         Distance      Last Update');
+    for (const src of ospfSources(devices, links, device)) {
+      out.push(`    ${src.padEnd(16)}${'110'.padStart(8)}      00:00:12`);
+    }
+    out.push('  Distance: (default is 110)');
+  }
+  return out;
+}
+
 /** Show commands a lab generates from the state, by normalised command (lower case). */
 export function generatedShow(
   command: string,
@@ -260,8 +516,22 @@ export function generatedShow(
     }
     case 'show ip ospf neighbor':
       return showIpOspfNeighbor(devices, links, device);
-    default:
+    case 'show ip ospf interface':
+      return Object.keys(state.ospf).length > 0
+        ? showIpOspfInterface(devices, links, device)
+        : undefined;
+    case 'show ip ospf interface brief':
+      return Object.keys(state.ospf).length > 0
+        ? showIpOspfInterfaceBrief(devices, links, device)
+        : undefined;
+    case 'show ip protocols':
+      return showIpProtocols(devices, links, device);
+    default: {
+      const one = /^show ip ospf interface (\S+)$/.exec(command);
+      if (one && Object.keys(state.ospf).length > 0)
+        return showIpOspfInterface(devices, links, device, one[1]);
       return undefined;
+    }
   }
 }
 
@@ -273,4 +543,7 @@ export const GENERATED_SHOW = [
   'show interfaces trunk',
   'show ip route',
   'show ip ospf neighbor',
+  'show ip ospf interface',
+  'show ip ospf interface brief',
+  'show ip protocols',
 ];

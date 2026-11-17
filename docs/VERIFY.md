@@ -182,7 +182,7 @@ Each group has its own id range so items stay stable.
 
 <!-- end test pass -->
 
-### Phase 7 labs: simulator outputs and messages (V-300 … V-315)
+### Phase 7 labs: simulator outputs and messages (V-300 … V-320)
 
 | ID    | Item                                                   | Where it is used                                                     | What to test in Packet Tracer                                                                                                                                                                                                                                                            | Status |
 | ----- | ------------------------------------------------------ | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
@@ -204,6 +204,10 @@ Each group has its own id range so items stay stable.
 | V-315 | Access VLAN that does not exist                        | VLAN labs                                                            | 2960: `switchport access vlan 30` with no VLAN 30: `% Access VLAN does not exist. Creating vlan 30`?                                                                                                                                                                                     | draft  |
 | V-316 | Passive interface in `show ip ospf interface brief`    | `ospf.show-ip-ospf-interface.mcq.001`, scenario `ospf.missing-route` | 2911: `passive-interface g0/1` with a network statement covering G0/1. Is G0/1 still listed in `show ip ospf interface brief`? NetDrill teaches that it is (only hellos stop).                                                                                                           | draft  |
 
+| V-317 | `show ip ospf interface` generated format | OSPF labs (`src/core/sim/show.ts`), Phase 9 | 2911 pair, one passive LAN, one loopback: copy `show ip ospf interface` for the link (DR and BDR side), the passive LAN and the loopback. NetDrill prints a short form (no Topology-MTID, NSF, flood lines). Check the State/Priority line and the `Adjacent with neighbor` line. | draft |
+| V-318 | `show ip ospf interface brief` generated format | OSPF labs, Phase 9 | Same routers: compare column widths, the `LOOP` / `P2P` / `DR` / `BDR` / `DOWN` states and `Nbrs F/C`. Which order are the interfaces listed in? | draft |
+| V-319 | `show ip protocols` (OSPF) generated format | OSPF labs, Phase 9 | Same routers: compare to NetDrill (router ID line, `Routing for Networks`, `Passive Interface(s)`, `Routing Information Sources` alignment). With `ip ospf 1 area 0` on an interface: the `Routing on Interfaces Configured Explicitly (Area 0):` heading. | draft |
+| V-320 | `show ip ospf interface g0/2` where OSPF is off | OSPF labs, Phase 9 | 2911: OSPF running, G0/2 not in OSPF. Empty output (NetDrill), or a message? | draft |
 <!-- end phase 7 -->
 
 ### Phase 8 content: Wave 2 and Wave 3 topics (V-400 … V-424)

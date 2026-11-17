@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { gradeQuestion, makeVariant, type CommandAtom, type QuestionResult } from '@/core/content';
 import { prompt, type IosMode } from '@/core/engine';
 import { useSettings } from '@/app/settings';
+import { useExplainLang } from '@/data/translations';
 import { LocText } from '@/components/LocText';
 import { localized } from '@/core/content/localize';
 import {
@@ -223,7 +224,7 @@ interface PlayerProps {
 /** Session player (spec §7.2): one question at a time, full screen, Check → feedback. */
 function Player({ title, exitTo, learning, build, emptyText, banner, onRestart }: PlayerProps) {
   const navigate = useNavigate();
-  const { explainLang } = useSettings();
+  const explainLang = useExplainLang();
   const content = practiceContent();
   const [seed] = useState(() => Math.floor(Math.random() * 2 ** 31));
   const [queue, setQueue] = useState<SessionItem[]>(() => build(seed));

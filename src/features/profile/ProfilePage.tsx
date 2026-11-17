@@ -1,4 +1,4 @@
-import { BookOpenCheck, ChevronRight, Moon, Sun, Terminal } from 'lucide-react';
+import { BookOpenCheck, CalendarPlus, ChevronRight, Moon, Sun, Terminal } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { lazyPage } from '@/app/lazy';
@@ -8,6 +8,7 @@ import { Segmented } from '@/components/Segmented';
 import { Button } from '@/components/ui/button';
 import { DAILY_GOAL_CHOICES, NEW_PER_DAY_CHOICES } from '@/core/srs/config';
 import type { ExplainLang } from '@/core/content/localize';
+import { downloadReminder } from '@/data/reminder';
 
 /** Commands, questions and the UI stay English; only explanations change (spec §4.8). */
 const EXPLAIN_LANG_OPTIONS: { value: ExplainLang; label: string }[] = [
@@ -113,6 +114,25 @@ export function ProfilePage() {
             value={settings.explainLang}
             onChange={(explainLang) => updateSettings({ explainLang })}
           />
+        </Row>
+        <Row label="Daily reminder" note="added to your phone's calendar">
+          <span className="flex items-center gap-1">
+            <input
+              type="time"
+              aria-label="Reminder time"
+              value={settings.reminderTime}
+              onChange={(e) => e.target.value && updateSettings({ reminderTime: e.target.value })}
+              className="h-9 rounded-lg border bg-surface px-2 text-sm"
+            />
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => downloadReminder(settings.reminderTime)}
+            >
+              <CalendarPlus aria-hidden="true" />
+              Add to calendar
+            </Button>
+          </span>
         </Row>
         <Link
           to="/welcome?edit=topics"

@@ -29,6 +29,8 @@ export interface Settings {
   sessionLength: number;
   /** Language of explanations and Learn cards; stems, commands and UI stay English (spec §4.8). */
   explainLang: ExplainLang;
+  /** Time of the daily calendar reminder, "HH:MM" (per device, D-P9-11). */
+  reminderTime: string;
 }
 
 const KEY = 'netdrill.settings';
@@ -45,6 +47,7 @@ const DEFAULTS: Settings = {
   keyVolume: 0.6,
   sessionLength: SESSION_LENGTH_CHOICES[0],
   explainLang: 'en',
+  reminderTime: '19:00',
 };
 
 /**

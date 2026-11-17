@@ -5,7 +5,7 @@ import { isIosContext, pathLines, type QuestionResult } from '@/core/content';
 import { ERROR_FEEDBACK } from '@/core/engine';
 import { RichText } from '@/components/RichText';
 import { LocText } from '@/components/LocText';
-import { useSettings } from '@/app/settings';
+import { useExplainLang } from '@/data/translations';
 import { localized } from '@/core/content/localize';
 import { Button } from '@/components/ui/button';
 import { practiceContent, type PracticeQuestion } from '@/data/practice';
@@ -113,7 +113,7 @@ export function Feedback({
   const dontKnow = gaveUp || unanswered;
   const [open, setOpen] = useState(false);
   const content = practiceContent();
-  const { explainLang } = useSettings();
+  const explainLang = useExplainLang();
   const { outcome } = result;
   const options = HEADLINES[outcome];
   const headline = unanswered
