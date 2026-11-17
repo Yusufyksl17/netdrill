@@ -649,25 +649,5 @@
         "code": "3.2"
       }
     ]
-  },
-  {
-    "id": "ospf.ospfv3",
-    "topicId": "ospf",
-    "kind": "fact",
-    "title": "OSPFv3 for IPv6",
-    "purpose": {
-      "en": "OSPFv3 routes IPv6. It still uses a 32-bit router ID written like an IPv4 address (set it by hand on a router with no IPv4 address), forms neighbors with link-local addresses, sends to FF02::5 (all OSPF routers) and FF02::6 (DR and BDR), and is enabled on each interface instead of with network statements.",
-      "tr": "OSPFv3 IPv6 için routing yapar. Yine IPv4 adresi gibi yazılan 32 bitlik bir router ID kullanır (IPv4 adresi olmayan bir router'da elle ayarla), komşulukları link-local adreslerle kurar, FF02::5 (tüm OSPF router'ları) ve FF02::6 (DR ve BDR) adreslerine gönderir ve network komutları yerine her interface'te açılır."
-    },
-    "examRefs": [
-      {
-        "version": "v1.1",
-        "code": "3.4"
-      },
-      {
-        "version": "v2.0",
-        "code": "3.3"
-      }
-    ]
   }
 ]

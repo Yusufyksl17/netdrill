@@ -121,7 +121,7 @@
   },
   {
     "id": "ssh.scp-sftp.multi.101",
-    "rev": 1,
+    "rev": 2,
     "type": "multi-select",
     "topicId": "ssh",
     "atoms": ["ssh.scp-sftp"],
@@ -143,7 +143,7 @@
       }
     ],
     "selectCount": 2,
-    "stem": "Which two send files and passwords in clear text? (Choose two.)",
+    "stem": "Which two send files without encryption? (Choose two.)",
     "options": [
       {
         "id": "a",

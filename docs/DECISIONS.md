@@ -33,6 +33,15 @@ already used in exhibits (no Topology-MTID, NSF or flood lines). Labs have at mo
 segment, so DR/BDR follows the same rule as `show ip ospf neighbor`; a router alone on a broadcast
 segment (passive, or no adjacency) is DR. Formats are V-317 … V-320.
 
+## 2026-11-14 — Learning check 4
+
+**D-QA-12 · OSPFv3 lives in the IPv6 topic.**
+The OSPFv3 facts (link-local Hellos, FF02::5, a 32-bit router ID) were in the OSPF topic, which
+comes before IPv6, so a learner met link-local and FF02:: addresses before they were taught. The
+atom and its five questions moved to IPv6 (`ipv6.ospfv3…`), which comes after OSPF. Their v1.1
+exam code was dropped: v1.1 3.4 is OSPFv2 only; v2.0 3.3 stays. Answers already given to the
+old question ids stay in the history but no longer count for the new ids.
+
 ## 2026-11-14 — Phase 9: drills, more explainers, v2.0 tags (overnight, Joseph's full go-ahead)
 
 Joseph went to sleep and said: do everything, decide yourself, don't ask. These are the choices

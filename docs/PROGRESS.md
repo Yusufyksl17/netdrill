@@ -588,6 +588,11 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
 - Next: Joseph's check (below). Then the v2.0 content gaps, starting with the ones that are
   pure knowledge (wireless, virtualization) and need no Packet Tracer check.
 
+### 2026-11-14 (learning check 4)
+
+- OSPFv3 questions moved from OSPF to IPv6, after link-local addresses are taught (D-QA-12).
+  Two wordings fixed (SCP/SFTP, AH and NAT).
+
 ## Joseph's check — Phase 9, 2026-11-16
 
 On https://netdrill.vercel.app (Ctrl+Shift+R first), phone:

@@ -226,7 +226,7 @@
   },
   {
     "id": "vpn.esp-ah.mcq.102",
-    "rev": 1,
+    "rev": 2,
     "type": "mcq",
     "topicId": "vpn",
     "atoms": ["vpn.esp-ah"],
@@ -251,7 +251,7 @@
       },
       {
         "id": "b",
-        "text": "It does not encrypt and it breaks through NAT"
+        "text": "It does not encrypt, and NAT breaks it"
       },
       {
         "id": "c",

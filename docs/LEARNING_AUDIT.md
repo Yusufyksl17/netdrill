@@ -32,6 +32,29 @@ Spec §3 (learning design) is the yardstick.
 
 ## Log
 
+### 2026-11-14 — check 4 (after Phase 9)
+
+What changed: explainers (OSPF DR/BDR, STP, OSPF neighbor states), subnetting drill, port
+number cards, Turkish explanations, CCNA v2.0 codes, six new concept topics (wireless,
+virtualization, VPN, storm control and RA guard, automation, AI), and sessions that ask only
+unsolved questions (D-QA-11).
+
+Checked: `content:check` (13 724 variants self-grade) and 3197 tests pass; every MCQ of the new
+topics, the OSPFv3, VRRP and SCP/SFTP facts and the 27 port numbers read for accuracy; 12
+random Turkish explanations read (correct, terms kept in English); the subnetting drill, port
+cards and STP explainer tried on a phone-size screen; topic order checked for concepts before
+use.
+
+Fixed:
+
+- OSPFv3 questions (link-local, FF02::5) sat in OSPF, before IPv6 is taught; moved to IPv6
+  (D-QA-12).
+- "Which two send files and passwords in clear text?" had TFTP as an answer, which has no
+  passwords; now "send files without encryption".
+- The AH option "breaks through NAT" read as if AH passes NAT; now "NAT breaks it".
+
+Open: the same 9 `content:check` warnings, V-425 and the new V-500 … V-504 (v2.0 commands).
+
 ### 2026-10-31 — check 3 (after Phase 8)
 
 What changed: Wave 2 and 3 content (29 topics, 946 templates, 389 atoms), PC commands, Exam
