@@ -35,8 +35,7 @@
     ],
     "extraRight": ["The DHCP server of a subnet"],
     "explanation": {
-      "en": "A and AAAA give addresses, CNAME an alias, MX the mail server.",
-      "tr": "A ve AAAA adres verir, CNAME bir alias, MX mail server."
+      "en": "A and AAAA give addresses, CNAME an alias, MX the mail server."
     },
     "status": "review"
   },
@@ -76,8 +75,7 @@
     ],
     "extraRight": ["Stop resolving mistyped commands"],
     "explanation": {
-      "en": "A client needs name-server (and lookup on); a static entry needs no server; ip dns server makes the router a server.",
-      "tr": "Client'a name-server lazım (ve lookup açık); static kayıt server istemez; ip dns server router'ı server yapar."
+      "en": "A client needs name-server (and lookup on); a static entry needs no server; ip dns server makes the router a server."
     },
     "status": "review"
   }

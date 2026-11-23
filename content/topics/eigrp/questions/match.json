@@ -39,8 +39,7 @@
     ],
     "extraRight": ["OSPF route, AD 110"],
     "explanation": {
-      "en": "D is from DUAL, EIGRP's algorithm; EX marks routes redistributed into EIGRP from another source, which get the higher AD of 170.",
-      "tr": "D, EIGRP'nin algoritması DUAL'dan gelir; EX başka bir kaynaktan EIGRP'ye redistribute edilmiş route'ları işaretler, bunlar daha yüksek AD olan 170'i alır."
+      "en": "D is from DUAL, EIGRP's algorithm; EX marks routes redistributed into EIGRP from another source, which get the higher AD of 170."
     },
     "status": "review"
   },
@@ -83,8 +82,7 @@
       }
     ],
     "explanation": {
-      "en": "The topology table holds every candidate path, the routing table only the best ones, and show ip protocols the configuration summary.",
-      "tr": "Topology table her aday yolu, routing table sadece en iyileri, show ip protocols ise konfigürasyon özetini tutar."
+      "en": "The topology table holds every candidate path, the routing table only the best ones, and show ip protocols the configuration summary."
     },
     "status": "review"
   },
@@ -127,8 +125,7 @@
       }
     ],
     "explanation": {
-      "en": "Without a wildcard, network is classful. passive-interface and variance change behaviour without removing any network from EIGRP.",
-      "tr": "Wildcard olmadan network classful'dır. passive-interface ve variance hiçbir network'ü EIGRP'den çıkarmadan davranışı değiştirir."
+      "en": "Without a wildcard, network is classful. passive-interface and variance change behaviour without removing any network from EIGRP."
     },
     "status": "review"
   }

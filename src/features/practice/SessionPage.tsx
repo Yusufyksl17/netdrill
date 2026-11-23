@@ -5,9 +5,6 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { gradeQuestion, makeVariant, type CommandAtom, type QuestionResult } from '@/core/content';
 import { prompt, type IosMode } from '@/core/engine';
 import { useSettings } from '@/app/settings';
-import { useExplainLang } from '@/data/translations';
-import { LocText } from '@/components/LocText';
-import { localized } from '@/core/content/localize';
 import {
   buildMistakes,
   buildReview,
@@ -224,7 +221,6 @@ interface PlayerProps {
 /** Session player (spec §7.2): one question at a time, full screen, Check → feedback. */
 function Player({ title, exitTo, learning, build, emptyText, banner, onRestart }: PlayerProps) {
   const navigate = useNavigate();
-  const explainLang = useExplainLang();
   const content = practiceContent();
   const [seed] = useState(() => Math.floor(Math.random() * 2 ** 31));
   const [queue, setQueue] = useState<SessionItem[]>(() => build(seed));
@@ -445,7 +441,7 @@ function Player({ title, exitTo, learning, build, emptyText, banner, onRestart }
   const questionNo = queue.slice(0, index + 1).filter((x) => !x.relearn).length;
   const typed = draft?.response.type === 'type-command' ? draft.response.input : undefined;
   const hintText =
-    (q.hint && localized(q.hint, explainLang)) ??
+    q.hint?.en ??
     (q.type === 'type-command'
       ? syntaxHint(q.atoms.map((id) => content.atoms.get(id) ?? {}))
       : undefined);
@@ -598,7 +594,7 @@ function LearnCard({ atom, onDone }: { atom: CommandAtom; onDone: () => void }) 
           </p>
           <h1 className="text-xl leading-snug font-semibold md:text-2xl">{atom.title}</h1>
           <p className="text-muted">
-            <LocText text={atom.purpose} />
+            <RichText text={atom.purpose.en} />
           </p>
         </div>
         <TerminalBox>

@@ -27,8 +27,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The Internet side is outside.",
-      "tr": "Internet tarafı outside'dır."
+      "en": "The Internet side is outside."
     },
     "misconceptions": ["M-NAT-INSIDE-OUTSIDE-SWAP"],
     "status": "review"
@@ -76,8 +75,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "inside local first, then inside global.",
-      "tr": "Önce inside local, sonra inside global."
+      "en": "inside local first, then inside global."
     },
     "status": "review"
   },
@@ -116,8 +114,7 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "Name, first, last, netmask.",
-      "tr": "İsim, ilk, son, netmask."
+      "en": "Name, first, last, netmask."
     },
     "status": "review"
   },
@@ -155,8 +152,7 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "list selects the hosts, pool gives the addresses; no overload.",
-      "tr": "list host'ları seçer, pool adresleri verir; overload yok."
+      "en": "list selects the hosts, pool gives the addresses; no overload."
     },
     "status": "review"
   },
@@ -187,8 +183,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "interface … overload is PAT on the outside interface's address.",
-      "tr": "interface … overload, outside interface'in adresiyle PAT'tır."
+      "en": "interface … overload is PAT on the outside interface's address."
     },
     "status": "review"
   },
@@ -226,8 +221,7 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "overload on a pool is PAT across the pool addresses.",
-      "tr": "Pool'da overload, pool adresleri üzerinde PAT'tır."
+      "en": "overload on a pool is PAT across the pool addresses."
     },
     "status": "review"
   },
@@ -258,8 +252,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "One row per translation.",
-      "tr": "Her çeviri için bir satır."
+      "en": "One row per translation."
     },
     "status": "review"
   },
@@ -290,8 +283,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Check the inside and outside interfaces here first when NAT fails.",
-      "tr": "NAT çalışmazsa önce burada inside ve outside interface'leri kontrol et."
+      "en": "Check the inside and outside interfaces here first when NAT fails."
     },
     "status": "review"
   },
@@ -322,8 +314,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Static entries stay; dynamic ones are rebuilt by new traffic.",
-      "tr": "Static kayıtlar kalır; dynamic olanlar yeni trafikle yeniden oluşturulur."
+      "en": "Static entries stay; dynamic ones are rebuilt by new traffic."
     },
     "status": "review"
   }

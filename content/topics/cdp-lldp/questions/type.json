@@ -26,8 +26,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "no cdp run turns CDP off for the whole device. show cdp then says CDP is not enabled.",
-      "tr": "no cdp run CDP'yi tüm cihazda kapatır. show cdp sonra CDP is not enabled der."
+      "en": "no cdp run turns CDP off for the whole device. show cdp then says CDP is not enabled."
     },
     "status": "review"
   },
@@ -59,8 +58,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "no cdp enable is the per-interface switch.",
-      "tr": "no cdp enable interface bazındaki anahtardır."
+      "en": "no cdp enable is the per-interface switch."
     },
     "status": "review"
   },
@@ -97,8 +95,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "cdp timer sets how often CDP sends; the default is 60.",
-      "tr": "cdp timer CDP'nin ne sıklıkla gönderdiğini ayarlar; default 60."
+      "en": "cdp timer sets how often CDP sends; the default is 60."
     },
     "status": "review"
   },
@@ -129,8 +126,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "LLDP is off by default on Cisco devices; lldp run starts it.",
-      "tr": "LLDP Cisco cihazlarda default olarak kapalıdır; lldp run onu başlatır."
+      "en": "LLDP is off by default on Cisco devices; lldp run starts it."
     },
     "status": "review"
   },
@@ -162,8 +158,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "no lldp receive ignores incoming LLDP; transmit stays on.",
-      "tr": "no lldp receive gelen LLDP'yi yok sayar; transmit açık kalır."
+      "en": "no lldp receive ignores incoming LLDP; transmit stays on."
     },
     "status": "review"
   },
@@ -200,8 +195,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "lldp timer sets how often LLDP sends; the default is 30.",
-      "tr": "lldp timer LLDP'nin ne sıklıkla gönderdiğini ayarlar; default 30."
+      "en": "lldp timer sets how often LLDP sends; the default is 30."
     },
     "status": "review"
   },
@@ -232,8 +226,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show cdp neighbors gives one line per neighbor with both ends of each link.",
-      "tr": "show cdp neighbors her komşu için tek satır verir, her link'in iki ucuyla."
+      "en": "show cdp neighbors gives one line per neighbor with both ends of each link."
     },
     "status": "review"
   },
@@ -265,8 +258,7 @@
       "alternatives": [["show cdp entry *"]]
     },
     "explanation": {
-      "en": "The detail form adds addresses and versions.",
-      "tr": "detail formu adresleri ve versiyonları ekler."
+      "en": "The detail form adds addresses and versions."
     },
     "status": "review"
   },
@@ -304,8 +296,7 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "show cdp entry <name> gives the detail for one neighbor.",
-      "tr": "show cdp entry <name> tek bir komşunun detayını verir."
+      "en": "show cdp entry <name> gives the detail for one neighbor."
     },
     "status": "review"
   },
@@ -336,8 +327,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show cdp shows the global state, the timer and the holdtime.",
-      "tr": "show cdp global durumu, timer'ı ve holdtime'ı gösterir."
+      "en": "show cdp shows the global state, the timer and the holdtime."
     },
     "status": "review"
   },
@@ -368,8 +358,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "An interface left out of show cdp interface has no cdp enable.",
-      "tr": "show cdp interface'te görünmeyen bir interface'te no cdp enable vardır."
+      "en": "An interface left out of show cdp interface has no cdp enable."
     },
     "status": "review"
   },
@@ -400,8 +389,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show lldp neighbors lists Cisco and non-Cisco neighbors that run LLDP.",
-      "tr": "show lldp neighbors LLDP çalıştıran Cisco ve Cisco dışı komşuları listeler."
+      "en": "show lldp neighbors lists Cisco and non-Cisco neighbors that run LLDP."
     },
     "status": "review"
   },
@@ -432,8 +420,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show lldp shows the timers, or \"% LLDP is not enabled\".",
-      "tr": "show lldp timer'ları gösterir ya da \"% LLDP is not enabled\" der."
+      "en": "show lldp shows the timers, or \"% LLDP is not enabled\"."
     },
     "status": "review"
   }

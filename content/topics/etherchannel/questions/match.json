@@ -42,8 +42,7 @@
       }
     ],
     "explanation": {
-      "en": "active/passive are LACP, desirable/auto are PAgP; the first of each pair starts negotiation. on uses no protocol.",
-      "tr": "active/passive LACP'dir, desirable/auto PAgP'dir; her çiftin ilki pazarlığı başlatır. on hiçbir protokol kullanmaz."
+      "en": "active/passive are LACP, desirable/auto are PAgP; the first of each pair starts negotiation. on uses no protocol."
     },
     "misconceptions": ["M-LACP-PASSIVE-PASSIVE"],
     "status": "review"
@@ -93,8 +92,7 @@
       }
     ],
     "explanation": {
-      "en": "The summary is the first check; the neighbor commands show the partner per protocol.",
-      "tr": "Summary ilk kontroldür; neighbor komutları protokole göre partner'ı gösterir."
+      "en": "The summary is the first check; the neighbor commands show the partner per protocol."
     },
     "status": "review"
   }

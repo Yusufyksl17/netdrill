@@ -45,8 +45,7 @@
     ],
     "extraRight": ["Sets the RIP process ID"],
     "explanation": {
-      "en": "A basic RIPv2 setup is 'router rip', 'version 2', 'no auto-summary' and one 'network' line per classful network. Confirm the result in 'show ip protocols'.",
-      "tr": "Temel bir RIPv2 kurulumu: 'router rip', 'version 2', 'no auto-summary' ve her classful network için bir 'network' satırı. Sonucu 'show ip protocols'te doğrula."
+      "en": "A basic RIPv2 setup is 'router rip', 'version 2', 'no auto-summary' and one 'network' line per classful network. Confirm the result in 'show ip protocols'."
     },
     "status": "review"
   },
@@ -90,8 +89,7 @@
     ],
     "extraRight": ["Default route learned from DHCP"],
     "explanation": {
-      "en": "The first column of 'show ip route' names the source. EIGRP uses D (from DUAL), not E; 'show ip route rip' lists only the R entries.",
-      "tr": "'show ip route'un ilk sütunu kaynağı belirtir. EIGRP E değil D (DUAL'dan) kullanır; 'show ip route rip' sadece R kayıtlarını listeler."
+      "en": "The first column of 'show ip route' names the source. EIGRP uses D (from DUAL), not E; 'show ip route rip' lists only the R entries."
     },
     "status": "review"
   }

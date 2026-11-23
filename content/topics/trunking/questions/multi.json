@@ -41,21 +41,17 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "Client mode has to be configured.",
-        "tr": "Client modu yapılandırılmalı."
+        "en": "Client mode has to be configured."
       },
       "d": {
-        "en": "Version 3 has to be configured.",
-        "tr": "Version 3 yapılandırılmalı."
+        "en": "Version 3 has to be configured."
       },
       "e": {
-        "en": "The domain name is empty (null) by default.",
-        "tr": "Domain name default olarak boştur (null)."
+        "en": "The domain name is empty (null) by default."
       }
     },
     "explanation": {
-      "en": "A new switch is a VTP server running version 1 with no domain name. Check with 'show vtp status'.",
-      "tr": "Yeni bir switch, domain adı olmayan, version 1 çalıştıran bir VTP server'dır. 'show vtp status' ile kontrol et."
+      "en": "A new switch is a VTP server running version 1 with no domain name. Check with 'show vtp status'."
     },
     "status": "review"
   },
@@ -101,21 +97,17 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "Both ends wait for the other: the result is access.",
-        "tr": "İki uç da diğerini bekler: sonuç access olur."
+        "en": "Both ends wait for the other: the result is access."
       },
       "d": {
-        "en": "An access port never trunks.",
-        "tr": "Access port asla trunk olmaz."
+        "en": "An access port never trunks."
       },
       "e": {
-        "en": "This is a misconfiguration: one end trunks, the other does not.",
-        "tr": "Bu bir yapılandırma hatası: bir uç trunk, diğeri değil."
+        "en": "This is a misconfiguration: one end trunks, the other does not."
       }
     },
     "explanation": {
-      "en": "A trunk forms when one end is trunk or desirable and the other end is not access. auto + auto stays access, and trunk + access is a misconfiguration.",
-      "tr": "Bir uç trunk veya desirable, diğer uç access değilse trunk oluşur. auto + auto access kalır, trunk + access ise yanlış bir konfigürasyondur."
+      "en": "A trunk forms when one end is trunk or desirable and the other end is not access. auto + auto stays access, and trunk + access is a misconfiguration."
     },
     "misconceptions": ["M-DTP-AUTO-AUTO"],
     "status": "review"

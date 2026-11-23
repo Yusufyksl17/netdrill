@@ -41,8 +41,7 @@
     "blockOrder": "any",
     "distractors": ["login", "transport input telnet"],
     "explanation": {
-      "en": "The username is a global command; the two line commands must follow line vty 0 15. Verify with show running-config | section line.",
-      "tr": "username global bir komuttur; iki line komutu line vty 0 15'ten sonra gelmelidir. show running-config | section line ile doğrula."
+      "en": "The username is a global command; the two line commands must follow line vty 0 15. Verify with show running-config | section line."
     },
     "status": "review"
   },
@@ -97,8 +96,7 @@
     "blockOrder": "any",
     "distractors": ["login local", "transport input ssh"],
     "explanation": {
-      "en": "enable secret and service password-encryption are global; password, login and exec-timeout belong under line console 0. Verify with show running-config | section line.",
-      "tr": "enable secret ve service password-encryption globaldir; password, login ve exec-timeout line console 0 altına aittir. show running-config | section line ile doğrula."
+      "en": "enable secret and service password-encryption are global; password, login and exec-timeout belong under line console 0. Verify with show running-config | section line."
     },
     "status": "review"
   }

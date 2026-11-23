@@ -47,21 +47,17 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "The native VLAN is a trunk setting.",
-        "tr": "Native VLAN bir trunk ayarıdır."
+        "en": "The native VLAN is a trunk setting."
       },
       "d": {
-        "en": "This leaves the port dynamic, so it could still become a trunk.",
-        "tr": "Bu port'u dynamic bırakır, yani yine trunk olabilir."
+        "en": "This leaves the port dynamic, so it could still become a trunk."
       },
       "e": {
-        "en": "The voice VLAN is for IP phones, not the data VLAN of the port.",
-        "tr": "Voice VLAN IP telefonlar içindir, port'un data VLAN'ı için değil."
+        "en": "The voice VLAN is for IP phones, not the data VLAN of the port."
       }
     },
     "explanation": {
-      "en": "'switchport mode access' stops the port from becoming a trunk; 'switchport access vlan 15' sets its VLAN. Verify with 'show interfaces f0/2 switchport'.",
-      "tr": "'switchport mode access' portun trunk olmasını engeller; 'switchport access vlan 15' VLAN'ını ayarlar. 'show interfaces f0/2 switchport' ile doğrula."
+      "en": "'switchport mode access' stops the port from becoming a trunk; 'switchport access vlan 15' sets its VLAN. Verify with 'show interfaces f0/2 switchport'."
     },
     "status": "review"
   },
@@ -113,21 +109,17 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "That is 'show mac address-table'.",
-        "tr": "Bu 'show mac address-table'."
+        "en": "That is 'show mac address-table'."
       },
       "d": {
-        "en": "That is 'show version'.",
-        "tr": "Bu 'show version'."
+        "en": "That is 'show version'."
       },
       "e": {
-        "en": "That is 'show ip interface brief'.",
-        "tr": "Bu 'show ip interface brief'."
+        "en": "That is 'show ip interface brief'."
       }
     },
     "explanation": {
-      "en": "'show interfaces <if> switchport' shows the administrative and operational mode, the access VLAN, the voice VLAN and the trunk settings of one port.",
-      "tr": "'show interfaces <if> switchport' bir portun administrative ve operational modunu, access VLAN'ını, voice VLAN'ını ve trunk ayarlarını gösterir."
+      "en": "'show interfaces <if> switchport' shows the administrative and operational mode, the access VLAN, the voice VLAN and the trunk settings of one port."
     },
     "status": "review"
   }

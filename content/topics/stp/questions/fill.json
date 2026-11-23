@@ -36,8 +36,7 @@
       }
     },
     "explanation": {
-      "en": "The root primary macro picks a priority low enough to win the election (24576 or lower). Verify with 'show spanning-tree vlan {vid}': \"This bridge is the root\".",
-      "tr": "root primary makrosu seçimi kazanacak kadar düşük bir priority seçer (24576 veya daha düşük). 'show spanning-tree vlan {vid}' ile doğrula: \"This bridge is the root\"."
+      "en": "The root primary macro picks a priority low enough to win the election (24576 or lower). Verify with 'show spanning-tree vlan {vid}': \"This bridge is the root\"."
     },
     "status": "review"
   },
@@ -71,8 +70,7 @@
       }
     },
     "explanation": {
-      "en": "The keyword is rapid-pvst: RSTP with one instance per VLAN. Verify with 'show spanning-tree summary' (\"Switch is in rapid-pvst mode\").",
-      "tr": "Anahtar kelime rapid-pvst'dir: VLAN başına bir instance ile RSTP. 'show spanning-tree summary' ile doğrula (\"Switch is in rapid-pvst mode\")."
+      "en": "The keyword is rapid-pvst: RSTP with one instance per VLAN. Verify with 'show spanning-tree summary' (\"Switch is in rapid-pvst mode\")."
     },
     "status": "review"
   },
@@ -110,8 +108,7 @@
       }
     },
     "explanation": {
-      "en": "PortFast makes the edge port forward immediately; BPDU Guard err-disables it if a switch appears. Verify with 'show spanning-tree interface <port> detail'.",
-      "tr": "PortFast edge portu hemen forwarding'e alır; bir switch görünürse BPDU Guard onu err-disable yapar. 'show spanning-tree interface <port> detail' ile doğrula."
+      "en": "PortFast makes the edge port forward immediately; BPDU Guard err-disables it if a switch appears. Verify with 'show spanning-tree interface <port> detail'."
     },
     "status": "review"
   },
@@ -149,8 +146,7 @@
       }
     },
     "explanation": {
-      "en": "Both global defaults hang off the portfast keyword. Verify with 'show spanning-tree summary'.",
-      "tr": "İki global default da portfast anahtar kelimesinin altındadır. 'show spanning-tree summary' ile doğrula."
+      "en": "Both global defaults hang off the portfast keyword. Verify with 'show spanning-tree summary'."
     },
     "status": "review"
   },
@@ -194,8 +190,7 @@
       }
     },
     "explanation": {
-      "en": "The cause and the interval are two separate global commands. Verify with 'show errdisable recovery'.",
-      "tr": "Sebep ve aralık iki ayrı global komuttur. 'show errdisable recovery' ile doğrula."
+      "en": "The cause and the interval are two separate global commands. Verify with 'show errdisable recovery'."
     },
     "misconceptions": ["M-ERRDISABLE-RECOVERY"],
     "status": "review"
@@ -249,12 +244,10 @@
       }
     },
     "hint": {
-      "en": "The default port priority is 128.",
-      "tr": "Default port priority 128'dir."
+      "en": "The default port priority is 128."
     },
     "explanation": {
-      "en": "Port priority goes in steps of 16, so the value below the default 128 is 112. The cost command uses the same per-VLAN form. Verify with 'show spanning-tree vlan {vid}' (Prio.Nbr and Cost columns).",
-      "tr": "Port priority 16'lık adımlarla gider, bu yüzden varsayılan 128'in altındaki değer 112'dir. cost komutu aynı VLAN başına biçimi kullanır. 'show spanning-tree vlan {vid}' ile doğrula (Prio.Nbr ve Cost sütunları)."
+      "en": "Port priority goes in steps of 16, so the value below the default 128 is 112. The cost command uses the same per-VLAN form. Verify with 'show spanning-tree vlan {vid}' (Prio.Nbr and Cost columns)."
     },
     "misconceptions": ["M-STP-PRIORITY-STEP"],
     "status": "review"
@@ -289,8 +282,7 @@
       }
     },
     "explanation": {
-      "en": "Root Guard puts the port in root-inconsistent (blocked) state if a superior BPDU arrives. Verify with 'show spanning-tree interface <port> detail'.",
-      "tr": "Superior bir BPDU gelirse Root Guard portu root-inconsistent (bloklu) duruma alır. 'show spanning-tree interface <port> detail' ile doğrula."
+      "en": "Root Guard puts the port in root-inconsistent (blocked) state if a superior BPDU arrives. Verify with 'show spanning-tree interface <port> detail'."
     },
     "status": "review"
   }

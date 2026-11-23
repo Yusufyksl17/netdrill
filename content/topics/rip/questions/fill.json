@@ -37,8 +37,7 @@
       }
     },
     "explanation": {
-      "en": "'router rip' takes no number, 'version 2' makes RIP classless, and 'no auto-summary' stops summarising at classful boundaries. Verify with 'show ip protocols'.",
-      "tr": "'router rip' numara almaz, 'version 2' RIP'i classless yapar, 'no auto-summary' classful sınırlarda özetlemeyi durdurur. 'show ip protocols' ile doğrula."
+      "en": "'router rip' takes no number, 'version 2' makes RIP classless, and 'no auto-summary' stops summarising at classful boundaries. Verify with 'show ip protocols'."
     },
     "status": "review"
   },
@@ -84,12 +83,10 @@
       }
     },
     "hint": {
-      "en": "Addresses from 128 to 191 in the first octet are class B.",
-      "tr": "İlk octet'i 128 ile 191 arasında olan adresler class B'dir."
+      "en": "Addresses from 128 to 191 in the first octet are class B."
     },
     "explanation": {
-      "en": "172.{o2}.x.x is a class B address, so the classful network is 172.{o2}.0.0. IOS also accepts 172.{o2}.{o3}.0 but rewrites it to the classful form, as 'show ip protocols' shows.",
-      "tr": "172.{o2}.x.x bir class B adresidir, bu yüzden classful network 172.{o2}.0.0'dır. IOS 172.{o2}.{o3}.0'ı da kabul eder ama onu classful biçime çevirir; 'show ip protocols' bunu gösterir."
+      "en": "172.{o2}.x.x is a class B address, so the classful network is 172.{o2}.0.0. IOS also accepts 172.{o2}.{o3}.0 but rewrites it to the classful form, as 'show ip protocols' shows."
     },
     "status": "review"
   },
@@ -123,8 +120,7 @@
       }
     },
     "explanation": {
-      "en": "'default-information originate' advertises a default route to the RIP neighbours. On those routers it appears as 'R*' in 'show ip route rip'.",
-      "tr": "'default-information originate' RIP komşularına bir default route duyurur. O router'larda 'show ip route rip' içinde 'R*' olarak görünür."
+      "en": "'default-information originate' advertises a default route to the RIP neighbours. On those routers it appears as 'R*' in 'show ip route rip'."
     },
     "status": "review"
   }

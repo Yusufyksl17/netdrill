@@ -40,8 +40,7 @@
       }
     },
     "explanation": {
-      "en": "'encapsulation dot1q {vid}' ties the subinterface to VLAN {vid}'s 802.1Q tag and must come before the IP address. Verify with 'show vlans'.",
-      "tr": "'encapsulation dot1q {vid}' subinterface'i VLAN {vid}'in 802.1Q tag'ine bağlar ve IP adresinden önce gelmelidir. 'show vlans' ile doğrula."
+      "en": "'encapsulation dot1q {vid}' ties the subinterface to VLAN {vid}'s 802.1Q tag and must come before the IP address. Verify with 'show vlans'."
     },
     "misconceptions": ["M-SUBIF-IP-BEFORE-ENCAP"],
     "status": "review"
@@ -92,8 +91,7 @@
       }
     },
     "explanation": {
-      "en": "'ip routing' enables routing on the switch, and 'interface vlan {vid}' creates the SVI that acts as the VLAN's gateway. Verify with 'show ip route'.",
-      "tr": "'ip routing' switch'te routing'i açar, 'interface vlan {vid}' VLAN'ın gateway'i olan SVI'ı oluşturur. 'show ip route' ile doğrula."
+      "en": "'ip routing' enables routing on the switch, and 'interface vlan {vid}' creates the SVI that acts as the VLAN's gateway. Verify with 'show ip route'."
     },
     "misconceptions": ["M-IP-ROUTING-MISSING"],
     "status": "review"
@@ -128,8 +126,7 @@
       }
     },
     "explanation": {
-      "en": "'no switchport' makes the port layer 3 so it can take an IP address. Check with 'show ip interface brief'.",
-      "tr": "'no switchport' portu layer 3 yapar, böylece IP adresi alabilir. 'show ip interface brief' ile kontrol et."
+      "en": "'no switchport' makes the port layer 3 so it can take an IP address. Check with 'show ip interface brief'."
     },
     "status": "review"
   },
@@ -211,8 +208,7 @@
       }
     },
     "explanation": {
-      "en": "Routers use 'show vlans' (switches use 'show vlan brief'); 'show ip route' should list a C and an L route per VLAN subnet.",
-      "tr": "Router'lar 'show vlans' kullanır (switch'ler 'show vlan brief'); 'show ip route' her VLAN subnet'i için bir C ve bir L route listelemeli."
+      "en": "Routers use 'show vlans' (switches use 'show vlan brief'); 'show ip route' should list a C and an L route per VLAN subnet."
     },
     "status": "review"
   }

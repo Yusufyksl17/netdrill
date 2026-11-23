@@ -111,12 +111,10 @@
       }
     ],
     "hint": {
-      "en": "The * marks the server in use; a client adds 1 to its stratum.",
-      "tr": "* kullanılan server'ı işaretler; client kendi stratum'una 1 ekler."
+      "en": "The * marks the server in use; a client adds 1 to its stratum."
     },
     "explanation": {
-      "en": "The * marks the selected server (10.0.0.1, stratum 8), so R2 is stratum 9. 10.0.0.2 shows reach 0 and stratum 16: no answers yet. Stratum 8 from the local clock (127.127.1.1) is the ntp master default.",
-      "tr": "* seçilen server'ı gösterir (10.0.0.1, stratum 8), bu yüzden R2 stratum 9'dur. 10.0.0.2'de reach 0 ve stratum 16 var: henüz cevap yok. Local clock'tan (127.127.1.1) stratum 8, ntp master'ın default'udur."
+      "en": "The * marks the selected server (10.0.0.1, stratum 8), so R2 is stratum 9. 10.0.0.2 shows reach 0 and stratum 16: no answers yet. Stratum 8 from the local clock (127.127.1.1) is the ntp master default."
     },
     "status": "review"
   },
@@ -201,8 +199,7 @@
       }
     ],
     "explanation": {
-      "en": "\"Clock is unsynchronized, stratum 16\" means no server has been accepted. show ntp associations lists the configured servers and their reachability.",
-      "tr": "\"Clock is unsynchronized, stratum 16\" hiçbir server'ın kabul edilmediği anlamına gelir. show ntp associations yapılandırılmış server'ları ve erişilebilirliklerini listeler."
+      "en": "\"Clock is unsynchronized, stratum 16\" means no server has been accepted. show ntp associations lists the configured servers and their reachability."
     },
     "status": "review"
   }

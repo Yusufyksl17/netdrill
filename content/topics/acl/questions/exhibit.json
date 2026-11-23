@@ -113,12 +113,10 @@
       }
     ],
     "hint": {
-      "en": "First match wins; read each line's protocol and port.",
-      "tr": "İlk eşleşme kazanır; her satırın protokolünü ve port'unu oku."
+      "en": "First match wins; read each line's protocol and port."
     },
     "explanation": {
-      "en": "Line 10 of ACL 110 only matches TCP port 80, so ping falls through to permit ip any any. Line 20 of ACL 10 only makes the implicit deny visible and counted.",
-      "tr": "ACL 110'un 10. satırı sadece TCP port 80 ile eşleşir, bu yüzden ping permit ip any any'ye düşer. ACL 10'un 20. satırı sadece implicit deny'ı görünür ve sayılır yapar."
+      "en": "Line 10 of ACL 110 only matches TCP port 80, so ping falls through to permit ip any any. Line 20 of ACL 10 only makes the implicit deny visible and counted."
     },
     "status": "review"
   },
@@ -189,8 +187,7 @@
       }
     ],
     "explanation": {
-      "en": "\"Outgoing access list is 10\" comes from ip access-group 10 out on G0/1.",
-      "tr": "\"Outgoing access list is 10\", G0/1'deki ip access-group 10 out'tan gelir."
+      "en": "\"Outgoing access list is 10\" comes from ip access-group 10 out on G0/1."
     },
     "status": "review"
   }

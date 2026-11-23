@@ -32,8 +32,7 @@
     "blockOrder": "any",
     "distractors": ["no ip domain-lookup", "ip dns server"],
     "explanation": {
-      "en": "The three global commands work in any order; together they make R1 a DNS client.",
-      "tr": "Üç global komut her sırada çalışır; birlikte R1'i DNS client yaparlar."
+      "en": "The three global commands work in any order; together they make R1 a DNS client."
     },
     "status": "review"
   }

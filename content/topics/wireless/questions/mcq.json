@@ -40,21 +40,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Channels 5 MHz apart overlap heavily.",
-        "tr": "Aralarında 5 MHz olan kanallar çok çakışır."
+        "en": "Channels 5 MHz apart overlap heavily."
       },
       "c": {
-        "en": "1, 5 and 9 still overlap; they are only 20 MHz apart.",
-        "tr": "1, 5 ve 9 yine çakışır; aralarında sadece 20 MHz var."
+        "en": "1, 5 and 9 still overlap; they are only 20 MHz apart."
       },
       "d": {
-        "en": "Neighbouring channels overlap almost completely.",
-        "tr": "Komşu kanallar neredeyse tamamen çakışır."
+        "en": "Neighbouring channels overlap almost completely."
       }
     },
     "explanation": {
-      "en": "In 2.4 GHz only channels 1, 6 and 11 do not overlap.",
-      "tr": "2.4 GHz'te sadece 1, 6 ve 11 kanalları çakışmaz."
+      "en": "In 2.4 GHz only channels 1, 6 and 11 do not overlap."
     },
     "status": "review"
   },
@@ -99,21 +95,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "There are 11 (or 13) channels, but most of them overlap.",
-        "tr": "11 (veya 13) kanal var ama çoğu çakışıyor."
+        "en": "There are 11 (or 13) channels, but most of them overlap."
       },
       "c": {
-        "en": "14 channels exist only in some countries, and they overlap.",
-        "tr": "14 kanal sadece bazı ülkelerde var ve çakışıyorlar."
+        "en": "14 channels exist only in some countries, and they overlap."
       },
       "d": {
-        "en": "24 is not a 2.4 GHz channel count.",
-        "tr": "24 bir 2.4 GHz kanal sayısı değil."
+        "en": "24 is not a 2.4 GHz channel count."
       }
     },
     "explanation": {
-      "en": "Channels 1, 6 and 11: three non-overlapping channels.",
-      "tr": "1, 6 ve 11 kanalları: çakışmayan üç kanal."
+      "en": "Channels 1, 6 and 11: three non-overlapping channels."
     },
     "status": "review"
   },
@@ -157,8 +149,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "5 GHz has many non-overlapping channels and less interference, but higher frequencies fade faster, so the range is shorter.",
-      "tr": "5 GHz'te çakışmayan çok kanal ve daha az parazit var, ama yüksek frekanslar daha çabuk zayıflar, bu yüzden menzil daha kısadır."
+      "en": "5 GHz has many non-overlapping channels and less interference, but higher frequencies fade faster, so the range is shorter."
     },
     "status": "review"
   },
@@ -203,13 +194,11 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "That is the SSID.",
-        "tr": "Bu SSID."
+        "en": "That is the SSID."
       }
     },
     "explanation": {
-      "en": "The SSID is the name; the BSSID identifies one AP radio by its MAC address.",
-      "tr": "SSID isimdir; BSSID tek bir AP radyosunu MAC adresiyle tanımlar."
+      "en": "The SSID is the name; the BSSID identifies one AP radio by its MAC address."
     },
     "status": "review"
   },
@@ -254,13 +243,11 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "IBSS is ad hoc: clients without an AP.",
-        "tr": "IBSS ad hoc'tur: AP olmadan client'lar."
+        "en": "IBSS is ad hoc: clients without an AP."
       }
     },
     "explanation": {
-      "en": "An ESS (extended service set) is several BSSs with the same SSID, joined by a wired network, so clients can roam.",
-      "tr": "ESS (extended service set), aynı SSID'yi kullanan ve kablolu ağla birbirine bağlı birden fazla BSS'tir; böylece client'lar roaming yapabilir."
+      "en": "An ESS (extended service set) is several BSSs with the same SSID, joined by a wired network, so clients can roam."
     },
     "status": "review"
   },
@@ -304,8 +291,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "WPA3 is the newest and strongest. WEP and WPA (TKIP) are broken or weak.",
-      "tr": "WPA3 en yeni ve en güçlüsüdür. WEP ve WPA (TKIP) kırık veya zayıftır."
+      "en": "WPA3 is the newest and strongest. WEP and WPA (TKIP) are broken or weak."
     },
     "status": "review"
   },
@@ -349,8 +335,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Enterprise mode uses 802.1X: each user authenticates against a RADIUS server. Personal mode uses one shared key for everybody.",
-      "tr": "Enterprise mod 802.1X kullanır: her user bir RADIUS server'a karşı authenticate olur. Personal mod herkes için tek bir ortak key kullanır."
+      "en": "Enterprise mode uses 802.1X: each user authenticates against a RADIUS server. Personal mode uses one shared key for everybody."
     },
     "status": "review"
   },
@@ -394,8 +379,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "WPA2 uses AES in CCMP mode. RC4 was used by WEP and (through TKIP) WPA.",
-      "tr": "WPA2, CCMP modunda AES kullanır. RC4'ü WEP ve (TKIP üzerinden) WPA kullanıyordu."
+      "en": "WPA2 uses AES in CCMP mode. RC4 was used by WEP and (through TKIP) WPA."
     },
     "status": "review"
   },
@@ -439,8 +423,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "RSSI is negative dBm; the closer to 0, the stronger. −45 dBm is the strongest here.",
-      "tr": "RSSI negatif dBm'dir; 0'a ne kadar yakınsa o kadar güçlü. Burada en güçlüsü −45 dBm."
+      "en": "RSSI is negative dBm; the closer to 0, the stronger. −45 dBm is the strongest here."
     },
     "status": "review"
   },
@@ -484,8 +467,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "SNR = signal − noise. A low SNR means noise is close to the signal level, so data gets corrupted even with a good RSSI.",
-      "tr": "SNR = sinyal − gürültü. Düşük SNR, gürültünün sinyal seviyesine yakın olduğu anlamına gelir, bu yüzden RSSI iyi olsa bile veri bozulur."
+      "en": "SNR = signal − noise. A low SNR means noise is close to the signal level, so data gets corrupted even with a good RSSI."
     },
     "status": "review"
   },
@@ -529,8 +511,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Lightweight APs build CAPWAP tunnels to the WLC: UDP 5246 for control and 5247 for data.",
-      "tr": "Lightweight AP'ler WLC'ye CAPWAP tunnel'ları kurar: control için UDP 5246, data için 5247."
+      "en": "Lightweight APs build CAPWAP tunnels to the WLC: UDP 5246 for control and 5247 for data."
     },
     "status": "review"
   },
@@ -574,8 +555,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Microwave ovens work around 2.4 GHz and leak enough to disturb Wi-Fi on that band.",
-      "tr": "Mikrodalga fırınlar 2.4 GHz civarında çalışır ve o banttaki Wi-Fi'ı bozacak kadar sızıntı yapar."
+      "en": "Microwave ovens work around 2.4 GHz and leak enough to disturb Wi-Fi on that band."
     },
     "status": "review"
   },
@@ -619,8 +599,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "802.11ax = Wi-Fi 6, 802.11ac = Wi-Fi 5, 802.11n = Wi-Fi 4.",
-      "tr": "802.11ax = Wi-Fi 6, 802.11ac = Wi-Fi 5, 802.11n = Wi-Fi 4."
+      "en": "802.11ax = Wi-Fi 6, 802.11ac = Wi-Fi 5, 802.11n = Wi-Fi 4."
     },
     "status": "review"
   },
@@ -664,8 +643,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "802.11ac (Wi-Fi 5) is 5 GHz only. 802.11n and 802.11ax use both 2.4 and 5 GHz; 802.11g is 2.4 GHz.",
-      "tr": "802.11ac (Wi-Fi 5) sadece 5 GHz'tir. 802.11n ve 802.11ax hem 2.4 hem 5 GHz kullanır; 802.11g 2.4 GHz'tir."
+      "en": "802.11ac (Wi-Fi 5) is 5 GHz only. 802.11n and 802.11ax use both 2.4 and 5 GHz; 802.11g is 2.4 GHz."
     },
     "status": "review"
   }

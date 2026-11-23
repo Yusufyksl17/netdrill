@@ -29,8 +29,7 @@
       }
     },
     "explanation": {
-      "en": "The modulus keyword sets the key size. Without it, IOS asks for the size interactively.",
-      "tr": "modulus keyword'ü key boyutunu ayarlar. Olmazsa IOS boyutu etkileşimli olarak sorar."
+      "en": "The modulus keyword sets the key size. Without it, IOS asks for the size interactively."
     },
     "status": "review"
   },
@@ -64,8 +63,7 @@
       }
     },
     "explanation": {
-      "en": "ip ssh version 2 turns version 1 off. Verify with show ip ssh: \"version 2.0\".",
-      "tr": "ip ssh version 2 version 1'i kapatır. show ip ssh ile doğrula: \"version 2.0\"."
+      "en": "ip ssh version 2 turns version 1 off. Verify with show ip ssh: \"version 2.0\"."
     },
     "status": "review"
   },
@@ -109,8 +107,7 @@
       }
     },
     "explanation": {
-      "en": "ip domain-name sets the domain; crypto key generate rsa builds the key named R1.{dom}.",
-      "tr": "ip domain-name domain'i ayarlar; crypto key generate rsa R1.{dom} adlı key'i oluşturur."
+      "en": "ip domain-name sets the domain; crypto key generate rsa builds the key named R1.{dom}."
     },
     "status": "review"
   },
@@ -145,8 +142,7 @@
       }
     },
     "explanation": {
-      "en": "\"in\" checks sessions coming in to R1. On a line the command is access-class; ip access-group is for interfaces.",
-      "tr": "\"in\", R1'e gelen oturumları kontrol eder. Line'da komut access-class'tır; ip access-group interface'ler içindir."
+      "en": "\"in\" checks sessions coming in to R1. On a line the command is access-class; ip access-group is for interfaces."
     },
     "status": "review"
   },
@@ -184,8 +180,7 @@
       }
     },
     "explanation": {
-      "en": "login local uses the local user database; transport input ssh refuses Telnet.",
-      "tr": "login local local user veritabanını kullanır; transport input ssh Telnet'i reddeder."
+      "en": "login local uses the local user database; transport input ssh refuses Telnet."
     },
     "status": "review"
   }

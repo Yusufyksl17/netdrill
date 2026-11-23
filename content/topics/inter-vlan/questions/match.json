@@ -46,8 +46,7 @@
     ],
     "extraRight": ["Makes a switch port a trunk"],
     "explanation": {
-      "en": "The first two build router-on-a-stick; 'ip routing' and 'interface vlan' build SVI routing on a multilayer switch; 'no switchport' makes a routed port.",
-      "tr": "İlk ikisi router-on-a-stick kurar; 'ip routing' ve 'interface vlan' multilayer switch'te SVI routing kurar; 'no switchport' routed port yapar."
+      "en": "The first two build router-on-a-stick; 'ip routing' and 'interface vlan' build SVI routing on a multilayer switch; 'no switchport' makes a routed port."
     },
     "status": "review"
   },
@@ -92,8 +91,7 @@
     ],
     "extraRight": ["The MAC addresses SW1 has learned"],
     "explanation": {
-      "en": "Check both sides: the router's subinterfaces, VLANs and routes, and the switch's trunk toward the router.",
-      "tr": "İki tarafı da kontrol et: router'ın subinterface'lerini, VLAN'larını ve route'larını, ve switch'in router'a giden trunk'ını."
+      "en": "Check both sides: the router's subinterfaces, VLANs and routes, and the switch's trunk toward the router."
     },
     "status": "review"
   }

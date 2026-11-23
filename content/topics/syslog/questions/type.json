@@ -39,8 +39,7 @@
       "alternatives": [["logging {ip}"]]
     },
     "explanation": {
-      "en": "logging host <address> adds a syslog server.",
-      "tr": "logging host <address> bir syslog server ekler."
+      "en": "logging host <address> adds a syslog server."
     },
     "status": "review"
   },
@@ -77,8 +76,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "logging trap sets the server's level; numbers and names both work.",
-      "tr": "logging trap server'ın seviyesini ayarlar; hem numara hem isim çalışır."
+      "en": "logging trap sets the server's level; numbers and names both work."
     },
     "status": "review"
   },
@@ -110,8 +108,7 @@
       "alternatives": [["logging console 3"]]
     },
     "explanation": {
-      "en": "errors is level 3.",
-      "tr": "errors seviye 3'tür."
+      "en": "errors is level 3."
     },
     "status": "review"
   },
@@ -142,8 +139,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "logging buffered <size> stores messages for show logging.",
-      "tr": "logging buffered <size> mesajları show logging için saklar."
+      "en": "logging buffered <size> stores messages for show logging."
     },
     "status": "review"
   },
@@ -175,8 +171,7 @@
       "alternatives": [["logging monitor 7"]]
     },
     "explanation": {
-      "en": "debugging (7) includes every level.",
-      "tr": "debugging (7) her seviyeyi kapsar."
+      "en": "debugging (7) includes every level."
     },
     "status": "review"
   },
@@ -207,8 +202,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "terminal monitor copies log messages to your VTY session.",
-      "tr": "terminal monitor log mesajlarını senin VTY oturumuna kopyalar."
+      "en": "terminal monitor copies log messages to your VTY session."
     },
     "status": "review"
   },
@@ -239,8 +233,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "service timestamps log datetime msec.",
-      "tr": "service timestamps log datetime msec."
+      "en": "service timestamps log datetime msec."
     },
     "status": "review"
   },
@@ -271,8 +264,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "service sequence-numbers adds a counter in front of each message.",
-      "tr": "service sequence-numbers her mesajın önüne bir sayaç ekler."
+      "en": "service sequence-numbers adds a counter in front of each message."
     },
     "status": "review"
   },
@@ -303,8 +295,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show logging lists each destination's level and the buffered messages.",
-      "tr": "show logging her hedefin seviyesini ve buffer'daki mesajları listeler."
+      "en": "show logging lists each destination's level and the buffered messages."
     },
     "status": "review"
   }

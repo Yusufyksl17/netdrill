@@ -41,21 +41,17 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "This copies NVRAM into RAM, the opposite direction.",
-        "tr": "Bu NVRAM'i RAM'e kopyalar, ters yön."
+        "en": "This copies NVRAM into RAM, the opposite direction."
       },
       "d": {
-        "en": "This deletes the saved configuration.",
-        "tr": "Bu kayıtlı configuration'ı siler."
+        "en": "This deletes the saved configuration."
       },
       "e": {
-        "en": "reload restarts the device; unsaved changes are lost.",
-        "tr": "reload cihazı yeniden başlatır; kaydedilmemiş değişiklikler kaybolur."
+        "en": "reload restarts the device; unsaved changes are lost."
       }
     },
     "explanation": {
-      "en": "'copy running-config startup-config' and the older 'write memory' do the same thing. Verify with 'show startup-config'.",
-      "tr": "'copy running-config startup-config' ve eski 'write memory' aynı işi yapar. 'show startup-config' ile doğrula."
+      "en": "'copy running-config startup-config' and the older 'write memory' do the same thing. Verify with 'show startup-config'."
     },
     "status": "review"
   },
@@ -101,21 +97,17 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "That is 'show vlan brief'.",
-        "tr": "Bu 'show vlan brief'."
+        "en": "That is 'show vlan brief'."
       },
       "d": {
-        "en": "That is 'show ip interface brief'.",
-        "tr": "Bu 'show ip interface brief'."
+        "en": "That is 'show ip interface brief'."
       },
       "e": {
-        "en": "That is 'show mac address-table'.",
-        "tr": "Bu 'show mac address-table'."
+        "en": "That is 'show mac address-table'."
       }
     },
     "explanation": {
-      "en": "'show version' reports the IOS version, uptime, model, memory and the configuration register. VLANs, IP addresses and MAC addresses have their own show commands.",
-      "tr": "'show version' IOS sürümünü, uptime'ı, modeli, belleği ve configuration register'ı gösterir. VLAN'ların, IP adreslerinin ve MAC adreslerinin kendi show komutları vardır."
+      "en": "'show version' reports the IOS version, uptime, model, memory and the configuration register. VLANs, IP addresses and MAC addresses have their own show commands."
     },
     "status": "review"
   }

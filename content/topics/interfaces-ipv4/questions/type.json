@@ -44,8 +44,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "/30 is {mask} in dotted decimal. Verify with 'show ip interface brief'.",
-      "tr": "/30, noktalı ondalık olarak {mask} demektir. 'show ip interface brief' ile doğrula."
+      "en": "/30 is {mask} in dotted decimal. Verify with 'show ip interface brief'."
     },
     "status": "review"
   },
@@ -97,8 +96,7 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "Router interfaces are shut down by default, so the address alone is not enough. Verify with 'show ip interface brief': {intf} should be up/up.",
-      "tr": "Router interface'leri varsayılan olarak kapalıdır, bu yüzden sadece adres yetmez. 'show ip interface brief' ile doğrula: {intf} up/up olmalı."
+      "en": "Router interfaces are shut down by default, so the address alone is not enough. Verify with 'show ip interface brief': {intf} should be up/up."
     },
     "misconceptions": ["M-NOSHUT"],
     "status": "review"
@@ -152,12 +150,10 @@
       "allowExtra": "navigation"
     },
     "hint": {
-      "en": "ISR 4321 interfaces have three numbers: slot/subslot/port.",
-      "tr": "ISR 4321 interface'lerinde üç numara vardır: slot/subslot/port."
+      "en": "ISR 4321 interfaces have three numbers: slot/subslot/port."
     },
     "explanation": {
-      "en": "All three commands go under the interface, in any order. 'show ip interface brief' shows the address and status; 'show interfaces g0/0/1' shows the description.",
-      "tr": "Üç komut da interface altına, herhangi bir sırayla girer. 'show ip interface brief' adresi ve durumu, 'show interfaces g0/0/1' description'ı gösterir."
+      "en": "All three commands go under the interface, in any order. 'show ip interface brief' shows the address and status; 'show interfaces g0/0/1' shows the description."
     },
     "misconceptions": ["M-NOSHUT"],
     "status": "review"
@@ -190,8 +186,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'administratively down' means the interface is shut; 'no shutdown' enables it. Check with 'show ip interface brief'.",
-      "tr": "'administratively down' interface'in kapatıldığı (shut) anlamına gelir; 'no shutdown' onu açar. 'show ip interface brief' ile kontrol et."
+      "en": "'administratively down' means the interface is shut; 'no shutdown' enables it. Check with 'show ip interface brief'."
     },
     "misconceptions": ["M-NOSHUT"],
     "status": "review"
@@ -231,8 +226,7 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "Switch ports are enabled by default, so an unused port must be shut down by hand. 'show interfaces status' then shows it as disabled.",
-      "tr": "Switch portları varsayılan olarak açıktır, bu yüzden kullanılmayan bir port elle kapatılmalıdır. 'show interfaces status' sonra onu disabled gösterir."
+      "en": "Switch ports are enabled by default, so an unused port must be shut down by hand. 'show interfaces status' then shows it as disabled."
     },
     "status": "review"
   },
@@ -271,8 +265,7 @@
       "nameCase": "insensitive"
     },
     "explanation": {
-      "en": "'description' adds a label that shows up in 'show interfaces' and 'show running-config'; it does not change how the interface works.",
-      "tr": "'description', 'show interfaces' ve 'show running-config'te görünen bir etiket ekler; interface'in çalışmasını değiştirmez."
+      "en": "'description' adds a label that shows up in 'show interfaces' and 'show running-config'; it does not change how the interface works."
     },
     "status": "review"
   },
@@ -314,8 +307,7 @@
       "order": "any"
     },
     "explanation": {
-      "en": "'speed' and 'duplex' turn off autonegotiation for that setting; the other end must match. Verify with 'show interfaces status'.",
-      "tr": "'speed' ve 'duplex' o ayar için autonegotiation'ı kapatır; karşı uç da eşleşmelidir. 'show interfaces status' ile doğrula."
+      "en": "'speed' and 'duplex' turn off autonegotiation for that setting; the other end must match. Verify with 'show interfaces status'."
     },
     "misconceptions": ["M-DUPLEX-MISMATCH"],
     "status": "review"
@@ -401,8 +393,7 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "'interface range' enters SW1(config-if-range)#, where 'shutdown' applies to every port in the range. Verify with 'show interfaces status'.",
-      "tr": "'interface range' SW1(config-if-range)#'e girer; burada 'shutdown' aralıktaki her porta uygulanır. 'show interfaces status' ile doğrula."
+      "en": "'interface range' enters SW1(config-if-range)#, where 'shutdown' applies to every port in the range. Verify with 'show interfaces status'."
     },
     "status": "review"
   },
@@ -435,12 +426,10 @@
       "nameCase": "insensitive"
     },
     "hint": {
-      "en": "3650 ports have three numbers; the range repeats only the last one.",
-      "tr": "3650 port'larında üç numara vardır; range sadece sonuncuyu tekrarlar."
+      "en": "3650 ports have three numbers; the range repeats only the last one."
     },
     "explanation": {
-      "en": "The range names the first port in full and then only the last number. 'show interfaces status' (or 'show interfaces description') shows the labels.",
-      "tr": "Aralık ilk portu tam adıyla, sonra sadece son numarayı yazar. 'show interfaces status' (veya 'show interfaces description') etiketleri gösterir."
+      "en": "The range names the first port in full and then only the last number. 'show interfaces status' (or 'show interfaces description') shows the labels."
     },
     "status": "review"
   },
@@ -484,8 +473,7 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "A loopback is created up, so it needs no 'no shutdown'. /32 is 255.255.255.255. Check with 'show ip interface brief'.",
-      "tr": "Loopback up olarak oluşturulur, 'no shutdown' gerekmez. /32, 255.255.255.255'tir. 'show ip interface brief' ile kontrol et."
+      "en": "A loopback is created up, so it needs no 'no shutdown'. /32 is 255.255.255.255. Check with 'show ip interface brief'."
     },
     "status": "review"
   },
@@ -580,8 +568,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show ip interface brief' ('sh ip int br') is the quickest health check: up/up is good.",
-      "tr": "'show ip interface brief' ('sh ip int br') en hızlı sağlık kontrolüdür: up/up iyidir."
+      "en": "'show ip interface brief' ('sh ip int br') is the quickest health check: up/up is good."
     },
     "status": "review"
   },
@@ -613,8 +600,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'do' runs an EXEC command from any configuration mode. G0/1 should now be up/up if the cable is in.",
-      "tr": "'do' herhangi bir konfigürasyon modundan bir EXEC komutu çalıştırır. Kablo takılıysa G0/1 şimdi up/up olmalı."
+      "en": "'do' runs an EXEC command from any configuration mode. G0/1 should now be up/up if the cable is in."
     },
     "misconceptions": ["M-SHOW-IN-CONFIG"],
     "status": "review"
@@ -652,8 +638,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show interfaces {intf}' shows the duplex and speed line and counters such as CRC, runts and late collisions.",
-      "tr": "'show interfaces {intf}' duplex ve speed satırını ve CRC, runt ve late collision gibi sayaçları gösterir."
+      "en": "'show interfaces {intf}' shows the duplex and speed line and counters such as CRC, runts and late collisions."
     },
     "status": "review"
   },
@@ -684,8 +669,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show ip interface' (without 'brief') gives the layer 3 detail of an interface: address/prefix and the inbound and outbound access lists.",
-      "tr": "'show ip interface' ('brief' olmadan) bir interface'in layer 3 ayrıntısını verir: adres/prefix ve gelen ve giden access list'ler."
+      "en": "'show ip interface' (without 'brief') gives the layer 3 detail of an interface: address/prefix and the inbound and outbound access lists."
     },
     "status": "review"
   },
@@ -716,8 +700,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show interfaces status' is the switch's port summary; 'a-full' and 'a-100' mean autonegotiated values.",
-      "tr": "'show interfaces status' switch'in port özetidir; 'a-full' ve 'a-100' autonegotiation ile seçilmiş değerler demektir."
+      "en": "'show interfaces status' is the switch's port summary; 'a-full' and 'a-100' mean autonegotiated values."
     },
     "status": "review"
   },

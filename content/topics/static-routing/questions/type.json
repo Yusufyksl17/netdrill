@@ -47,8 +47,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Destination, subnet mask, next hop. Verify with 'show ip route static': the entry shows as 'S' with [1/0].",
-      "tr": "Hedef, subnet mask, next hop. 'show ip route static' ile doğrula: kayıt [1/0] ile 'S' olarak görünür."
+      "en": "Destination, subnet mask, next hop. Verify with 'show ip route static': the entry shows as 'S' with [1/0]."
     },
     "misconceptions": ["M-STATIC-WRONG-MASK"],
     "status": "review"
@@ -92,12 +91,10 @@
       "order": "strict"
     },
     "hint": {
-      "en": "The reply travels from R2 back toward R1's LAN.",
-      "tr": "Cevap R2'den R1'in LAN'ına doğru geri gider."
+      "en": "The reply travels from R2 back toward R1's LAN."
     },
     "explanation": {
-      "en": "R2 needs a route back to R1's LAN, or every reply is dropped. Verify on R2 with 'show ip route static', then ping again.",
-      "tr": "R2'nin R1'in LAN'ına dönüş route'una ihtiyacı var, yoksa her cevap düşer. R2'de 'show ip route static' ile doğrula, sonra tekrar ping at."
+      "en": "R2 needs a route back to R1's LAN, or every reply is dropped. Verify on R2 with 'show ip route static', then ping again."
     },
     "misconceptions": ["M-NO-RETURN-ROUTE"],
     "status": "review"
@@ -136,8 +133,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Repeat the route with 'no' in front to delete it. 'show ip route static' should no longer list it.",
-      "tr": "Route'u silmek için başına 'no' koyarak tekrarla. 'show ip route static' artık onu listelememeli."
+      "en": "Repeat the route with 'no' in front to delete it. 'show ip route static' should no longer list it."
     },
     "status": "review"
   },
@@ -183,8 +179,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "On a point-to-point link there is only one possible neighbour, so the exit interface alone is enough. 'show ip route' lists it as directly connected via that interface.",
-      "tr": "Point-to-point bir bağlantıda sadece bir olası komşu vardır, bu yüzden tek başına çıkış interface'i yeterlidir. 'show ip route' onu o interface üzerinden directly connected olarak listeler."
+      "en": "On a point-to-point link there is only one possible neighbour, so the exit interface alone is enough. 'show ip route' lists it as directly connected via that interface."
     },
     "status": "review"
   },
@@ -226,12 +221,10 @@
       "order": "strict"
     },
     "hint": {
-      "en": "The interface comes before the next-hop address.",
-      "tr": "Interface next-hop adresinden önce gelir."
+      "en": "The interface comes before the next-hop address."
     },
     "explanation": {
-      "en": "Naming both the interface and the next hop avoids proxy ARP on Ethernet. Verify with 'show ip route static'.",
-      "tr": "Hem interface'i hem next hop'u belirtmek Ethernet'te proxy ARP'ı önler. 'show ip route static' ile doğrula."
+      "en": "Naming both the interface and the next hop avoids proxy ARP on Ethernet. Verify with 'show ip route static'."
     },
     "status": "review"
   },
@@ -268,8 +261,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "0.0.0.0 0.0.0.0 matches any destination without a more specific route. 'show ip route' then shows 'Gateway of last resort is {isp}'.",
-      "tr": "0.0.0.0 0.0.0.0, daha spesifik route'u olmayan her hedefle eşleşir. 'show ip route' sonra 'Gateway of last resort is {isp}' gösterir."
+      "en": "0.0.0.0 0.0.0.0 matches any destination without a more specific route. 'show ip route' then shows 'Gateway of last resort is {isp}'."
     },
     "misconceptions": ["M-DEFAULT-ROUTE-MASK"],
     "status": "review"
@@ -308,8 +300,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "A routing switch uses a default route like a router does; 'ip default-gateway' only applies while IP routing is off. Verify with 'show ip route'.",
-      "tr": "Routing yapan bir switch, router gibi default route kullanır; 'ip default-gateway' sadece IP routing kapalıyken geçerlidir. 'show ip route' ile doğrula."
+      "en": "A routing switch uses a default route like a router does; 'ip default-gateway' only applies while IP routing is off. Verify with 'show ip route'."
     },
     "misconceptions": ["M-DEFAULT-ROUTE-MASK"],
     "status": "review"
@@ -348,8 +339,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Mask 255.255.255.255 makes a /32 host route, which wins over any shorter route by longest match. Check it with 'show ip route 172.16.5.{srv}'.",
-      "tr": "255.255.255.255 mask'ı /32 bir host route yapar; longest match ile her kısa route'u yener. 'show ip route 172.16.5.{srv}' ile kontrol et."
+      "en": "Mask 255.255.255.255 makes a /32 host route, which wins over any shorter route by longest match. Check it with 'show ip route 172.16.5.{srv}'."
     },
     "status": "review"
   },
@@ -391,12 +381,10 @@
       "order": "strict"
     },
     "hint": {
-      "en": "OSPF's administrative distance is 110.",
-      "tr": "OSPF'in administrative distance'ı 110'dur."
+      "en": "OSPF's administrative distance is 110."
     },
     "explanation": {
-      "en": "AD 115 keeps the static route out of the table while the OSPF route (110) exists. Check with 'show ip route {net}': it shows OSPF until that route is lost.",
-      "tr": "AD 115, OSPF route'u (110) varken static route'u tablonun dışında tutar. 'show ip route {net}' ile kontrol et: o route kaybolana kadar OSPF gösterir."
+      "en": "AD 115 keeps the static route out of the table while the OSPF route (110) exists. Check with 'show ip route {net}': it shows OSPF until that route is lost."
     },
     "misconceptions": ["M-FLOATING-AD-LOW"],
     "status": "review"
@@ -435,12 +423,10 @@
       "order": "strict"
     },
     "hint": {
-      "en": "The distance goes after the next hop.",
-      "tr": "Distance next hop'tan sonra gelir."
+      "en": "The distance goes after the next hop."
     },
     "explanation": {
-      "en": "The primary default route has AD 1, so any higher AD makes this one a backup. 'show ip route' keeps showing ISP1 as the gateway of last resort until that route is removed.",
-      "tr": "Asıl default route'un AD'si 1'dir, bu yüzden daha yüksek her AD bunu yedek yapar. O route silinene kadar 'show ip route' ISP1'i gateway of last resort olarak göstermeye devam eder."
+      "en": "The primary default route has AD 1, so any higher AD makes this one a backup. 'show ip route' keeps showing ISP1 as the gateway of last resort until that route is removed."
     },
     "misconceptions": ["M-FLOATING-AD-LOW"],
     "status": "review"
@@ -472,8 +458,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The 'static' keyword filters the table to 'S' and 'S*' entries.",
-      "tr": "'static' anahtar kelimesi tabloyu 'S' ve 'S*' kayıtlarına filtreler."
+      "en": "The 'static' keyword filters the table to 'S' and 'S*' entries."
     },
     "status": "review"
   },
@@ -505,8 +490,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'do' runs an EXEC command from configuration mode. Look for the 'S*' entry and the 'Gateway of last resort' line.",
-      "tr": "'do' konfigürasyon modundan bir EXEC komutu çalıştırır. 'S*' kaydına ve 'Gateway of last resort' satırına bak."
+      "en": "'do' runs an EXEC command from configuration mode. Look for the 'S*' entry and the 'Gateway of last resort' line."
     },
     "status": "review"
   },
@@ -548,8 +532,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The output names the route source ('Known via'), the distance and metric, and the next hop for that one destination.",
-      "tr": "Çıktı o tek hedef için route kaynağını ('Known via'), distance ve metric'i ve next hop'u belirtir."
+      "en": "The output names the route source ('Known via'), the distance and metric, and the next hop for that one destination."
     },
     "status": "review"
   },
@@ -580,8 +563,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ip route static lists only the S routes. Check that one covers 192.168.2.0/24 and points to R2.",
-      "tr": "show ip route static sadece S route'larını listeler. Birinin 192.168.2.0/24'ü kapsadığını ve R2'yi gösterdiğini kontrol et."
+      "en": "show ip route static lists only the S routes. Check that one covers 192.168.2.0/24 and points to R2."
     },
     "status": "review"
   },
@@ -612,8 +594,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "With an address, show ip route shows the entry that matches it best, with its source, distance and metric, and the next hop.",
-      "tr": "Bir adresle birlikte show ip route, ona en iyi eşleşen kaydı kaynağı, distance'ı, metric'i ve next hop'uyla gösterir."
+      "en": "With an address, show ip route shows the entry that matches it best, with its source, distance and metric, and the next hop."
     },
     "status": "review"
   },
@@ -644,8 +625,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "A ping needs a route in both directions. Without a route back to 192.168.1.0/24 on R2, the replies are dropped.",
-      "tr": "Ping iki yönde de route ister. R2'de 192.168.1.0/24'e dönüş route'u olmazsa cevaplar düşer."
+      "en": "A ping needs a route in both directions. Without a route back to 192.168.1.0/24 on R2, the replies are dropped."
     },
     "status": "review"
   }

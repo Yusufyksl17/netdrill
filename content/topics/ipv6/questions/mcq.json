@@ -40,21 +40,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "FF00::/8 is multicast.",
-        "tr": "FF00::/8 multicast'tir."
+        "en": "FF00::/8 is multicast."
       },
       "c": {
-        "en": "2000::/3 is global unicast.",
-        "tr": "2000::/3 global unicast'tir."
+        "en": "2000::/3 is global unicast."
       },
       "d": {
-        "en": "FC00::/7 is unique local.",
-        "tr": "FC00::/7 unique local'dır."
+        "en": "FC00::/7 is unique local."
       }
     },
     "explanation": {
-      "en": "Link-local is FE80::/10. FF00::/8 is multicast, 2000::/3 global unicast, FC00::/7 unique local.",
-      "tr": "Link-local FE80::/10'dur. FF00::/8 multicast, 2000::/3 global unicast, FC00::/7 unique local."
+      "en": "Link-local is FE80::/10. FF00::/8 is multicast, 2000::/3 global unicast, FC00::/7 unique local."
     },
     "status": "review"
   },
@@ -98,8 +94,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Global unicast addresses start with 2 or 3 (2000::/3). FE80 is link-local, FD is unique local, FF is multicast.",
-      "tr": "Global unicast adresler 2 veya 3 ile başlar (2000::/3). FE80 link-local, FD unique local, FF multicast."
+      "en": "Global unicast addresses start with 2 or 3 (2000::/3). FE80 is link-local, FD is unique local, FF is multicast."
     },
     "status": "review"
   },
@@ -144,17 +139,14 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "That is FF02::1.",
-        "tr": "Bu FF02::1."
+        "en": "That is FF02::1."
       },
       "c": {
-        "en": "FF02:: groups stay on the local link.",
-        "tr": "FF02:: grupları local link'te kalır."
+        "en": "FF02:: groups stay on the local link."
       }
     },
     "explanation": {
-      "en": "FF02::2 is the all-routers multicast group on the local link; FF02::1 is all nodes.",
-      "tr": "FF02::2, local link'teki all-routers multicast grubudur; FF02::1 all nodes'tur."
+      "en": "FF02::2 is the all-routers multicast group on the local link; FF02::1 is all nodes."
     },
     "status": "review"
   },
@@ -198,8 +190,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "IPv6 has no broadcast at all. FF02::1 (all nodes) is the closest thing.",
-      "tr": "IPv6'da broadcast hiç yoktur. En yakın şey FF02::1'dir (all nodes)."
+      "en": "IPv6 has no broadcast at all. FF02::1 (all nodes) is the closest thing."
     },
     "status": "review"
   },
@@ -244,21 +235,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Valid, but the zero groups can still become ::.",
-        "tr": "Geçerli, ama sıfır grupları yine de :: olabilir."
+        "en": "Valid, but the zero groups can still become ::."
       },
       "c": {
-        "en": ":: may appear only once.",
-        "tr": ":: sadece bir kez kullanılabilir."
+        "en": ":: may appear only once."
       },
       "d": {
-        "en": "Without :: the address no longer has 8 groups.",
-        "tr": ":: olmadan adreste artık 8 grup yok."
+        "en": "Without :: the address no longer has 8 groups."
       }
     },
     "explanation": {
-      "en": "Drop the leading zeros, then replace the run of zero groups with ::.",
-      "tr": "Baştaki sıfırları at, sonra arka arkaya gelen sıfır gruplarını :: ile değiştir."
+      "en": "Drop the leading zeros, then replace the run of zero groups with ::."
     },
     "status": "review"
   },
@@ -302,8 +289,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "With two ::, nobody can tell how many zero groups each one stands for. Only one is allowed.",
-      "tr": "İki :: olursa hangisinin kaç sıfır grubu yerine geçtiği anlaşılmaz. Sadece bir tane kullanılabilir."
+      "en": "With two ::, nobody can tell how many zero groups each one stands for. Only one is allowed."
     },
     "status": "review"
   },
@@ -348,21 +334,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The 7th bit was not flipped.",
-        "tr": "7. bit çevrilmemiş."
+        "en": "The 7th bit was not flipped."
       },
       "c": {
-        "en": "FFFE goes in the middle.",
-        "tr": "FFFE ortaya girer."
+        "en": "FFFE goes in the middle."
       },
       "d": {
-        "en": "FFFE goes between the two MAC halves.",
-        "tr": "FFFE iki MAC yarısının arasına girer."
+        "en": "FFFE goes between the two MAC halves."
       }
     },
     "explanation": {
-      "en": "Split the MAC, insert FFFE (0050:56ff:feaa:bb01), then flip the 7th bit: 00 becomes 02, so 0250, written 250.",
-      "tr": "MAC'i ikiye böl, araya FFFE koy (0050:56ff:feaa:bb01), sonra 7. biti çevir: 00, 02 olur; yani 0250, yazılışı 250."
+      "en": "Split the MAC, insert FFFE (0050:56ff:feaa:bb01), then flip the 7th bit: 00 becomes 02, so 0250, written 250."
     },
     "status": "review"
   },
@@ -406,8 +388,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The 48-bit MAC is split into two 24-bit halves with FFFE between them, giving 64 bits.",
-      "tr": "48-bit MAC iki 24-bit yarıya bölünür, araya FFFE girer ve 64 bit olur."
+      "en": "The 48-bit MAC is split into two 24-bit halves with FFFE between them, giving 64 bits."
     },
     "status": "review"
   },
@@ -451,8 +432,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "A router does not route IPv6 until ipv6 unicast-routing is configured. It also sends no Router Advertisements, so SLAAC hosts get no prefix.",
-      "tr": "ipv6 unicast-routing yapılandırılmadan router IPv6 route etmez. Router Advertisement da göndermez, bu yüzden SLAAC host'ları prefix alamaz."
+      "en": "A router does not route IPv6 until ipv6 unicast-routing is configured. It also sends no Router Advertisements, so SLAAC hosts get no prefix."
     },
     "status": "review"
   },
@@ -496,8 +476,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "NDP, part of ICMPv6, finds a neighbor's MAC with NS/NA messages.",
-      "tr": "ICMPv6'nın parçası olan NDP, komşunun MAC'ini NS/NA mesajlarıyla bulur."
+      "en": "NDP, part of ICMPv6, finds a neighbor's MAC with NS/NA messages."
     },
     "status": "review"
   },
@@ -541,8 +520,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The router's RA carries the prefix; the host makes the interface ID itself (EUI-64 or random).",
-      "tr": "Router'ın RA'sı prefix'i taşır; interface ID'yi host kendisi üretir (EUI-64 veya rastgele)."
+      "en": "The router's RA carries the prefix; the host makes the interface ID itself (EUI-64 or random)."
     },
     "status": "review"
   },
@@ -586,8 +564,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "A link-local next hop is only unique per link, so IOS needs the exit interface too: ipv6 route 2001:db8:3::/64 g0/1 fe80::2.",
-      "tr": "Link-local next hop sadece kendi link'inde benzersizdir, bu yüzden IOS çıkış interface'ini de ister: ipv6 route 2001:db8:3::/64 g0/1 fe80::2."
+      "en": "A link-local next hop is only unique per link, so IOS needs the exit interface too: ipv6 route 2001:db8:3::/64 g0/1 fe80::2."
     },
     "status": "review"
   },
@@ -631,8 +608,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Solicited-node = FF02::1:FF + the last 24 bits of the address (12:3456).",
-      "tr": "Solicited-node = FF02::1:FF + adresin son 24 biti (12:3456)."
+      "en": "Solicited-node = FF02::1:FF + the last 24 bits of the address (12:3456)."
     },
     "status": "review"
   },
@@ -672,8 +648,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "OSPFv3 Hellos come from the link-local (FE80::) address and go to FF02::5.",
-      "tr": "OSPFv3 Hello'ları link-local (FE80::) adresten gelir ve FF02::5'e gider."
+      "en": "OSPFv3 Hellos come from the link-local (FE80::) address and go to FF02::5."
     },
     "status": "review"
   },
@@ -713,8 +688,7 @@
     ],
     "correct": ["b"],
     "explanation": {
-      "en": "OSPFv3 keeps the 32-bit dotted router ID. A router with no IPv4 address needs it set by hand.",
-      "tr": "OSPFv3 32 bitlik noktalı router ID'yi korur. IPv4 adresi olmayan bir router'da elle ayarlanması gerekir."
+      "en": "OSPFv3 keeps the 32-bit dotted router ID. A router with no IPv4 address needs it set by hand."
     },
     "status": "review"
   },
@@ -754,8 +728,7 @@
     ],
     "correct": ["c"],
     "explanation": {
-      "en": "FF02::5 = all OSPF routers, FF02::6 = DR and BDR. 224.0.0.5 is the OSPFv2 (IPv4) address.",
-      "tr": "FF02::5 = tüm OSPF router'ları, FF02::6 = DR ve BDR. 224.0.0.5 OSPFv2 (IPv4) adresidir."
+      "en": "FF02::5 = all OSPF routers, FF02::6 = DR and BDR. 224.0.0.5 is the OSPFv2 (IPv4) address."
     },
     "status": "review"
   },

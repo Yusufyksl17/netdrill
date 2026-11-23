@@ -98,8 +98,7 @@
     ],
     "commandProfile": ["cli-basics", "static-routing"],
     "explanation": {
-      "en": "A static route names the destination network, its subnet mask (not a wildcard) and the next hop. Ping needs a route both ways: without R2's return route, the replies have nowhere to go. Check with `show ip route static`: the routes show as `S`.",
-      "tr": "Bir static route hedef network'ü, subnet mask'ını (wildcard değil) ve next hop'u belirtir. Ping iki yönde de route ister: R2'nin dönüş route'u olmadan cevapların gidecek yeri yoktur. `show ip route static` ile kontrol et: route'lar `S` olarak görünür."
+      "en": "A static route names the destination network, its subnet mask (not a wildcard) and the next hop. Ping needs a route both ways: without R2's return route, the replies have nowhere to go. Check with `show ip route static`: the routes show as `S`."
     },
     "status": "review"
   },
@@ -220,8 +219,7 @@
     ],
     "commandProfile": ["cli-basics", "static-routing"],
     "explanation": {
-      "en": "A default route is `ip route 0.0.0.0 0.0.0.0 <next hop>`; `show ip route` then says \"Gateway of last resort is …\" and marks it `S*`. `ip default-gateway` is for a switch (or a router with routing off), not a router. R1 still needs a route to R2's LAN, or the ISP's replies to PC2 would be sent back to the ISP.",
-      "tr": "Default route `ip route 0.0.0.0 0.0.0.0 <next hop>` şeklindedir; `show ip route` sonra \"Gateway of last resort is …\" der ve onu `S*` olarak işaretler. `ip default-gateway` router için değil, switch (veya routing'i kapalı router) içindir. R1'in yine de R2'nin LAN'ına bir route'u olmalı, yoksa ISP'nin PC2'ye cevapları ISP'ye geri gönderilirdi."
+      "en": "A default route is `ip route 0.0.0.0 0.0.0.0 <next hop>`; `show ip route` then says \"Gateway of last resort is …\" and marks it `S*`. `ip default-gateway` is for a switch (or a router with routing off), not a router. R1 still needs a route to R2's LAN, or the ISP's replies to PC2 would be sent back to the ISP."
     },
     "status": "review"
   },
@@ -346,8 +344,7 @@
     ],
     "commandProfile": ["cli-basics", "static-routing"],
     "explanation": {
-      "en": "A floating static route has a higher administrative distance than the primary (static routes default to 1), so it stays out of the routing table while the primary works. `show ip route` shows only the R2 route; `show running-config` shows both.",
-      "tr": "Floating static route'un administrative distance'ı asıl route'unkinden yüksektir (static route'lar varsayılan 1), bu yüzden asıl route çalışırken routing table'a girmez. `show ip route` sadece R2 route'unu, `show running-config` ikisini de gösterir."
+      "en": "A floating static route has a higher administrative distance than the primary (static routes default to 1), so it stays out of the routing table while the primary works. `show ip route` shows only the R2 route; `show running-config` shows both."
     },
     "status": "review"
   }

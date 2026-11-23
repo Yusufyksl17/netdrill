@@ -35,8 +35,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Limiting the MAC addresses per port stops an attacker from filling the MAC address table.",
-      "tr": "Port başına MAC adres sayısını sınırlamak, saldırganın MAC adres tablosunu doldurmasını engeller."
+      "en": "Limiting the MAC addresses per port stops an attacker from filling the MAC address table."
     },
     "status": "review"
   },
@@ -76,8 +75,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Port security needs a port that is statically access (or trunk). The default dynamic mode is rejected.",
-      "tr": "Port security, static olarak access (veya trunk) olan bir port ister. Default dynamic mod reddedilir."
+      "en": "Port security needs a port that is statically access (or trunk). The default dynamic mode is rejected."
     },
     "status": "review"
   },
@@ -117,8 +115,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The defaults are a maximum of 1 secure address and violation mode shutdown.",
-      "tr": "Default'lar: maximum 1 secure adres ve violation modu shutdown."
+      "en": "The defaults are a maximum of 1 secure address and violation mode shutdown."
     },
     "status": "review"
   },
@@ -159,17 +156,14 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "protect sends no log message and does not count.",
-        "tr": "protect log mesajı göndermez ve saymaz."
+        "en": "protect sends no log message and does not count."
       },
       "c": {
-        "en": "shutdown takes the port down.",
-        "tr": "shutdown port'u kapatır."
+        "en": "shutdown takes the port down."
       }
     },
     "explanation": {
-      "en": "restrict drops, logs and counts. protect drops silently. shutdown err-disables the port.",
-      "tr": "restrict düşürür, log'lar ve sayar. protect sessizce düşürür. shutdown port'u err-disable eder."
+      "en": "restrict drops, logs and counts. protect drops silently. shutdown err-disables the port."
     },
     "status": "review"
   },
@@ -209,8 +203,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "protect drops the frames silently; restrict and shutdown both count the violation.",
-      "tr": "protect frame'leri sessizce düşürür; restrict ve shutdown ikisi de violation'ı sayar."
+      "en": "protect drops the frames silently; restrict and shutdown both count the violation."
     },
     "status": "review"
   },
@@ -250,8 +243,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Sticky addresses are written to the running-config. Save to startup-config to keep them after a reload.",
-      "tr": "Sticky adresler running-config'e yazılır. Reload sonrası kalmaları için startup-config'e kaydet."
+      "en": "Sticky addresses are written to the running-config. Save to startup-config to keep them after a reload."
     },
     "status": "review"
   },
@@ -291,8 +283,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "An err-disabled port stays down until shutdown / no shutdown (or errdisable recovery) after the cause is removed.",
-      "tr": "Err-disabled bir port, sebep ortadan kalktıktan sonra shutdown / no shutdown (veya errdisable recovery) yapılana kadar kapalı kalır."
+      "en": "An err-disabled port stays down until shutdown / no shutdown (or errdisable recovery) after the cause is removed."
     },
     "status": "review"
   },
@@ -332,8 +323,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "inactivity ages an address out only when it has sent nothing for the aging time; absolute removes it when the time runs out.",
-      "tr": "inactivity bir adresi sadece aging süresi boyunca hiçbir şey göndermediyse siler; absolute süre bitince siler."
+      "en": "inactivity ages an address out only when it has sent nothing for the aging time; absolute removes it when the time runs out."
     },
     "status": "review"
   }

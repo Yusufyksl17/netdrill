@@ -35,8 +35,7 @@
     ],
     "extraRight": ["VTP (multicast)"],
     "explanation": {
-      "en": "CDP: Cisco, 60/180 s, 0100.0CCC.CCCC. LLDP: IEEE 802.1AB, 30/120 s, 0180.C200.000E.",
-      "tr": "CDP: Cisco, 60/180 s, 0100.0CCC.CCCC. LLDP: IEEE 802.1AB, 30/120 s, 0180.C200.000E."
+      "en": "CDP: Cisco, 60/180 s, 0100.0CCC.CCCC. LLDP: IEEE 802.1AB, 30/120 s, 0180.C200.000E."
     },
     "status": "review"
   },
@@ -81,8 +80,7 @@
     ],
     "extraRight": ["The MAC address table"],
     "explanation": {
-      "en": "show cdp and show lldp are the global settings; the neighbors commands list the devices found.",
-      "tr": "show cdp ve show lldp global ayarlardır; neighbors komutları bulunan cihazları listeler."
+      "en": "show cdp and show lldp are the global settings; the neighbors commands list the devices found."
     },
     "status": "review"
   }

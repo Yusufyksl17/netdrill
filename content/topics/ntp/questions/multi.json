@@ -41,21 +41,17 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "16 means unsynchronized.",
-        "tr": "16 senkronize değil demektir."
+        "en": "16 means unsynchronized."
       },
       "d": {
-        "en": "The default is 8.",
-        "tr": "Default 8'dir."
+        "en": "The default is 8."
       },
       "e": {
-        "en": "It counts hops, not bandwidth.",
-        "tr": "Bandwidth'i değil, hop'ları sayar."
+        "en": "It counts hops, not bandwidth."
       }
     },
     "explanation": {
-      "en": "Stratum counts hops from the reference clock; 16 is unsynchronized; ntp master defaults to 8.",
-      "tr": "Stratum reference clock'tan hop sayısını sayar; 16 senkronize değil demektir; ntp master default olarak 8'dir."
+      "en": "Stratum counts hops from the reference clock; 16 is unsynchronized; ntp master defaults to 8."
     },
     "status": "review"
   },
@@ -100,8 +96,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "Authentication needs a key (ntp authentication-key), trust in it (ntp trusted-key) and checking turned on (ntp authenticate).",
-      "tr": "Authentication için bir key (ntp authentication-key), ona güven (ntp trusted-key) ve açık kontrol (ntp authenticate) gerekir."
+      "en": "Authentication needs a key (ntp authentication-key), trust in it (ntp trusted-key) and checking turned on (ntp authenticate)."
     },
     "status": "review"
   }

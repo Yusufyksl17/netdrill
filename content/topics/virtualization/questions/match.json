@@ -38,8 +38,7 @@
       }
     ],
     "explanation": {
-      "en": "ESXi runs on bare metal, VirtualBox on an OS; Docker runs containers and Kubernetes orchestrates them.",
-      "tr": "ESXi bare metal üzerinde, VirtualBox bir OS üzerinde çalışır; Docker container çalıştırır, Kubernetes de onları yönetir (orchestration)."
+      "en": "ESXi runs on bare metal, VirtualBox on an OS; Docker runs containers and Kubernetes orchestrates them."
     },
     "status": "review"
   }

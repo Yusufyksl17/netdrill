@@ -8,40 +8,34 @@
     "example": "spanning-tree mode rapid-pvst",
     "title": "Choose the STP mode",
     "purpose": {
-      "en": "Selects the spanning-tree version the switch runs: classic PVST+ or Rapid PVST+ (RSTP per VLAN).",
-      "tr": "Switch'in çalıştırdığı spanning-tree sürümünü seçer: klasik PVST+ veya Rapid PVST+ (VLAN başına RSTP)."
+      "en": "Selects the spanning-tree version the switch runs: classic PVST+ or Rapid PVST+ (RSTP per VLAN)."
     },
     "anatomy": [
       {
         "token": "pvst",
         "meaning": {
-          "en": "Classic 802.1D STP, one instance per VLAN",
-          "tr": "Klasik 802.1D STP, VLAN başına bir instance"
+          "en": "Classic 802.1D STP, one instance per VLAN"
         }
       },
       {
         "token": "rapid-pvst",
         "meaning": {
-          "en": "802.1w RSTP, one instance per VLAN",
-          "tr": "802.1w RSTP, VLAN başına bir instance"
+          "en": "802.1w RSTP, one instance per VLAN"
         }
       },
       {
         "token": "mst",
         "meaning": {
-          "en": "Multiple Spanning Tree (802.1s), VLANs mapped to instances",
-          "tr": "Multiple Spanning Tree (802.1s), VLAN'lar instance'lara eşlenir"
+          "en": "Multiple Spanning Tree (802.1s), VLANs mapped to instances"
         }
       }
     ],
     "defaults": {
-      "en": "pvst on the Catalyst 2960 and 3560.",
-      "tr": "Catalyst 2960 ve 3560'ta pvst."
+      "en": "pvst on the Catalyst 2960 and 3560."
     },
     "gotchas": [
       {
-        "en": "RSTP converges in about a second on point-to-point links; classic STP needs 30 seconds (listening + learning).",
-        "tr": "RSTP point-to-point bağlantılarda yaklaşık bir saniyede yakınsar (converge); klasik STP 30 saniye ister (listening + learning)."
+        "en": "RSTP converges in about a second on point-to-point links; classic STP needs 30 seconds (listening + learning)."
       }
     ],
     "verifyWith": ["stp.show-spanning-tree-summary", "stp.show-spanning-tree"],
@@ -61,40 +55,34 @@
     "example": "spanning-tree vlan 10 root primary",
     "title": "Make a switch the root bridge (macro)",
     "purpose": {
-      "en": "Lets IOS pick a bridge priority so this switch becomes the root (primary) or the backup root (secondary) for the VLANs.",
-      "tr": "IOS'un bir bridge priority seçmesini sağlar; böylece bu switch VLAN'lar için root (primary) veya yedek root (secondary) olur."
+      "en": "Lets IOS pick a bridge priority so this switch becomes the root (primary) or the backup root (secondary) for the VLANs."
     },
     "anatomy": [
       {
         "token": "vlan 10",
         "meaning": {
-          "en": "The VLAN(s) of the STP instance",
-          "tr": "STP instance'ının VLAN(lar)ı"
+          "en": "The VLAN(s) of the STP instance"
         }
       },
       {
         "token": "primary",
         "meaning": {
-          "en": "Priority 24576, or 4096 below the current root if that is not low enough",
-          "tr": "Priority 24576, bu yeterince düşük değilse mevcut root'un 4096 altı"
+          "en": "Priority 24576, or 4096 below the current root if that is not low enough"
         }
       },
       {
         "token": "secondary",
         "meaning": {
-          "en": "Priority 28672",
-          "tr": "Priority 28672"
+          "en": "Priority 28672"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "It is a one-time macro: the running-config stores the resulting `priority` value, not the word primary.",
-        "tr": "Tek seferlik bir makrodur: running-config primary kelimesini değil, sonuçtaki `priority` değerini saklar."
+        "en": "It is a one-time macro: the running-config stores the resulting `priority` value, not the word primary."
       },
       {
-        "en": "A switch added later with a lower priority still takes over the root role.",
-        "tr": "Sonradan eklenen daha düşük priority'li bir switch yine de root rolünü alır."
+        "en": "A switch added later with a lower priority still takes over the root role."
       }
     ],
     "verifyWith": ["stp.show-spanning-tree"],
@@ -114,17 +102,14 @@
     "example": "spanning-tree vlan 10 priority 4096",
     "title": "Set the bridge priority for a VLAN",
     "purpose": {
-      "en": "Sets the priority part of the bridge ID; the lowest bridge ID becomes the root bridge.",
-      "tr": "Bridge ID'nin priority kısmını ayarlar; en düşük bridge ID root bridge olur."
+      "en": "Sets the priority part of the bridge ID; the lowest bridge ID becomes the root bridge."
     },
     "defaults": {
-      "en": "32768. The bridge ID adds the VLAN number (extended system ID), so VLAN 10 shows 32778.",
-      "tr": "32768. Bridge ID'ye VLAN numarası eklenir (extended system ID), yani VLAN 10'da 32778 görünür."
+      "en": "32768. The bridge ID adds the VLAN number (extended system ID), so VLAN 10 shows 32778."
     },
     "gotchas": [
       {
-        "en": "Only multiples of 4096 are accepted: 0, 4096, 8192 … 61440.",
-        "tr": "Sadece 4096'nın katları kabul edilir: 0, 4096, 8192 … 61440."
+        "en": "Only multiples of 4096 are accepted: 0, 4096, 8192 … 61440."
       }
     ],
     "verifyWith": ["stp.show-spanning-tree"],
@@ -144,17 +129,14 @@
     "example": "spanning-tree portfast",
     "title": "Enable PortFast on an access port",
     "purpose": {
-      "en": "Makes an edge port skip listening and learning, so a host gets connectivity at once.",
-      "tr": "Bir edge portun listening ve learning'i atlamasını sağlar; host hemen bağlantı alır."
+      "en": "Makes an edge port skip listening and learning, so a host gets connectivity at once."
     },
     "gotchas": [
       {
-        "en": "Only for ports to end hosts. On a link to another switch it can cause a temporary loop.",
-        "tr": "Sadece son kullanıcı cihazlarına giden portlar için. Başka bir switch'e giden bağlantıda geçici bir loop'a yol açabilir."
+        "en": "Only for ports to end hosts. On a link to another switch it can cause a temporary loop."
       },
       {
-        "en": "On a trunk port the plain command has no effect; `spanning-tree portfast trunk` is needed (for example toward a server).",
-        "tr": "Trunk portta düz komutun etkisi yoktur; `spanning-tree portfast trunk` gerekir (örneğin bir server'a doğru)."
+        "en": "On a trunk port the plain command has no effect; `spanning-tree portfast trunk` is needed (for example toward a server)."
       }
     ],
     "verifyWith": ["stp.show-spanning-tree-interface", "stp.show-spanning-tree"],
@@ -180,8 +162,7 @@
     "example": "spanning-tree portfast default",
     "title": "Enable PortFast on all access ports",
     "purpose": {
-      "en": "Turns on PortFast for every port that operates in access mode; trunks are not affected.",
-      "tr": "Access modda çalışan her portta PortFast'i açar; trunk'lar etkilenmez."
+      "en": "Turns on PortFast for every port that operates in access mode; trunks are not affected."
     },
     "verifyWith": ["stp.show-spanning-tree-summary"],
     "platformNotes": [
@@ -206,17 +187,14 @@
     "example": "spanning-tree bpduguard enable",
     "title": "Enable BPDU Guard on a port",
     "purpose": {
-      "en": "Err-disables the port as soon as a BPDU arrives, so nobody can plug a switch into an edge port.",
-      "tr": "Bir BPDU gelir gelmez portu err-disable yapar; böylece kimse bir edge porta switch takamaz."
+      "en": "Err-disables the port as soon as a BPDU arrives, so nobody can plug a switch into an edge port."
     },
     "gotchas": [
       {
-        "en": "Works whether or not PortFast is on.",
-        "tr": "PortFast açık olsa da olmasa da çalışır."
+        "en": "Works whether or not PortFast is on."
       },
       {
-        "en": "Recovery: remove the cause, then `shutdown` and `no shutdown` (or errdisable recovery).",
-        "tr": "Kurtarma: sebebi kaldır, sonra `shutdown` ve `no shutdown` (veya errdisable recovery)."
+        "en": "Recovery: remove the cause, then `shutdown` and `no shutdown` (or errdisable recovery)."
       }
     ],
     "verifyWith": ["stp.show-err-disabled", "stp.show-spanning-tree-interface"],
@@ -236,13 +214,11 @@
     "example": "spanning-tree portfast bpduguard default",
     "title": "Enable BPDU Guard on all PortFast ports",
     "purpose": {
-      "en": "Turns on BPDU Guard for every port where PortFast is active.",
-      "tr": "PortFast'in aktif olduğu her portta BPDU Guard'ı açar."
+      "en": "Turns on BPDU Guard for every port where PortFast is active."
     },
     "gotchas": [
       {
-        "en": "It affects only PortFast ports; a port without PortFast is not protected by it.",
-        "tr": "Sadece PortFast portlarını etkiler; PortFast olmayan bir port bununla korunmaz."
+        "en": "It affects only PortFast ports; a port without PortFast is not protected by it."
       }
     ],
     "verifyWith": ["stp.show-spanning-tree-summary"],
@@ -262,13 +238,11 @@
     "example": "spanning-tree bpdufilter enable",
     "title": "Filter BPDUs",
     "purpose": {
-      "en": "Stops BPDUs on a port. On the interface it neither sends nor processes BPDUs; the global default form stops sending on PortFast ports and turns PortFast off if a BPDU arrives.",
-      "tr": "Bir portta BPDU'ları durdurur. Interface'te ne BPDU gönderir ne de işler; global default biçimi PortFast portlarında göndermeyi durdurur ve bir BPDU gelirse PortFast'i kapatır."
+      "en": "Stops BPDUs on a port. On the interface it neither sends nor processes BPDUs; the global default form stops sending on PortFast ports and turns PortFast off if a BPDU arrives."
     },
     "gotchas": [
       {
-        "en": "The interface form effectively disables STP on that port: a loop through it is not detected.",
-        "tr": "Interface biçimi o portta fiilen STP'yi kapatır: onun üzerinden oluşan bir loop algılanmaz."
+        "en": "The interface form effectively disables STP on that port: a loop through it is not detected."
       }
     ],
     "verifyWith": ["stp.show-spanning-tree-interface"],
@@ -288,40 +262,34 @@
     "example": "spanning-tree guard root",
     "title": "Root Guard and Loop Guard",
     "purpose": {
-      "en": "Root Guard blocks a port that receives a superior BPDU (root-inconsistent); Loop Guard blocks a non-designated port that stops receiving BPDUs (loop-inconsistent).",
-      "tr": "Root Guard, superior (daha iyi) BPDU alan bir portu bloklar (root-inconsistent); Loop Guard, BPDU almayı bırakan non-designated bir portu bloklar (loop-inconsistent)."
+      "en": "Root Guard blocks a port that receives a superior BPDU (root-inconsistent); Loop Guard blocks a non-designated port that stops receiving BPDUs (loop-inconsistent)."
     },
     "anatomy": [
       {
         "token": "root",
         "meaning": {
-          "en": "Never let a better root appear through this port",
-          "tr": "Bu porttan asla daha iyi bir root çıkmasına izin verme"
+          "en": "Never let a better root appear through this port"
         }
       },
       {
         "token": "loop",
         "meaning": {
-          "en": "Do not move to forwarding just because BPDUs stopped",
-          "tr": "Sırf BPDU'lar kesildi diye forwarding'e geçme"
+          "en": "Do not move to forwarding just because BPDUs stopped"
         }
       },
       {
         "token": "none",
         "meaning": {
-          "en": "Turn both off on this port",
-          "tr": "Bu portta ikisini de kapat"
+          "en": "Turn both off on this port"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "Root Guard goes on designated ports toward switches that must never become root; the port recovers by itself when the superior BPDUs stop.",
-        "tr": "Root Guard, asla root olmaması gereken switch'lere bakan designated portlara konur; superior BPDU'lar kesilince port kendiliğinden düzelir."
+        "en": "Root Guard goes on designated ports toward switches that must never become root; the port recovers by itself when the superior BPDUs stop."
       },
       {
-        "en": "`spanning-tree loopguard default` turns Loop Guard on globally.",
-        "tr": "`spanning-tree loopguard default` Loop Guard'ı global olarak açar."
+        "en": "`spanning-tree loopguard default` turns Loop Guard on globally."
       }
     ],
     "verifyWith": ["stp.show-spanning-tree-interface"],
@@ -341,17 +309,14 @@
     "example": "spanning-tree vlan 10 cost 10",
     "title": "Set the STP port cost",
     "purpose": {
-      "en": "Changes the cost this port adds to the root path cost, to influence which port becomes the root port.",
-      "tr": "Bu portun root path cost'a eklediği maliyeti değiştirir; hangi portun root port olacağını etkilemek için."
+      "en": "Changes the cost this port adds to the root path cost, to influence which port becomes the root port."
     },
     "defaults": {
-      "en": "Based on speed (short method): 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2.",
-      "tr": "Hıza göre (short method): 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2."
+      "en": "Based on speed (short method): 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2."
     },
     "gotchas": [
       {
-        "en": "Cost counts on the port that RECEIVES the BPDU from the root, so change it on the non-root switch.",
-        "tr": "Cost, root'tan gelen BPDU'yu ALAN portta sayılır, yani non-root switch'te değiştir."
+        "en": "Cost counts on the port that RECEIVES the BPDU from the root, so change it on the non-root switch."
       }
     ],
     "verifyWith": ["stp.show-spanning-tree"],
@@ -371,21 +336,17 @@
     "example": "spanning-tree vlan 10 port-priority 64",
     "title": "Set the STP port priority",
     "purpose": {
-      "en": "Changes the port priority, the tie-breaker when a switch has two equal paths to the same neighbor.",
-      "tr": "Port priority'yi değiştirir; bir switch'in aynı komşuya iki eşit yolu varsa eşitliği bu bozar."
+      "en": "Changes the port priority, the tie-breaker when a switch has two equal paths to the same neighbor."
     },
     "defaults": {
-      "en": "128.",
-      "tr": "128."
+      "en": "128."
     },
     "gotchas": [
       {
-        "en": "Steps of 16 (0, 16, 32 … 240).",
-        "tr": "16'lık adımlar (0, 16, 32 … 240)."
+        "en": "Steps of 16 (0, 16, 32 … 240)."
       },
       {
-        "en": "The neighbor's (sender's) port priority is what breaks the tie on the receiving switch.",
-        "tr": "Alan switch'teki eşitliği komşunun (gönderenin) port priority'si bozar."
+        "en": "The neighbor's (sender's) port priority is what breaks the tie on the receiving switch."
       }
     ],
     "verifyWith": ["stp.show-spanning-tree"],
@@ -405,17 +366,14 @@
     "example": "errdisable recovery cause bpduguard",
     "title": "Recover err-disabled ports automatically",
     "purpose": {
-      "en": "Lets the switch re-enable ports that were err-disabled for the given cause after a timer.",
-      "tr": "Switch'in, verilen sebeple err-disable olmuş portları bir timer sonrası tekrar açmasını sağlar."
+      "en": "Lets the switch re-enable ports that were err-disabled for the given cause after a timer."
     },
     "defaults": {
-      "en": "Off for every cause; the interval is 300 seconds.",
-      "tr": "Tüm sebepler için kapalı; aralık 300 saniyedir."
+      "en": "Off for every cause; the interval is 300 seconds."
     },
     "gotchas": [
       {
-        "en": "If the cause is still there (a switch is still plugged in), the port goes err-disabled again.",
-        "tr": "Sebep hâlâ duruyorsa (switch hâlâ takılıysa) port tekrar err-disable olur."
+        "en": "If the cause is still there (a switch is still plugged in), the port goes err-disabled again."
       }
     ],
     "verifyWith": ["stp.show-errdisable-recovery", "stp.show-err-disabled"],
@@ -435,12 +393,10 @@
     "example": "show spanning-tree vlan 10",
     "title": "Show the spanning tree",
     "purpose": {
-      "en": "Shows each VLAN's STP instance: root bridge, this bridge, and the role and state of every port.",
-      "tr": "Her VLAN'ın STP instance'ını gösterir: root bridge, bu bridge ve her portun rolü ve durumu."
+      "en": "Shows each VLAN's STP instance: root bridge, this bridge, and the role and state of every port."
     },
     "lookFor": {
-      "en": "Root ID (priority, address, cost, root port) and \"This bridge is the root\"; Bridge ID; per port the Role (Root/Desg/Altn/Back), Sts (FWD/BLK/LRN/LIS), Cost, Prio.Nbr and Type (P2p, Edge).",
-      "tr": "Root ID (priority, address, cost, root port) ve \"This bridge is the root\"; Bridge ID; her port için Role (Root/Desg/Altn/Back), Sts (FWD/BLK/LRN/LIS), Cost, Prio.Nbr ve Type (P2p, Edge)."
+      "en": "Root ID (priority, address, cost, root port) and \"This bridge is the root\"; Bridge ID; per port the Role (Root/Desg/Altn/Back), Sts (FWD/BLK/LRN/LIS), Cost, Prio.Nbr and Type (P2p, Edge)."
     },
     "examRefs": [
       {
@@ -458,12 +414,10 @@
     "example": "show spanning-tree summary",
     "title": "Show the STP summary",
     "purpose": {
-      "en": "Shows the STP mode, the global PortFast/BPDU Guard/Loop Guard defaults and how many ports are in each state per VLAN.",
-      "tr": "STP modunu, global PortFast/BPDU Guard/Loop Guard varsayılanlarını ve her VLAN'da her durumda kaç port olduğunu gösterir."
+      "en": "Shows the STP mode, the global PortFast/BPDU Guard/Loop Guard defaults and how many ports are in each state per VLAN."
     },
     "lookFor": {
-      "en": "\"Switch is in rapid-pvst mode\", \"Root bridge for:\", the Portfast Default and BPDU Guard Default lines, and the Blocking / Forwarding counts.",
-      "tr": "\"Switch is in rapid-pvst mode\", \"Root bridge for:\", Portfast Default ve BPDU Guard Default satırları ve Blocking / Forwarding sayıları."
+      "en": "\"Switch is in rapid-pvst mode\", \"Root bridge for:\", the Portfast Default and BPDU Guard Default lines, and the Blocking / Forwarding counts."
     },
     "examRefs": [
       {
@@ -481,12 +435,10 @@
     "example": "show spanning-tree interface fa0/5 detail",
     "title": "Show STP on one interface",
     "purpose": {
-      "en": "Shows the role, state, cost and type of one port in every VLAN, or all per-port features with `detail`.",
-      "tr": "Bir portun her VLAN'daki rolünü, durumunu, cost'unu ve tipini gösterir; `detail` ile port başına tüm özellikleri."
+      "en": "Shows the role, state, cost and type of one port in every VLAN, or all per-port features with `detail`."
     },
     "lookFor": {
-      "en": "Role and state per VLAN; with detail: \"The port is in the portfast mode\", \"Bpdu guard is enabled\", \"Root guard is enabled\", BPDUs sent/received.",
-      "tr": "VLAN başına rol ve durum; detail ile: \"The port is in the portfast mode\", \"Bpdu guard is enabled\", \"Root guard is enabled\", gönderilen/alınan BPDU'lar."
+      "en": "Role and state per VLAN; with detail: \"The port is in the portfast mode\", \"Bpdu guard is enabled\", \"Root guard is enabled\", BPDUs sent/received."
     },
     "examRefs": [
       {
@@ -504,12 +456,10 @@
     "example": "show interfaces status err-disabled",
     "title": "List err-disabled ports",
     "purpose": {
-      "en": "Lists the ports that are err-disabled and the reason.",
-      "tr": "Err-disable olmuş portları ve sebebini listeler."
+      "en": "Lists the ports that are err-disabled and the reason."
     },
     "lookFor": {
-      "en": "Status \"err-disabled\" and the Reason column (bpduguard, psecure-violation …).",
-      "tr": "Status \"err-disabled\" ve Reason sütunu (bpduguard, psecure-violation …)."
+      "en": "Status \"err-disabled\" and the Reason column (bpduguard, psecure-violation …)."
     },
     "examRefs": [
       {
@@ -527,12 +477,10 @@
     "example": "show errdisable recovery",
     "title": "Show errdisable recovery",
     "purpose": {
-      "en": "Shows which causes recover automatically, the timer, and the ports waiting to be re-enabled.",
-      "tr": "Hangi sebeplerin otomatik düzeldiğini, timer'ı ve tekrar açılmayı bekleyen portları gösterir."
+      "en": "Shows which causes recover automatically, the timer, and the ports waiting to be re-enabled."
     },
     "lookFor": {
-      "en": "\"Enabled\" next to the cause, \"Timer interval: 300 seconds\", and the list of interfaces with the time left.",
-      "tr": "Sebebin yanında \"Enabled\", \"Timer interval: 300 seconds\" ve kalan süreleriyle interface listesi."
+      "en": "\"Enabled\" next to the cause, \"Timer interval: 300 seconds\", and the list of interfaces with the time left."
     },
     "examRefs": [
       {
@@ -547,8 +495,7 @@
     "kind": "fact",
     "title": "Bridge ID and extended system ID",
     "purpose": {
-      "en": "The bridge ID is priority + VLAN ID (extended system ID) + MAC address. The default priority 32768 in VLAN 10 is shown as 32778; with equal priorities the lowest MAC wins.",
-      "tr": "Bridge ID = priority + VLAN ID (extended system ID) + MAC adresi. VLAN 10'da varsayılan priority 32768, 32778 olarak görünür; priority'ler eşitse en düşük MAC kazanır."
+      "en": "The bridge ID is priority + VLAN ID (extended system ID) + MAC address. The default priority 32768 in VLAN 10 is shown as 32778; with equal priorities the lowest MAC wins."
     },
     "examRefs": [
       {
@@ -563,8 +510,7 @@
     "kind": "fact",
     "title": "Root bridge, root port, designated port",
     "purpose": {
-      "en": "Lowest bridge ID = root bridge, whose ports are all designated. Each other switch picks one root port: lowest root path cost, then lowest neighbor bridge ID, then lowest neighbor port ID. Each segment gets one designated port; the rest are blocked (alternate).",
-      "tr": "En düşük bridge ID = root bridge; tüm portları designated'dır. Diğer her switch bir root port seçer: en düşük root path cost, sonra en düşük komşu bridge ID, sonra en düşük komşu port ID. Her segment bir designated port alır; kalanlar bloklanır (alternate)."
+      "en": "Lowest bridge ID = root bridge, whose ports are all designated. Each other switch picks one root port: lowest root path cost, then lowest neighbor bridge ID, then lowest neighbor port ID. Each segment gets one designated port; the rest are blocked (alternate)."
     },
     "examRefs": [
       {
@@ -579,8 +525,7 @@
     "kind": "fact",
     "title": "Default STP port costs",
     "purpose": {
-      "en": "Short (default) path costs: 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2. Root path cost = sum of the costs of the ports that receive the root's BPDUs.",
-      "tr": "Short (varsayılan) path cost'lar: 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2. Root path cost = root'un BPDU'larını alan portların cost'larının toplamı."
+      "en": "Short (default) path costs: 10 Mb/s = 100, 100 Mb/s = 19, 1 Gb/s = 4, 10 Gb/s = 2. Root path cost = sum of the costs of the ports that receive the root's BPDUs."
     },
     "examRefs": [
       {
@@ -595,8 +540,7 @@
     "kind": "fact",
     "title": "STP timers and port states",
     "purpose": {
-      "en": "Hello 2 s, forward delay 15 s, max age 20 s. Classic STP: blocking → listening (15 s) → learning (15 s) → forwarding. RSTP states: discarding, learning, forwarding.",
-      "tr": "Hello 2 sn, forward delay 15 sn, max age 20 sn. Klasik STP: blocking → listening (15 sn) → learning (15 sn) → forwarding. RSTP durumları: discarding, learning, forwarding."
+      "en": "Hello 2 s, forward delay 15 s, max age 20 s. Classic STP: blocking → listening (15 s) → learning (15 s) → forwarding. RSTP states: discarding, learning, forwarding."
     },
     "examRefs": [
       {
@@ -611,8 +555,7 @@
     "kind": "fact",
     "title": "RSTP port roles and link types",
     "purpose": {
-      "en": "RSTP roles: root, designated, alternate (backup root port), backup (backup designated port on a shared segment). Edge ports (PortFast) forward immediately; point-to-point links sync fast with proposal/agreement.",
-      "tr": "RSTP rolleri: root, designated, alternate (yedek root port), backup (paylaşılan segmentte yedek designated port). Edge portlar (PortFast) hemen forwarding'e geçer; point-to-point bağlantılar proposal/agreement ile hızlı senkronize olur."
+      "en": "RSTP roles: root, designated, alternate (backup root port), backup (backup designated port on a shared segment). Edge ports (PortFast) forward immediately; point-to-point links sync fast with proposal/agreement."
     },
     "examRefs": [
       {

@@ -38,8 +38,7 @@
       }
     ],
     "explanation": {
-      "en": "Only 'add', 'remove' and 'except' edit the list relative to what is there; a plain list replaces it.",
-      "tr": "Sadece 'add', 'remove' ve 'except' listeyi mevcut duruma göre düzenler; düz bir liste onun yerine geçer."
+      "en": "Only 'add', 'remove' and 'except' edit the list relative to what is there; a plain list replaces it."
     },
     "misconceptions": ["M-ALLOWED-OVERWRITE"],
     "status": "review"
@@ -85,8 +84,7 @@
     ],
     "extraRight": ["Spanning-tree root bridge"],
     "explanation": {
-      "en": "Each configuration has a verify command: trunks with show interfaces trunk, VTP with show vtp status, one port with the switchport view, access ports with show vlan brief.",
-      "tr": "Her konfigürasyonun bir doğrulama komutu vardır: trunk'lar için show interfaces trunk, VTP için show vtp status, tek bir port için switchport görünümü, access portlar için show vlan brief."
+      "en": "Each configuration has a verify command: trunks with show interfaces trunk, VTP with show vtp status, one port with the switchport view, access ports with show vlan brief."
     },
     "status": "review"
   }

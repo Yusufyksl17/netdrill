@@ -5,8 +5,7 @@
     "detect": "Router interface configured without `no shutdown` where the task needs the link up",
     "detector": "content",
     "feedback": {
-      "en": "Router interfaces are administratively down by default. Add `no shutdown`.",
-      "tr": "Router interface'leri default olarak administratively down'dır. `no shutdown` ekle."
+      "en": "Router interfaces are administratively down by default. Add `no shutdown`."
     },
     "topics": ["interfaces-ipv4", "inter-vlan"]
   },
@@ -16,8 +15,7 @@
     "detect": "A valid command typed in a mode where it does not exist",
     "detector": "engine",
     "feedback": {
-      "en": "This command belongs to another mode. Move to that mode first (for example `exit` or `interface …`), then type it again.",
-      "tr": "Bu komut başka bir moda ait. Önce o moda geç (örneğin `exit` veya `interface …`), sonra tekrar yaz."
+      "en": "This command belongs to another mode. Move to that mode first (for example `exit` or `interface …`), then type it again."
     },
     "topics": ["cli-basics"]
   },
@@ -27,8 +25,7 @@
     "detect": "`show …` typed in a configuration mode",
     "detector": "engine",
     "feedback": {
-      "en": "Show commands are EXEC commands. In configuration mode use `do show …`, or leave with `end` first.",
-      "tr": "Show komutları EXEC komutlarıdır. Configuration modunda `do show …` kullan ya da önce `end` ile çık."
+      "en": "Show commands are EXEC commands. In configuration mode use `do show …`, or leave with `end` first."
     },
     "topics": ["cli-basics"]
   },
@@ -38,8 +35,7 @@
     "detect": "`switchport trunk allowed vlan X` when the task says to add VLANs",
     "detector": "engine",
     "feedback": {
-      "en": "Without `add` the allowed list is replaced: only the VLANs you typed stay allowed. Use `switchport trunk allowed vlan add X`.",
-      "tr": "`add` olmadan izin listesi değiştirilir: sadece yazdığın VLAN'lara izin kalır. `switchport trunk allowed vlan add X` kullan."
+      "en": "Without `add` the allowed list is replaced: only the VLANs you typed stay allowed. Use `switchport trunk allowed vlan add X`."
     },
     "topics": ["trunking"]
   },
@@ -49,8 +45,7 @@
     "detect": "A space after a comma in a VLAN list",
     "detector": "engine",
     "feedback": {
-      "en": "IOS rejects spaces inside a VLAN list. Write it as `10,20,30` (ranges like `10-20` are fine).",
-      "tr": "IOS bir VLAN listesinin içinde boşluk kabul etmez. `10,20,30` diye yaz (`10-20` gibi aralıklar olur)."
+      "en": "IOS rejects spaces inside a VLAN list. Write it as `10,20,30` (ranges like `10-20` are fine)."
     },
     "topics": ["trunking", "vlans"]
   },
@@ -60,8 +55,7 @@
     "detect": "`switchport mode trunk` on a c3560 whose trunk encapsulation is still negotiate",
     "detector": "engine",
     "feedback": {
-      "en": "3560-class switches support ISL and 802.1Q, so the encapsulation must be chosen first: `switchport trunk encapsulation dot1q`, then `switchport mode trunk`.",
-      "tr": "3560 sınıfı switch'ler ISL ve 802.1Q destekler, bu yüzden önce encapsulation seçilmeli: `switchport trunk encapsulation dot1q`, sonra `switchport mode trunk`."
+      "en": "3560-class switches support ISL and 802.1Q, so the encapsulation must be chosen first: `switchport trunk encapsulation dot1q`, then `switchport mode trunk`."
     },
     "topics": ["trunking"]
   },
@@ -71,8 +65,7 @@
     "detect": "`switchport trunk encapsulation …` on a c2960 or c3650",
     "detector": "engine",
     "feedback": {
-      "en": "These switches support only 802.1Q, so the encapsulation command does not exist there. Go straight to `switchport mode trunk`.",
-      "tr": "Bu switch'ler sadece 802.1Q destekler, bu yüzden encapsulation komutu orada yoktur. Doğrudan `switchport mode trunk`'a geç."
+      "en": "These switches support only 802.1Q, so the encapsulation command does not exist there. Go straight to `switchport mode trunk`."
     },
     "topics": ["trunking"]
   },
@@ -82,8 +75,7 @@
     "detect": "The native VLAN is different on each end of a trunk",
     "detector": "content",
     "feedback": {
-      "en": "The native VLAN must match on both ends of a trunk. CDP reports a native VLAN mismatch, and untagged traffic leaks between the two VLANs.",
-      "tr": "Native VLAN trunk'ın iki ucunda da aynı olmalı. CDP native VLAN mismatch bildirir ve tag'siz trafik iki VLAN arasında sızar."
+      "en": "The native VLAN must match on both ends of a trunk. CDP reports a native VLAN mismatch, and untagged traffic leaks between the two VLANs."
     },
     "topics": ["trunking"]
   },
@@ -93,8 +85,7 @@
     "detect": "Both ends set to `dynamic auto` and expected to trunk",
     "detector": "content",
     "feedback": {
-      "en": "Two dynamic auto ports both wait for the other side, so the link stays an access link. One end must be trunk or dynamic desirable.",
-      "tr": "İki dynamic auto port da karşı tarafı bekler, bu yüzden link access kalır. Bir uç trunk veya dynamic desirable olmalı."
+      "en": "Two dynamic auto ports both wait for the other side, so the link stays an access link. One end must be trunk or dynamic desirable."
     },
     "topics": ["trunking"]
   },
@@ -104,8 +95,7 @@
     "detect": "A switch with a higher configuration revision joins the VTP domain",
     "detector": "content",
     "feedback": {
-      "en": "A server or client with a higher revision number can overwrite the VLANs of the whole domain. Reset its revision first (for example by changing the domain name or using transparent mode).",
-      "tr": "Daha yüksek revision numaralı bir server veya client tüm domain'in VLAN'larının üzerine yazabilir. Önce revision'ını sıfırla (örneğin domain name'i değiştirerek veya transparent mod kullanarak)."
+      "en": "A server or client with a higher revision number can overwrite the VLANs of the whole domain. Reset its revision first (for example by changing the domain name or using transparent mode)."
     },
     "topics": ["trunking"]
   },
@@ -115,8 +105,7 @@
     "detect": "Access VLAN assigned before the VLAN was created",
     "detector": "content",
     "feedback": {
-      "en": "IOS creates the missing VLAN automatically (\"% Access VLAN does not exist. Creating vlan …\"), but without a name. Create and name VLANs first.",
-      "tr": "IOS eksik VLAN'ı otomatik oluşturur (\"% Access VLAN does not exist. Creating vlan …\") ama isimsiz. VLAN'ları önce oluştur ve isim ver."
+      "en": "IOS creates the missing VLAN automatically (\"% Access VLAN does not exist. Creating vlan …\"), but without a name. Create and name VLANs first."
     },
     "topics": ["vlans"]
   },
@@ -126,8 +115,7 @@
     "detect": "`ip address` on a subinterface before `encapsulation dot1q`",
     "detector": "engine",
     "feedback": {
-      "en": "A router subinterface needs `encapsulation dot1q <vlan>` before it accepts an IP address.",
-      "tr": "Router subinterface'i IP adresi kabul etmeden önce `encapsulation dot1q <vlan>` ister."
+      "en": "A router subinterface needs `encapsulation dot1q <vlan>` before it accepts an IP address."
     },
     "topics": ["inter-vlan"]
   },
@@ -137,8 +125,7 @@
     "detect": "Inter-VLAN task on an L3 switch without `ip routing`",
     "detector": "content",
     "feedback": {
-      "en": "Multilayer switches route between SVIs only after `ip routing` is enabled.",
-      "tr": "Multilayer switch'ler SVI'lar arasında ancak `ip routing` açıldıktan sonra route eder."
+      "en": "Multilayer switches route between SVIs only after `ip routing` is enabled."
     },
     "topics": ["inter-vlan"]
   },
@@ -148,8 +135,7 @@
     "detect": "SVI is down although it is configured",
     "detector": "content",
     "feedback": {
-      "en": "An SVI comes up only when its VLAN exists, at least one port in that VLAN is up (access or trunk), and the SVI is not shut down.",
-      "tr": "SVI ancak VLAN'ı varsa, o VLAN'da en az bir port up ise (access veya trunk) ve SVI shut değilse up olur."
+      "en": "An SVI comes up only when its VLAN exists, at least one port in that VLAN is up (access or trunk), and the SVI is not shut down."
     },
     "topics": ["inter-vlan", "switch-basics"]
   },
@@ -159,8 +145,7 @@
     "detect": "Bridge priority that is not a multiple of 4096",
     "detector": "content",
     "feedback": {
-      "en": "Bridge priority goes in steps of 4096: 0, 4096, 8192 … 61440.",
-      "tr": "Bridge priority 4096'lık adımlarla gider: 0, 4096, 8192 … 61440."
+      "en": "Bridge priority goes in steps of 4096: 0, 4096, 8192 … 61440."
     },
     "topics": ["stp"]
   },
@@ -170,8 +155,7 @@
     "detect": "PortFast enabled on a link to another switch",
     "detector": "content",
     "feedback": {
-      "en": "PortFast is for ports that connect end hosts. On a switch-to-switch link it can create a temporary loop.",
-      "tr": "PortFast son kullanıcı cihazlarını bağlayan port'lar içindir. Switch-switch link'inde geçici bir loop oluşturabilir."
+      "en": "PortFast is for ports that connect end hosts. On a switch-to-switch link it can create a temporary loop."
     },
     "topics": ["stp"]
   },
@@ -181,8 +165,7 @@
     "detect": "Port err-disabled and only the cause is fixed",
     "detector": "content",
     "feedback": {
-      "en": "Fixing the cause is not enough: also bounce the port with `shutdown` then `no shutdown` (or configure errdisable recovery).",
-      "tr": "Sebebi düzeltmek yetmez: port'u `shutdown` sonra `no shutdown` ile kapatıp aç (veya errdisable recovery yapılandır)."
+      "en": "Fixing the cause is not enough: also bounce the port with `shutdown` then `no shutdown` (or configure errdisable recovery)."
     },
     "topics": ["stp", "port-security"]
   },
@@ -192,8 +175,7 @@
     "detect": "Root port and root bridge treated as the same thing",
     "detector": "content",
     "feedback": {
-      "en": "The root bridge is a switch. A root port is the best port on a non-root switch toward the root bridge.",
-      "tr": "Root bridge bir switch'tir. Root port, root olmayan bir switch'te root bridge'e giden en iyi port'tur."
+      "en": "The root bridge is a switch. A root port is the best port on a non-root switch toward the root bridge."
     },
     "topics": ["stp"]
   },
@@ -203,8 +185,7 @@
     "detect": "Port-channel configured before its members, or with mismatched settings",
     "detector": "content",
     "feedback": {
-      "en": "Members only bundle when their settings match. The usual order is `channel-group` on the members first (this creates the Port-channel), then the Port-channel settings, which are copied to the members.",
-      "tr": "Üyeler ancak ayarları uyuşursa bundle olur. Genel sıra: önce üyelerde `channel-group` (bu Port-channel'ı oluşturur), sonra üyelere kopyalanan Port-channel ayarları."
+      "en": "Members only bundle when their settings match. The usual order is `channel-group` on the members first (this creates the Port-channel), then the Port-channel settings, which are copied to the members."
     },
     "topics": ["etherchannel"]
   },
@@ -214,8 +195,7 @@
     "detect": "`channel-protocol` used to bundle ports",
     "detector": "content",
     "feedback": {
-      "en": "`channel-protocol` only limits which protocol a port may use; `channel-group` is the command that bundles ports.",
-      "tr": "`channel-protocol` sadece port'un hangi protokolü kullanabileceğini sınırlar; port'ları bundle eden komut `channel-group`'tur."
+      "en": "`channel-protocol` only limits which protocol a port may use; `channel-group` is the command that bundles ports."
     },
     "topics": ["etherchannel"]
   },
@@ -225,8 +205,7 @@
     "detect": "Both ends passive (LACP) or auto (PAgP)",
     "detector": "content",
     "feedback": {
-      "en": "Passive and auto only answer; at least one end must actively negotiate (active or desirable).",
-      "tr": "Passive ve auto sadece cevap verir; en az bir uç aktif olarak müzakere etmeli (active veya desirable)."
+      "en": "Passive and auto only answer; at least one end must actively negotiate (active or desirable)."
     },
     "topics": ["etherchannel"]
   },
@@ -236,8 +215,7 @@
     "detect": "Static route mask does not match the destination network",
     "detector": "content",
     "feedback": {
-      "en": "Use the destination network's own mask in the static route.",
-      "tr": "Static route'ta hedef network'ün kendi mask'ini kullan."
+      "en": "Use the destination network's own mask in the static route."
     },
     "topics": ["static-routing"]
   },
@@ -247,8 +225,7 @@
     "detect": "Default route written as `0.0.0.0 255.255.255.255`",
     "detector": "content",
     "feedback": {
-      "en": "A default route is `ip route 0.0.0.0 0.0.0.0 <next hop>`.",
-      "tr": "Default route `ip route 0.0.0.0 0.0.0.0 <next hop>`'tur."
+      "en": "A default route is `ip route 0.0.0.0 0.0.0.0 <next hop>`."
     },
     "topics": ["static-routing"]
   },
@@ -258,8 +235,7 @@
     "detect": "Floating static route with an AD lower than or equal to the primary route",
     "detector": "content",
     "feedback": {
-      "en": "A floating static route needs a higher administrative distance than the route it backs up.",
-      "tr": "Floating static route, yedeklediği route'tan daha yüksek bir administrative distance ister."
+      "en": "A floating static route needs a higher administrative distance than the route it backs up."
     },
     "topics": ["static-routing"]
   },
@@ -269,8 +245,7 @@
     "detect": "Routing configured in one direction only",
     "detector": "content",
     "feedback": {
-      "en": "Traffic needs a route back to the source as well.",
-      "tr": "Trafiğin source'a geri dönen bir route'a da ihtiyacı var."
+      "en": "Traffic needs a route back to the source as well."
     },
     "topics": ["static-routing", "troubleshooting-tools"]
   },
@@ -280,8 +255,7 @@
     "detect": "IPv6 static route via `fe80::` without an exit interface",
     "detector": "content",
     "feedback": {
-      "en": "A link-local next hop is ambiguous on its own; name the exit interface too.",
-      "tr": "Link-local next hop tek başına belirsizdir; çıkış interface'ini de belirt."
+      "en": "A link-local next hop is ambiguous on its own; name the exit interface too."
     },
     "topics": ["static-routing", "ipv6"]
   },
@@ -291,8 +265,7 @@
     "detect": "Subnet mask typed where a wildcard mask is expected (OSPF/EIGRP network, ACL)",
     "detector": "engine",
     "feedback": {
-      "en": "These commands take a wildcard mask: 255.255.255.255 minus the subnet mask (/30 → 0.0.0.3).",
-      "tr": "Bu komutlar wildcard mask alır: 255.255.255.255 eksi subnet mask (/30 → 0.0.0.3)."
+      "en": "These commands take a wildcard mask: 255.255.255.255 minus the subnet mask (/30 → 0.0.0.3)."
     },
     "topics": ["ospf", "eigrp", "acl"]
   },
@@ -302,8 +275,7 @@
     "detect": "OSPF process IDs assumed to need to match between neighbors",
     "detector": "content",
     "feedback": {
-      "en": "The OSPF process ID is local to the router; neighbors may use different ones.",
-      "tr": "OSPF process ID router'a local'dir; komşular farklı ID'ler kullanabilir."
+      "en": "The OSPF process ID is local to the router; neighbors may use different ones."
     },
     "topics": ["ospf"]
   },
@@ -313,8 +285,7 @@
     "detect": "New router-id configured but not active",
     "detector": "content",
     "feedback": {
-      "en": "A new router ID takes effect after `clear ip ospf process` (or a reload).",
-      "tr": "Yeni router ID `clear ip ospf process` (veya reload) sonrası geçerli olur."
+      "en": "A new router ID takes effect after `clear ip ospf process` (or a reload)."
     },
     "topics": ["ospf"]
   },
@@ -324,8 +295,7 @@
     "detect": "Passive interface on a link that has an OSPF neighbor",
     "detector": "content",
     "feedback": {
-      "en": "A passive interface sends no hellos, so no adjacency forms on it.",
-      "tr": "Passive interface hello göndermez, bu yüzden üzerinde komşuluk kurulmaz."
+      "en": "A passive interface sends no hellos, so no adjacency forms on it."
     },
     "topics": ["ospf"]
   },
@@ -335,8 +305,7 @@
     "detect": "Different `auto-cost reference-bandwidth` across routers",
     "detector": "content",
     "feedback": {
-      "en": "Set the same reference bandwidth on every router so costs stay consistent.",
-      "tr": "Cost'lar tutarlı kalsın diye her router'da aynı reference bandwidth'i ayarla."
+      "en": "Set the same reference bandwidth on every router so costs stay consistent."
     },
     "topics": ["ospf"]
   },
@@ -346,8 +315,7 @@
     "detect": "Hello or dead intervals differ between neighbors",
     "detector": "content",
     "feedback": {
-      "en": "Hello and dead intervals must match for routers to become neighbors.",
-      "tr": "Router'ların komşu olması için hello ve dead interval'lar uyuşmalı."
+      "en": "Hello and dead intervals must match for routers to become neighbors."
     },
     "topics": ["ospf"]
   },
@@ -357,8 +325,7 @@
     "detect": "Area ID differs on the two ends of a link",
     "detector": "content",
     "feedback": {
-      "en": "Both ends of a link must be in the same area.",
-      "tr": "Bir link'in iki ucu da aynı area'da olmalı."
+      "en": "Both ends of a link must be in the same area."
     },
     "topics": ["ospf"]
   },
@@ -368,8 +335,7 @@
     "detect": "Broadcast on one end, point-to-point on the other",
     "detector": "content",
     "feedback": {
-      "en": "The adjacency may form but routes misbehave; use the same network type on both ends.",
-      "tr": "Komşuluk kurulabilir ama route'lar düzgün çalışmaz; iki uçta da aynı network type'ı kullan."
+      "en": "The adjacency may form but routes misbehave; use the same network type on both ends."
     },
     "topics": ["ospf"]
   },
@@ -379,8 +345,7 @@
     "detect": "No `permit any` after deny lines",
     "detector": "content",
     "feedback": {
-      "en": "Every ACL ends with an implicit deny any; add a permit line for the traffic that should pass.",
-      "tr": "Her ACL implicit deny any ile biter; geçmesi gereken trafik için bir permit satırı ekle."
+      "en": "Every ACL ends with an implicit deny any; add a permit line for the traffic that should pass."
     },
     "topics": ["acl"]
   },
@@ -390,8 +355,7 @@
     "detect": "Standard ACL applied close to the source",
     "detector": "content",
     "feedback": {
-      "en": "Place standard ACLs near the destination and extended ACLs near the source.",
-      "tr": "Standard ACL'leri hedefe yakın, extended ACL'leri source'a yakın koy."
+      "en": "Place standard ACLs near the destination and extended ACLs near the source."
     },
     "topics": ["acl"]
   },
@@ -401,8 +365,7 @@
     "detect": "`in` and `out` reversed when applying an ACL",
     "detector": "content",
     "feedback": {
-      "en": "Think from the router's point of view on that interface: in = arriving, out = leaving.",
-      "tr": "O interface'te router'ın gözünden düşün: in = gelen, out = çıkan."
+      "en": "Think from the router's point of view on that interface: in = arriving, out = leaving."
     },
     "topics": ["acl"]
   },
@@ -412,8 +375,7 @@
     "detect": "`ip nat inside` and `ip nat outside` reversed",
     "detector": "content",
     "feedback": {
-      "en": "Inside is the private LAN side; outside faces the public network.",
-      "tr": "Inside private LAN tarafıdır; outside public ağa bakar."
+      "en": "Inside is the private LAN side; outside faces the public network."
     },
     "topics": ["nat"]
   },
@@ -423,8 +385,7 @@
     "detect": "The NAT ACL does not match the inside subnet",
     "detector": "content",
     "feedback": {
-      "en": "The ACL selects which inside addresses get translated; it must match the inside subnet.",
-      "tr": "ACL hangi inside adreslerin çevrileceğini seçer; inside subnet'le eşleşmeli."
+      "en": "The ACL selects which inside addresses get translated; it must match the inside subnet."
     },
     "topics": ["nat"]
   },
@@ -434,8 +395,7 @@
     "detect": "`ip helper-address` not on the interface that faces the clients",
     "detector": "content",
     "feedback": {
-      "en": "Configure the helper address on the interface where the client broadcasts arrive.",
-      "tr": "Helper address'i client broadcast'lerinin geldiği interface'te yapılandır."
+      "en": "Configure the helper address on the interface where the client broadcasts arrive."
     },
     "topics": ["dhcp"]
   },
@@ -445,8 +405,7 @@
     "detect": "Key generation without a hostname or domain name",
     "detector": "content",
     "feedback": {
-      "en": "Set a hostname and `ip domain-name` before `crypto key generate rsa`.",
-      "tr": "`crypto key generate rsa`'dan önce bir hostname ve `ip domain-name` ayarla."
+      "en": "Set a hostname and `ip domain-name` before `crypto key generate rsa`."
     },
     "topics": ["ssh"]
   },
@@ -456,8 +415,7 @@
     "detect": "`login local` without any local username",
     "detector": "content",
     "feedback": {
-      "en": "Create a local user with `username … secret …` first.",
-      "tr": "Önce `username … secret …` ile local bir user oluştur."
+      "en": "Create a local user with `username … secret …` first."
     },
     "topics": ["device-hardening", "ssh"]
   },
@@ -467,8 +425,7 @@
     "detect": "`login` on a line without a `password`",
     "detector": "content",
     "feedback": {
-      "en": "Set a line password, or use `login local` with a local user.",
-      "tr": "Bir line password ayarla ya da local bir user ile `login local` kullan."
+      "en": "Set a line password, or use `login local` with a local user."
     },
     "topics": ["device-hardening"]
   },
@@ -478,8 +435,7 @@
     "detect": "Expecting `enable password` to work when an enable secret exists",
     "detector": "content",
     "feedback": {
-      "en": "When both are set, the enable secret is used and the enable password is ignored.",
-      "tr": "İkisi de ayarlıysa enable secret kullanılır, enable password yok sayılır."
+      "en": "When both are set, the enable secret is used and the enable password is ignored."
     },
     "topics": ["device-hardening"]
   },
@@ -489,8 +445,7 @@
     "detect": "Port security enabled on a dynamic port",
     "detector": "content",
     "feedback": {
-      "en": "Port security needs a static port: make it `switchport mode access` first.",
-      "tr": "Port security static bir port ister: önce `switchport mode access` yap."
+      "en": "Port security needs a static port: make it `switchport mode access` first."
     },
     "topics": ["port-security"]
   },
@@ -500,8 +455,7 @@
     "detect": "DHCP fails after enabling snooping",
     "detector": "content",
     "feedback": {
-      "en": "Trust the port toward the DHCP server or uplink with `ip dhcp snooping trust`.",
-      "tr": "DHCP server'a veya uplink'e bakan port'a `ip dhcp snooping trust` ile trust ver."
+      "en": "Trust the port toward the DHCP server or uplink with `ip dhcp snooping trust`."
     },
     "topics": ["dhcp-snooping"]
   },
@@ -511,8 +465,7 @@
     "detect": "Late collisions or CRC errors on a link",
     "detector": "content",
     "feedback": {
-      "en": "Match speed and duplex on both ends, or leave both on auto.",
-      "tr": "İki uçta speed ve duplex'i aynı yap ya da ikisini de auto bırak."
+      "en": "Match speed and duplex on both ends, or leave both on auto."
     },
     "topics": ["interfaces-ipv4", "troubleshooting-tools"]
   },
@@ -522,8 +475,7 @@
     "detect": "A line rejected under one `router` process that is valid under another (e.g. OSPF `network … area 0` under `router rip`)",
     "detector": "engine",
     "feedback": {
-      "en": "Each routing protocol has its own commands, even though the prompt is always `(config-router)`. OSPF: `network <ip> <wildcard> area <area>`. EIGRP: `network <ip> [<wildcard>]`. RIP: `network <classful-network>` only.",
-      "tr": "Prompt hep `(config-router)` olsa da her routing protokolünün kendi komutları vardır. OSPF: `network <ip> <wildcard> area <area>`. EIGRP: `network <ip> [<wildcard>]`. RIP: sadece `network <classful-network>`."
+      "en": "Each routing protocol has its own commands, even though the prompt is always `(config-router)`. OSPF: `network <ip> <wildcard> area <area>`. EIGRP: `network <ip> [<wildcard>]`. RIP: `network <classful-network>` only."
     },
     "topics": ["rip", "eigrp", "ospf"]
   }

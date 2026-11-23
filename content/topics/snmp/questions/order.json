@@ -46,8 +46,7 @@
     "blockOrder": "any",
     "distractors": ["snmp-server community {c} rw"],
     "explanation": {
-      "en": "All global commands; any order works.",
-      "tr": "Hepsi global komut; her sıra çalışır."
+      "en": "All global commands; any order works."
     },
     "status": "review"
   }

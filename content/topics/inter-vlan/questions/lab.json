@@ -139,8 +139,7 @@
     ],
     "commandProfile": ["cli-basics", "l2-access-trunk", "router-subif"],
     "explanation": {
-      "en": "The switch port toward the router must trunk so both VLANs arrive tagged. Each subinterface takes one VLAN tag (`encapsulation dot1q <vlan>`) before its IP address, which is the gateway of that VLAN. The physical interface needs only `no shutdown`: router interfaces start shut. Verify with `show ip interface brief` on R1 and `show interfaces trunk` on SW1.",
-      "tr": "Router'a bakan switch portu trunk olmalı ki iki VLAN da tag'li gelsin. Her subinterface IP adresinden önce bir VLAN tag'i alır (`encapsulation dot1q <vlan>`); bu adres o VLAN'ın gateway'idir. Fiziksel interface sadece `no shutdown` ister: router interface'leri kapalı başlar. R1'de `show ip interface brief`, SW1'de `show interfaces trunk` ile doğrula."
+      "en": "The switch port toward the router must trunk so both VLANs arrive tagged. Each subinterface takes one VLAN tag (`encapsulation dot1q <vlan>`) before its IP address, which is the gateway of that VLAN. The physical interface needs only `no shutdown`: router interfaces start shut. Verify with `show ip interface brief` on R1 and `show interfaces trunk` on SW1."
     },
     "status": "review"
   }

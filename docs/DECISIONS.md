@@ -2,6 +2,16 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-11-17 — English only
+
+**D-P9-12 · The app is English only; the Turkish explanations are removed (reverses D-P9-07 and
+D-P9-10).** Joseph did not ask for Turkish (on 2026-11-07 he said to keep English) and wants one
+language. Removed: Profile → Explanations, the `explainLang` setting, every `tr` text in
+`content/`, the translation-pack Vite plugin and its loader. A synced `explainLang` left in an old
+settings record is ignored. The content package is about 232 KB gzip. Per-topic packs stay
+undone, for the reason in D-P9-10. Lesson: Phase 9 items need Joseph's go one by one, even when
+they are on the spec's later list.
+
 ## 2026-11-16 — Phase 9, continued
 
 **D-P9-11 · Daily reminder through the phone's calendar, not push.**

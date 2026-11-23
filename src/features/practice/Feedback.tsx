@@ -4,9 +4,6 @@ import { Link } from 'react-router';
 import { isIosContext, pathLines, type QuestionResult } from '@/core/content';
 import { ERROR_FEEDBACK } from '@/core/engine';
 import { RichText } from '@/components/RichText';
-import { LocText } from '@/components/LocText';
-import { useExplainLang } from '@/data/translations';
-import { localized } from '@/core/content/localize';
 import { Button } from '@/components/ui/button';
 import { practiceContent, type PracticeQuestion } from '@/data/practice';
 import { cn } from '@/lib/utils';
@@ -113,7 +110,6 @@ export function Feedback({
   const dontKnow = gaveUp || unanswered;
   const [open, setOpen] = useState(false);
   const content = practiceContent();
-  const explainLang = useExplainLang();
   const { outcome } = result;
   const options = HEADLINES[outcome];
   const headline = unanswered
@@ -124,8 +120,7 @@ export function Feedback({
 
   const command = result.command;
   const misconception = command?.misconceptionIds
-    ?.map((id) => content.misconceptions.get(id)?.feedback)
-    .map((f) => f && localized(f, explainLang))
+    ?.map((id) => content.misconceptions.get(id)?.feedback.en)
     .find(Boolean);
   // The IOS message already says what is wrong with a line; the generic text is for the rest.
   const errorLine =
@@ -231,7 +226,7 @@ export function Feedback({
         )}
         {outcome !== 'correct' && !open && (
           <p className="text-sm text-muted">
-            <LocText text={q.explanation} />
+            <RichText text={q.explanation.en} />
           </p>
         )}
 
@@ -239,7 +234,7 @@ export function Feedback({
           <div className="space-y-3 text-sm">
             {outcome === 'correct' && (
               <p>
-                <LocText text={q.explanation} />
+                <RichText text={q.explanation.en} />
               </p>
             )}
             {atoms.map((atom) => (
@@ -257,7 +252,7 @@ export function Feedback({
                       <div key={a.token} className="contents">
                         <dt className="font-mono text-accent">{a.token}</dt>
                         <dd className="text-muted">
-                          <LocText text={a.meaning} />
+                          <RichText text={a.meaning.en} />
                         </dd>
                       </div>
                     ))}

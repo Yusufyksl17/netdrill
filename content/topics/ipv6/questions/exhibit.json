@@ -119,12 +119,10 @@
       }
     ],
     "hint": {
-      "en": "Look for FF:FE in the middle of the interface ID.",
-      "tr": "Interface ID'nin ortasında FF:FE'ye bak."
+      "en": "Look for FF:FE in the middle of the interface ID."
     },
     "explanation": {
-      "en": "FFFE in the middle of G0/1's interface ID shows EUI-64; undo the bit flip (02 → 00) to get MAC 0050.56aa.bb01. FE80::1 is too short to be automatic, so it was set with link-local. G0/2 is unassigned.",
-      "tr": "G0/1'in interface ID'sinin ortasındaki FFFE, EUI-64 olduğunu gösterir; bit çevirmeyi geri al (02 → 00), MAC 0050.56aa.bb01 çıkar. FE80::1 otomatik olamayacak kadar kısa, yani link-local ile elle verilmiş. G0/2 unassigned."
+      "en": "FFFE in the middle of G0/1's interface ID shows EUI-64; undo the bit flip (02 → 00) to get MAC 0050.56aa.bb01. FE80::1 is too short to be automatic, so it was set with link-local. G0/2 is unassigned."
     },
     "status": "review"
   },
@@ -230,8 +228,7 @@
       }
     ],
     "explanation": {
-      "en": "No specific route matches 2001:db8:99::5, so the default route ::/0 sends it to 2001:DB8:12::2. L routes are the router's own addresses as /128.",
-      "tr": "2001:db8:99::5 için daha spesifik bir route yok, bu yüzden default route ::/0 onu 2001:DB8:12::2'ye gönderir. L route'lar router'ın kendi adresleridir, /128 olarak."
+      "en": "No specific route matches 2001:db8:99::5, so the default route ::/0 sends it to 2001:DB8:12::2. L routes are the router's own addresses as /128."
     },
     "status": "review"
   }

@@ -27,8 +27,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The 2960 supports only 802.1Q, so 'switchport mode trunk' is all it needs. Verify with 'show interfaces trunk'.",
-      "tr": "2960 sadece 802.1Q destekler, bu yüzden tek ihtiyacı 'switchport mode trunk'tır. 'show interfaces trunk' ile doğrula."
+      "en": "The 2960 supports only 802.1Q, so 'switchport mode trunk' is all it needs. Verify with 'show interfaces trunk'."
     },
     "misconceptions": ["M-ENCAP-NOT-SUPPORTED"],
     "status": "review"
@@ -61,12 +60,10 @@
       "order": "strict"
     },
     "hint": {
-      "en": "This model supports two trunk encapsulations.",
-      "tr": "Bu model iki trunk encapsulation'ı destekler."
+      "en": "This model supports two trunk encapsulations."
     },
     "explanation": {
-      "en": "Set 'switchport trunk encapsulation dot1q' first; the 3560 rejects 'switchport mode trunk' while the encapsulation is negotiate.",
-      "tr": "Önce 'switchport trunk encapsulation dot1q' ayarla; 3560, encapsulation negotiate iken 'switchport mode trunk'ı reddeder."
+      "en": "Set 'switchport trunk encapsulation dot1q' first; the 3560 rejects 'switchport mode trunk' while the encapsulation is negotiate."
     },
     "misconceptions": ["M-TRUNK-ENCAP-AUTO"],
     "status": "review"
@@ -114,8 +111,7 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "Select the interface, then set the trunk mode and the native VLAN. Verify with 'show interfaces trunk' and set the same native VLAN on the other end.",
-      "tr": "Interface'i seç, sonra trunk modunu ve native VLAN'ı ayarla. 'show interfaces trunk' ile doğrula ve karşı uçta da aynı native VLAN'ı ayarla."
+      "en": "Select the interface, then set the trunk mode and the native VLAN. Verify with 'show interfaces trunk' and set the same native VLAN on the other end."
     },
     "misconceptions": ["M-NATIVE-MISMATCH"],
     "status": "review"
@@ -155,8 +151,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'switchport trunk native vlan <id>' sets the untagged VLAN; it must match on both ends.",
-      "tr": "'switchport trunk native vlan <id>' tag'siz VLAN'ı ayarlar; iki uçta aynı olmalıdır."
+      "en": "'switchport trunk native vlan <id>' sets the untagged VLAN; it must match on both ends."
     },
     "status": "review"
   },
@@ -205,8 +200,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "A plain list replaces the allowed VLANs. Write it without spaces: {a},{b},{c}.",
-      "tr": "Düz bir liste izin verilen VLAN'ların yerine geçer. Boşluksuz yaz: {a},{b},{c}."
+      "en": "A plain list replaces the allowed VLANs. Write it without spaces: {a},{b},{c}."
     },
     "misconceptions": ["M-ALLOWED-SPACES"],
     "status": "review"
@@ -246,8 +240,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'add' appends to the allowed list; without it the list would be replaced. Verify with 'show interfaces trunk'.",
-      "tr": "'add' izin verilen listeye ekler; o olmadan liste değişirdi. 'show interfaces trunk' ile doğrula."
+      "en": "'add' appends to the allowed list; without it the list would be replaced. Verify with 'show interfaces trunk'."
     },
     "misconceptions": ["M-ALLOWED-OVERWRITE"],
     "status": "review"
@@ -287,8 +280,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'remove' takes VLANs out of the allowed list without retyping it.",
-      "tr": "'remove' listeyi yeniden yazmadan VLAN'ları izin verilen listeden çıkarır."
+      "en": "'remove' takes VLANs out of the allowed list without retyping it."
     },
     "status": "review"
   },
@@ -320,8 +312,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'dynamic desirable' sends DTP requests; it trunks with a trunk, desirable or auto neighbor.",
-      "tr": "'dynamic desirable' DTP istekleri gönderir; trunk, desirable veya auto bir komşuyla trunk olur."
+      "en": "'dynamic desirable' sends DTP requests; it trunks with a trunk, desirable or auto neighbor."
     },
     "status": "review"
   },
@@ -352,8 +343,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'vtp mode transparent' keeps VLANs local. Verify with 'show vtp status'.",
-      "tr": "'vtp mode transparent' VLAN'ları yerel tutar. 'show vtp status' ile doğrula."
+      "en": "'vtp mode transparent' keeps VLANs local. Verify with 'show vtp status'."
     },
     "status": "review"
   },
@@ -391,8 +381,7 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "'vtp domain <name>' sets the domain. The name is case-sensitive, so {dom} and its lower-case form are different domains.",
-      "tr": "'vtp domain <name>' domain'i ayarlar. İsim büyük/küçük harfe duyarlıdır, yani {dom} ve küçük harfli biçimi farklı domain'lerdir."
+      "en": "'vtp domain <name>' sets the domain. The name is case-sensitive, so {dom} and its lower-case form are different domains."
     },
     "status": "review"
   },
@@ -423,8 +412,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show interfaces trunk' (short: 'sh int trunk') shows every port that is trunking.",
-      "tr": "'show interfaces trunk' (kısaca 'sh int trunk') trunk yapan her portu gösterir."
+      "en": "'show interfaces trunk' (short: 'sh int trunk') shows every port that is trunking."
     },
     "status": "review"
   },
@@ -455,8 +443,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show vtp status' shows the VTP version, domain name, operating mode and configuration revision.",
-      "tr": "'show vtp status' VTP sürümünü, domain adını, çalışma modunu ve configuration revision'ı gösterir."
+      "en": "'show vtp status' shows the VTP version, domain name, operating mode and configuration revision."
     },
     "status": "review"
   },
@@ -488,8 +475,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'switchport nonegotiate' turns DTP off on a static trunk or access port. A neighbor in a dynamic mode then no longer forms a trunk with it, so set that end to trunk too.",
-      "tr": "'switchport nonegotiate' static bir trunk veya access portta DTP'yi kapatır. Dinamik moddaki bir komşu artık onunla trunk kurmaz, bu yüzden o ucu da trunk yap."
+      "en": "'switchport nonegotiate' turns DTP off on a static trunk or access port. A neighbor in a dynamic mode then no longer forms a trunk with it, so set that end to trunk too."
     },
     "status": "review"
   },
@@ -527,8 +513,7 @@
       "nameCase": "sensitive"
     },
     "explanation": {
-      "en": "'vtp password <password>' sets the password. Every switch in the domain needs the same one to accept VTP updates.",
-      "tr": "'vtp password <password>' şifreyi ayarlar. VTP update'lerini kabul etmek için domain'deki her switch'in aynı şifreye ihtiyacı vardır."
+      "en": "'vtp password <password>' sets the password. Every switch in the domain needs the same one to accept VTP updates."
     },
     "status": "review"
   },
@@ -559,8 +544,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show interfaces trunk lists each trunk with its mode, encapsulation, native VLAN, the allowed VLANs and the VLANs that are allowed and active.",
-      "tr": "show interfaces trunk her trunk'ı modu, encapsulation'ı, native VLAN'ı, izin verilen VLAN'lar ve izin verilip aktif olan VLAN'larla listeler."
+      "en": "show interfaces trunk lists each trunk with its mode, encapsulation, native VLAN, the allowed VLANs and the VLANs that are allowed and active."
     },
     "status": "review"
   },
@@ -591,8 +575,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "A VLAN that is allowed on a trunk but missing from the switch's VLAN database is not forwarded. show vlan brief shows whether it exists.",
-      "tr": "Bir trunk'ta izin verilen ama switch'in VLAN veritabanında olmayan bir VLAN iletilmez. show vlan brief onun var olup olmadığını gösterir."
+      "en": "A VLAN that is allowed on a trunk but missing from the switch's VLAN database is not forwarded. show vlan brief shows whether it exists."
     },
     "status": "review"
   }

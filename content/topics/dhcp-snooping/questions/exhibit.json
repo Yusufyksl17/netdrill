@@ -93,8 +93,7 @@
       }
     ],
     "explanation": {
-      "en": "Only the trusted G0/1 may carry server messages, so offers from F0/5 are dropped. Only VLAN 10 is listed.",
-      "tr": "Server mesajlarını sadece trusted G0/1 taşıyabilir, bu yüzden F0/5'ten gelen offer'lar düşürülür. Sadece VLAN 10 listelenmiş."
+      "en": "Only the trusted G0/1 may carry server messages, so offers from F0/5 are dropped. Only VLAN 10 is listed."
     },
     "status": "review"
   },
@@ -163,8 +162,7 @@
       }
     ],
     "explanation": {
-      "en": "The binding table pairs each MAC and port with its leased IP. DAI drops ARP that does not match it.",
-      "tr": "Binding tablosu her MAC ve port'u lease ettiği IP ile eşler. DAI bununla eşleşmeyen ARP'ı düşürür."
+      "en": "The binding table pairs each MAC and port with its leased IP. DAI drops ARP that does not match it."
     },
     "status": "review"
   }

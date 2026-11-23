@@ -26,8 +26,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show mac address-table lists each MAC with its VLAN, type and port.",
-      "tr": "show mac address-table her MAC'i VLAN'ı, tipi ve portuyla listeler."
+      "en": "show mac address-table lists each MAC with its VLAN, type and port."
     },
     "status": "review"
   },
@@ -65,8 +64,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Add vlan <id> to narrow the table to one VLAN.",
-      "tr": "Tabloyu tek bir VLAN'a daraltmak için vlan <id> ekle."
+      "en": "Add vlan <id> to narrow the table to one VLAN."
     },
     "status": "review"
   },
@@ -103,8 +101,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Add interface <name> to see the addresses behind one port, for example to find what is plugged in there.",
-      "tr": "Bir portun arkasındaki adresleri görmek için interface <name> ekle, örneğin oraya ne takılı olduğunu bulmak için."
+      "en": "Add interface <name> to see the addresses behind one port, for example to find what is plugged in there."
     },
     "status": "review"
   },
@@ -269,8 +266,7 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "The VLAN 1 SVI holds the address and is shut by default, so finish with no shutdown. Verify with show ip interface brief.",
-      "tr": "Adresi VLAN 1 SVI'ı tutar ve varsayılan olarak kapalıdır, bu yüzden no shutdown ile bitir. show ip interface brief ile doğrula."
+      "en": "The VLAN 1 SVI holds the address and is shut by default, so finish with no shutdown. Verify with show ip interface brief."
     },
     "misconceptions": ["M-SVI-DOWN"],
     "status": "review"
@@ -313,8 +309,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ip default-gateway is used by an L2 switch for its own traffic. Verify with show running-config | include default-gateway.",
-      "tr": "ip default-gateway'i bir L2 switch kendi trafiği için kullanır. show running-config | include default-gateway ile doğrula."
+      "en": "ip default-gateway is used by an L2 switch for its own traffic. Verify with show running-config | include default-gateway."
     },
     "status": "review"
   },
@@ -376,12 +371,10 @@
       ]
     },
     "hint": {
-      "en": "One command is global; two belong to the SVI.",
-      "tr": "Bir komut global; ikisi SVI'a ait."
+      "en": "One command is global; two belong to the SVI."
     },
     "explanation": {
-      "en": "The address and no shutdown go under interface vlan 1; ip default-gateway is global, so leave interface mode first (or type it first). Verify with show ip interface brief.",
-      "tr": "Adres ve no shutdown interface vlan 1 altına girer; ip default-gateway globaldir, bu yüzden önce interface modundan çık (veya önce onu yaz). show ip interface brief ile doğrula."
+      "en": "The address and no shutdown go under interface vlan 1; ip default-gateway is global, so leave interface mode first (or type it first). Verify with show ip interface brief."
     },
     "status": "review"
   }

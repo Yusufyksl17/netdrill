@@ -8,33 +8,28 @@
     "example": "router ospf 1",
     "title": "Start OSPF",
     "purpose": {
-      "en": "Starts an OSPF process and enters router configuration mode.",
-      "tr": "Bir OSPF process'i başlatır ve router configuration moduna girer."
+      "en": "Starts an OSPF process and enters router configuration mode."
     },
     "anatomy": [
       {
         "token": "router ospf",
         "meaning": {
-          "en": "Start or select an OSPF process",
-          "tr": "Bir OSPF process'i başlat veya seç"
+          "en": "Start or select an OSPF process"
         }
       },
       {
         "token": "1",
         "meaning": {
-          "en": "Process ID (1-65535), only meaningful on this router",
-          "tr": "Process ID (1-65535), sadece bu router'da anlamlı"
+          "en": "Process ID (1-65535), only meaningful on this router"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "The process ID is local: neighbors may use different process IDs.",
-        "tr": "Process ID yereldir: komşular farklı process ID kullanabilir."
+        "en": "The process ID is local: neighbors may use different process IDs."
       },
       {
-        "en": "Only on routers and multilayer switches; the 2960 has no routing protocols.",
-        "tr": "Sadece router'larda ve multilayer switch'lerde; 2960'ta routing protokolü yoktur."
+        "en": "Only on routers and multilayer switches; the 2960 has no routing protocols."
       }
     ],
     "verifyWith": ["ospf.show-ip-protocols", "ospf.show-ip-ospf"],
@@ -54,17 +49,14 @@
     "example": "router-id 1.1.1.1",
     "title": "Set the OSPF router ID",
     "purpose": {
-      "en": "Sets the 32-bit router ID that identifies the router in OSPF.",
-      "tr": "Router'ı OSPF'te tanımlayan 32 bitlik router ID'yi ayarlar."
+      "en": "Sets the 32-bit router ID that identifies the router in OSPF."
     },
     "defaults": {
-      "en": "Without it: the highest loopback address, else the highest address of an up interface.",
-      "tr": "Bu olmadan: en yüksek loopback adresi, yoksa up olan bir interface'in en yüksek adresi."
+      "en": "Without it: the highest loopback address, else the highest address of an up interface."
     },
     "gotchas": [
       {
-        "en": "If OSPF is already running, the new ID takes effect only after clear ip ospf process or a reload.",
-        "tr": "OSPF zaten çalışıyorsa yeni ID ancak clear ip ospf process veya reload sonrası geçerli olur."
+        "en": "If OSPF is already running, the new ID takes effect only after clear ip ospf process or a reload."
       }
     ],
     "verifyWith": ["ospf.show-ip-ospf", "ospf.show-ip-protocols"],
@@ -84,40 +76,34 @@
     "example": "network 10.0.12.0 0.0.0.3 area 0",
     "title": "Enable OSPF with a network statement",
     "purpose": {
-      "en": "Enables OSPF in the given area on every interface whose address matches the network and wildcard.",
-      "tr": "Adresi network ve wildcard ile eşleşen her interface'te, verilen area'da OSPF'i açar."
+      "en": "Enables OSPF in the given area on every interface whose address matches the network and wildcard."
     },
     "anatomy": [
       {
         "token": "10.0.12.0",
         "meaning": {
-          "en": "Address compared with interface addresses",
-          "tr": "Interface adresleriyle karşılaştırılan adres"
+          "en": "Address compared with interface addresses"
         }
       },
       {
         "token": "0.0.0.3",
         "meaning": {
-          "en": "Wildcard mask: 0 bits must match, 1 bits are ignored",
-          "tr": "Wildcard mask: 0 bitler eşleşmeli, 1 bitler önemsenmez"
+          "en": "Wildcard mask: 0 bits must match, 1 bits are ignored"
         }
       },
       {
         "token": "area 0",
         "meaning": {
-          "en": "Area of the matching interfaces (0 = backbone)",
-          "tr": "Eşleşen interface'lerin area'sı (0 = backbone)"
+          "en": "Area of the matching interfaces (0 = backbone)"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "The second value is a wildcard, not a subnet mask.",
-        "tr": "İkinci değer subnet mask değil, wildcard'dır."
+        "en": "The second value is a wildcard, not a subnet mask."
       },
       {
-        "en": "A wildcard of 0.0.0.0 matches exactly one interface address.",
-        "tr": "0.0.0.0 wildcard tam olarak tek bir interface adresiyle eşleşir."
+        "en": "A wildcard of 0.0.0.0 matches exactly one interface address."
       }
     ],
     "verifyWith": ["ospf.show-ip-ospf-interface", "ospf.show-ip-protocols"],
@@ -137,8 +123,7 @@
     "example": "ip ospf 1 area 0",
     "title": "Enable OSPF on an interface",
     "purpose": {
-      "en": "Enables OSPF directly on the interface, in the given process and area, without a network statement.",
-      "tr": "Network komutu olmadan, OSPF'i doğrudan interface'te verilen process ve area'da açar."
+      "en": "Enables OSPF directly on the interface, in the given process and area, without a network statement."
     },
     "verifyWith": ["ospf.show-ip-ospf-interface"],
     "examRefs": [
@@ -157,13 +142,11 @@
     "example": "passive-interface g0/1",
     "title": "Make an OSPF interface passive",
     "purpose": {
-      "en": "Stops OSPF hellos on an interface, so no neighbor forms there; its subnet is still advertised.",
-      "tr": "Bir interface'te OSPF hello'larını durdurur, orada komşuluk kurulmaz; subnet'i yine duyurulur."
+      "en": "Stops OSPF hellos on an interface, so no neighbor forms there; its subnet is still advertised."
     },
     "gotchas": [
       {
-        "en": "Never make the interface toward an OSPF neighbor passive: the adjacency goes down.",
-        "tr": "OSPF komşusuna bakan interface'i asla passive yapma: adjacency düşer."
+        "en": "Never make the interface toward an OSPF neighbor passive: the adjacency goes down."
       }
     ],
     "verifyWith": ["ospf.show-ip-protocols", "ospf.show-ip-ospf-interface"],
@@ -183,13 +166,11 @@
     "example": "passive-interface default",
     "title": "Passive by default",
     "purpose": {
-      "en": "Makes every interface passive; then no passive-interface re-enables hellos only where neighbors are.",
-      "tr": "Her interface'i passive yapar; sonra no passive-interface hello'ları sadece komşuların olduğu yerde tekrar açar."
+      "en": "Makes every interface passive; then no passive-interface re-enables hellos only where neighbors are."
     },
     "gotchas": [
       {
-        "en": "Remember no passive-interface on each link toward a neighbor, or those adjacencies go down.",
-        "tr": "Komşuya giden her bağlantıda no passive-interface'i unutma, yoksa o adjacency'ler düşer."
+        "en": "Remember no passive-interface on each link toward a neighbor, or those adjacencies go down."
       }
     ],
     "verifyWith": ["ospf.show-ip-protocols"],
@@ -209,17 +190,14 @@
     "example": "auto-cost reference-bandwidth 10000",
     "title": "Set the reference bandwidth",
     "purpose": {
-      "en": "Sets the bandwidth (in Mbps) that OSPF divides by the interface bandwidth to compute cost.",
-      "tr": "OSPF'in cost hesaplarken interface bandwidth'ine böldüğü bandwidth'i (Mbps) ayarlar."
+      "en": "Sets the bandwidth (in Mbps) that OSPF divides by the interface bandwidth to compute cost."
     },
     "defaults": {
-      "en": "100 Mbps, so FastEthernet, GigabitEthernet and faster all get cost 1.",
-      "tr": "100 Mbps; yani FastEthernet, GigabitEthernet ve daha hızlısı hepsi cost 1 alır."
+      "en": "100 Mbps, so FastEthernet, GigabitEthernet and faster all get cost 1."
     },
     "gotchas": [
       {
-        "en": "Set the same value on every OSPF router, or costs are not comparable.",
-        "tr": "Her OSPF router'ında aynı değeri ayarla, yoksa cost'lar karşılaştırılamaz."
+        "en": "Set the same value on every OSPF router, or costs are not comparable."
       }
     ],
     "verifyWith": ["ospf.show-ip-ospf", "ospf.show-ip-ospf-interface"],
@@ -239,13 +217,11 @@
     "example": "default-information originate",
     "title": "Advertise a default route",
     "purpose": {
-      "en": "Advertises a default route into OSPF; the router becomes an ASBR and others see it as O*E2.",
-      "tr": "OSPF'e bir default route duyurur; router ASBR olur ve diğerleri onu O*E2 olarak görür."
+      "en": "Advertises a default route into OSPF; the router becomes an ASBR and others see it as O*E2."
     },
     "gotchas": [
       {
-        "en": "Without always, the router advertises the default only while it has a default route itself.",
-        "tr": "always olmadan router default'u sadece kendisinde bir default route varken duyurur."
+        "en": "Without always, the router advertises the default only while it has a default route itself."
       }
     ],
     "verifyWith": ["ospf.show-ip-route-ospf"],
@@ -265,12 +241,10 @@
     "example": "maximum-paths 2",
     "title": "Equal-cost paths",
     "purpose": {
-      "en": "Sets how many equal-cost OSPF paths to the same destination can be installed.",
-      "tr": "Aynı hedefe kaç eşit maliyetli OSPF yolunun kurulabileceğini ayarlar."
+      "en": "Sets how many equal-cost OSPF paths to the same destination can be installed."
     },
     "defaults": {
-      "en": "4.",
-      "tr": "4."
+      "en": "4."
     },
     "verifyWith": ["ospf.show-ip-route-ospf"],
     "examRefs": [
@@ -289,8 +263,7 @@
     "example": "ip ospf cost 10",
     "title": "Set the interface cost",
     "purpose": {
-      "en": "Sets the OSPF cost of the interface by hand, overriding the value calculated from the bandwidth.",
-      "tr": "Interface'in OSPF cost'unu elle ayarlar; bandwidth'ten hesaplanan değerin yerine geçer."
+      "en": "Sets the OSPF cost of the interface by hand, overriding the value calculated from the bandwidth."
     },
     "verifyWith": ["ospf.show-ip-ospf-interface"],
     "examRefs": [
@@ -309,17 +282,14 @@
     "example": "ip ospf priority 0",
     "title": "Set the DR priority",
     "purpose": {
-      "en": "Sets the interface priority for the DR/BDR election: highest wins, 0 never becomes DR or BDR.",
-      "tr": "DR/BDR seçimi için interface priority'sini ayarlar: en yüksek kazanır, 0 asla DR veya BDR olmaz."
+      "en": "Sets the interface priority for the DR/BDR election: highest wins, 0 never becomes DR or BDR."
     },
     "defaults": {
-      "en": "1.",
-      "tr": "1."
+      "en": "1."
     },
     "gotchas": [
       {
-        "en": "The election is not preemptive: a new higher priority wins only after the current DR goes away (or the process is cleared).",
-        "tr": "Seçim preemptive değildir: yeni daha yüksek bir priority ancak mevcut DR gidince (veya process clear edilince) kazanır."
+        "en": "The election is not preemptive: a new higher priority wins only after the current DR goes away (or the process is cleared)."
       }
     ],
     "verifyWith": ["ospf.show-ip-ospf-interface", "ospf.show-ip-ospf-neighbor"],
@@ -339,17 +309,14 @@
     "example": "ip ospf network point-to-point",
     "title": "Set the OSPF network type",
     "purpose": {
-      "en": "Changes the OSPF network type; point-to-point removes the DR/BDR election on a link with two routers.",
-      "tr": "OSPF network tipini değiştirir; point-to-point, iki router'lı bir bağlantıda DR/BDR seçimini kaldırır."
+      "en": "Changes the OSPF network type; point-to-point removes the DR/BDR election on a link with two routers."
     },
     "defaults": {
-      "en": "broadcast on Ethernet.",
-      "tr": "Ethernet'te broadcast."
+      "en": "broadcast on Ethernet."
     },
     "gotchas": [
       {
-        "en": "Set the same type on both ends.",
-        "tr": "İki uçta da aynı tipi ayarla."
+        "en": "Set the same type on both ends."
       }
     ],
     "verifyWith": ["ospf.show-ip-ospf-interface"],
@@ -369,17 +336,14 @@
     "example": "ip ospf hello-interval 5",
     "title": "Hello and dead timers",
     "purpose": {
-      "en": "Change how often hellos are sent and how long to wait before declaring a neighbor down.",
-      "tr": "Hello'ların ne sıklıkla gönderileceğini ve bir komşuyu down saymadan önce ne kadar bekleneceğini değiştirir."
+      "en": "Change how often hellos are sent and how long to wait before declaring a neighbor down."
     },
     "defaults": {
-      "en": "Hello 10 s and dead 40 s on broadcast and point-to-point links.",
-      "tr": "Broadcast ve point-to-point bağlantılarda hello 10 sn, dead 40 sn."
+      "en": "Hello 10 s and dead 40 s on broadcast and point-to-point links."
     },
     "gotchas": [
       {
-        "en": "Both timers must match on the two neighbors.",
-        "tr": "İki timer da iki komşuda aynı olmalıdır."
+        "en": "Both timers must match on the two neighbors."
       }
     ],
     "verifyWith": ["ospf.show-ip-ospf-interface"],
@@ -399,13 +363,11 @@
     "example": "clear ip ospf process",
     "title": "Restart OSPF",
     "purpose": {
-      "en": "Resets the OSPF process: adjacencies restart, and a new router ID takes effect.",
-      "tr": "OSPF process'ini sıfırlar: adjacency'ler yeniden başlar ve yeni bir router ID geçerli olur."
+      "en": "Resets the OSPF process: adjacencies restart, and a new router ID takes effect."
     },
     "gotchas": [
       {
-        "en": "IOS asks for confirmation before resetting; all adjacencies drop for a moment.",
-        "tr": "IOS sıfırlamadan önce onay ister; tüm adjacency'ler bir anlığına düşer."
+        "en": "IOS asks for confirmation before resetting; all adjacencies drop for a moment."
       }
     ],
     "verifyWith": ["ospf.show-ip-ospf"],
@@ -425,12 +387,10 @@
     "example": "show ip ospf neighbor",
     "title": "Show OSPF neighbors",
     "purpose": {
-      "en": "Lists the OSPF neighbors and the state of each adjacency.",
-      "tr": "OSPF komşularını ve her adjacency'nin durumunu listeler."
+      "en": "Lists the OSPF neighbors and the state of each adjacency."
     },
     "lookFor": {
-      "en": "Neighbor ID, Pri, State (FULL/DR, FULL/BDR, 2WAY/DROTHER, FULL/  - on point-to-point), Dead Time, Address, Interface.",
-      "tr": "Neighbor ID, Pri, State (FULL/DR, FULL/BDR, 2WAY/DROTHER, point-to-point'te FULL/  -), Dead Time, Address, Interface."
+      "en": "Neighbor ID, Pri, State (FULL/DR, FULL/BDR, 2WAY/DROTHER, FULL/  - on point-to-point), Dead Time, Address, Interface."
     },
     "examRefs": [
       {
@@ -448,12 +408,10 @@
     "example": "show ip ospf interface brief",
     "title": "Show OSPF interfaces",
     "purpose": {
-      "en": "Shows the OSPF settings of each interface; brief gives one line per interface.",
-      "tr": "Her interface'in OSPF ayarlarını gösterir; brief her interface için bir satır verir."
+      "en": "Shows the OSPF settings of each interface; brief gives one line per interface."
     },
     "lookFor": {
-      "en": "brief: Interface, PID, Area, IP address/mask, Cost, State (DR, BDR, DROTH, P2P), Nbrs F/C. Detail: network type, cost, priority, DR/BDR, hello/dead timers, passive.",
-      "tr": "brief: Interface, PID, Area, IP address/mask, Cost, State (DR, BDR, DROTH, P2P), Nbrs F/C. Detay: network tipi, cost, priority, DR/BDR, hello/dead timer'ları, passive."
+      "en": "brief: Interface, PID, Area, IP address/mask, Cost, State (DR, BDR, DROTH, P2P), Nbrs F/C. Detail: network type, cost, priority, DR/BDR, hello/dead timers, passive."
     },
     "examRefs": [
       {
@@ -471,12 +429,10 @@
     "example": "show ip ospf",
     "title": "Show the OSPF process",
     "purpose": {
-      "en": "Shows the OSPF process settings.",
-      "tr": "OSPF process ayarlarını gösterir."
+      "en": "Shows the OSPF process settings."
     },
     "lookFor": {
-      "en": "The router ID, the reference bandwidth and the areas the router is in.",
-      "tr": "Router ID, reference bandwidth ve router'ın içinde olduğu area'lar."
+      "en": "The router ID, the reference bandwidth and the areas the router is in."
     },
     "examRefs": [
       {
@@ -494,12 +450,10 @@
     "example": "show ip ospf database",
     "title": "Show the OSPF database",
     "purpose": {
-      "en": "Shows the LSAs in the link-state database.",
-      "tr": "Link-state database'deki LSA'ları gösterir."
+      "en": "Shows the LSAs in the link-state database."
     },
     "lookFor": {
-      "en": "Router Link States (type 1) one per router, Net Link States (type 2) one per DR, Type-5 AS External links.",
-      "tr": "Router Link States (type 1) her router için bir tane, Net Link States (type 2) her DR için bir tane, Type-5 AS External bağlantıları."
+      "en": "Router Link States (type 1) one per router, Net Link States (type 2) one per DR, Type-5 AS External links."
     },
     "examRefs": [
       {
@@ -517,12 +471,10 @@
     "example": "show ip protocols",
     "title": "Show routing protocols",
     "purpose": {
-      "en": "Summarises each routing protocol running on the router.",
-      "tr": "Router'da çalışan her routing protokolünü özetler."
+      "en": "Summarises each routing protocol running on the router."
     },
     "lookFor": {
-      "en": "Routing Protocol is \"ospf 1\", the router ID, Routing for Networks, Passive Interface(s), and Distance: (default is 110).",
-      "tr": "Routing Protocol is \"ospf 1\", router ID, Routing for Networks, Passive Interface(s) ve Distance: (default is 110)."
+      "en": "Routing Protocol is \"ospf 1\", the router ID, Routing for Networks, Passive Interface(s), and Distance: (default is 110)."
     },
     "examRefs": [
       {
@@ -540,12 +492,10 @@
     "example": "show ip route ospf",
     "title": "Show OSPF routes",
     "purpose": {
-      "en": "Shows only the routes learned through OSPF.",
-      "tr": "Sadece OSPF ile öğrenilen route'ları gösterir."
+      "en": "Shows only the routes learned through OSPF."
     },
     "lookFor": {
-      "en": "O routes [110/cost] with next hop and interface; O*E2 for a default route from an ASBR.",
-      "tr": "O route'ları [110/cost], next hop ve interface ile; ASBR'den gelen default route için O*E2."
+      "en": "O routes [110/cost] with next hop and interface; O*E2 for a default route from an ASBR."
     },
     "examRefs": [
       {
@@ -560,8 +510,7 @@
     "kind": "fact",
     "title": "OSPF neighbor requirements",
     "purpose": {
-      "en": "Neighbors need the same area, hello and dead timers, subnet, authentication and MTU, and the interface must not be passive. The process ID does not have to match; router IDs must be unique.",
-      "tr": "Komşuların aynı area, hello ve dead timer'ları, subnet, authentication ve MTU'ya ihtiyacı vardır; interface passive olmamalıdır. Process ID'nin aynı olması gerekmez; router ID'ler benzersiz olmalıdır."
+      "en": "Neighbors need the same area, hello and dead timers, subnet, authentication and MTU, and the interface must not be passive. The process ID does not have to match; router IDs must be unique."
     },
     "examRefs": [
       {
@@ -576,8 +525,7 @@
     "kind": "fact",
     "title": "Router ID selection",
     "purpose": {
-      "en": "OSPF picks its router ID in this order: router-id command, highest loopback address, highest address of an up interface.",
-      "tr": "OSPF router ID'sini bu sırayla seçer: router-id komutu, en yüksek loopback adresi, up olan bir interface'in en yüksek adresi."
+      "en": "OSPF picks its router ID in this order: router-id command, highest loopback address, highest address of an up interface."
     },
     "examRefs": [
       {
@@ -592,8 +540,7 @@
     "kind": "fact",
     "title": "OSPF cost",
     "purpose": {
-      "en": "Cost = reference bandwidth / interface bandwidth (minimum 1). The route cost is the sum of the outgoing interface costs along the path.",
-      "tr": "Cost = reference bandwidth / interface bandwidth (minimum 1). Route cost'u, yol boyunca çıkış interface'lerinin cost'larının toplamıdır."
+      "en": "Cost = reference bandwidth / interface bandwidth (minimum 1). The route cost is the sum of the outgoing interface costs along the path."
     },
     "examRefs": [
       {
@@ -608,8 +555,7 @@
     "kind": "fact",
     "title": "DR/BDR election",
     "purpose": {
-      "en": "On broadcast links the highest priority becomes DR and the second highest BDR; ties go to the highest router ID. Priority 0 never takes part, and the election is not preemptive.",
-      "tr": "Broadcast bağlantılarda en yüksek priority DR, ikinci en yüksek BDR olur; eşitlikte en yüksek router ID kazanır. Priority 0 asla katılmaz ve seçim preemptive değildir."
+      "en": "On broadcast links the highest priority becomes DR and the second highest BDR; ties go to the highest router ID. Priority 0 never takes part, and the election is not preemptive."
     },
     "examRefs": [
       {
@@ -624,8 +570,7 @@
     "kind": "fact",
     "title": "OSPF neighbor states",
     "purpose": {
-      "en": "Down, Init, 2-Way, ExStart, Exchange, Loading, Full. FULL is the goal; DROTHERs stay in 2-WAY with each other; stuck in ExStart/Exchange often means an MTU mismatch.",
-      "tr": "Down, Init, 2-Way, ExStart, Exchange, Loading, Full. Hedef FULL'dür; DROTHER'lar birbirleriyle 2-WAY'de kalır; ExStart/Exchange'de takılmak genelde MTU uyuşmazlığı demektir."
+      "en": "Down, Init, 2-Way, ExStart, Exchange, Loading, Full. FULL is the goal; DROTHERs stay in 2-WAY with each other; stuck in ExStart/Exchange often means an MTU mismatch."
     },
     "examRefs": [
       {
@@ -640,8 +585,7 @@
     "kind": "fact",
     "title": "OSPF administrative distance",
     "purpose": {
-      "en": "OSPF routes have administrative distance 110: they lose to static (1) and EIGRP (90) routes for the same prefix, and win over RIP (120).",
-      "tr": "OSPF route'larının administrative distance'ı 110'dur: aynı prefix için static (1) ve EIGRP (90) route'larına kaybeder, RIP'i (120) yener."
+      "en": "OSPF routes have administrative distance 110: they lose to static (1) and EIGRP (90) routes for the same prefix, and win over RIP (120)."
     },
     "examRefs": [
       {

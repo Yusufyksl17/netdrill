@@ -36,21 +36,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The destination is looked up in the table, not added to it.",
-        "tr": "Hedef tabloda aranır, tabloya eklenmez."
+        "en": "The destination is looked up in the table, not added to it."
       },
       "c": {
-        "en": "An L2 switch forwards on MAC addresses; it does not learn IPs into this table.",
-        "tr": "L2 switch MAC adreslerine göre iletir; bu tabloya IP öğrenmez."
+        "en": "An L2 switch forwards on MAC addresses; it does not learn IPs into this table."
       },
       "d": {
-        "en": "The gateway is only used for the switch's own traffic.",
-        "tr": "Gateway sadece switch'in kendi trafiği için kullanılır."
+        "en": "The gateway is only used for the switch's own traffic."
       }
     },
     "explanation": {
-      "en": "The switch records the source MAC of each frame with the port and VLAN it arrived on. Destination addresses are only looked up, never learned.",
-      "tr": "Switch her frame'in kaynak MAC'ini geldiği port ve VLAN ile kaydeder. Hedef adresler sadece aranır, asla öğrenilmez."
+      "en": "The switch records the source MAC of each frame with the port and VLAN it arrived on. Destination addresses are only looked up, never learned."
     },
     "status": "review"
   },
@@ -98,21 +94,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Dropping would break the first frame of every conversation.",
-        "tr": "Düşürmek her konuşmanın ilk frame'ini bozardı."
+        "en": "Dropping would break the first frame of every conversation."
       },
       "c": {
-        "en": "ARP resolves IP to MAC and is a host job; the switch just floods.",
-        "tr": "ARP IP'yi MAC'e çözer ve host'un işidir; switch sadece flood eder."
+        "en": "ARP resolves IP to MAC and is a host job; the switch just floods."
       },
       "d": {
-        "en": "Flooding stays inside the frame's VLAN.",
-        "tr": "Flooding frame'in VLAN'ı içinde kalır."
+        "en": "Flooding stays inside the frame's VLAN."
       }
     },
     "explanation": {
-      "en": "An unknown unicast is flooded out every port in the same VLAN except the one it came in on. When the reply comes back, the switch learns where that MAC lives.",
-      "tr": "Bilinmeyen bir unicast, geldiği port hariç aynı VLAN'daki her porttan flood edilir. Cevap gelince switch o MAC'in nerede olduğunu öğrenir."
+      "en": "An unknown unicast is flooded out every port in the same VLAN except the one it came in on. When the reply comes back, the switch learns where that MAC lives."
     },
     "status": "review"
   },
@@ -153,17 +145,14 @@
     "correct": ["a"],
     "optionFeedback": {
       "c": {
-        "en": "4 hours is the usual ARP cache timeout on routers, not MAC aging.",
-        "tr": "4 saat router'larda genel ARP cache timeout'udur, MAC aging değil."
+        "en": "4 hours is the usual ARP cache timeout on routers, not MAC aging."
       },
       "d": {
-        "en": "Only static entries stay until they are removed.",
-        "tr": "Sadece static kayıtlar silinene kadar kalır."
+        "en": "Only static entries stay until they are removed."
       }
     },
     "explanation": {
-      "en": "The default aging time is 300 seconds. An address that stays quiet longer is removed and learned again later.",
-      "tr": "Varsayılan aging time 300 saniyedir. Daha uzun süre sessiz kalan bir adres silinir ve sonra yeniden öğrenilir."
+      "en": "The default aging time is 300 seconds. An address that stays quiet longer is removed and learned again later."
     },
     "status": "review"
   },
@@ -220,25 +209,20 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "A 2960 is L2 only, and routing is not needed to reach a gateway.",
-        "tr": "2960 sadece L2'dir, ayrıca bir gateway'e ulaşmak için routing gerekmez."
+        "en": "A 2960 is L2 only, and routing is not needed to reach a gateway."
       },
       "c": {
-        "en": "Vlan1 is already up: hosts in the same subnet reach it.",
-        "tr": "Vlan1 zaten up: aynı subnet'teki host'lar ona ulaşıyor."
+        "en": "Vlan1 is already up: hosts in the same subnet reach it."
       },
       "d": {
-        "en": "Port modes do not affect the switch's own replies.",
-        "tr": "Port modları switch'in kendi cevaplarını etkilemez."
+        "en": "Port modes do not affect the switch's own replies."
       }
     },
     "hint": {
-      "en": "Local pings work, so the SVI is fine. What about replies to other subnets?",
-      "tr": "Local ping'ler çalışıyor, yani SVI sağlam. Diğer subnet'lere giden cevaplar ne olacak?"
+      "en": "Local pings work, so the SVI is fine. What about replies to other subnets?"
     },
     "explanation": {
-      "en": "Without a default gateway the switch can answer only hosts in its own subnet. Add ip default-gateway with the router address in that subnet, e.g. {gw}.",
-      "tr": "Default gateway olmadan switch sadece kendi subnet'indeki host'lara cevap verebilir. O subnet'teki router adresiyle ip default-gateway ekle, örn. {gw}."
+      "en": "Without a default gateway the switch can answer only hosts in its own subnet. Add ip default-gateway with the router address in that subnet, e.g. {gw}."
     },
     "status": "review"
   },
@@ -279,21 +263,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The gateway helps other subnets, but the SVI itself is still shut.",
-        "tr": "Gateway diğer subnet'lere yardım eder ama SVI'ın kendisi hâlâ shut."
+        "en": "The gateway helps other subnets, but the SVI itself is still shut."
       },
       "c": {
-        "en": "Not available on a 2960, and not related to the shutdown state.",
-        "tr": "2960'ta yok, ayrıca shutdown durumuyla ilgisi yok."
+        "en": "Not available on a 2960, and not related to the shutdown state."
       },
       "d": {
-        "en": "Ports are already in VLAN 1 by default; the SVI is shut.",
-        "tr": "Port'lar default olarak zaten VLAN 1'de; SVI shut."
+        "en": "Ports are already in VLAN 1 by default; the SVI is shut."
       }
     },
     "explanation": {
-      "en": "Interface Vlan1 is shut down on a new switch, so it needs the 'no shutdown' command. Check again with show ip interface brief.",
-      "tr": "Yeni bir switch'te Interface Vlan1 kapalıdır, bu yüzden 'no shutdown' komutu gerekir. show ip interface brief ile tekrar kontrol et."
+      "en": "Interface Vlan1 is shut down on a new switch, so it needs the 'no shutdown' command. Check again with show ip interface brief."
     },
     "misconceptions": ["M-SVI-DOWN"],
     "status": "review"
@@ -335,21 +315,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The dynamic keyword leaves static entries alone.",
-        "tr": "dynamic keyword'ü static kayıtlara dokunmaz."
+        "en": "The dynamic keyword leaves static entries alone."
       },
       "c": {
-        "en": "Learning continues straight away.",
-        "tr": "Öğrenme hemen devam eder."
+        "en": "Learning continues straight away."
       },
       "d": {
-        "en": "The aging time setting is not changed.",
-        "tr": "Aging time ayarı değişmez."
+        "en": "The aging time setting is not changed."
       }
     },
     "explanation": {
-      "en": "It flushes the learned entries; the switch floods for a moment and then learns them again. Static entries are kept.",
-      "tr": "Öğrenilmiş kayıtları temizler; switch bir an flood eder ve sonra onları yeniden öğrenir. Static kayıtlar korunur."
+      "en": "It flushes the learned entries; the switch floods for a moment and then learns them again. Static entries are kept."
     },
     "status": "review"
   },
@@ -390,17 +366,14 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "That is how dynamic entries behave.",
-        "tr": "Dynamic kayıtlar böyle davranır."
+        "en": "That is how dynamic entries behave."
       },
       "c": {
-        "en": "The command names one VLAN.",
-        "tr": "Komut tek bir VLAN belirtir."
+        "en": "The command names one VLAN."
       }
     },
     "explanation": {
-      "en": "A static entry is configured, shows as STATIC and never ages out. It stays until you remove it with the no form.",
-      "tr": "Static bir kayıt elle ayarlanır, STATIC olarak görünür ve asla age out olmaz. Sen no biçimiyle silene kadar kalır."
+      "en": "A static entry is configured, shows as STATIC and never ages out. It stays until you remove it with the no form."
     },
     "status": "review"
   }

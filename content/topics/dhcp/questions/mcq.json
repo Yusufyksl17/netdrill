@@ -39,8 +39,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "DORA: the client discovers, the server offers, the client requests that offer, the server acknowledges.",
-      "tr": "DORA: client discover eder, server offer eder, client o offer'ı request eder, server acknowledge eder."
+      "en": "DORA: the client discovers, the server offers, the client requests that offer, the server acknowledges."
     },
     "status": "review"
   },
@@ -85,13 +84,11 @@
     "correct": ["a"],
     "optionFeedback": {
       "c": {
-        "en": "Routers do not forward broadcasts; that is why relays exist.",
-        "tr": "Router'lar broadcast iletmez; relay'lerin var olma sebebi bu."
+        "en": "Routers do not forward broadcasts; that is why relays exist."
       }
     },
     "explanation": {
-      "en": "A new client has neither an address nor the server's address, so it broadcasts to everyone on its subnet.",
-      "tr": "Yeni bir client'ın ne adresi ne de server'ın adresi vardır, bu yüzden kendi subnet'indeki herkese broadcast yapar."
+      "en": "A new client has neither an address nor the server's address, so it broadcasts to everyone on its subnet."
     },
     "status": "review"
   },
@@ -136,21 +133,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "UDP 68 is the client.",
-        "tr": "UDP 68 client'tır."
+        "en": "UDP 68 is the client."
       },
       "c": {
-        "en": "UDP 53 is DNS.",
-        "tr": "UDP 53 DNS'tir."
+        "en": "UDP 53 is DNS."
       },
       "d": {
-        "en": "DHCP uses UDP.",
-        "tr": "DHCP UDP kullanır."
+        "en": "DHCP uses UDP."
       }
     },
     "explanation": {
-      "en": "The server uses UDP 67, the client UDP 68.",
-      "tr": "Server UDP 67, client UDP 68 kullanır."
+      "en": "The server uses UDP 67, the client UDP 68."
     },
     "status": "review"
   },
@@ -195,21 +188,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Broadcasts from the PCs never arrive there.",
-        "tr": "PC'lerin broadcast'leri oraya hiç ulaşmaz."
+        "en": "Broadcasts from the PCs never arrive there."
       },
       "c": {
-        "en": "The server just answers unicasts.",
-        "tr": "Server sadece unicast'lere cevap verir."
+        "en": "The server just answers unicasts."
       },
       "d": {
-        "en": "Switch ports are layer 2; the relay is a layer 3 job.",
-        "tr": "Switch port'ları layer 2'dir; relay layer 3 işidir."
+        "en": "Switch ports are layer 2; the relay is a layer 3 job."
       }
     },
     "explanation": {
-      "en": "The relay listens for the clients' broadcasts, so it goes on the interface in the clients' subnet.",
-      "tr": "Relay client'ların broadcast'lerini dinler, bu yüzden client'ların subnet'indeki interface'e konur."
+      "en": "The relay listens for the clients' broadcasts, so it goes on the interface in the clients' subnet."
     },
     "misconceptions": ["M-HELPER-WRONG-INTERFACE"],
     "status": "review"
@@ -254,8 +243,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The server does not skip the gateway on its own. Exclude it (and other static addresses) with ip dhcp excluded-address.",
-      "tr": "Server gateway'i kendiliğinden atlamaz. Onu (ve diğer static adresleri) ip dhcp excluded-address ile exclude et."
+      "en": "The server does not skip the gateway on its own. Exclude it (and other static addresses) with ip dhcp excluded-address."
     },
     "status": "review"
   },
@@ -299,8 +287,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "ip address dhcp makes the interface a DHCP client.",
-      "tr": "ip address dhcp interface'i DHCP client yapar."
+      "en": "ip address dhcp makes the interface a DHCP client."
     },
     "status": "review"
   },
@@ -344,8 +331,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The order is days, hours, minutes: 0 days, 8 hours, 30 minutes.",
-      "tr": "Sıra gün, saat, dakika: 0 gün, 8 saat, 30 dakika."
+      "en": "The order is days, hours, minutes: 0 days, 8 hours, 30 minutes."
     },
     "status": "review"
   },
@@ -389,8 +375,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Before offering, the server pings the address; a reply means it is taken. Add it to the exclusions.",
-      "tr": "Server offer etmeden önce adresi ping'ler; cevap gelirse adres kullanımdadır. Onu exclusion'lara ekle."
+      "en": "Before offering, the server pings the address; a reply means it is taken. Add it to the exclusions."
     },
     "status": "review"
   }

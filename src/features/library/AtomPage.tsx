@@ -2,7 +2,7 @@ import { ArrowLeft, Play } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { prompt, type IosMode } from '@/core/engine';
-import { LocText } from '@/components/LocText';
+import { RichText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
 import { useLearning } from '@/data/learning';
 import { practiceContent } from '@/data/practice';
@@ -48,7 +48,7 @@ export function AtomPage() {
           {atom.title}
         </h1>
         <p className="text-muted">
-          <LocText text={atom.purpose} />
+          <RichText text={atom.purpose.en} />
         </p>
       </header>
 
@@ -70,7 +70,7 @@ export function AtomPage() {
               <div key={a.token} className="contents">
                 <dt className="font-mono text-accent">{a.token}</dt>
                 <dd>
-                  <LocText text={a.meaning} />
+                  <RichText text={a.meaning.en} />
                 </dd>
               </div>
             ))}
@@ -81,7 +81,7 @@ export function AtomPage() {
       {atom.defaults && (
         <Section title="Default">
           <p className="text-sm">
-            <LocText text={atom.defaults} />
+            <RichText text={atom.defaults.en} />
           </p>
         </Section>
       )}
@@ -102,7 +102,7 @@ export function AtomPage() {
           </ul>
           {atom.lookFor && (
             <p className="text-sm text-muted">
-              Look for: <LocText text={atom.lookFor} />
+              Look for: <RichText text={atom.lookFor.en} />
             </p>
           )}
         </Section>
@@ -113,7 +113,7 @@ export function AtomPage() {
           <ul className="list-disc space-y-1 pl-5 text-sm">
             {atom.gotchas.map((g) => (
               <li key={g.en}>
-                <LocText text={g} />
+                <RichText text={g.en} />
               </li>
             ))}
           </ul>

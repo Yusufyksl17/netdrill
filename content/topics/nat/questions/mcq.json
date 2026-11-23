@@ -35,8 +35,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Inside local is the inside host's own (private) address; inside global is the public address it uses outside.",
-      "tr": "Inside local, inside host'un kendi (private) adresidir; inside global dışarıda kullandığı public adrestir."
+      "en": "Inside local is the inside host's own (private) address; inside global is the public address it uses outside."
     },
     "status": "review"
   },
@@ -76,8 +75,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The public address that represents the inside host is the inside global address.",
-      "tr": "Inside host'u temsil eden public adres inside global adrestir."
+      "en": "The public address that represents the inside host is the inside global address."
     },
     "status": "review"
   },
@@ -117,8 +115,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Private: 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) and 192.168.0.0/16. 172.32 is outside the /12.",
-      "tr": "Private: 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) ve 192.168.0.0/16. 172.32 /12'nin dışındadır."
+      "en": "Private: 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) and 192.168.0.0/16. 172.32 is outside the /12."
     },
     "status": "review"
   },
@@ -158,8 +155,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Only PAT lets many hosts share one public address, by using different ports.",
-      "tr": "Sadece PAT, farklı port'lar kullanarak birçok host'un tek public adresi paylaşmasını sağlar."
+      "en": "Only PAT lets many hosts share one public address, by using different ports."
     },
     "status": "review"
   },
@@ -199,8 +195,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Static NAT is a permanent one-to-one mapping that works in both directions; dynamic entries exist only after an inside host starts a connection.",
-      "tr": "Static NAT her iki yönde çalışan kalıcı bir bire bir eşlemedir; dynamic kayıtlar ancak bir inside host bağlantı başlattıktan sonra oluşur."
+      "en": "Static NAT is a permanent one-to-one mapping that works in both directions; dynamic entries exist only after an inside host starts a connection."
     },
     "status": "review"
   },
@@ -240,8 +235,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The LAN side is inside, the ISP side outside. Both are needed.",
-      "tr": "LAN tarafı inside, ISP tarafı outside. İkisi de gerekli."
+      "en": "The LAN side is inside, the ISP side outside. Both are needed."
     },
     "misconceptions": ["M-NAT-INSIDE-OUTSIDE-SWAP"],
     "status": "review"
@@ -282,8 +276,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Without overload, each host needs its own pool address. Adding overload would let them share.",
-      "tr": "overload olmadan her host kendi pool adresine ihtiyaç duyar. overload eklemek paylaşmalarını sağlardı."
+      "en": "Without overload, each host needs its own pool address. Adding overload would let them share."
     },
     "status": "review"
   },
@@ -323,8 +316,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The ACL picks which inside local addresses are translated. It must match the LAN.",
-      "tr": "ACL hangi inside local adreslerin çevrileceğini seçer. LAN ile eşleşmeli."
+      "en": "The ACL picks which inside local addresses are translated. It must match the LAN."
     },
     "misconceptions": ["M-NAT-ACL-MISMATCH"],
     "status": "review"
@@ -365,8 +357,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "show ip nat statistics lists the inside and outside interfaces and the counters.",
-      "tr": "show ip nat statistics inside ve outside interface'leri ve sayaçları listeler."
+      "en": "show ip nat statistics lists the inside and outside interfaces and the counters."
     },
     "status": "review"
   }

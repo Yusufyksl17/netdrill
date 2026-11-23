@@ -49,8 +49,7 @@
       }
     },
     "explanation": {
-      "en": "'ip address' sets the address and mask; router interfaces stay down until 'no shutdown'. Check with 'show ip interface brief'.",
-      "tr": "'ip address' adresi ve mask'ı ayarlar; router interface'leri 'no shutdown'a kadar down kalır. 'show ip interface brief' ile kontrol et."
+      "en": "'ip address' sets the address and mask; router interfaces stay down until 'no shutdown'. Check with 'show ip interface brief'."
     },
     "misconceptions": ["M-NOSHUT"],
     "status": "review"
@@ -97,12 +96,10 @@
       }
     },
     "hint": {
-      "en": "/24 is 255.255.255.0; each further bit adds 128, 64, 32 … to the last octet.",
-      "tr": "/24 255.255.255.0'dır; her ek bit son octet'e 128, 64, 32 … ekler."
+      "en": "/24 is 255.255.255.0; each further bit adds 128, 64, 32 … to the last octet."
     },
     "explanation": {
-      "en": "/26 is 24 bits plus 2 more (128 + 64), so the mask is 255.255.255.192; 0.0.0.63 is its wildcard. Verify with 'show ip interface g0/0' (Internet address is {ip}/26).",
-      "tr": "/26, 24 bit artı 2 bit daha (128 + 64) demektir, yani mask 255.255.255.192'dir; 0.0.0.63 onun wildcard'ıdır. 'show ip interface g0/0' ile doğrula (Internet address is {ip}/26)."
+      "en": "/26 is 24 bits plus 2 more (128 + 64), so the mask is 255.255.255.192; 0.0.0.63 is its wildcard. Verify with 'show ip interface g0/0' (Internet address is {ip}/26)."
     },
     "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
@@ -148,8 +145,7 @@
       }
     },
     "explanation": {
-      "en": "'speed' and 'duplex' fix the values instead of autonegotiating; set the other end the same way. Verify with 'show interfaces status' or 'show interfaces f0/{port}'.",
-      "tr": "'speed' ve 'duplex' değerleri autonegotiation yerine sabitler; karşı ucu da aynı ayarla. 'show interfaces status' veya 'show interfaces f0/{port}' ile doğrula."
+      "en": "'speed' and 'duplex' fix the values instead of autonegotiating; set the other end the same way. Verify with 'show interfaces status' or 'show interfaces f0/{port}'."
     },
     "misconceptions": ["M-DUPLEX-MISMATCH"],
     "status": "review"
@@ -195,8 +191,7 @@
       }
     },
     "explanation": {
-      "en": "'interface range' applies the next commands to every port in the range, and 'shutdown' disables them. 'show interfaces status' then lists them as disabled.",
-      "tr": "'interface range' sonraki komutları aralıktaki her porta uygular, 'shutdown' da onları kapatır. 'show interfaces status' sonra onları disabled olarak listeler."
+      "en": "'interface range' applies the next commands to every port in the range, and 'shutdown' disables them. 'show interfaces status' then lists them as disabled."
     },
     "status": "review"
   },
@@ -234,8 +229,7 @@
       }
     },
     "explanation": {
-      "en": "'show ip interface brief' prints one line per interface: IP address, Status (layer 1) and Protocol (layer 2).",
-      "tr": "'show ip interface brief' her interface için bir satır basar: IP adresi, Status (layer 1) ve Protocol (layer 2)."
+      "en": "'show ip interface brief' prints one line per interface: IP address, Status (layer 1) and Protocol (layer 2)."
     },
     "status": "review"
   },
@@ -280,8 +274,7 @@
       }
     },
     "explanation": {
-      "en": "'interface loopback0' creates the virtual interface, and a /32 mask is 255.255.255.255. No 'no shutdown' is needed; check with 'show ip interface brief'.",
-      "tr": "'interface loopback0' sanal interface'i oluşturur ve /32 mask 255.255.255.255'tir. 'no shutdown' gerekmez; 'show ip interface brief' ile kontrol et."
+      "en": "'interface loopback0' creates the virtual interface, and a /32 mask is 255.255.255.255. No 'no shutdown' is needed; check with 'show ip interface brief'."
     },
     "status": "review"
   },
@@ -439,8 +432,7 @@
       }
     },
     "explanation": {
-      "en": "'show interfaces status' gives one line per switch port. 'brief' belongs to 'show ip interface brief', and 'trunk' lists only trunks.",
-      "tr": "'show interfaces status' her switch portu için bir satır verir. 'brief' 'show ip interface brief'e aittir, 'trunk' ise sadece trunk'ları listeler."
+      "en": "'show interfaces status' gives one line per switch port. 'brief' belongs to 'show ip interface brief', and 'trunk' lists only trunks."
     },
     "status": "review"
   }

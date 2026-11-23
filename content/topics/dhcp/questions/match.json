@@ -39,8 +39,7 @@
     ],
     "extraRight": ["Relay: forward to the server"],
     "explanation": {
-      "en": "Discover and Request come from the client; Offer and Ack from the server.",
-      "tr": "Discover ve Request client'tan gelir; Offer ve Ack server'dan."
+      "en": "Discover and Request come from the client; Offer and Ack from the server."
     },
     "status": "review"
   },
@@ -84,8 +83,7 @@
     ],
     "extraRight": ["Their VLAN"],
     "explanation": {
-      "en": "Each pool command fills in one part of the client's settings.",
-      "tr": "Her pool komutu client'ın ayarlarının bir parçasını doldurur."
+      "en": "Each pool command fills in one part of the client's settings."
     },
     "status": "review"
   },
@@ -125,8 +123,7 @@
     ],
     "extraRight": ["The helper address of an interface"],
     "explanation": {
-      "en": "binding = leases, pool = usage, conflict = addresses the server skipped.",
-      "tr": "binding = lease'ler, pool = kullanım, conflict = server'ın atladığı adresler."
+      "en": "binding = leases, pool = usage, conflict = addresses the server skipped."
     },
     "status": "review"
   }

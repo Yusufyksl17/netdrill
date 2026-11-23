@@ -92,8 +92,8 @@ variant, its answer and its self-grade, and lets you type answers to `type-comma
 
 ## Language
 
-Stems, options, commands, outputs and UI are always English. Only explanations are localisable
-(English default; Turkish planned first).
+Everything is English: stems, options, commands, outputs, explanations and the UI (D-P9-12). The
+schema still accepts other languages next to `en`, but the app shows only `en`.
 
 ## Outputs (exhibits and scenarios)
 

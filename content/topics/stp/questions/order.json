@@ -31,8 +31,7 @@
     "lines": ["spanning-tree vlan {vid} root primary", "end", "show spanning-tree vlan {vid}"],
     "distractors": ["spanning-tree vlan {vid} priority 30000", "show spanning-tree summary"],
     "explanation": {
-      "en": "The macro is a global command; leave configuration mode, then check for \"This bridge is the root\" in 'show spanning-tree vlan {vid}'.",
-      "tr": "Makro global bir komuttur; konfigürasyon modundan çık, sonra 'show spanning-tree vlan {vid}' çıktısında \"This bridge is the root\" ara."
+      "en": "The macro is a global command; leave configuration mode, then check for \"This bridge is the root\" in 'show spanning-tree vlan {vid}'."
     },
     "misconceptions": ["M-STP-PRIORITY-STEP"],
     "status": "review"
@@ -76,12 +75,10 @@
     ],
     "distractors": ["spanning-tree portfast", "no spanning-tree bpduguard"],
     "hint": {
-      "en": "Start in privileged EXEC; the port needs to be bounced.",
-      "tr": "Privileged EXEC'ten başla; port'un kapatılıp açılması gerekiyor."
+      "en": "Start in privileged EXEC; the port needs to be bounced."
     },
     "explanation": {
-      "en": "First find the port with 'show interfaces status err-disabled'. An err-disabled port only comes back after 'shutdown' and 'no shutdown' (or automatic recovery).",
-      "tr": "Önce 'show interfaces status err-disabled' ile portu bul. Err-disabled bir port ancak 'shutdown' ve 'no shutdown' sonrası (veya otomatik recovery ile) geri gelir."
+      "en": "First find the port with 'show interfaces status err-disabled'. An err-disabled port only comes back after 'shutdown' and 'no shutdown' (or automatic recovery)."
     },
     "misconceptions": ["M-ERRDISABLE-RECOVERY"],
     "status": "review"
@@ -123,12 +120,10 @@
     "blocks": [[1, 2]],
     "distractors": ["spanning-tree portfast trunk", "show interfaces trunk"],
     "hint": {
-      "en": "Enter global configuration first and check last.",
-      "tr": "Önce global configuration'a gir, en son kontrol et."
+      "en": "Enter global configuration first and check last."
     },
     "explanation": {
-      "en": "The mode and the PortFast default are global commands; 'show spanning-tree summary' then lists the mode and \"Portfast Default is enabled\".",
-      "tr": "Mod ve PortFast default global komutlardır; 'show spanning-tree summary' sonra modu ve \"Portfast Default is enabled\" satırını listeler."
+      "en": "The mode and the PortFast default are global commands; 'show spanning-tree summary' then lists the mode and \"Portfast Default is enabled\"."
     },
     "status": "review"
   }

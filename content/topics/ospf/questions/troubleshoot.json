@@ -99,8 +99,7 @@
     },
     "commandProfile": ["cli-basics", "ospf"],
     "explanation": {
-      "en": "'No Hellos (Passive interface)' in `show ip ospf interface g0/0` is the giveaway. `no passive-interface g0/0` under `router ospf 1` restores hellos; the network was still advertised, but no adjacency can form without hellos.",
-      "tr": "`show ip ospf interface g0/0` çıktısındaki 'No Hellos (Passive interface)' ele verir. `router ospf 1` altında `no passive-interface g0/0` hello'ları geri getirir; network yine duyuruluyordu ama hello olmadan adjacency kurulamaz."
+      "en": "'No Hellos (Passive interface)' in `show ip ospf interface g0/0` is the giveaway. `no passive-interface g0/0` under `router ospf 1` restores hellos; the network was still advertised, but no adjacency can form without hellos."
     },
     "misconceptions": ["M-PASSIVE-TOWARD-NEIGHBOR"],
     "status": "review"
@@ -214,8 +213,7 @@
     },
     "commandProfile": ["cli-basics", "ospf"],
     "explanation": {
-      "en": "`show running-config | section router` shows the R1–R2 link in area 0 on R1 but area 1 on R2. Neighbors must agree on the area (and subnet, timers, authentication). The process IDs (1 and 2) do not have to match: they are local to each router.",
-      "tr": "`show running-config | section router` R1–R2 bağlantısını R1'de area 0'da, R2'de area 1'de gösteriyor. Komşular area'da (ve subnet, timer'lar, authentication'da) anlaşmalıdır. Process ID'lerin (1 ve 2) aynı olması gerekmez: her router'a yereldirler."
+      "en": "`show running-config | section router` shows the R1–R2 link in area 0 on R1 but area 1 on R2. Neighbors must agree on the area (and subnet, timers, authentication). The process IDs (1 and 2) do not have to match: they are local to each router."
     },
     "status": "review"
   },
@@ -325,8 +323,7 @@
     },
     "commandProfile": ["cli-basics", "ospf"],
     "explanation": {
-      "en": "R2's G0/0 has `ip ospf hello-interval 5`, which also sets its dead interval to 20. R1 uses 10 and 40. Hello and dead intervals must match, so the hellos are ignored. `no ip ospf hello-interval` puts both back to 10 and 40.",
-      "tr": "R2'nin G0/0'ında `ip ospf hello-interval 5` var; bu dead interval'ı da 20 yapar. R1 10 ve 40 kullanıyor. Hello ve dead interval'ları eşleşmeli, bu yüzden hello'lar yok sayılır. `no ip ospf hello-interval` ikisini de 10 ve 40'a geri döndürür."
+      "en": "R2's G0/0 has `ip ospf hello-interval 5`, which also sets its dead interval to 20. R1 uses 10 and 40. Hello and dead intervals must match, so the hellos are ignored. `no ip ospf hello-interval` puts both back to 10 and 40."
     },
     "status": "review"
   }

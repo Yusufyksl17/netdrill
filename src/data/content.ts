@@ -6,8 +6,8 @@ import {
 } from '@/core/content';
 
 /**
- * Every JSON file under `content/`, bundled by Vite as one lazily loaded chunk, English only:
- * translations come as separate packs (`src/data/translations.ts`, D-P9-10).
+ * Every JSON file under `content/`, bundled by Vite. Phase 3 replaces this with the per-topic
+ * lazy packs of spec §8.3; for now only the developer pages import it (and they load lazily).
  */
 const files = import.meta.glob<unknown>('/content/**/*.json', { eager: true, import: 'default' });
 

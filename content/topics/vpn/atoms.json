@@ -5,8 +5,7 @@
     "kind": "fact",
     "title": "Site-to-site and remote-access VPNs",
     "purpose": {
-      "en": "A site-to-site VPN connects whole networks: two routers or firewalls build a permanent tunnel, and the hosts need no VPN software. A remote-access VPN connects one user's device: a VPN client (such as Cisco Secure Client, formerly AnyConnect) builds the tunnel to a VPN head-end when needed.",
-      "tr": "Site-to-site VPN bütün network'leri bağlar: iki router veya firewall kalıcı bir tünel kurar ve host'ların VPN yazılımına ihtiyacı yoktur. Remote-access VPN tek bir kullanıcının cihazını bağlar: bir VPN client (örn. Cisco Secure Client, eski adı AnyConnect) gerektiğinde bir VPN head-end'e tünel kurar."
+      "en": "A site-to-site VPN connects whole networks: two routers or firewalls build a permanent tunnel, and the hosts need no VPN software. A remote-access VPN connects one user's device: a VPN client (such as Cisco Secure Client, formerly AnyConnect) builds the tunnel to a VPN head-end when needed."
     },
     "examRefs": [
       {
@@ -25,8 +24,7 @@
     "kind": "fact",
     "title": "What IPsec provides",
     "purpose": {
-      "en": "IPsec protects IP packets with confidentiality (encryption, e.g. AES), integrity (a hash, e.g. SHA-256, shows the packet was not changed), authentication of the peers (pre-shared key or certificates) and anti-replay protection.",
-      "tr": "IPsec IP paketlerini şunlarla korur: confidentiality (şifreleme, örn. AES), integrity (bir hash, örn. SHA-256, paketin değişmediğini gösterir), karşı tarafların authentication'ı (pre-shared key veya sertifikalar) ve anti-replay koruması."
+      "en": "IPsec protects IP packets with confidentiality (encryption, e.g. AES), integrity (a hash, e.g. SHA-256, shows the packet was not changed), authentication of the peers (pre-shared key or certificates) and anti-replay protection."
     },
     "examRefs": [
       {
@@ -45,8 +43,7 @@
     "kind": "fact",
     "title": "ESP and AH",
     "purpose": {
-      "en": "ESP (IP protocol 50) encrypts and authenticates the data; it is what VPNs use. AH (IP protocol 51) only authenticates, does not encrypt, and does not work through NAT.",
-      "tr": "ESP (IP protocol 50) veriyi şifreler ve doğrular; VPN'lerin kullandığı budur. AH (IP protocol 51) sadece doğrular, şifrelemez ve NAT üzerinden çalışmaz."
+      "en": "ESP (IP protocol 50) encrypts and authenticates the data; it is what VPNs use. AH (IP protocol 51) only authenticates, does not encrypt, and does not work through NAT."
     },
     "examRefs": [
       {
@@ -65,8 +62,7 @@
     "kind": "fact",
     "title": "IKE",
     "purpose": {
-      "en": "IKE negotiates the keys and settings between the peers over UDP 500 (UDP 4500 when NAT traversal is used). Phase 1 builds a secure tunnel for the peers themselves (the IKE SA); phase 2 builds the IPsec SAs that carry the user data.",
-      "tr": "IKE, karşı taraflar arasındaki key'leri ve ayarları UDP 500 üzerinden (NAT traversal kullanılınca UDP 4500) pazarlık eder. Phase 1 karşı tarafların kendileri için güvenli bir tünel (IKE SA) kurar; phase 2 kullanıcı verisini taşıyan IPsec SA'ları kurar."
+      "en": "IKE negotiates the keys and settings between the peers over UDP 500 (UDP 4500 when NAT traversal is used). Phase 1 builds a secure tunnel for the peers themselves (the IKE SA); phase 2 builds the IPsec SAs that carry the user data."
     },
     "examRefs": [
       {
@@ -85,8 +81,7 @@
     "kind": "fact",
     "title": "Tunnel and transport mode",
     "purpose": {
-      "en": "Tunnel mode encrypts the whole original packet and puts a new IP header in front of it, so the private addresses are hidden; site-to-site VPNs use it. Transport mode protects only the payload and keeps the original IP header.",
-      "tr": "Tunnel mode orijinal paketin tamamını şifreler ve önüne yeni bir IP header koyar; private adresler gizlenir. Site-to-site VPN'ler bunu kullanır. Transport mode sadece payload'ı korur ve orijinal IP header'ı korur (değiştirmez)."
+      "en": "Tunnel mode encrypts the whole original packet and puts a new IP header in front of it, so the private addresses are hidden; site-to-site VPNs use it. Transport mode protects only the payload and keeps the original IP header."
     },
     "examRefs": [
       {
@@ -105,8 +100,7 @@
     "kind": "fact",
     "title": "GRE and TLS VPNs",
     "purpose": {
-      "en": "A GRE tunnel (IP protocol 47) can carry multicast and routing protocol traffic but does not encrypt anything; GRE over IPsec adds the encryption. Remote-access VPNs often use TLS (an SSL VPN) instead of IPsec, through a client or a web browser.",
-      "tr": "GRE tüneli (IP protocol 47) multicast ve routing protokolü trafiği taşıyabilir ama hiçbir şeyi şifrelemez; GRE over IPsec şifrelemeyi ekler. Remote-access VPN'ler IPsec yerine genelde TLS (SSL VPN) kullanır; bir client veya web tarayıcısı üzerinden."
+      "en": "A GRE tunnel (IP protocol 47) can carry multicast and routing protocol traffic but does not encrypt anything; GRE over IPsec adds the encryption. Remote-access VPNs often use TLS (an SSL VPN) instead of IPsec, through a client or a web browser."
     },
     "examRefs": [
       {

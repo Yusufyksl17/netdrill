@@ -35,8 +35,7 @@
     "blockOrder": "any",
     "distractors": ["switchport mode trunk", "switchport trunk encapsulation dot1q"],
     "explanation": {
-      "en": "The physical interface only needs 'no shutdown'. On the subinterface, 'encapsulation dot1q 10' must come before the IP address. Switchport commands do not exist on a router interface.",
-      "tr": "Fiziksel interface sadece 'no shutdown' ister. Subinterface'te 'encapsulation dot1q 10' IP adresinden önce gelmelidir. Router interface'inde switchport komutları yoktur."
+      "en": "The physical interface only needs 'no shutdown'. On the subinterface, 'encapsulation dot1q 10' must come before the IP address. Switchport commands do not exist on a router interface."
     },
     "misconceptions": ["M-SUBIF-IP-BEFORE-ENCAP", "M-NOSHUT"],
     "status": "review"
@@ -82,8 +81,7 @@
     "blockOrder": "strict",
     "distractors": ["encapsulation dot1q {vid}", "switchport access vlan {vid}"],
     "explanation": {
-      "en": "'ip routing' and the SVI are both needed, and a new SVI must be enabled with 'no shutdown'. 'show ip route' then shows C and L routes for 192.168.{vid}.0/24 once the SVI is up.",
-      "tr": "'ip routing' ve SVI ikisi de gerekir, yeni bir SVI da 'no shutdown' ile açılmalıdır. SVI up olunca 'show ip route' 192.168.{vid}.0/24 için C ve L route'larını gösterir."
+      "en": "'ip routing' and the SVI are both needed, and a new SVI must be enabled with 'no shutdown'. 'show ip route' then shows C and L routes for 192.168.{vid}.0/24 once the SVI is up."
     },
     "misconceptions": ["M-IP-ROUTING-MISSING", "M-SVI-DOWN"],
     "status": "review"
@@ -118,8 +116,7 @@
     ],
     "distractors": ["switchport mode trunk", "encapsulation dot1q 24"],
     "explanation": {
-      "en": "The port must leave layer 2 with 'no switchport' before it can be given an IP address. 'show ip interface brief' then lists G1/0/24 with 10.0.0.2.",
-      "tr": "Port IP adresi alabilmek için önce 'no switchport' ile layer 2'den çıkmalıdır. 'show ip interface brief' sonra G1/0/24'ü 10.0.0.2 ile listeler."
+      "en": "The port must leave layer 2 with 'no switchport' before it can be given an IP address. 'show ip interface brief' then lists G1/0/24 with 10.0.0.2."
     },
     "status": "review"
   }

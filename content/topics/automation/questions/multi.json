@@ -68,8 +68,7 @@
     ],
     "correct": ["a", "c"],
     "explanation": {
-      "en": "Puppet and Chef are normally agent-based and pull; Ansible is agentless, pushes over SSH and uses YAML playbooks and an inventory.",
-      "tr": "Puppet ve Chef normalde agent tabanlıdır ve pull yapar; Ansible agentless'tır, SSH üzerinden push yapar, YAML playbook'lar ve bir inventory kullanır."
+      "en": "Puppet and Chef are normally agent-based and pull; Ansible is agentless, pushes over SSH and uses YAML playbooks and an inventory."
     },
     "status": "review"
   }

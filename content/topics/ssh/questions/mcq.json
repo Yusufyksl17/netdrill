@@ -36,21 +36,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "TCP 23 is Telnet.",
-        "tr": "TCP 23 Telnet'tir."
+        "en": "TCP 23 is Telnet."
       },
       "c": {
-        "en": "SSH needs a reliable stream, so it runs over TCP.",
-        "tr": "SSH güvenilir bir akış ister, bu yüzden TCP üzerinde çalışır."
+        "en": "SSH needs a reliable stream, so it runs over TCP."
       },
       "d": {
-        "en": "TCP 443 is HTTPS.",
-        "tr": "TCP 443 HTTPS'tir."
+        "en": "TCP 443 is HTTPS."
       }
     },
     "explanation": {
-      "en": "SSH runs over TCP port 22. Telnet is TCP 23; neither uses UDP.",
-      "tr": "SSH TCP port 22 üzerinde çalışır. Telnet TCP 23'tür; ikisi de UDP kullanmaz."
+      "en": "SSH runs over TCP port 22. Telnet is TCP 23; neither uses UDP."
     },
     "status": "review"
   },
@@ -91,21 +87,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Speed is not the point; both are light.",
-        "tr": "Mesele hız değil; ikisi de hafif."
+        "en": "Speed is not the point; both are light."
       },
       "c": {
-        "en": "Telnet is routed like any TCP traffic.",
-        "tr": "Telnet her TCP trafiği gibi route edilir."
+        "en": "Telnet is routed like any TCP traffic."
       },
       "d": {
-        "en": "SSH still authenticates the user.",
-        "tr": "SSH yine de user'ı authenticate eder."
+        "en": "SSH still authenticates the user."
       }
     },
     "explanation": {
-      "en": "Telnet sends every keystroke, the password included, in clear text; anyone capturing the traffic can read it. SSH encrypts the session.",
-      "tr": "Telnet her tuş vuruşunu, şifre dahil, açık metin gönderir; trafiği yakalayan herkes okuyabilir. SSH oturumu şifreler."
+      "en": "Telnet sends every keystroke, the password included, in clear text; anyone capturing the traffic can read it. SSH encrypts the session."
     },
     "status": "review"
   },
@@ -146,21 +138,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Needed too, but this message is about the hostname.",
-        "tr": "Bu da gerekli, ama bu mesaj hostname ile ilgili."
+        "en": "Needed too, but this message is about the hostname."
       },
       "c": {
-        "en": "The version is set after the key exists.",
-        "tr": "Versiyon key oluştuktan sonra ayarlanır."
+        "en": "The version is set after the key exists."
       },
       "d": {
-        "en": "Users are not part of the key.",
-        "tr": "User'lar key'in parçası değildir."
+        "en": "Users are not part of the key."
       }
     },
     "explanation": {
-      "en": "The key is named hostname.domain, so IOS refuses while the name is still the default. Set a hostname; a domain name is needed too, but this message asks for the hostname.",
-      "tr": "Key'in adı hostname.domain'dir, bu yüzden isim hâlâ default iken IOS reddeder. Bir hostname ayarla; domain name de gerekir ama bu mesaj hostname'i istiyor."
+      "en": "The key is named hostname.domain, so IOS refuses while the name is still the default. Set a hostname; a domain name is needed too, but this message asks for the hostname."
     },
     "misconceptions": ["M-SSH-NO-DOMAIN"],
     "status": "review"
@@ -202,21 +190,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "This tells IOS which DNS server to ask; it is not the domain name.",
-        "tr": "Bu IOS'a hangi DNS server'a soracağını söyler; domain name değildir."
+        "en": "This tells IOS which DNS server to ask; it is not the domain name."
       },
       "c": {
-        "en": "This is a static host entry.",
-        "tr": "Bu static bir host kaydı."
+        "en": "This is a static host entry."
       },
       "d": {
-        "en": "The hostname must not contain the domain; set the domain separately.",
-        "tr": "Hostname domain'i içermemeli; domain'i ayrıca ayarla."
+        "en": "The hostname must not contain the domain; set the domain separately."
       }
     },
     "explanation": {
-      "en": "The RSA key needs a domain name: ip domain-name sets it. Then generate the key again.",
-      "tr": "RSA key bir domain name ister: ip domain-name onu ayarlar. Sonra key'i tekrar oluştur."
+      "en": "The RSA key needs a domain name: ip domain-name sets it. Then generate the key again."
     },
     "misconceptions": ["M-SSH-NO-DOMAIN"],
     "status": "review"
@@ -258,21 +242,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "1.99 is not a software release; it means \"1 or 2\".",
-        "tr": "1.99 bir yazılım sürümü değil; \"1 veya 2\" demektir."
+        "en": "1.99 is not a software release; it means \"1 or 2\"."
       },
       "c": {
-        "en": "Version 1 only would show 1.5 (or 1.0).",
-        "tr": "Sadece version 1 olsaydı 1.5 (veya 1.0) gösterirdi."
+        "en": "Version 1 only would show 1.5 (or 1.0)."
       },
       "d": {
-        "en": "Without a key, SSH shows as Disabled.",
-        "tr": "Key olmadan SSH Disabled görünür."
+        "en": "Without a key, SSH shows as Disabled."
       }
     },
     "explanation": {
-      "en": "1.99 means the server speaks version 1 and version 2. ip ssh version 2 turns version 1 off.",
-      "tr": "1.99, server'ın version 1 ve version 2 konuştuğu anlamına gelir. ip ssh version 2 version 1'i kapatır."
+      "en": "1.99 means the server speaks version 1 and version 2. ip ssh version 2 turns version 1 off."
     },
     "status": "review"
   },
@@ -313,21 +293,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "512 is the interactive default, and it is too short for version 2.",
-        "tr": "512 etkileşimli default'tur ve version 2 için çok kısadır."
+        "en": "512 is the interactive default, and it is too short for version 2."
       },
       "c": {
-        "en": "360 is the smallest key IOS can make, far too short.",
-        "tr": "360 IOS'un oluşturabileceği en küçük key'dir, çok çok kısa."
+        "en": "360 is the smallest key IOS can make, far too short."
       },
       "d": {
-        "en": "4096 works but is not the minimum.",
-        "tr": "4096 çalışır ama minimum değildir."
+        "en": "4096 works but is not the minimum."
       }
     },
     "explanation": {
-      "en": "SSH version 2 needs a key of at least 768 bits; 2048 is the usual choice. The interactive default of 512 is too short.",
-      "tr": "SSH version 2 en az 768 bit'lik bir key ister; genelde 2048 seçilir. Etkileşimli default olan 512 çok kısadır."
+      "en": "SSH version 2 needs a key of at least 768 bits; 2048 is the usual choice. The interactive default of 512 is too short."
     },
     "status": "review"
   },
@@ -368,21 +344,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "login local never lets anyone in without credentials.",
-        "tr": "login local kimseyi kimlik bilgisi olmadan içeri almaz."
+        "en": "login local never lets anyone in without credentials."
       },
       "c": {
-        "en": "The enable secret protects privileged EXEC, not the login.",
-        "tr": "enable secret girişi değil, privileged EXEC'i korur."
+        "en": "The enable secret protects privileged EXEC, not the login."
       },
       "d": {
-        "en": "transport input ssh refuses Telnet; there is no fallback.",
-        "tr": "transport input ssh Telnet'i reddeder; yedek bir yol yoktur."
+        "en": "transport input ssh refuses Telnet; there is no fallback."
       }
     },
     "explanation": {
-      "en": "login local checks the local user database. With no username in it, no credentials can match, so nobody can log in.",
-      "tr": "login local local user veritabanını kontrol eder. İçinde hiç username yoksa hiçbir bilgi eşleşemez, yani kimse giriş yapamaz."
+      "en": "login local checks the local user database. With no username in it, no credentials can match, so nobody can log in."
     },
     "misconceptions": ["M-LOGIN-LOCAL-NO-USER"],
     "status": "review"
@@ -424,21 +396,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Interface traffic is filtered with ip access-group, not on a line.",
-        "tr": "Interface trafiği line'da değil, ip access-group ile filtrelenir."
+        "en": "Interface traffic is filtered with ip access-group, not on a line."
       },
       "c": {
-        "en": "The number is an ACL, not a session count.",
-        "tr": "Numara bir ACL'dir, oturum sayısı değil."
+        "en": "The number is an ACL, not a session count."
       },
       "d": {
-        "en": "Privilege is set on the user or line.",
-        "tr": "Privilege user'da veya line'da ayarlanır."
+        "en": "Privilege is set on the user or line."
       }
     },
     "explanation": {
-      "en": "access-class applies a standard ACL to the VTY lines: only permitted source addresses may open a session. It does not filter traffic passing through the router.",
-      "tr": "access-class VTY line'larına standard bir ACL uygular: sadece izin verilen source adresler oturum açabilir. Router'ın içinden geçen trafiği filtrelemez."
+      "en": "access-class applies a standard ACL to the VTY lines: only permitted source addresses may open a session. It does not filter traffic passing through the router."
     },
     "status": "review"
   },
@@ -478,8 +446,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "transport input ssh lets only SSH in on those lines; Telnet is refused.",
-      "tr": "transport input ssh o line'lara sadece SSH girişine izin verir; Telnet reddedilir."
+      "en": "transport input ssh lets only SSH in on those lines; Telnet is refused."
     },
     "status": "review"
   },
@@ -527,8 +494,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "SCP (and SFTP) run over SSH, so the transfer is encrypted. TFTP, FTP and HTTP are clear text.",
-      "tr": "SCP (ve SFTP) SSH üzerinde çalışır, bu yüzden transfer şifrelidir. TFTP, FTP ve HTTP açık metindir."
+      "en": "SCP (and SFTP) run over SSH, so the transfer is encrypted. TFTP, FTP and HTTP are clear text."
     },
     "status": "review"
   },
@@ -576,8 +542,7 @@
     ],
     "correct": ["b"],
     "explanation": {
-      "en": "Both run inside SSH on TCP 22. UDP 69 is TFTP, TCP 21 is FTP control and TCP 23 is Telnet.",
-      "tr": "İkisi de TCP 22'de SSH'ın içinde çalışır. UDP 69 TFTP, TCP 21 FTP control, TCP 23 Telnet'tir."
+      "en": "Both run inside SSH on TCP 22. UDP 69 is TFTP, TCP 21 is FTP control and TCP 23 is Telnet."
     },
     "status": "review"
   },

@@ -114,12 +114,10 @@
       }
     ],
     "hint": {
-      "en": "'administratively down' and 'down' have different causes.",
-      "tr": "'administratively down' ve 'down'ın sebepleri farklıdır."
+      "en": "'administratively down' and 'down' have different causes."
     },
     "explanation": {
-      "en": "Vlan40 was never enabled ('administratively down'), so it needs 'no shutdown'. Vlan30 is enabled but down/down, which means VLAN 30 is missing or has no active port. G0/1 has an IP address, so it was made a routed port with 'no switchport'.",
-      "tr": "Vlan40 hiç açılmamış ('administratively down'), bu yüzden 'no shutdown' gerekir. Vlan30 açık ama down/down; bu VLAN 30'un olmadığı veya aktif portu olmadığı anlamına gelir. G0/1'in IP adresi var, yani 'no switchport' ile routed port yapılmış."
+      "en": "Vlan40 was never enabled ('administratively down'), so it needs 'no shutdown'. Vlan30 is enabled but down/down, which means VLAN 30 is missing or has no active port. G0/1 has an IP address, so it was made a routed port with 'no switchport'."
     },
     "misconceptions": ["M-SVI-DOWN"],
     "status": "review"
@@ -207,12 +205,10 @@
       }
     ],
     "hint": {
-      "en": "Compare each subinterface's VLAN tag with the VLAN its subnet belongs to.",
-      "tr": "Her subinterface'in VLAN tag'ini subnet'inin ait olduğu VLAN'la karşılaştır."
+      "en": "Compare each subinterface's VLAN tag with the VLAN its subnet belongs to."
     },
     "explanation": {
-      "en": "The subinterface number is only a label; 'encapsulation dot1Q 30' makes G0/0.20 answer VLAN 30 frames, so VLAN 20 has no gateway. 'show vlans' on R1 would show 192.168.20.1 under VLAN 30.",
-      "tr": "Subinterface numarası sadece bir etikettir; 'encapsulation dot1Q 30', G0/0.20'nin VLAN 30 frame'lerine cevap vermesini sağlar, bu yüzden VLAN 20'nin gateway'i yok. R1'de 'show vlans', 192.168.20.1'i VLAN 30 altında gösterirdi."
+      "en": "The subinterface number is only a label; 'encapsulation dot1Q 30' makes G0/0.20 answer VLAN 30 frames, so VLAN 20 has no gateway. 'show vlans' on R1 would show 192.168.20.1 under VLAN 30."
     },
     "status": "review"
   }

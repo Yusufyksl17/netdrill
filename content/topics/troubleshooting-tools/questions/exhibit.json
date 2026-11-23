@@ -66,8 +66,7 @@
       }
     ],
     "explanation": {
-      "en": "Code 'D' marks EIGRP routes, and the first number in brackets [90/3328] is the administrative distance (90 = internal EIGRP); the second is the metric.",
-      "tr": "'D' kodu EIGRP route'larını işaretler; köşeli parantezdeki ilk sayı [90/3328] administrative distance'tır (90 = internal EIGRP); ikincisi metric'tir."
+      "en": "Code 'D' marks EIGRP routes, and the first number in brackets [90/3328] is the administrative distance (90 = internal EIGRP); the second is the metric."
     },
     "status": "review"
   },
@@ -109,8 +108,7 @@
       }
     ],
     "hint": {
-      "en": "Lower administrative distance means more trusted.",
-      "tr": "Düşük administrative distance daha güvenilir demektir."
+      "en": "Lower administrative distance means more trusted."
     },
     "items": [
       {
@@ -159,8 +157,7 @@
       }
     ],
     "explanation": {
-      "en": "When two protocols offer the same prefix, the lower administrative distance wins: EIGRP (90) beats OSPF (110), so only the D route is installed. The OSPF route stays in the OSPF database as a backup.",
-      "tr": "İki protokol aynı prefix'i sunduğunda düşük administrative distance kazanır: EIGRP (90) OSPF'i (110) yener, bu yüzden sadece D route'u yüklenir. OSPF route'u yedek olarak OSPF veritabanında kalır."
+      "en": "When two protocols offer the same prefix, the lower administrative distance wins: EIGRP (90) beats OSPF (110), so only the D route is installed. The OSPF route stays in the OSPF database as a backup."
     },
     "status": "review"
   }

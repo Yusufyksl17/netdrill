@@ -52,8 +52,7 @@
     "blockOrder": "any",
     "distractors": ["switchport mode trunk", "switchport trunk allowed vlan {vid}"],
     "explanation": {
-      "en": "The VLAN block and the interface block may come in either order, but each block starts with the command that enters its mode. Verify with show vlan brief.",
-      "tr": "VLAN bloğu ve interface bloğu herhangi bir sırayla gelebilir, ama her blok kendi moduna giren komutla başlar. show vlan brief ile doğrula."
+      "en": "The VLAN block and the interface block may come in either order, but each block starts with the command that enters its mode. Verify with show vlan brief."
     },
     "status": "review"
   }

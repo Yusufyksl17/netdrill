@@ -49,8 +49,7 @@
       }
     ],
     "explanation": {
-      "en": "The target decides the form: a next hop, an exit interface, or both. The prefix decides default (/0) or host (/32), and a distance above the primary route's makes the route float.",
-      "tr": "Hedef biçimi belirler: next hop, çıkış interface'i veya ikisi. Prefix default (/0) veya host (/32) olduğuna karar verir; asıl route'unkinden yüksek bir distance ise route'u floating yapar."
+      "en": "The target decides the form: a next hop, an exit interface, or both. The prefix decides default (/0) or host (/32), and a distance above the primary route's makes the route float."
     },
     "status": "review"
   },
@@ -94,8 +93,7 @@
     ],
     "extraRight": ["100"],
     "explanation": {
-      "en": "Lower AD means more trusted. These defaults decide which source wins when two offer the same prefix, and they are why a floating static route needs a raised AD.",
-      "tr": "Düşük AD daha güvenilir demektir. Bu varsayılanlar iki kaynak aynı prefix'i sunduğunda hangisinin kazanacağına karar verir; floating static route'un yükseltilmiş AD'ye ihtiyacı da bu yüzdendir."
+      "en": "Lower AD means more trusted. These defaults decide which source wins when two offer the same prefix, and they are why a floating static route needs a raised AD."
     },
     "status": "review"
   },
@@ -135,8 +133,7 @@
     ],
     "extraRight": ["Route learned from a neighbour by a routing protocol"],
     "explanation": {
-      "en": "'show ip route' marks each entry with its source. The '*' marks the candidate default, which also appears in the 'Gateway of last resort' line.",
-      "tr": "'show ip route' her kaydı kaynağıyla işaretler. '*' aday default'u işaretler; bu 'Gateway of last resort' satırında da görünür."
+      "en": "'show ip route' marks each entry with its source. The '*' marks the candidate default, which also appears in the 'Gateway of last resort' line."
     },
     "status": "review"
   }

@@ -38,8 +38,7 @@
     ],
     "distractors": ["network 10.0.0.0 0.255.255.255", "router rip 1"],
     "explanation": {
-      "en": "Start the process, set the version and summarisation, then add one network line per classful network. Back in privileged EXEC, 'show ip route rip' lists the R routes learned from neighbours.",
-      "tr": "Process'i başlat, sürümü ve özetlemeyi ayarla, sonra her classful network için bir network satırı ekle. Privileged EXEC'e dönünce 'show ip route rip' komşulardan öğrenilen R route'larını listeler."
+      "en": "Start the process, set the version and summarisation, then add one network line per classful network. Back in privileged EXEC, 'show ip route rip' lists the R routes learned from neighbours."
     },
     "status": "review"
   },
@@ -68,8 +67,7 @@
     "lines": ["router rip", "passive-interface g0/0", "end", "show ip protocols"],
     "distractors": ["interface g0/0", "no network 192.168.1.0"],
     "explanation": {
-      "en": "passive-interface is a router-mode command, so enter 'router rip' first. Removing the network line would stop advertising the LAN too; 'show ip protocols' lists Gi0/0 under 'Passive Interface(s)'.",
-      "tr": "passive-interface bir router modu komutudur, bu yüzden önce 'router rip'e gir. Network satırını silmek LAN'ı duyurmayı da durdururdu; 'show ip protocols' Gi0/0'ı 'Passive Interface(s)' altında listeler."
+      "en": "passive-interface is a router-mode command, so enter 'router rip' first. Removing the network line would stop advertising the LAN too; 'show ip protocols' lists Gi0/0 under 'Passive Interface(s)'."
     },
     "status": "review"
   }

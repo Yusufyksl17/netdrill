@@ -40,8 +40,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "DAI checks ARP, on untrusted ports, against the bindings; it is enabled per VLAN.",
-      "tr": "DAI, untrusted port'larda ARP'ı binding'lere karşı kontrol eder; VLAN bazında açılır."
+      "en": "DAI checks ARP, on untrusted ports, against the bindings; it is enabled per VLAN."
     },
     "status": "review"
   }

@@ -35,8 +35,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Untrusted ports may not send DHCP server messages, so a rogue server's offers are dropped.",
-      "tr": "Untrusted port'lar DHCP server mesajı gönderemez, bu yüzden sahte bir server'ın offer'ları düşürülür."
+      "en": "Untrusted ports may not send DHCP server messages, so a rogue server's offers are dropped."
     },
     "status": "review"
   },
@@ -76,8 +75,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Server messages (OFFER, ACK, NAK) are only allowed in on trusted ports.",
-      "tr": "Server mesajlarına (OFFER, ACK, NAK) sadece trusted port'lardan girişte izin verilir."
+      "en": "Server messages (OFFER, ACK, NAK) are only allowed in on trusted ports."
     },
     "status": "review"
   },
@@ -117,8 +115,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "All ports start untrusted, so the real server's offers are dropped until its port is trusted.",
-      "tr": "Bütün port'lar untrusted başlar, bu yüzden gerçek server'ın port'una trust verilene kadar onun offer'ları düşürülür."
+      "en": "All ports start untrusted, so the real server's offers are dropped until its port is trusted."
     },
     "status": "review"
   },
@@ -158,8 +155,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The global ip dhcp snooping turns the feature on; the VLAN line chooses where it acts. Both are needed.",
-      "tr": "Global ip dhcp snooping özelliği açar; VLAN satırı nerede çalışacağını seçer. İkisi de gerekli."
+      "en": "The global ip dhcp snooping turns the feature on; the VLAN line chooses where it acts. Both are needed."
     },
     "status": "review"
   },
@@ -199,8 +195,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "A rate limit err-disables the port when it receives more DHCP packets per second than allowed, stopping starvation.",
-      "tr": "Rate limit, port izin verilenden fazla DHCP paketi/saniye aldığında onu err-disable eder ve starvation'ı durdurur."
+      "en": "A rate limit err-disables the port when it receives more DHCP packets per second than allowed, stopping starvation."
     },
     "status": "review"
   },
@@ -240,8 +235,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "DAI (and IP Source Guard) compare traffic with the MAC-to-IP bindings that snooping learned.",
-      "tr": "DAI (ve IP Source Guard) trafiği snooping'in öğrendiği MAC-IP binding'leriyle karşılaştırır."
+      "en": "DAI (and IP Source Guard) compare traffic with the MAC-to-IP bindings that snooping learned."
     },
     "status": "review"
   },
@@ -281,8 +275,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The switch adds option 82 by default; the IOS server drops such requests coming without a relay. Turning the insertion off is the usual fix.",
-      "tr": "Switch default olarak option 82 ekler; IOS server relay olmadan gelen böyle istekleri düşürür. Genel çözüm eklemeyi kapatmaktır."
+      "en": "The switch adds option 82 by default; the IOS server drops such requests coming without a relay. Turning the insertion off is the usual fix."
     },
     "status": "review"
   }

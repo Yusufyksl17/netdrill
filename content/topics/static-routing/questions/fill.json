@@ -50,8 +50,7 @@
       }
     },
     "explanation": {
-      "en": "A /24 network uses mask 255.255.255.0. A wildcard is not accepted, and a different mask creates a route to a different prefix; check with 'show ip route static'.",
-      "tr": "/24 network 255.255.255.0 mask'ını kullanır. Wildcard kabul edilmez, farklı bir mask ise farklı bir prefix'e route oluşturur; 'show ip route static' ile kontrol et."
+      "en": "A /24 network uses mask 255.255.255.0. A wildcard is not accepted, and a different mask creates a route to a different prefix; check with 'show ip route static'."
     },
     "misconceptions": ["M-STATIC-WRONG-MASK"],
     "status": "review"
@@ -96,8 +95,7 @@
       }
     },
     "explanation": {
-      "en": "Network 0.0.0.0 with mask 0.0.0.0 matches every address. It shows as 'S*' and as the gateway of last resort in 'show ip route'.",
-      "tr": "0.0.0.0 network'ü 0.0.0.0 mask'ı ile her adresle eşleşir. 'show ip route'ta 'S*' ve gateway of last resort olarak görünür."
+      "en": "Network 0.0.0.0 with mask 0.0.0.0 matches every address. It shows as 'S*' and as the gateway of last resort in 'show ip route'."
     },
     "misconceptions": ["M-DEFAULT-ROUTE-MASK"],
     "status": "review"
@@ -141,8 +139,7 @@
       }
     },
     "explanation": {
-      "en": "A fully specified route names the exit interface first and then the next hop, so no proxy ARP or recursive lookup is needed. 'show ip route' shows it with both the next hop and the interface.",
-      "tr": "Fully specified bir route önce çıkış interface'ini sonra next hop'u belirtir, böylece proxy ARP veya recursive lookup gerekmez. 'show ip route' onu hem next hop hem interface ile gösterir."
+      "en": "A fully specified route names the exit interface first and then the next hop, so no proxy ARP or recursive lookup is needed. 'show ip route' shows it with both the next hop and the interface."
     },
     "status": "review"
   },
@@ -186,8 +183,7 @@
       }
     },
     "explanation": {
-      "en": "Mask 255.255.255.255 (/32) matches exactly one address. 'show ip route <address>' then shows the entry that matches it.",
-      "tr": "255.255.255.255 (/32) mask'ı tam olarak tek bir adresle eşleşir. 'show ip route <address>' sonra onunla eşleşen kaydı gösterir."
+      "en": "Mask 255.255.255.255 (/32) matches exactly one address. 'show ip route <address>' then shows the entry that matches it."
     },
     "status": "review"
   }

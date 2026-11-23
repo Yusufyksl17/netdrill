@@ -62,8 +62,7 @@
       }
     ],
     "explanation": {
-      "en": "CRUD maps to POST, GET, PUT/PATCH and DELETE.",
-      "tr": "CRUD, POST, GET, PUT/PATCH ve DELETE'e karşılık gelir."
+      "en": "CRUD maps to POST, GET, PUT/PATCH and DELETE."
     },
     "status": "review"
   }

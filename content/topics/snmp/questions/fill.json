@@ -35,8 +35,7 @@
       }
     },
     "explanation": {
-      "en": "ro is read-only.",
-      "tr": "ro read-only'dir."
+      "en": "ro is read-only."
     },
     "status": "review"
   },
@@ -90,8 +89,7 @@
       }
     },
     "explanation": {
-      "en": "snmp-server host names the receiver; snmp-server enable traps turns sending on.",
-      "tr": "snmp-server host alıcıyı belirtir; snmp-server enable traps göndermeyi açar."
+      "en": "snmp-server host names the receiver; snmp-server enable traps turns sending on."
     },
     "status": "review"
   }

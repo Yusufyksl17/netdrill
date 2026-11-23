@@ -63,8 +63,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "A controller turns intent into configuration for many devices, which reduces errors and keeps devices consistent.",
-      "tr": "Controller niyeti (intent) birçok cihaz için yapılandırmaya çevirir; bu hataları azaltır ve cihazları tutarlı tutar."
+      "en": "A controller turns intent into configuration for many devices, which reduces errors and keeps devices consistent."
     },
     "status": "review"
   },
@@ -132,8 +131,7 @@
     ],
     "correct": ["b"],
     "explanation": {
-      "en": "Cisco DNA Center was renamed Catalyst Center; it manages campus switches, routers and wireless.",
-      "tr": "Cisco DNA Center'ın adı Catalyst Center oldu; campus switch'lerini, router'ları ve wireless'ı yönetir."
+      "en": "Cisco DNA Center was renamed Catalyst Center; it manages campus switches, routers and wireless."
     },
     "status": "review"
   },
@@ -201,8 +199,7 @@
     ],
     "correct": ["c"],
     "explanation": {
-      "en": "The control plane runs routing protocols, STP and ARP. The data plane forwards traffic; the management plane is SSH, SNMP and similar.",
-      "tr": "Control plane routing protokollerini, STP'yi ve ARP'ı çalıştırır. Data plane trafiği iletir; management plane SSH, SNMP ve benzerleridir."
+      "en": "The control plane runs routing protocols, STP and ARP. The data plane forwards traffic; the management plane is SSH, SNMP and similar."
     },
     "status": "review"
   },
@@ -270,8 +267,7 @@
     ],
     "correct": ["d"],
     "explanation": {
-      "en": "SSH, SNMP and syslog are management plane functions.",
-      "tr": "SSH, SNMP ve syslog management plane fonksiyonlarıdır."
+      "en": "SSH, SNMP and syslog are management plane functions."
     },
     "status": "review"
   },
@@ -339,8 +335,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Apps and scripts talk to the controller through its northbound (usually REST) API; the controller talks to devices southbound.",
-      "tr": "Uygulamalar ve script'ler controller ile northbound (genelde REST) API'si üzerinden konuşur; controller cihazlarla southbound konuşur."
+      "en": "Apps and scripts talk to the controller through its northbound (usually REST) API; the controller talks to devices southbound."
     },
     "status": "review"
   },
@@ -408,8 +403,7 @@
     ],
     "correct": ["b"],
     "explanation": {
-      "en": "NETCONF, RESTCONF, OpenFlow and SSH/CLI are southbound interfaces to the devices.",
-      "tr": "NETCONF, RESTCONF, OpenFlow ve SSH/CLI cihazlara giden southbound interface'lerdir."
+      "en": "NETCONF, RESTCONF, OpenFlow and SSH/CLI are southbound interfaces to the devices."
     },
     "status": "review"
   },
@@ -477,8 +471,7 @@
     ],
     "correct": ["c"],
     "explanation": {
-      "en": "GET reads. POST creates, PUT replaces, PATCH updates part, DELETE removes.",
-      "tr": "GET okur. POST oluşturur, PUT değiştirir, PATCH bir kısmını günceller, DELETE siler."
+      "en": "GET reads. POST creates, PUT replaces, PATCH updates part, DELETE removes."
     },
     "status": "review"
   },
@@ -546,8 +539,7 @@
     ],
     "correct": ["d"],
     "explanation": {
-      "en": "401 means missing or wrong credentials (for example a missing token). 200 = OK, 201 = Created, 404 = Not Found.",
-      "tr": "401 eksik veya yanlış kimlik bilgisi demektir (örneğin eksik bir token). 200 = OK, 201 = Created, 404 = Not Found."
+      "en": "401 means missing or wrong credentials (for example a missing token). 200 = OK, 201 = Created, 404 = Not Found."
     },
     "status": "review"
   },
@@ -615,8 +607,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "JSON keys and strings use double quotes and a colon between key and value. The last option is XML.",
-      "tr": "JSON key'leri ve string'leri çift tırnak kullanır, key ile value arasında iki nokta olur. Son seçenek XML'dir."
+      "en": "JSON keys and strings use double quotes and a colon between key and value. The last option is XML."
     },
     "status": "review"
   },
@@ -684,8 +675,7 @@
     ],
     "correct": ["b"],
     "explanation": {
-      "en": "Curly braces hold an object; square brackets hold an array.",
-      "tr": "Süslü parantez bir object tutar; köşeli parantez bir array tutar."
+      "en": "Curly braces hold an object; square brackets hold an array."
     },
     "status": "review"
   },
@@ -753,8 +743,7 @@
     ],
     "correct": ["c"],
     "explanation": {
-      "en": "Ansible connects over SSH without an agent and runs YAML playbooks. Puppet and Chef normally use agents.",
-      "tr": "Ansible agent olmadan SSH üzerinden bağlanır ve YAML playbook'ları çalıştırır. Puppet ve Chef normalde agent kullanır."
+      "en": "Ansible connects over SSH without an agent and runs YAML playbooks. Puppet and Chef normally use agents."
     },
     "status": "review"
   },
@@ -822,8 +811,7 @@
     ],
     "correct": ["d"],
     "explanation": {
-      "en": "The inventory lists hosts and groups. Manifests are Puppet, cookbooks are Chef, and the MIB belongs to SNMP.",
-      "tr": "Inventory host'ları ve grupları listeler. Manifest'ler Puppet'a, cookbook'lar Chef'e, MIB de SNMP'ye aittir."
+      "en": "The inventory lists hosts and groups. Manifests are Puppet, cookbooks are Chef, and the MIB belongs to SNMP."
     },
     "status": "review"
   }

@@ -31,8 +31,7 @@
     ],
     "extraRight": ["show ip interface brief"],
     "explanation": {
-      "en": "ipconfig on Windows, ip address on Linux (ifconfig is legacy there), ifconfig on macOS.",
-      "tr": "Windows'ta ipconfig, Linux'ta ip address (orada ifconfig eskidir), macOS'ta ifconfig."
+      "en": "ipconfig on Windows, ip address on Linux (ifconfig is legacy there), ifconfig on macOS."
     },
     "status": "review"
   },
@@ -68,8 +67,7 @@
     ],
     "extraRight": ["ipconfig /renew"],
     "explanation": {
-      "en": "All three show the default route to the gateway.",
-      "tr": "Üçü de gateway'e giden default route'u gösterir."
+      "en": "All three show the default route to the gateway."
     },
     "status": "review"
   }

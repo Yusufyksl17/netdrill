@@ -5,17 +5,14 @@
     "kind": "fact",
     "title": "Routing table codes",
     "purpose": {
-      "en": "The letter in front of each route in `show ip route` says where the route came from: C connected, L local, S static, R RIP, D EIGRP, O OSPF. An asterisk (`S*`) marks the candidate default route.",
-      "tr": "`show ip route`'ta her route'un önündeki harf route'un nereden geldiğini söyler: C connected, L local, S static, R RIP, D EIGRP, O OSPF. Yıldız (`S*`) aday default route'u gösterir."
+      "en": "The letter in front of each route in `show ip route` says where the route came from: C connected, L local, S static, R RIP, D EIGRP, O OSPF. An asterisk (`S*`) marks the candidate default route."
     },
     "gotchas": [
       {
-        "en": "`D` is EIGRP, not \"default\". `D EX` is an external EIGRP route (AD 170).",
-        "tr": "`D` EIGRP'dir, \"default\" değil. `D EX` external bir EIGRP route'udur (AD 170)."
+        "en": "`D` is EIGRP, not \"default\". `D EX` is an external EIGRP route (AD 170)."
       },
       {
-        "en": "`L` routes are /32 host routes for the router's own interface addresses.",
-        "tr": "`L` route'ları router'ın kendi interface adresleri için /32 host route'larıdır."
+        "en": "`L` routes are /32 host routes for the router's own interface addresses."
       }
     ],
     "examRefs": [
@@ -31,17 +28,14 @@
     "kind": "fact",
     "title": "Administrative distance",
     "purpose": {
-      "en": "How much a router trusts a source of routes; lower wins when two sources offer the same prefix. Connected 0, static 1, internal EIGRP 90, OSPF 110, RIP 120, external EIGRP 170.",
-      "tr": "Bir router'ın bir route kaynağına ne kadar güvendiği; iki kaynak aynı prefix'i sunarsa düşük olan kazanır. Connected 0, static 1, internal EIGRP 90, OSPF 110, RIP 120, external EIGRP 170."
+      "en": "How much a router trusts a source of routes; lower wins when two sources offer the same prefix. Connected 0, static 1, internal EIGRP 90, OSPF 110, RIP 120, external EIGRP 170."
     },
     "gotchas": [
       {
-        "en": "In `[110/2]` the first number is the AD and the second is the metric.",
-        "tr": "`[110/2]`'de ilk sayı AD, ikincisi metric'tir."
+        "en": "In `[110/2]` the first number is the AD and the second is the metric."
       },
       {
-        "en": "AD only compares different sources for the same prefix length; a longer prefix always wins first.",
-        "tr": "AD sadece aynı prefix uzunluğu için farklı kaynakları karşılaştırır; daha uzun prefix her zaman önce kazanır."
+        "en": "AD only compares different sources for the same prefix length; a longer prefix always wins first."
       }
     ],
     "examRefs": [
@@ -57,13 +51,11 @@
     "kind": "fact",
     "title": "Which routing protocol is this?",
     "purpose": {
-      "en": "Three places name the protocol: the code letter in `show ip route`, the first line of `show ip protocols` (\"ospf 1\", \"eigrp 10\", \"rip\"), and which neighbor table has entries (`show ip ospf neighbor`, `show ip eigrp neighbors`).",
-      "tr": "Protokolün adını üç yer söyler: `show ip route`'taki kod harfi, `show ip protocols`'ün ilk satırı (\"ospf 1\", \"eigrp 10\", \"rip\") ve hangi komşu tablosunda kayıt olduğu (`show ip ospf neighbor`, `show ip eigrp neighbors`)."
+      "en": "Three places name the protocol: the code letter in `show ip route`, the first line of `show ip protocols` (\"ospf 1\", \"eigrp 10\", \"rip\"), and which neighbor table has entries (`show ip ospf neighbor`, `show ip eigrp neighbors`)."
     },
     "gotchas": [
       {
-        "en": "RIP has no neighbor table; `show ip protocols` lists its update sources instead.",
-        "tr": "RIP'in komşu tablosu yoktur; `show ip protocols` bunun yerine update kaynaklarını listeler."
+        "en": "RIP has no neighbor table; `show ip protocols` lists its update sources instead."
       }
     ],
     "examRefs": [

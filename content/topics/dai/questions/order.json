@@ -32,8 +32,7 @@
     "blockOrder": "any",
     "distractors": ["ip arp inspection", "arp inspection trust"],
     "explanation": {
-      "en": "The VLAN line is global; trust goes inside the interface.",
-      "tr": "VLAN satırı global'dir; trust interface'in içine girer."
+      "en": "The VLAN line is global; trust goes inside the interface."
     },
     "status": "review"
   }

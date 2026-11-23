@@ -117,12 +117,10 @@
       }
     ],
     "hint": {
-      "en": "Find the trap level, then the number in each message.",
-      "tr": "Trap seviyesini bul, sonra her mesajdaki numarayı."
+      "en": "Find the trap level, then the number in each message."
     },
     "explanation": {
-      "en": "Trap logging is warnings (4), so the server gets levels 0–4: %LINK-3 goes, %LINEPROTO-5 does not. The leading numbers come from service sequence-numbers; the facility is the first part after %.",
-      "tr": "Trap logging warnings (4), bu yüzden server 0–4 seviyelerini alır: %LINK-3 gider, %LINEPROTO-5 gitmez. Baştaki numaralar service sequence-numbers'tan gelir; facility %'den sonraki ilk kısımdır."
+      "en": "Trap logging is warnings (4), so the server gets levels 0–4: %LINK-3 goes, %LINEPROTO-5 does not. The leading numbers come from service sequence-numbers; the facility is the first part after %."
     },
     "status": "review"
   }

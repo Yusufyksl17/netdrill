@@ -1,7 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { DAILY_GOAL, NEW_PER_DAY, SESSION_LENGTH_CHOICES } from '@/core/srs/config';
 import type { SoundPack } from '@/app/keySound';
-import type { ExplainLang } from '@/core/content/localize';
 
 /** Learner settings kept on this device; the learning ones also sync to the account (D-P6-04). */
 export interface Settings {
@@ -27,8 +26,6 @@ export interface Settings {
   keyVolume: number;
   /** Questions in a Commands, Quiz or Diagnose session (Joseph, 2026-10-23: 20 or 40). */
   sessionLength: number;
-  /** Language of explanations and Learn cards; stems, commands and UI stay English (spec §4.8). */
-  explainLang: ExplainLang;
   /** Time of the daily calendar reminder, "HH:MM" (per device, D-P9-11). */
   reminderTime: string;
 }
@@ -46,7 +43,6 @@ const DEFAULTS: Settings = {
   keyPack: 'deep',
   keyVolume: 0.6,
   sessionLength: SESSION_LENGTH_CHOICES[0],
-  explainLang: 'en',
   reminderTime: '19:00',
 };
 
@@ -62,7 +58,6 @@ export const SYNCED_SETTINGS = [
   'onboarded',
   'cliHelp',
   'sessionLength',
-  'explainLang',
 ] as const satisfies readonly (keyof Settings)[];
 export type SyncedSettings = Pick<Settings, (typeof SYNCED_SETTINGS)[number]>;
 

@@ -128,12 +128,10 @@
       }
     ],
     "hint": {
-      "en": "Read the letters in brackets with the flag legend.",
-      "tr": "Parantezdeki harfleri flag açıklamasıyla oku."
+      "en": "Read the letters in brackets with the flag legend."
     },
     "explanation": {
-      "en": "Po1 is a Layer 2 channel in use (SU) with both LACP members bundled (P). Po2 is down and its members are stand-alone (I): with auto on both ends nobody starts PAgP, so one side must be desirable.",
-      "tr": "Po1 kullanımda olan bir Layer 2 channel'dır (SU), iki LACP üyesi de bundle'dadır (P). Po2 down'dır ve üyeleri stand-alone'dur (I): iki uçta da auto olunca kimse PAgP başlatmaz, bu yüzden bir taraf desirable olmalıdır."
+      "en": "Po1 is a Layer 2 channel in use (SU) with both LACP members bundled (P). Po2 is down and its members are stand-alone (I): with auto on both ends nobody starts PAgP, so one side must be desirable."
     },
     "misconceptions": ["M-LACP-PASSIVE-PASSIVE"],
     "status": "review"
@@ -268,12 +266,10 @@
       }
     ],
     "hint": {
-      "en": "Check the flag letters next to Po1, then the load-balancing configuration.",
-      "tr": "Po1'in yanındaki flag harflerini, sonra load-balancing yapılandırmasını kontrol et."
+      "en": "Check the flag letters next to Po1, then the load-balancing configuration."
     },
     "explanation": {
-      "en": "R in Po1(RU) means a Layer 3 (routed) EtherChannel, built by configuring no switchport on the members before channel-group. The hash is src-dst-ip, set with port-channel load-balance.",
-      "tr": "Po1(RU)'daki R, Layer 3 (routed) bir EtherChannel demektir; üyelerde channel-group'tan önce no switchport ayarlanarak kurulur. Hash src-dst-ip'dir ve port-channel load-balance ile ayarlanır."
+      "en": "R in Po1(RU) means a Layer 3 (routed) EtherChannel, built by configuring no switchport on the members before channel-group. The hash is src-dst-ip, set with port-channel load-balance."
     },
     "status": "review"
   }

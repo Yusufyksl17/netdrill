@@ -40,8 +40,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "HSRP is Cisco proprietary, highest priority wins, and IPv6 needs version 2.",
-      "tr": "HSRP Cisco'ya özeldir, en yüksek priority kazanır ve IPv6 için version 2 gerekir."
+      "en": "HSRP is Cisco proprietary, highest priority wins, and IPv6 needs version 2."
     },
     "status": "review"
   },
@@ -86,8 +85,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "VRRP, OSPF and LLDP are open standards.",
-      "tr": "VRRP, OSPF ve LLDP açık standartlardır."
+      "en": "VRRP, OSPF and LLDP are open standards."
     },
     "status": "review"
   }

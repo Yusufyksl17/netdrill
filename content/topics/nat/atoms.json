@@ -8,13 +8,11 @@
     "example": "ip nat inside",
     "title": "Mark the inside and outside interfaces",
     "purpose": {
-      "en": "Tells NAT which interfaces face the private network (inside) and which face the Internet (outside). Translation happens only between them.",
-      "tr": "NAT'a hangi interface'lerin private network'e (inside), hangilerinin internete (outside) baktığını söyler. Çeviri sadece bunlar arasında olur."
+      "en": "Tells NAT which interfaces face the private network (inside) and which face the Internet (outside). Translation happens only between them."
     },
     "gotchas": [
       {
-        "en": "Swapping inside and outside makes every translation fail.",
-        "tr": "Inside ve outside'ı ters ayarlamak her çeviriyi başarısız yapar."
+        "en": "Swapping inside and outside makes every translation fail."
       }
     ],
     "verifyWith": ["nat.show-translations"],
@@ -34,8 +32,7 @@
     "example": "ip nat inside source static 192.168.1.50 203.0.113.20",
     "title": "Static NAT",
     "purpose": {
-      "en": "Maps one private (inside local) address to one public (inside global) address, permanently, in both directions. Used for servers that must be reached from outside.",
-      "tr": "Bir private (inside local) adresi bir public (inside global) adrese kalıcı olarak, iki yönde de eşler. Dışarıdan ulaşılması gereken server'lar için kullanılır."
+      "en": "Maps one private (inside local) address to one public (inside global) address, permanently, in both directions. Used for servers that must be reached from outside."
     },
     "verifyWith": ["nat.show-translations"],
     "examRefs": [
@@ -54,8 +51,7 @@
     "example": "ip nat pool PUBLIC 203.0.113.10 203.0.113.20 netmask 255.255.255.0",
     "title": "Define a NAT pool",
     "purpose": {
-      "en": "Defines a range of public addresses that dynamic NAT (or PAT) can use.",
-      "tr": "Dynamic NAT'ın (veya PAT'ın) kullanabileceği bir public adres aralığı tanımlar."
+      "en": "Defines a range of public addresses that dynamic NAT (or PAT) can use."
     },
     "verifyWith": ["nat.show-statistics"],
     "examRefs": [
@@ -74,13 +70,11 @@
     "example": "ip nat inside source list 1 pool PUBLIC",
     "title": "Dynamic NAT",
     "purpose": {
-      "en": "Translates the inside addresses an ACL permits to free addresses from a pool, one public address per inside host at a time.",
-      "tr": "Bir ACL'in izin verdiği inside adresleri bir pool'daki boş adreslere çevirir; aynı anda her inside host'a bir public adres."
+      "en": "Translates the inside addresses an ACL permits to free addresses from a pool, one public address per inside host at a time."
     },
     "gotchas": [
       {
-        "en": "When the pool runs out, further hosts are not translated.",
-        "tr": "Pool bitince sonraki host'lar çevrilmez."
+        "en": "When the pool runs out, further hosts are not translated."
       }
     ],
     "verifyWith": ["nat.show-translations"],
@@ -100,8 +94,7 @@
     "example": "ip nat inside source list 1 interface g0/1 overload",
     "title": "PAT (NAT overload)",
     "purpose": {
-      "en": "Translates many inside hosts to one public address (the outside interface's or a pool's), telling them apart by port numbers.",
-      "tr": "Birçok inside host'u tek bir public adrese (outside interface'in veya bir pool'un) çevirir; onları port numaralarıyla ayırt eder."
+      "en": "Translates many inside hosts to one public address (the outside interface's or a pool's), telling them apart by port numbers."
     },
     "verifyWith": ["nat.show-translations"],
     "examRefs": [
@@ -120,12 +113,10 @@
     "example": "show ip nat translations",
     "title": "Show the NAT translation table",
     "purpose": {
-      "en": "Lists the current translations: inside global, inside local, outside local and outside global, with ports for PAT.",
-      "tr": "Mevcut çevirileri listeler: inside global, inside local, outside local ve outside global; PAT için port'larla."
+      "en": "Lists the current translations: inside global, inside local, outside local and outside global, with ports for PAT."
     },
     "lookFor": {
-      "en": "Static entries show --- for the outside columns; PAT entries show address:port pairs.",
-      "tr": "Static kayıtlar outside sütunlarında --- gösterir; PAT kayıtları adres:port çiftleri gösterir."
+      "en": "Static entries show --- for the outside columns; PAT entries show address:port pairs."
     },
     "examRefs": [
       {
@@ -143,12 +134,10 @@
     "example": "show ip nat statistics",
     "title": "Show NAT statistics",
     "purpose": {
-      "en": "Shows the inside and outside interfaces, the number of translations, hits and misses, and pool usage.",
-      "tr": "Inside ve outside interface'leri, çeviri sayısını, hit ve miss'leri ve pool kullanımını gösterir."
+      "en": "Shows the inside and outside interfaces, the number of translations, hits and misses, and pool usage."
     },
     "lookFor": {
-      "en": "\"Outside interfaces:\" / \"Inside interfaces:\" (are they right?), \"Hits\" and \"Misses\", and the pool \"allocated\" count.",
-      "tr": "\"Outside interfaces:\" / \"Inside interfaces:\" (doğru mu?), \"Hits\" ve \"Misses\", ve pool'un \"allocated\" sayısı."
+      "en": "\"Outside interfaces:\" / \"Inside interfaces:\" (are they right?), \"Hits\" and \"Misses\", and the pool \"allocated\" count."
     },
     "examRefs": [
       {
@@ -166,8 +155,7 @@
     "example": "clear ip nat translation *",
     "title": "Clear the dynamic translations",
     "purpose": {
-      "en": "Deletes the dynamic entries in the NAT table (static entries stay), e.g. after changing the NAT configuration.",
-      "tr": "NAT tablosundaki dinamik kayıtları siler (static kayıtlar kalır), örneğin NAT konfigürasyonunu değiştirdikten sonra."
+      "en": "Deletes the dynamic entries in the NAT table (static entries stay), e.g. after changing the NAT configuration."
     },
     "examRefs": [
       {
@@ -182,8 +170,7 @@
     "kind": "fact",
     "title": "NAT address terms",
     "purpose": {
-      "en": "Inside local = the host's private address. Inside global = the public address it is translated to. Outside global = the real address of the remote host. Outside local = how the remote host appears inside (usually the same as outside global).",
-      "tr": "Inside local = host'un private adresi. Inside global = çevrildiği public adres. Outside global = uzak host'un gerçek adresi. Outside local = uzak host'un içeriden nasıl göründüğü (genelde outside global ile aynı)."
+      "en": "Inside local = the host's private address. Inside global = the public address it is translated to. Outside global = the real address of the remote host. Outside local = how the remote host appears inside (usually the same as outside global)."
     },
     "examRefs": [
       {
@@ -198,8 +185,7 @@
     "kind": "fact",
     "title": "Private IPv4 ranges (RFC 1918)",
     "purpose": {
-      "en": "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are private: not routed on the Internet, so they need NAT to reach it.",
-      "tr": "10.0.0.0/8, 172.16.0.0/12 ve 192.168.0.0/16 private'tır: internette route edilmezler, internete çıkmak için NAT gerekir."
+      "en": "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16 are private: not routed on the Internet, so they need NAT to reach it."
     },
     "examRefs": [
       {
@@ -214,8 +200,7 @@
     "kind": "fact",
     "title": "How PAT tells hosts apart",
     "purpose": {
-      "en": "PAT gives each inside connection a unique source port on the shared public address, so return traffic can be sent to the right inside host.",
-      "tr": "PAT, ortak public adres üzerinde her inside bağlantıya benzersiz bir kaynak port verir; dönüş trafiği doğru inside host'a gönderilebilir."
+      "en": "PAT gives each inside connection a unique source port on the shared public address, so return traffic can be sent to the right inside host."
     },
     "examRefs": [
       {

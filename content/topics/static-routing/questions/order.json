@@ -27,8 +27,7 @@
       "ip default-gateway 203.0.113.1"
     ],
     "explanation": {
-      "en": "Enter global configuration, add the 0.0.0.0/0 route, return to privileged EXEC and look for 'S*' and the gateway of last resort. 'ip default-gateway' is for devices that do not route.",
-      "tr": "Global configuration'a gir, 0.0.0.0/0 route'unu ekle, privileged EXEC'e dön ve 'S*' ile gateway of last resort'a bak. 'ip default-gateway' routing yapmayan cihazlar içindir."
+      "en": "Enter global configuration, add the 0.0.0.0/0 route, return to privileged EXEC and look for 'S*' and the gateway of last resort. 'ip default-gateway' is for devices that do not route."
     },
     "misconceptions": ["M-DEFAULT-ROUTE-MASK"],
     "status": "review"
@@ -64,12 +63,10 @@
     ],
     "distractors": ["ip route 192.168.2.0 0.0.0.255 10.0.12.2"],
     "hint": {
-      "en": "Remove a static route by repeating it with 'no' in front.",
-      "tr": "Static route'u başına 'no' koyarak tekrar yazıp kaldır."
+      "en": "Remove a static route by repeating it with 'no' in front."
     },
     "explanation": {
-      "en": "Remove the wrong route with 'no' plus the same line, add the route with the /24 mask, then check that only the correct 'S' entry remains with 'show ip route static'.",
-      "tr": "Yanlış route'u 'no' artı aynı satırla sil, /24 mask'lı route'u ekle, sonra 'show ip route static' ile sadece doğru 'S' kaydının kaldığını kontrol et."
+      "en": "Remove the wrong route with 'no' plus the same line, add the route with the /24 mask, then check that only the correct 'S' entry remains with 'show ip route static'."
     },
     "misconceptions": ["M-STATIC-WRONG-MASK"],
     "status": "review"
@@ -104,8 +101,7 @@
     ],
     "distractors": ["ip route 192.168.50.0 255.255.255.0 10.0.13.2", "show ip interface brief"],
     "explanation": {
-      "en": "The distance goes at the end of the line. While OSPF (110) provides the route, 'show ip route 192.168.50.0' still shows the OSPF entry; the static route appears only if that route is lost.",
-      "tr": "Distance satırın sonuna gelir. Route'u OSPF (110) sağladığı sürece 'show ip route 192.168.50.0' hâlâ OSPF kaydını gösterir; static route sadece o route kaybolursa görünür."
+      "en": "The distance goes at the end of the line. While OSPF (110) provides the route, 'show ip route 192.168.50.0' still shows the OSPF entry; the static route appears only if that route is lost."
     },
     "misconceptions": ["M-FLOATING-AD-LOW"],
     "status": "review"

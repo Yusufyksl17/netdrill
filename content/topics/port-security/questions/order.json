@@ -43,8 +43,7 @@
     "blocks": [[0], [1], [2, 3, 4, 5]],
     "distractors": ["switchport mode dynamic auto"],
     "explanation": {
-      "en": "Enter the interface, make it an access port, turn port security on, then set its options (the usual order).",
-      "tr": "Interface'e gir, access port yap, port security'yi aç, sonra option'larını ayarla (genelde bu sıra)."
+      "en": "Enter the interface, make it an access port, turn port security on, then set its options (the usual order)."
     },
     "status": "review"
   }

@@ -33,8 +33,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "standby <group> ip <virtual-ip>.",
-      "tr": "standby <group> ip <virtual-ip>."
+      "en": "standby <group> ip <virtual-ip>."
     },
     "status": "review"
   },
@@ -66,8 +65,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "With no address, the router learns the virtual IP from the active router's hellos.",
-      "tr": "Adres verilmezse router sanal IP'yi active router'ın hello'larından öğrenir."
+      "en": "With no address, the router learns the virtual IP from the active router's hellos."
     },
     "status": "review"
   },
@@ -105,8 +103,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "standby <group> priority <value>.",
-      "tr": "standby <group> priority <value>."
+      "en": "standby <group> priority <value>."
     },
     "status": "review"
   },
@@ -138,8 +135,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Preempt is off by default.",
-      "tr": "Preempt varsayılan olarak kapalıdır."
+      "en": "Preempt is off by default."
     },
     "status": "review"
   },
@@ -171,8 +167,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "standby version 2 allows groups up to 4095 and IPv6.",
-      "tr": "standby version 2, 4095'e kadar group'a ve IPv6'ya izin verir."
+      "en": "standby version 2 allows groups up to 4095 and IPv6."
     },
     "status": "review"
   },
@@ -204,8 +199,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "standby <group> timers <hello> <hold>.",
-      "tr": "standby <group> timers <hello> <hold>."
+      "en": "standby <group> timers <hello> <hold>."
     },
     "status": "review"
   },
@@ -247,8 +241,7 @@
       "order": "any"
     },
     "explanation": {
-      "en": "Virtual IP, a priority above 100 and preempt.",
-      "tr": "Sanal IP, 100'ün üstünde bir priority ve preempt."
+      "en": "Virtual IP, a priority above 100 and preempt."
     },
     "status": "review"
   },
@@ -279,8 +272,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show standby brief: state, active, standby and virtual IP.",
-      "tr": "show standby brief: state, active, standby ve sanal IP."
+      "en": "show standby brief: state, active, standby and virtual IP."
     },
     "status": "review"
   },
@@ -311,8 +303,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show standby lists timers, virtual MAC and preemption.",
-      "tr": "show standby timer'ları, sanal MAC'i ve preemption'ı listeler."
+      "en": "show standby lists timers, virtual MAC and preemption."
     },
     "status": "review"
   }

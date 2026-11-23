@@ -45,21 +45,17 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "Switch ports start enabled so plugged-in hosts work at once.",
-        "tr": "Switch port'ları enabled başlar ki takılan host'lar hemen çalışsın."
+        "en": "Switch ports start enabled so plugged-in hosts work at once."
       },
       "d": {
-        "en": "Loopbacks are created enabled.",
-        "tr": "Loopback'ler enabled olarak oluşturulur."
+        "en": "Loopbacks are created enabled."
       },
       "e": {
-        "en": "An address alone does not enable the interface; it stays administratively down.",
-        "tr": "Tek başına adres interface'i açmaz; administratively down kalır."
+        "en": "An address alone does not enable the interface; it stays administratively down."
       }
     },
     "explanation": {
-      "en": "Routers start with every physical interface shut down, while switches start with every port enabled. Check with 'show ip interface brief'.",
-      "tr": "Router'lar her fiziksel interface'i kapalı olarak başlatır, switch'ler ise her portu açık başlatır. 'show ip interface brief' ile kontrol et."
+      "en": "Routers start with every physical interface shut down, while switches start with every port enabled. Check with 'show ip interface brief'."
     },
     "misconceptions": ["M-NOSHUT"],
     "status": "review"
@@ -106,25 +102,20 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "Only 'shutdown' makes an interface administratively down.",
-        "tr": "Bir interface'i sadece 'shutdown' administratively down yapar."
+        "en": "Only 'shutdown' makes an interface administratively down."
       },
       "d": {
-        "en": "Giants are oversized frames (often an MTU problem), not a duplex symptom.",
-        "tr": "Giant'lar fazla büyük frame'lerdir (genelde bir MTU sorunu), duplex belirtisi değil."
+        "en": "Giants are oversized frames (often an MTU problem), not a duplex symptom."
       },
       "e": {
-        "en": "A duplex mismatch leaves the link up/up; it just performs badly.",
-        "tr": "Duplex mismatch link'i up/up bırakır; sadece kötü performans verir."
+        "en": "A duplex mismatch leaves the link up/up; it just performs badly."
       }
     },
     "hint": {
-      "en": "The half-duplex end stops sending when it hears the other side; the full-duplex end never stops.",
-      "tr": "Half-duplex uç karşı tarafı duyunca göndermeyi keser; full-duplex uç hiç durmaz."
+      "en": "The half-duplex end stops sending when it hears the other side; the full-duplex end never stops."
     },
     "explanation": {
-      "en": "The full-duplex end sends whenever it likes, so the half-duplex end sees late collisions, and the frames it aborts arrive at the full-duplex end as runts and CRC errors. 'show interfaces' shows these counters.",
-      "tr": "Full-duplex uç istediği zaman gönderir, bu yüzden half-duplex uç late collision görür; yarıda kestiği frame'ler full-duplex uca runt ve CRC hatası olarak ulaşır. 'show interfaces' bu sayaçları gösterir."
+      "en": "The full-duplex end sends whenever it likes, so the half-duplex end sees late collisions, and the frames it aborts arrive at the full-duplex end as runts and CRC errors. 'show interfaces' shows these counters."
     },
     "misconceptions": ["M-DUPLEX-MISMATCH"],
     "status": "review"

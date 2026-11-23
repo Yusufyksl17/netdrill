@@ -42,21 +42,17 @@
     "correct": ["b"],
     "optionFeedback": {
       "a": {
-        "en": "configure terminal only works from privileged EXEC (#), so you need enable first.",
-        "tr": "configure terminal sadece privileged EXEC'ten (#) çalışır, yani önce enable lazım."
+        "en": "configure terminal only works from privileged EXEC (#), so you need enable first."
       },
       "c": {
-        "en": "disable goes the other way: from privileged EXEC back to user EXEC.",
-        "tr": "disable ters yöne gider: privileged EXEC'ten user EXEC'e geri."
+        "en": "disable goes the other way: from privileged EXEC back to user EXEC."
       },
       "d": {
-        "en": "exit at the > prompt ends the session.",
-        "tr": "> prompt'unda exit oturumu bitirir."
+        "en": "exit at the > prompt ends the session."
       }
     },
     "explanation": {
-      "en": "'enable' moves from user EXEC (>) to privileged EXEC (#). Configuration mode is only reachable from privileged EXEC.",
-      "tr": "'enable' user EXEC'ten (>) privileged EXEC'e (#) geçer. Konfigürasyon moduna sadece privileged EXEC'ten ulaşılır."
+      "en": "'enable' moves from user EXEC (>) to privileged EXEC (#). Configuration mode is only reachable from privileged EXEC."
     },
     "status": "review"
   },
@@ -97,21 +93,17 @@
     "correct": ["b"],
     "optionFeedback": {
       "a": {
-        "en": "RAM holds the running configuration, which is lost when the device restarts.",
-        "tr": "RAM running configuration'ı tutar, cihaz yeniden başlayınca kaybolur."
+        "en": "RAM holds the running configuration, which is lost when the device restarts."
       },
       "c": {
-        "en": "Flash holds the IOS image (and vlan.dat on switches).",
-        "tr": "Flash IOS image'ını tutar (switch'lerde vlan.dat'ı da)."
+        "en": "Flash holds the IOS image (and vlan.dat on switches)."
       },
       "d": {
-        "en": "ROM holds the bootstrap code, not the configuration.",
-        "tr": "ROM bootstrap kodunu tutar, configuration'ı değil."
+        "en": "ROM holds the bootstrap code, not the configuration."
       }
     },
     "explanation": {
-      "en": "The startup configuration is saved in NVRAM, so it survives a power cycle. The running configuration lives in RAM and the IOS image in flash.",
-      "tr": "Startup configuration NVRAM'de saklanır, bu yüzden elektrik kesilse de kalır. Running configuration RAM'de, IOS image flash'ta durur."
+      "en": "The startup configuration is saved in NVRAM, so it survives a power cycle. The running configuration lives in RAM and the IOS image in flash."
     },
     "status": "review"
   },
@@ -158,21 +150,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "This copies in the other direction: from NVRAM into the running configuration.",
-        "tr": "Bu ters yöne kopyalar: NVRAM'den running configuration'a."
+        "en": "This copies in the other direction: from NVRAM into the running configuration."
       },
       "c": {
-        "en": "This deletes the saved configuration instead of saving it.",
-        "tr": "Bu kayıtlı configuration'ı kaydetmek yerine siler."
+        "en": "This deletes the saved configuration instead of saving it."
       },
       "d": {
-        "en": "This only displays the saved configuration.",
-        "tr": "Bu sadece kayıtlı configuration'ı gösterir."
+        "en": "This only displays the saved configuration."
       }
     },
     "explanation": {
-      "en": "Configuration changes go into the running configuration (RAM) at once. 'copy running-config startup-config' writes them to NVRAM; check with 'show startup-config'.",
-      "tr": "Konfigürasyon değişiklikleri hemen running configuration'a (RAM) girer. 'copy running-config startup-config' onları NVRAM'e yazar; 'show startup-config' ile kontrol et."
+      "en": "Configuration changes go into the running configuration (RAM) at once. 'copy running-config startup-config' writes them to NVRAM; check with 'show startup-config'."
     },
     "status": "review"
   },
@@ -219,21 +207,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "'end' takes no arguments; it only returns to privileged EXEC.",
-        "tr": "'end' argüman almaz; sadece privileged EXEC'e döner."
+        "en": "'end' takes no arguments; it only returns to privileged EXEC."
       },
       "c": {
-        "en": "'exit' takes no arguments; it only goes up one mode.",
-        "tr": "'exit' argüman almaz; sadece bir mod yukarı çıkar."
+        "en": "'exit' takes no arguments; it only goes up one mode."
       },
       "d": {
-        "en": "'do' must come first, before the EXEC command.",
-        "tr": "'do' en başta, EXEC komutundan önce gelmeli."
+        "en": "'do' must come first, before the EXEC command."
       }
     },
     "explanation": {
-      "en": "Show commands are EXEC commands, so configuration mode rejects them. Put 'do' in front to run an EXEC command from any configuration mode.",
-      "tr": "Show komutları EXEC komutlarıdır, bu yüzden konfigürasyon modu onları reddeder. Herhangi bir konfigürasyon modundan bir EXEC komutu çalıştırmak için başına 'do' koy."
+      "en": "Show commands are EXEC commands, so configuration mode rejects them. Put 'do' in front to run an EXEC command from any configuration mode."
     },
     "misconceptions": ["M-SHOW-IN-CONFIG"],
     "status": "review"
@@ -281,21 +265,17 @@
     "correct": ["b"],
     "optionFeedback": {
       "a": {
-        "en": "exit goes up one level only: from interface configuration to global configuration.",
-        "tr": "exit sadece bir seviye yukarı çıkar: interface configuration'dan global configuration'a."
+        "en": "exit goes up one level only: from interface configuration to global configuration."
       },
       "c": {
-        "en": "disable is a privileged EXEC command that returns to user EXEC.",
-        "tr": "disable, user EXEC'e dönen bir privileged EXEC komutudur."
+        "en": "disable is a privileged EXEC command that returns to user EXEC."
       },
       "d": {
-        "en": "enable is used at the > prompt to reach privileged EXEC.",
-        "tr": "enable, privileged EXEC'e geçmek için > prompt'unda kullanılır."
+        "en": "enable is used at the > prompt to reach privileged EXEC."
       }
     },
     "explanation": {
-      "en": "'end' (or Ctrl+Z) leaves any configuration mode and returns to SW1#. 'exit' only goes up one level.",
-      "tr": "'end' (veya Ctrl+Z) herhangi bir konfigürasyon modundan çıkar ve SW1#'e döner. 'exit' sadece bir seviye yukarı çıkar."
+      "en": "'end' (or Ctrl+Z) leaves any configuration mode and returns to SW1#. 'exit' only goes up one level."
     },
     "status": "review"
   },
@@ -342,21 +322,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Incomplete means a known command is missing its arguments, e.g. \"interface\" alone.",
-        "tr": "Incomplete, bilinen bir komutun argümanlarının eksik olduğu anlamına gelir, örneğin tek başına \"interface\"."
+        "en": "Incomplete means a known command is missing its arguments, e.g. \"interface\" alone."
       },
       "c": {
-        "en": "Invalid input means no command matches; here several commands match.",
-        "tr": "Invalid input hiçbir komutun eşleşmediği anlamına gelir; burada birden fazla komut eşleşiyor."
+        "en": "Invalid input means no command matches; here several commands match."
       },
       "d": {
-        "en": "c is not a unique prefix of configure, so IOS does not run it.",
-        "tr": "c, configure için benzersiz bir prefix değil, bu yüzden IOS onu çalıştırmaz."
+        "en": "c is not a unique prefix of configure, so IOS does not run it."
       }
     },
     "explanation": {
-      "en": "Several privileged EXEC commands start with c (clear, clock, configure, copy …), so the prefix is not unique. IOS reports it as ambiguous; type more letters, or use ? to list the matches.",
-      "tr": "Birçok privileged EXEC komutu c ile başlar (clear, clock, configure, copy …), bu yüzden kısaltma benzersiz değildir. IOS bunu ambiguous olarak bildirir; daha fazla harf yaz veya eşleşenleri listelemek için ? kullan."
+      "en": "Several privileged EXEC commands start with c (clear, clock, configure, copy …), so the prefix is not unique. IOS reports it as ambiguous; type more letters, or use ? to list the matches."
     },
     "status": "review"
   },
@@ -403,21 +379,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Erasing NVRAM does not touch RAM; the change is only seen after a reload.",
-        "tr": "NVRAM'i silmek RAM'e dokunmaz; değişiklik ancak reload'dan sonra görülür."
+        "en": "Erasing NVRAM does not touch RAM; the change is only seen after a reload."
       },
       "c": {
-        "en": "Flash holds the IOS image, not a configuration that is loaded at once.",
-        "tr": "Flash IOS image'ını tutar, hemen yüklenen bir configuration'ı değil."
+        "en": "Flash holds the IOS image, not a configuration that is loaded at once."
       },
       "d": {
-        "en": "IOS never saves the configuration on its own.",
-        "tr": "IOS configuration'ı asla kendiliğinden kaydetmez."
+        "en": "IOS never saves the configuration on its own."
       }
     },
     "explanation": {
-      "en": "'erase startup-config' deletes only the saved configuration in NVRAM. The running configuration in RAM keeps working until the next reload.",
-      "tr": "'erase startup-config' sadece NVRAM'deki kayıtlı konfigürasyonu siler. RAM'deki running configuration bir sonraki reload'a kadar çalışmaya devam eder."
+      "en": "'erase startup-config' deletes only the saved configuration in NVRAM. The running configuration in RAM keeps working until the next reload."
     },
     "status": "review"
   },
@@ -458,21 +430,17 @@
     "correct": ["b"],
     "optionFeedback": {
       "a": {
-        "en": "This is the saved configuration, which can differ from the active one.",
-        "tr": "Bu kayıtlı configuration'dır, aktif olandan farklı olabilir."
+        "en": "This is the saved configuration, which can differ from the active one."
       },
       "c": {
-        "en": "This shows the IOS version, uptime and hardware.",
-        "tr": "Bu IOS versiyonunu, uptime'ı ve donanımı gösterir."
+        "en": "This shows the IOS version, uptime and hardware."
       },
       "d": {
-        "en": "This lists the commands you typed recently.",
-        "tr": "Bu son yazdığın komutları listeler."
+        "en": "This lists the commands you typed recently."
       }
     },
     "explanation": {
-      "en": "'show running-config' displays the active configuration in RAM. 'show startup-config' shows what is saved in NVRAM for the next boot.",
-      "tr": "'show running-config' RAM'deki aktif konfigürasyonu gösterir. 'show startup-config' bir sonraki açılış için NVRAM'de kayıtlı olanı gösterir."
+      "en": "'show running-config' displays the active configuration in RAM. 'show startup-config' shows what is saved in NVRAM for the next boot."
     },
     "status": "review"
   },
@@ -513,21 +481,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Nothing is saved for you: only copy running-config startup-config (or write memory) saves.",
-        "tr": "Senin yerine hiçbir şey kaydedilmez: sadece copy running-config startup-config (veya write memory) kaydeder."
+        "en": "Nothing is saved for you: only copy running-config startup-config (or write memory) saves."
       },
       "c": {
-        "en": "reload restarts the whole device, and the running configuration in RAM is lost.",
-        "tr": "reload tüm cihazı yeniden başlatır ve RAM'deki running configuration kaybolur."
+        "en": "reload restarts the whole device, and the running configuration in RAM is lost."
       },
       "d": {
-        "en": "Flash holds the IOS image; the configuration is saved to NVRAM, and only when you save it.",
-        "tr": "Flash IOS image'ını tutar; configuration NVRAM'e kaydedilir, o da sadece sen kaydedersen."
+        "en": "Flash holds the IOS image; the configuration is saved to NVRAM, and only when you save it."
       }
     },
     "explanation": {
-      "en": "The running configuration lives in RAM. After a reload the device loads the startup configuration from NVRAM, so unsaved changes are gone. If the configuration changed, IOS first asks 'System configuration has been modified. Save? [yes/no]:'.",
-      "tr": "Running configuration RAM'de durur. Reload sonrası cihaz startup configuration'ı NVRAM'den yükler, bu yüzden kaydedilmemiş değişiklikler gider. Konfigürasyon değiştiyse IOS önce 'System configuration has been modified. Save? [yes/no]:' diye sorar."
+      "en": "The running configuration lives in RAM. After a reload the device loads the startup configuration from NVRAM, so unsaved changes are gone. If the configuration changed, IOS first asks 'System configuration has been modified. Save? [yes/no]:'."
     },
     "status": "review"
   }

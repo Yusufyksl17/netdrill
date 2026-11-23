@@ -41,25 +41,20 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "SPF is OSPF's link-state calculation.",
-        "tr": "SPF, OSPF'in link-state hesaplamasıdır."
+        "en": "SPF is OSPF's link-state calculation."
       },
       "d": {
-        "en": "Feasible successors belong to EIGRP's DUAL.",
-        "tr": "Feasible successor'lar EIGRP'nin DUAL'ına aittir."
+        "en": "Feasible successors belong to EIGRP's DUAL."
       },
       "e": {
-        "en": "STP prevents Layer 2 loops between switches, not routing loops.",
-        "tr": "STP routing loop'larını değil, switch'ler arasındaki Layer 2 loop'larını engeller."
+        "en": "STP prevents Layer 2 loops between switches, not routing loops."
       }
     },
     "hint": {
-      "en": "RIP is a distance-vector protocol.",
-      "tr": "RIP bir distance-vector protokolüdür."
+      "en": "RIP is a distance-vector protocol."
     },
     "explanation": {
-      "en": "Split horizon stops a router from advertising a route back out of the interface it was learned on, and route poisoning advertises a failed route with metric 16. RIP also uses poison reverse, hold-down timers and triggered updates.",
-      "tr": "Split horizon bir router'ın bir route'u öğrendiği interface'ten geri duyurmasını engeller; route poisoning çöken bir route'u metric 16 ile duyurur. RIP ayrıca poison reverse, hold-down timer'ları ve triggered update'ler kullanır."
+      "en": "Split horizon stops a router from advertising a route back out of the interface it was learned on, and route poisoning advertises a failed route with metric 16. RIP also uses poison reverse, hold-down timers and triggered updates."
     },
     "status": "review"
   },
@@ -105,25 +100,20 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "Every RIP version uses hop count.",
-        "tr": "Her RIP versiyonu hop count kullanır."
+        "en": "Every RIP version uses hop count."
       },
       "d": {
-        "en": "RIP's network command is classful and has no wildcard.",
-        "tr": "RIP'in network komutu classful'dur ve wildcard almaz."
+        "en": "RIP's network command is classful and has no wildcard."
       },
       "e": {
-        "en": "'router rip' takes no number.",
-        "tr": "'router rip' numara almaz."
+        "en": "'router rip' takes no number."
       }
     },
     "hint": {
-      "en": "What makes a protocol classless?",
-      "tr": "Bir protokolü classless yapan nedir?"
+      "en": "What makes a protocol classless?"
     },
     "explanation": {
-      "en": "RIPv2 carries a mask with each route, so it supports VLSM. With 'no auto-summary' it stops summarising to the classful network; check both in 'show ip protocols'.",
-      "tr": "RIPv2 her route ile bir mask taşır, bu yüzden VLSM destekler. 'no auto-summary' ile classful network'e özetlemeyi bırakır; ikisini de 'show ip protocols'te kontrol et."
+      "en": "RIPv2 carries a mask with each route, so it supports VLSM. With 'no auto-summary' it stops summarising to the classful network; check both in 'show ip protocols'."
     },
     "status": "review"
   }

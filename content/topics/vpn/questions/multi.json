@@ -44,8 +44,7 @@
     ],
     "correct": ["a", "c"],
     "explanation": {
-      "en": "IPsec peers prove who they are with a pre-shared key or certificates (RSA signatures).",
-      "tr": "IPsec peer'ları kim olduklarını pre-shared key veya sertifikalarla (RSA imzaları) kanıtlar."
+      "en": "IPsec peers prove who they are with a pre-shared key or certificates (RSA signatures)."
     },
     "status": "review"
   }

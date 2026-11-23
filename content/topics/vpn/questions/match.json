@@ -38,8 +38,7 @@
       }
     ],
     "explanation": {
-      "en": "ESP 50 and AH 51 are IP protocol numbers, as is GRE 47; IKE runs over UDP 500 (4500 with NAT-T).",
-      "tr": "ESP 50 ve AH 51, GRE 47 gibi IP protocol numaralarıdır; IKE UDP 500 üzerinde çalışır (NAT-T ile 4500)."
+      "en": "ESP 50 and AH 51 are IP protocol numbers, as is GRE 47; IKE runs over UDP 500 (4500 with NAT-T)."
     },
     "status": "review"
   }

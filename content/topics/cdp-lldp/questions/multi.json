@@ -41,21 +41,17 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "That is LLDP.",
-        "tr": "Bu LLDP."
+        "en": "That is LLDP."
       },
       "d": {
-        "en": "CDP is Layer 2 and works without IP.",
-        "tr": "CDP Layer 2'dir ve IP olmadan çalışır."
+        "en": "CDP is Layer 2 and works without IP."
       },
       "e": {
-        "en": "That is LLDP.",
-        "tr": "Bu LLDP."
+        "en": "That is LLDP."
       }
     },
     "explanation": {
-      "en": "CDP is Cisco's own Layer 2 protocol and runs by default. LLDP is the IEEE 802.1AB one and is off by default.",
-      "tr": "CDP, Cisco'nun kendi Layer 2 protokolüdür ve default olarak çalışır. LLDP IEEE 802.1AB olanıdır ve default olarak kapalıdır."
+      "en": "CDP is Cisco's own Layer 2 protocol and runs by default. LLDP is the IEEE 802.1AB one and is off by default."
     },
     "status": "review"
   },
@@ -100,8 +96,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "The short form already has device ID, ports, platform and capability; detail adds the addresses and the software version.",
-      "tr": "Kısa formda zaten device ID, port'lar, platform ve capability var; detail adresleri ve yazılım versiyonunu ekler."
+      "en": "The short form already has device ID, ports, platform and capability; detail adds the addresses and the software version."
     },
     "status": "review"
   }

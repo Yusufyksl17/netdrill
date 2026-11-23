@@ -44,8 +44,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "Bluetooth shares the 2.4 GHz band, and APs on overlapping channels interfere. VLANs and SSID names have nothing to do with RF; channel 36 is 5 GHz.",
-      "tr": "Bluetooth 2.4 GHz bandını paylaşır, çakışan kanallardaki AP'ler de birbirini bozar. VLAN'lar ve SSID isimlerinin RF ile ilgisi yok; kanal 36 5 GHz'tir."
+      "en": "Bluetooth shares the 2.4 GHz band, and APs on overlapping channels interfere. VLANs and SSID names have nothing to do with RF; channel 36 is 5 GHz."
     },
     "status": "review"
   },
@@ -94,8 +93,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "2.4 GHz travels farther but has only three non-overlapping channels and more interference.",
-      "tr": "2.4 GHz daha uzağa gider ama sadece üç çakışmayan kanalı ve daha fazla paraziti vardır."
+      "en": "2.4 GHz travels farther but has only three non-overlapping channels and more interference."
     },
     "status": "review"
   }

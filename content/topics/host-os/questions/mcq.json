@@ -36,17 +36,14 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Plain ipconfig shows only the address, mask and gateway.",
-        "tr": "Düz ipconfig sadece adresi, mask'i ve gateway'i gösterir."
+        "en": "Plain ipconfig shows only the address, mask and gateway."
       },
       "c": {
-        "en": "arp -a shows other hosts' MACs.",
-        "tr": "arp -a diğer host'ların MAC'lerini gösterir."
+        "en": "arp -a shows other hosts' MACs."
       }
     },
     "explanation": {
-      "en": "ipconfig /all adds Physical Address (MAC), DHCP and DNS details to the plain ipconfig output.",
-      "tr": "ipconfig /all düz ipconfig çıktısına Physical Address (MAC), DHCP ve DNS detaylarını ekler."
+      "en": "ipconfig /all adds Physical Address (MAC), DHCP and DNS details to the plain ipconfig output."
     },
     "status": "review"
   },
@@ -86,8 +83,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "169.254.0.0/16 is APIPA: the PC gave itself a link-local address because no DHCP server answered.",
-      "tr": "169.254.0.0/16 APIPA'dır: hiçbir DHCP server cevap vermediği için PC kendine bir link-local adres verdi."
+      "en": "169.254.0.0/16 is APIPA: the PC gave itself a link-local address because no DHCP server answered."
     },
     "status": "review"
   },
@@ -127,8 +123,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "/release gives the address back; /renew requests one.",
-      "tr": "/release adresi geri verir; /renew bir adres ister."
+      "en": "/release gives the address back; /renew requests one."
     },
     "status": "review"
   },
@@ -168,8 +163,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Windows: tracert. Linux, macOS and Cisco IOS: traceroute.",
-      "tr": "Windows: tracert. Linux, macOS ve Cisco IOS: traceroute."
+      "en": "Windows: tracert. Linux, macOS and Cisco IOS: traceroute."
     },
     "status": "review"
   },
@@ -209,8 +203,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "ipconfig /flushdns empties the DNS resolver cache, so the next lookup asks the server again.",
-      "tr": "ipconfig /flushdns DNS resolver cache'ini boşaltır, böylece sonraki arama server'a tekrar sorar."
+      "en": "ipconfig /flushdns empties the DNS resolver cache, so the next lookup asks the server again."
     },
     "status": "review"
   },
@@ -250,8 +243,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The \"default via …\" line of ip route is the gateway.",
-      "tr": "ip route'un \"default via …\" satırı gateway'dir."
+      "en": "The \"default via …\" line of ip route is the gateway."
     },
     "status": "review"
   },
@@ -291,8 +283,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Each nameserver line in /etc/resolv.conf is a DNS server. /etc/hosts holds static name-to-address entries.",
-      "tr": "/etc/resolv.conf'taki her nameserver satırı bir DNS server'dır. /etc/hosts static isim-adres kayıtlarını tutar."
+      "en": "Each nameserver line in /etc/resolv.conf is a DNS server. /etc/hosts holds static name-to-address entries."
     },
     "status": "review"
   },
@@ -332,8 +323,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Windows sends 4 by default (-t keeps going). Linux and macOS keep pinging until Ctrl+C; a Cisco router sends 5.",
-      "tr": "Windows default olarak 4 gönderir (-t devam ettirir). Linux ve macOS Ctrl+C'ye kadar ping atar; bir Cisco router 5 gönderir."
+      "en": "Windows sends 4 by default (-t keeps going). Linux and macOS keep pinging until Ctrl+C; a Cisco router sends 5."
     },
     "status": "review"
   },
@@ -373,8 +363,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The default gateway must be in the host's own subnet (here 192.168.1.0/24), or the host cannot reach it.",
-      "tr": "Default gateway host'un kendi subnet'inde olmalı (burada 192.168.1.0/24), yoksa host ona ulaşamaz."
+      "en": "The default gateway must be in the host's own subnet (here 192.168.1.0/24), or the host cannot reach it."
     },
     "status": "review"
   },
@@ -414,8 +403,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "arp -a shows the ARP cache. ipconfig /all shows the PC's own MAC.",
-      "tr": "arp -a ARP cache'ini gösterir. ipconfig /all PC'nin kendi MAC'ini gösterir."
+      "en": "arp -a shows the ARP cache. ipconfig /all shows the PC's own MAC."
     },
     "status": "review"
   }

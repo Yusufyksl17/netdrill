@@ -44,8 +44,7 @@
       }
     ],
     "explanation": {
-      "en": "Use 'show spanning-tree' for roles and the root, the summary for mode and global defaults, and the err-disabled views when a port shut itself down.",
-      "tr": "Roller ve root için 'show spanning-tree', mod ve global default'lar için summary, bir port kendini kapattığında err-disabled görünümlerini kullan."
+      "en": "Use 'show spanning-tree' for roles and the root, the summary for mode and global defaults, and the err-disabled views when a port shut itself down."
     },
     "status": "review"
   },
@@ -85,8 +84,7 @@
     ],
     "extraRight": ["10", "1"],
     "explanation": {
-      "en": "Faster links get lower costs: 100 for 10 Mb/s, 19 for 100 Mb/s, 4 for 1 Gb/s and 2 for 10 Gb/s.",
-      "tr": "Hızlı bağlantılar daha düşük cost alır: 10 Mb/s için 100, 100 Mb/s için 19, 1 Gb/s için 4 ve 10 Gb/s için 2."
+      "en": "Faster links get lower costs: 100 for 10 Mb/s, 19 for 100 Mb/s, 4 for 1 Gb/s and 2 for 10 Gb/s."
     },
     "status": "review"
   },
@@ -129,12 +127,10 @@
       }
     ],
     "hint": {
-      "en": "Three of these shut down or block the port; one only stops BPDUs.",
-      "tr": "Bunlardan üçü port'u kapatır veya bloklar; biri sadece BPDU'ları durdurur."
+      "en": "Three of these shut down or block the port; one only stops BPDUs."
     },
     "explanation": {
-      "en": "PortFast speeds up edge ports; BPDU Guard and BPDU Filter react to BPDUs on them; Root Guard and Loop Guard put ports into an inconsistent (blocked) state instead of err-disabling them.",
-      "tr": "PortFast edge portları hızlandırır; BPDU Guard ve BPDU Filter onlardaki BPDU'lara tepki verir; Root Guard ve Loop Guard portları err-disable yapmak yerine inconsistent (bloklu) duruma alır."
+      "en": "PortFast speeds up edge ports; BPDU Guard and BPDU Filter react to BPDUs on them; Root Guard and Loop Guard put ports into an inconsistent (blocked) state instead of err-disabling them."
     },
     "status": "review"
   }

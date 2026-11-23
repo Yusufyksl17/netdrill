@@ -40,8 +40,7 @@
       }
     },
     "explanation": {
-      "en": "'switchport mode access' fixes the mode; 'switchport access vlan {vid}' sets the VLAN. Verify with 'show vlan brief'.",
-      "tr": "'switchport mode access' modu sabitler; 'switchport access vlan {vid}' VLAN'ı ayarlar. 'show vlan brief' ile doğrula."
+      "en": "'switchport mode access' fixes the mode; 'switchport access vlan {vid}' sets the VLAN. Verify with 'show vlan brief'."
     },
     "status": "review"
   },
@@ -86,8 +85,7 @@
       }
     },
     "explanation": {
-      "en": "'vlan {vid}' enters VLAN configuration mode, where 'name' sets the name.",
-      "tr": "'vlan {vid}' VLAN configuration moduna girer; orada 'name' ismi ayarlar."
+      "en": "'vlan {vid}' enters VLAN configuration mode, where 'name' sets the name."
     },
     "status": "review"
   }

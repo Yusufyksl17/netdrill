@@ -29,8 +29,7 @@
       }
     },
     "explanation": {
-      "en": "ipconfig /all shows every detail.",
-      "tr": "ipconfig /all her detayı gösterir."
+      "en": "ipconfig /all shows every detail."
     },
     "status": "review"
   },
@@ -68,8 +67,7 @@
       }
     },
     "explanation": {
-      "en": "Release first, then renew.",
-      "tr": "Önce release, sonra renew."
+      "en": "Release first, then renew."
     },
     "status": "review"
   },
@@ -103,8 +101,7 @@
       }
     },
     "explanation": {
-      "en": "ip neigh is the ARP/NDP cache.",
-      "tr": "ip neigh ARP/NDP cache'idir."
+      "en": "ip neigh is the ARP/NDP cache."
     },
     "status": "review"
   }

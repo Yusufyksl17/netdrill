@@ -33,8 +33,7 @@
       "nameCase": "insensitive"
     },
     "explanation": {
-      "en": "ip domain-name sets the default domain; the RSA key is named R1.{dom}.",
-      "tr": "ip domain-name default domain'i ayarlar; RSA key'in adı R1.{dom} olur."
+      "en": "ip domain-name sets the default domain; the RSA key is named R1.{dom}."
     },
     "status": "review"
   },
@@ -66,8 +65,7 @@
       "alternatives": [["crypto key generate rsa general-keys modulus 2048"]]
     },
     "explanation": {
-      "en": "crypto key generate rsa modulus 2048 creates the key pair and enables the SSH server.",
-      "tr": "crypto key generate rsa modulus 2048 key çiftini oluşturur ve SSH server'ı açar."
+      "en": "crypto key generate rsa modulus 2048 creates the key pair and enables the SSH server."
     },
     "status": "review"
   },
@@ -98,8 +96,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ip ssh version 2 accepts version 2 only. show ip ssh then says \"version 2.0\".",
-      "tr": "ip ssh version 2 sadece version 2'yi kabul eder. show ip ssh sonra \"version 2.0\" der."
+      "en": "ip ssh version 2 accepts version 2 only. show ip ssh then says \"version 2.0\"."
     },
     "status": "review"
   },
@@ -138,8 +135,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "access-class applies the ACL to sessions coming in on the VTY lines.",
-      "tr": "access-class ACL'i VTY line'larına gelen oturumlara uygular."
+      "en": "access-class applies the ACL to sessions coming in on the VTY lines."
     },
     "status": "review"
   },
@@ -185,8 +181,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "ssh -l <user> <address> connects to another device; -l gives the user name.",
-      "tr": "ssh -l <user> <address> başka bir cihaza bağlanır; -l user adını verir."
+      "en": "ssh -l <user> <address> connects to another device; -l gives the user name."
     },
     "status": "review"
   },
@@ -217,8 +212,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ip ssh shows \"SSH Enabled - version …\", plus the timeout and retries.",
-      "tr": "show ip ssh \"SSH Enabled - version …\" ile timeout ve retries'ı gösterir."
+      "en": "show ip ssh shows \"SSH Enabled - version …\", plus the timeout and retries."
     },
     "status": "review"
   },
@@ -249,8 +243,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ssh lists the active sessions; show ip ssh is the server status.",
-      "tr": "show ssh aktif oturumları listeler; show ip ssh server durumudur."
+      "en": "show ssh lists the active sessions; show ip ssh is the server status."
     },
     "status": "review"
   },
@@ -281,8 +274,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show crypto key mypubkey rsa proves a key pair exists.",
-      "tr": "show crypto key mypubkey rsa bir key çiftinin var olduğunu kanıtlar."
+      "en": "show crypto key mypubkey rsa proves a key pair exists."
     },
     "status": "review"
   },
@@ -320,8 +312,7 @@
       "nameCase": "insensitive"
     },
     "explanation": {
-      "en": "The domain comes before the key; the version can be set once the key exists.",
-      "tr": "Domain key'den önce gelir; versiyon key var olunca ayarlanabilir."
+      "en": "The domain comes before the key; the version can be set once the key exists."
     },
     "status": "review"
   },
@@ -374,8 +365,7 @@
       "nameCase": "insensitive"
     },
     "explanation": {
-      "en": "login local needs at least one local user; transport input ssh refuses Telnet.",
-      "tr": "login local en az bir local user ister; transport input ssh Telnet'i reddeder."
+      "en": "login local needs at least one local user; transport input ssh refuses Telnet."
     },
     "misconceptions": ["M-LOGIN-LOCAL-NO-USER"],
     "status": "review"

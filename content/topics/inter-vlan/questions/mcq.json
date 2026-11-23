@@ -49,21 +49,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Switchport commands exist only on switches, not on router interfaces.",
-        "tr": "Switchport komutları sadece switch'lerde vardır, router interface'lerinde yok."
+        "en": "Switchport commands exist only on switches, not on router interfaces."
       },
       "c": {
-        "en": "That sets a 3560 trunk's encapsulation; it does not exist on a router.",
-        "tr": "Bu 3560 trunk'ının encapsulation'ını ayarlar; router'da yoktur."
+        "en": "That sets a 3560 trunk's encapsulation; it does not exist on a router."
       },
       "d": {
-        "en": "'vlan' creates a VLAN on a switch; a router has no VLAN database.",
-        "tr": "'vlan' switch'te VLAN oluşturur; router'ın VLAN veritabanı yoktur."
+        "en": "'vlan' creates a VLAN on a switch; a router has no VLAN database."
       }
     },
     "explanation": {
-      "en": "'encapsulation dot1q <vlan>' ties the subinterface to that VLAN's 802.1Q tag. Verify with 'show vlans' on the router.",
-      "tr": "'encapsulation dot1q <vlan>' subinterface'i o VLAN'ın 802.1Q tag'ine bağlar. Router'da 'show vlans' ile doğrula."
+      "en": "'encapsulation dot1q <vlan>' ties the subinterface to that VLAN's 802.1Q tag. Verify with 'show vlans' on the router."
     },
     "status": "review"
   },
@@ -104,21 +100,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "A shut parent keeps the subinterface down, but the address is still accepted.",
-        "tr": "Shut olan parent subinterface'i down tutar ama adres yine de kabul edilir."
+        "en": "A shut parent keeps the subinterface down, but the address is still accepted."
       },
       "c": {
-        "en": "A subinterface takes a normal subnet mask, the gateway's subnet.",
-        "tr": "Subinterface normal bir subnet mask alır, gateway'in subnet'ini."
+        "en": "A subinterface takes a normal subnet mask, the gateway's subnet."
       },
       "d": {
-        "en": "Routers route by default; 'ip routing' matters on multilayer switches.",
-        "tr": "Router'lar default olarak route eder; 'ip routing' multilayer switch'lerde önemlidir."
+        "en": "Routers route by default; 'ip routing' matters on multilayer switches."
       }
     },
     "explanation": {
-      "en": "IOS accepts an IP address on a LAN subinterface only after 'encapsulation dot1q' has tied it to a VLAN. Set the encapsulation first, then the address.",
-      "tr": "IOS bir LAN subinterface'ine IP adresini ancak 'encapsulation dot1q' onu bir VLAN'a bağladıktan sonra kabul eder. Önce encapsulation'ı, sonra adresi ayarla."
+      "en": "IOS accepts an IP address on a LAN subinterface only after 'encapsulation dot1q' has tied it to a VLAN. Set the encapsulation first, then the address."
     },
     "misconceptions": ["M-SUBIF-IP-BEFORE-ENCAP"],
     "status": "review"
@@ -160,25 +152,20 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The SVIs are already up/up, so they are not shut.",
-        "tr": "SVI'lar zaten up/up, yani shut değiller."
+        "en": "The SVIs are already up/up, so they are not shut."
       },
       "c": {
-        "en": "'encapsulation dot1q' is for router subinterfaces, not SVIs.",
-        "tr": "'encapsulation dot1q' router subinterface'leri içindir, SVI'lar için değil."
+        "en": "'encapsulation dot1q' is for router subinterfaces, not SVIs."
       },
       "d": {
-        "en": "Trunks carry VLANs between switches; they do not route between them.",
-        "tr": "Trunk'lar VLAN'ları switch'ler arasında taşır; aralarında route etmez."
+        "en": "Trunks carry VLANs between switches; they do not route between them."
       }
     },
     "hint": {
-      "en": "Each host reaches its gateway, so layer 2 works; think about what moves packets between the SVIs.",
-      "tr": "Her host gateway'ine ulaşıyor, yani layer 2 çalışıyor; SVI'lar arasında paketleri neyin taşıdığını düşün."
+      "en": "Each host reaches its gateway, so layer 2 works; think about what moves packets between the SVIs."
     },
     "explanation": {
-      "en": "A multilayer switch does not route until 'ip routing' is on, even with working SVIs. After it, 'show ip route' lists a connected route for each VLAN.",
-      "tr": "Multilayer switch, SVI'lar çalışsa bile 'ip routing' açılana kadar routing yapmaz. Ondan sonra 'show ip route' her VLAN için bir connected route listeler."
+      "en": "A multilayer switch does not route until 'ip routing' is on, even with working SVIs. After it, 'show ip route' lists a connected route for each VLAN."
     },
     "misconceptions": ["M-IP-ROUTING-MISSING"],
     "status": "review"
@@ -282,21 +269,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "An access port carries one VLAN untagged, so VLAN 20 would never reach R1.",
-        "tr": "Access port tek bir VLAN'ı tag'siz taşır, bu yüzden VLAN 20 R1'e hiç ulaşmaz."
+        "en": "An access port carries one VLAN untagged, so VLAN 20 would never reach R1."
       },
       "c": {
-        "en": "A 2960 has no routed ports, and R1 needs tagged frames from both VLANs.",
-        "tr": "2960'ın routed port'u yoktur, R1'in de iki VLAN'dan tag'li frame alması gerekir."
+        "en": "A 2960 has no routed ports, and R1 needs tagged frames from both VLANs."
       },
       "d": {
-        "en": "VLAN 1 is neither of the routed VLANs, and an access port carries no tags.",
-        "tr": "VLAN 1 route edilen VLAN'lardan hiçbiri değil, access port da tag taşımaz."
+        "en": "VLAN 1 is neither of the routed VLANs, and an access port carries no tags."
       }
     },
     "explanation": {
-      "en": "R1's subinterfaces expect 802.1Q-tagged frames, so the switch side must be a trunk allowing both VLANs. Verify with 'show interfaces trunk' on SW1.",
-      "tr": "R1'in subinterface'leri 802.1Q tag'li frame'ler bekler, bu yüzden switch tarafı iki VLAN'a da izin veren bir trunk olmalıdır. SW1'de 'show interfaces trunk' ile doğrula."
+      "en": "R1's subinterfaces expect 802.1Q-tagged frames, so the switch side must be a trunk allowing both VLANs. Verify with 'show interfaces trunk' on SW1."
     },
     "status": "review"
   },
@@ -337,21 +320,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Only 'shutdown' disables a port.",
-        "tr": "Bir port'u sadece 'shutdown' kapatır."
+        "en": "Only 'shutdown' disables a port."
       },
       "c": {
-        "en": "It stops being a layer 2 port at all; it becomes a routed port.",
-        "tr": "Layer 2 port olmaktan tamamen çıkar; routed port olur."
+        "en": "It stops being a layer 2 port at all; it becomes a routed port."
       },
       "d": {
-        "en": "That is 'switchport nonegotiate'.",
-        "tr": "Bu 'switchport nonegotiate'."
+        "en": "That is 'switchport nonegotiate'."
       }
     },
     "explanation": {
-      "en": "'no switchport' turns a multilayer switch port into a routed port, used for example as an uplink to a router. Check with 'show ip interface brief' after adding the address.",
-      "tr": "'no switchport' multilayer switch portunu routed porta çevirir; örneğin bir router'a uplink olarak kullanılır. Adresi ekledikten sonra 'show ip interface brief' ile kontrol et."
+      "en": "'no switchport' turns a multilayer switch port into a routed port, used for example as an uplink to a router. Check with 'show ip interface brief' after adding the address."
     },
     "status": "review"
   },
@@ -392,21 +371,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "That is VLAN 10's gateway, in a different subnet from PC2.",
-        "tr": "Bu VLAN 10'un gateway'i, PC2'den farklı bir subnet'te."
+        "en": "That is VLAN 10's gateway, in a different subnet from PC2."
       },
       "c": {
-        "en": "In router-on-a-stick the physical interface usually has no IP; the subinterfaces do.",
-        "tr": "Router-on-a-stick'te fiziksel interface'in genelde IP'si yoktur; subinterface'lerin vardır."
+        "en": "In router-on-a-stick the physical interface usually has no IP; the subinterfaces do."
       },
       "d": {
-        "en": "A layer 2 switch's management address does not route traffic.",
-        "tr": "Layer 2 switch'in management adresi trafik route etmez."
+        "en": "A layer 2 switch's management address does not route traffic."
       }
     },
     "explanation": {
-      "en": "A host's gateway must be in its own subnet: the subinterface for its VLAN. 'show ip interface brief' on R1 lists each subinterface's address.",
-      "tr": "Bir host'un gateway'i kendi subnet'inde olmalıdır: kendi VLAN'ının subinterface'i. R1'de 'show ip interface brief' her subinterface'in adresini listeler."
+      "en": "A host's gateway must be in its own subnet: the subinterface for its VLAN. 'show ip interface brief' on R1 lists each subinterface's address."
     },
     "status": "review"
   },

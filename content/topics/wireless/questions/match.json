@@ -38,8 +38,7 @@
       }
     ],
     "explanation": {
-      "en": "BSS = one AP and its clients; ESS = several BSSs for roaming; IBSS = ad hoc.",
-      "tr": "BSS = bir AP ve client'ları; ESS = roaming için birden fazla BSS; IBSS = ad hoc."
+      "en": "BSS = one AP and its clients; ESS = several BSSs for roaming; IBSS = ad hoc."
     },
     "status": "review"
   },
@@ -82,8 +81,7 @@
       }
     ],
     "explanation": {
-      "en": "Each generation replaced a weaker method: WEP → WPA (TKIP) → WPA2 (AES) → WPA3 (SAE).",
-      "tr": "Her nesil daha zayıf bir yöntemin yerini aldı: WEP → WPA (TKIP) → WPA2 (AES) → WPA3 (SAE)."
+      "en": "Each generation replaced a weaker method: WEP → WPA (TKIP) → WPA2 (AES) → WPA3 (SAE)."
     },
     "status": "review"
   },
@@ -122,8 +120,7 @@
       }
     ],
     "explanation": {
-      "en": "The Wi-Fi Alliance names: n = 4, ac = 5, ax = 6.",
-      "tr": "Wi-Fi Alliance isimleri: n = 4, ac = 5, ax = 6."
+      "en": "The Wi-Fi Alliance names: n = 4, ac = 5, ax = 6."
     },
     "status": "review"
   }

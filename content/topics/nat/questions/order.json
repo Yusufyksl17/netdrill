@@ -37,8 +37,7 @@
     "blockOrder": "any",
     "distractors": ["ip nat inside source static 192.168.1.0 g0/1"],
     "explanation": {
-      "en": "Each interface gets its role; the translation rule is a global command.",
-      "tr": "Her interface rolünü alır; çeviri kuralı global bir komuttur."
+      "en": "Each interface gets its role; the translation rule is a global command."
     },
     "status": "review"
   },
@@ -90,8 +89,7 @@
     "blocks": [[0], [1, 2], [3, 4]],
     "blockOrder": "any",
     "explanation": {
-      "en": "The mapping is global; the interface roles go under each interface.",
-      "tr": "Eşleme global'dir; interface rolleri her interface'in altına girer."
+      "en": "The mapping is global; the interface roles go under each interface."
     },
     "status": "review"
   }

@@ -39,8 +39,7 @@
     ],
     "extraRight": ["Broadcast"],
     "explanation": {
-      "en": "2/3 = global, FE80 = link-local, FC/FD = unique local, FF = multicast.",
-      "tr": "2/3 = global, FE80 = link-local, FC/FD = unique local, FF = multicast."
+      "en": "2/3 = global, FE80 = link-local, FC/FD = unique local, FF = multicast."
     },
     "status": "review"
   },
@@ -84,8 +83,7 @@
     ],
     "extraRight": ["Turn on IPv6 routing"],
     "explanation": {
-      "en": "Static, EUI-64, manual link-local and SLAAC.",
-      "tr": "Static, EUI-64, elle link-local ve SLAAC."
+      "en": "Static, EUI-64, manual link-local and SLAAC."
     },
     "status": "review"
   }

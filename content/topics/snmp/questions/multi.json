@@ -40,8 +40,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "Traps and Informs are alerts from the agent; Get, Set and GetBulk are requests from the manager.",
-      "tr": "Trap ve Inform'lar agent'tan gelen uyarılardır; Get, Set ve GetBulk manager'dan gelen isteklerdir."
+      "en": "Traps and Informs are alerts from the agent; Get, Set and GetBulk are requests from the manager."
     },
     "status": "review"
   },
@@ -86,8 +85,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "v2c keeps v1's plain-text communities and adds GetBulk and Inform. Users, authentication and encryption are v3.",
-      "tr": "v2c, v1'in açık metin community'lerini korur, GetBulk ve Inform ekler. User'lar, authentication ve şifreleme v3'tedir."
+      "en": "v2c keeps v1's plain-text communities and adds GetBulk and Inform. Users, authentication and encryption are v3."
     },
     "status": "review"
   }

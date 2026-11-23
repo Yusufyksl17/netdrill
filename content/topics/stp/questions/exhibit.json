@@ -113,12 +113,10 @@
       }
     ],
     "hint": {
-      "en": "Compare the Root ID with the Bridge ID, then read the Role and Sts columns.",
-      "tr": "Root ID'yi Bridge ID ile karşılaştır, sonra Role ve Sts sütunlarını oku."
+      "en": "Compare the Root ID with the Bridge ID, then read the Role and Sts columns."
     },
     "explanation": {
-      "en": "SW2 is not the root: the Root ID differs from its Bridge ID and lists a root port (Gi0/1, cost 4). Gi0/2 is an alternate port in the discarding (BLK) state. The root's priority 24586 is 24576 + VLAN 10, the value set by \"root primary\".",
-      "tr": "SW2 root değil: Root ID, Bridge ID'sinden farklı ve bir root port listeliyor (Gi0/1, cost 4). Gi0/2 discarding (BLK) durumunda bir alternate porttur. Root'un priority'si 24586 = 24576 + VLAN 10; bu, \"root primary\"nin ayarladığı değerdir."
+      "en": "SW2 is not the root: the Root ID differs from its Bridge ID and lists a root port (Gi0/1, cost 4). Gi0/2 is an alternate port in the discarding (BLK) state. The root's priority 24586 is 24576 + VLAN 10, the value set by \"root primary\"."
     },
     "misconceptions": ["M-ROOT-PORT-VS-ROOT-BRIDGE"],
     "status": "review"
@@ -258,12 +256,10 @@
       }
     ],
     "hint": {
-      "en": "Read the Reason column, then the global defaults in the summary.",
-      "tr": "Reason sütununu, sonra özetteki global default'ları oku."
+      "en": "Read the Reason column, then the global defaults in the summary."
     },
     "explanation": {
-      "en": "With PortFast and BPDU Guard on by default, the BPDU from the small switch err-disabled Fa0/9. After removing the switch, bounce the port with shutdown / no shutdown (no errdisable recovery is configured). SW1 is the root for VLANs 10 and 20 and runs rapid-pvst.",
-      "tr": "PortFast ve BPDU Guard varsayılan olarak açıkken küçük switch'ten gelen BPDU Fa0/9'u err-disable yaptı. Switch'i çıkardıktan sonra portu shutdown / no shutdown ile kapatıp aç (errdisable recovery ayarlı değil). SW1, VLAN 10 ve 20 için root'tur ve rapid-pvst çalıştırır."
+      "en": "With PortFast and BPDU Guard on by default, the BPDU from the small switch err-disabled Fa0/9. After removing the switch, bounce the port with shutdown / no shutdown (no errdisable recovery is configured). SW1 is the root for VLANs 10 and 20 and runs rapid-pvst."
     },
     "misconceptions": ["M-ERRDISABLE-RECOVERY"],
     "status": "review"

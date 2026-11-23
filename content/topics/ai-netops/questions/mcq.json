@@ -39,8 +39,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Language models can invent commands (hallucinate). Asking the same AI again is not a check; a lab or the documentation is.",
-      "tr": "Dil modelleri komut uydurabilir (hallucination). Aynı AI'a tekrar sormak bir kontrol değildir; lab veya dokümantasyon kontroldür."
+      "en": "Language models can invent commands (hallucinate). Asking the same AI again is not a check; a lab or the documentation is."
     },
     "status": "review"
   },
@@ -84,8 +83,7 @@
     ],
     "correct": ["b"],
     "explanation": {
-      "en": "A hallucination is output that sounds right but is false, such as a command that does not exist.",
-      "tr": "Hallucination doğru gibi duran ama yanlış olan çıktıdır, örneğin var olmayan bir komut."
+      "en": "A hallucination is output that sounds right but is false, such as a command that does not exist."
     },
     "status": "review"
   },
@@ -129,8 +127,7 @@
     ],
     "correct": ["c"],
     "explanation": {
-      "en": "An agent can run tools (show commands, API calls), read the results and decide the next step on its own.",
-      "tr": "Bir agent araçları çalıştırabilir (show komutları, API çağrıları), sonuçları okuyabilir ve sonraki adıma kendisi karar verebilir."
+      "en": "An agent can run tools (show commands, API calls), read the results and decide the next step on its own."
     },
     "status": "review"
   },
@@ -174,8 +171,7 @@
     ],
     "correct": ["d"],
     "explanation": {
-      "en": "Least privilege, logging and a human approving changes keep an agent's mistakes small.",
-      "tr": "Least privilege, logging ve değişiklikleri onaylayan bir insan, agent'ın hatalarını küçük tutar."
+      "en": "Least privilege, logging and a human approving changes keep an agent's mistakes small."
     },
     "status": "review"
   },
@@ -219,8 +215,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "A good prompt gives context (OSPF, IOS XE, EXSTART), a clear task and the format wanted.",
-      "tr": "İyi bir prompt bağlam (OSPF, IOS XE, EXSTART), net bir görev ve istenen formatı verir."
+      "en": "A good prompt gives context (OSPF, IOS XE, EXSTART), a clear task and the format wanted."
     },
     "status": "review"
   },
@@ -264,8 +259,7 @@
     ],
     "correct": ["b"],
     "explanation": {
-      "en": "Context lets the model narrow the answer; secrets never belong in a prompt.",
-      "tr": "Bağlam modelin cevabı daraltmasını sağlar; secret'lar asla prompt'a girmez."
+      "en": "Context lets the model narrow the answer; secrets never belong in a prompt."
     },
     "status": "review"
   },
@@ -309,8 +303,7 @@
     ],
     "correct": ["c"],
     "explanation": {
-      "en": "Configs contain secrets (enable secret, SNMP communities, keys). Remove or replace them, or use an approved private model.",
-      "tr": "Config'lerde secret'lar vardır (enable secret, SNMP community'leri, key'ler). Onları sil veya değiştir, ya da onaylı private bir model kullan."
+      "en": "Configs contain secrets (enable secret, SNMP communities, keys). Remove or replace them, or use an approved private model."
     },
     "status": "review"
   },
@@ -354,8 +347,7 @@
     ],
     "correct": ["d"],
     "explanation": {
-      "en": "Learning a baseline and flagging what does not fit it is anomaly detection.",
-      "tr": "Bir baseline öğrenip ona uymayanı işaretlemek anomaly detection'dır."
+      "en": "Learning a baseline and flagging what does not fit it is anomaly detection."
     },
     "status": "review"
   }

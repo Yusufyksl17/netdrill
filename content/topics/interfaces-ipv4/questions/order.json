@@ -51,8 +51,7 @@
     ],
     "distractors": ["ip address {ip}/30", "show interfaces status"],
     "explanation": {
-      "en": "Select the interface, address it, and enable it: router interfaces are shut by default. 'show ip interface brief' should then show G0/0 up/up with {ip}.",
-      "tr": "Interface'i seç, adres ver ve aç: router interface'leri varsayılan olarak kapalıdır. 'show ip interface brief' sonra G0/0'ı {ip} ile up/up göstermeli."
+      "en": "Select the interface, address it, and enable it: router interfaces are shut by default. 'show ip interface brief' should then show G0/0 up/up with {ip}."
     },
     "misconceptions": ["M-NOSHUT"],
     "status": "review"
@@ -89,8 +88,7 @@
     "lines": ["interface range f0/{first} - 24", "description UNUSED", "shutdown"],
     "distractors": ["interface f0/{first} - 24", "no shutdown"],
     "explanation": {
-      "en": "Without the 'range' keyword IOS expects a single interface. In range mode each command applies to every port; 'show interfaces status' then lists them as disabled.",
-      "tr": "'range' anahtar kelimesi olmadan IOS tek bir interface bekler. Range modunda her komut her porta uygulanır; 'show interfaces status' sonra onları disabled olarak listeler."
+      "en": "Without the 'range' keyword IOS expects a single interface. In range mode each command applies to every port; 'show interfaces status' then lists them as disabled."
     },
     "status": "review"
   },
@@ -119,8 +117,7 @@
     "lines": ["interface g0/2", "speed 100", "duplex full", "do show interfaces g0/2"],
     "distractors": ["duplex 100", "show interfaces g0/2"],
     "explanation": {
-      "en": "When one end is fixed, fix the other end to the same speed and duplex to avoid a duplex mismatch. 'do' runs the show command without leaving configuration mode.",
-      "tr": "Bir uç sabitlenmişse, duplex mismatch'ten kaçınmak için diğer ucu da aynı speed ve duplex'e sabitle. 'do' show komutunu konfigürasyon modundan çıkmadan çalıştırır."
+      "en": "When one end is fixed, fix the other end to the same speed and duplex to avoid a duplex mismatch. 'do' runs the show command without leaving configuration mode."
     },
     "misconceptions": ["M-DUPLEX-MISMATCH", "M-SHOW-IN-CONFIG"],
     "status": "review"

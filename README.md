@@ -116,8 +116,8 @@ confirmed in Packet Tracer are listed in [docs/VERIFY.md](docs/VERIFY.md).
 
 Phases 0–8 (engine, content system, practice, spaced repetition, diagnose, accounts, labs, v1.0)
 are done; see [docs/PROGRESS.md](docs/PROGRESS.md). Next: step-by-step animations of protocol
-behaviour (starting with the OSPF DR/BDR election), show outputs generated from labs, Turkish
-explanations and subnetting drills. Design choices and deviations from the spec are in
+behaviour (starting with the OSPF DR/BDR election), show outputs generated from labs and subnetting
+drills. The app is English only. Design choices and deviations from the spec are in
 [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Licences

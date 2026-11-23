@@ -49,8 +49,7 @@
       }
     },
     "explanation": {
-      "en": "interface vlan 1 is the management SVI; it is shut by default, so the 'no shutdown' command is needed. Verify with show ip interface brief.",
-      "tr": "interface vlan 1 yönetim SVI'ıdır; varsayılan olarak kapalıdır, bu yüzden 'no shutdown' komutu gerekir. show ip interface brief ile doğrula."
+      "en": "interface vlan 1 is the management SVI; it is shut by default, so the 'no shutdown' command is needed. Verify with show ip interface brief."
     },
     "misconceptions": ["M-SVI-DOWN"],
     "status": "review"
@@ -96,8 +95,7 @@
       }
     },
     "explanation": {
-      "en": "An L2 switch uses ip default-gateway for its own traffic; ip route needs routing, which a 2960 does not have. Verify with show running-config | include default-gateway.",
-      "tr": "L2 switch kendi trafiği için ip default-gateway kullanır; ip route routing ister, 2960'ta ise routing yoktur. show running-config | include default-gateway ile doğrula."
+      "en": "An L2 switch uses ip default-gateway for its own traffic; ip route needs routing, which a 2960 does not have. Verify with show running-config | include default-gateway."
     },
     "status": "review"
   },
@@ -235,8 +233,7 @@
       }
     },
     "explanation": {
-      "en": "The vlan keyword limits the table to one VLAN; interface would limit it to one port.",
-      "tr": "vlan anahtar kelimesi tabloyu bir VLAN ile sınırlar; interface ise tek bir port ile sınırlardı."
+      "en": "The vlan keyword limits the table to one VLAN; interface would limit it to one port."
     },
     "status": "review"
   }

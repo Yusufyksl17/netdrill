@@ -35,8 +35,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Storm control limits broadcast, multicast and unknown unicast traffic on a port, for example during a loop.",
-      "tr": "Storm control bir port'taki broadcast, multicast ve unknown unicast trafiği sınırlar, örneğin bir loop sırasında."
+      "en": "Storm control limits broadcast, multicast and unknown unicast traffic on a port, for example during a loop."
     },
     "status": "review"
   },
@@ -76,8 +75,7 @@
     ],
     "correct": ["b"],
     "explanation": {
-      "en": "By default the excess traffic of that type is dropped; an action can shut the port down or send a trap instead.",
-      "tr": "Default olarak o tipteki fazla trafik düşürülür; bir action bunun yerine port'u kapatabilir veya trap gönderebilir."
+      "en": "By default the excess traffic of that type is dropped; an action can shut the port down or send a trap instead."
     },
     "status": "review"
   },
@@ -117,8 +115,7 @@
     ],
     "correct": ["c"],
     "explanation": {
-      "en": "RA guard drops Router Advertisements on host ports, so hosts only learn real routers.",
-      "tr": "RA guard host port'larındaki Router Advertisement'ları düşürür, böylece host'lar sadece gerçek router'ları öğrenir."
+      "en": "RA guard drops Router Advertisements on host ports, so hosts only learn real routers."
     },
     "status": "review"
   },
@@ -158,8 +155,7 @@
     ],
     "correct": ["d"],
     "explanation": {
-      "en": "Router-facing ports must still carry RAs; host ports should never send them.",
-      "tr": "Router'a bakan port'lar RA taşımaya devam etmeli; host port'ları asla RA göndermemeli."
+      "en": "Router-facing ports must still carry RAs; host ports should never send them."
     },
     "status": "review"
   },

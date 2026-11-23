@@ -8,29 +8,25 @@
     "example": "snmp-server community N3tM0n ro",
     "title": "Create an SNMP community",
     "purpose": {
-      "en": "Lets SNMPv1/v2c managers that know the community string read (ro) or also change (rw) the device's data.",
-      "tr": "Community string'i bilen SNMPv1/v2c manager'larının cihazın verilerini okumasına (ro) veya değiştirmesine de (rw) izin verir."
+      "en": "Lets SNMPv1/v2c managers that know the community string read (ro) or also change (rw) the device's data."
     },
     "anatomy": [
       {
         "token": "N3tM0n",
         "meaning": {
-          "en": "Community string: works like a password, sent in clear text",
-          "tr": "Community string: şifre gibi çalışır, düz metin gönderilir"
+          "en": "Community string: works like a password, sent in clear text"
         }
       },
       {
         "token": "ro",
         "meaning": {
-          "en": "Read-only; rw also allows Set",
-          "tr": "Sadece okuma; rw Set'e de izin verir"
+          "en": "Read-only; rw also allows Set"
         }
       },
       {
         "token": "[acl]",
         "meaning": {
-          "en": "Standard ACL of managers allowed to use it",
-          "tr": "Kullanmasına izin verilen manager'ların standard ACL'i"
+          "en": "Standard ACL of managers allowed to use it"
         }
       }
     ],
@@ -51,8 +47,7 @@
     "example": "snmp-server location Istanbul-HQ",
     "title": "Set the SNMP location and contact",
     "purpose": {
-      "en": "Fills in where the device is and who looks after it, which the manager reads as sysLocation and sysContact.",
-      "tr": "Cihazın nerede olduğunu ve kimin ilgilendiğini doldurur; manager bunları sysLocation ve sysContact olarak okur."
+      "en": "Fills in where the device is and who looks after it, which the manager reads as sysLocation and sysContact."
     },
     "verifyWith": ["snmp.show-snmp"],
     "examRefs": [
@@ -71,8 +66,7 @@
     "example": "snmp-server host 10.0.0.5 version 2c N3tM0n",
     "title": "Send SNMP traps to a manager",
     "purpose": {
-      "en": "Names the manager that receives the device's traps, with the SNMP version and community to use.",
-      "tr": "Cihazın trap'lerini alan manager'ı, kullanılacak SNMP sürümü ve community ile belirtir."
+      "en": "Names the manager that receives the device's traps, with the SNMP version and community to use."
     },
     "verifyWith": ["snmp.show-snmp"],
     "examRefs": [
@@ -91,8 +85,7 @@
     "example": "snmp-server enable traps",
     "title": "Turn SNMP traps on",
     "purpose": {
-      "en": "Makes the device send traps (unrequested alerts) to the managers configured with snmp-server host.",
-      "tr": "Cihazın snmp-server host ile ayarlanan manager'lara trap (istenmemiş uyarı) göndermesini sağlar."
+      "en": "Makes the device send traps (unrequested alerts) to the managers configured with snmp-server host."
     },
     "verifyWith": ["snmp.show-snmp"],
     "examRefs": [
@@ -111,12 +104,10 @@
     "example": "show snmp",
     "title": "Show SNMP status and counters",
     "purpose": {
-      "en": "Shows the location and contact, and counters of the SNMP packets received and sent.",
-      "tr": "Location ve contact'ı ve alınan ve gönderilen SNMP paketlerinin sayaçlarını gösterir."
+      "en": "Shows the location and contact, and counters of the SNMP packets received and sent."
     },
     "lookFor": {
-      "en": "\"Chassis:\", \"Contact:\", \"Location:\", then input/output counters (Get-request PDUs, Trap PDUs …). \"%SNMP agent not enabled\" when no community is set.",
-      "tr": "\"Chassis:\", \"Contact:\", \"Location:\", sonra input/output sayaçları (Get-request PDUs, Trap PDUs …). Community ayarlı değilse \"%SNMP agent not enabled\"."
+      "en": "\"Chassis:\", \"Contact:\", \"Location:\", then input/output counters (Get-request PDUs, Trap PDUs …). \"%SNMP agent not enabled\" when no community is set."
     },
     "examRefs": [
       {
@@ -131,8 +122,7 @@
     "kind": "fact",
     "title": "SNMP ports",
     "purpose": {
-      "en": "The agent on the device listens on UDP 161 for Get and Set; the manager listens on UDP 162 for Traps and Informs.",
-      "tr": "Cihazdaki agent Get ve Set için UDP 161'i dinler; manager Trap ve Inform için UDP 162'yi dinler."
+      "en": "The agent on the device listens on UDP 161 for Get and Set; the manager listens on UDP 162 for Traps and Informs."
     },
     "examRefs": [
       {
@@ -147,8 +137,7 @@
     "kind": "fact",
     "title": "SNMP messages",
     "purpose": {
-      "en": "Get, GetNext and GetBulk read values; Set changes one; Trap is an unrequested alert with no acknowledgment; Inform is an alert the manager acknowledges; Response answers a request.",
-      "tr": "Get, GetNext ve GetBulk değer okur; Set bir değeri değiştirir; Trap onay (acknowledgment) beklemeyen istenmemiş bir uyarıdır; Inform manager'ın onayladığı bir uyarıdır; Response bir isteğe cevaptır."
+      "en": "Get, GetNext and GetBulk read values; Set changes one; Trap is an unrequested alert with no acknowledgment; Inform is an alert the manager acknowledges; Response answers a request."
     },
     "examRefs": [
       {
@@ -163,8 +152,7 @@
     "kind": "fact",
     "title": "MIB and OID",
     "purpose": {
-      "en": "The MIB is the structured set of variables a device offers; each variable has an OID, a numbered path in the MIB tree, e.g. 1.3.6.1.2.1.1.5 = sysName.",
-      "tr": "MIB, bir cihazın sunduğu yapılandırılmış değişkenler kümesidir; her değişkenin bir OID'i vardır, MIB ağacında numaralı bir yol, örn. 1.3.6.1.2.1.1.5 = sysName."
+      "en": "The MIB is the structured set of variables a device offers; each variable has an OID, a numbered path in the MIB tree, e.g. 1.3.6.1.2.1.1.5 = sysName."
     },
     "examRefs": [
       {
@@ -179,8 +167,7 @@
     "kind": "fact",
     "title": "SNMP versions",
     "purpose": {
-      "en": "v1 and v2c use community strings sent in clear text (v2c adds GetBulk and Inform). v3 adds users with authentication and encryption: noAuthNoPriv, authNoPriv, authPriv.",
-      "tr": "v1 ve v2c düz metin gönderilen community string'ler kullanır (v2c GetBulk ve Inform ekler). v3 authentication ve encryption'lı kullanıcılar ekler: noAuthNoPriv, authNoPriv, authPriv."
+      "en": "v1 and v2c use community strings sent in clear text (v2c adds GetBulk and Inform). v3 adds users with authentication and encryption: noAuthNoPriv, authNoPriv, authPriv."
     },
     "examRefs": [
       {
@@ -195,8 +182,7 @@
     "kind": "fact",
     "title": "Manager and agent",
     "purpose": {
-      "en": "The NMS (manager) polls devices and receives alerts; the agent runs on each managed device and answers with values from its MIB.",
-      "tr": "NMS (manager) cihazları sorgular ve uyarıları alır; agent her yönetilen cihazda çalışır ve MIB'indeki değerlerle cevap verir."
+      "en": "The NMS (manager) polls devices and receives alerts; the agent runs on each managed device and answers with values from its MIB."
     },
     "examRefs": [
       {

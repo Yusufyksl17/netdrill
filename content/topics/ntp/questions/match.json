@@ -35,8 +35,7 @@
     ],
     "extraRight": ["Set the clock by hand"],
     "explanation": {
-      "en": "server = client of; master = authoritative source; peer = symmetric; update-calendar = keep the hardware clock right.",
-      "tr": "server = şunun client'ı; master = yetkili kaynak; peer = simetrik; update-calendar = hardware clock'u doğru tut."
+      "en": "server = client of; master = authoritative source; peer = symmetric; update-calendar = keep the hardware clock right."
     },
     "status": "review"
   },
@@ -72,8 +71,7 @@
     ],
     "extraRight": ["Which hosts got an address from DHCP?"],
     "explanation": {
-      "en": "associations lists servers (the * is the selected one), status is the summary, show clock the time itself.",
-      "tr": "associations server'ları listeler (* seçilen olandır), status özettir, show clock zamanın kendisi."
+      "en": "associations lists servers (the * is the selected one), status is the summary, show clock the time itself."
     },
     "status": "review"
   }

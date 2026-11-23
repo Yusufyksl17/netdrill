@@ -36,21 +36,17 @@
     "correct": ["b"],
     "optionFeedback": {
       "a": {
-        "en": "90 is internal EIGRP.",
-        "tr": "90 internal EIGRP'dir."
+        "en": "90 is internal EIGRP."
       },
       "c": {
-        "en": "120 is RIP.",
-        "tr": "120 RIP'tir."
+        "en": "120 is RIP."
       },
       "d": {
-        "en": "1 is a static route.",
-        "tr": "1 static route'tur."
+        "en": "1 is a static route."
       }
     },
     "explanation": {
-      "en": "OSPF's default AD is 110. Connected is 0, static 1, internal EIGRP 90, RIP 120.",
-      "tr": "OSPF'in default AD'si 110'dur. Connected 0, static 1, internal EIGRP 90, RIP 120."
+      "en": "OSPF's default AD is 110. Connected is 0, static 1, internal EIGRP 90, RIP 120."
     },
     "status": "review"
   },
@@ -91,21 +87,17 @@
     "correct": ["b"],
     "optionFeedback": {
       "a": {
-        "en": "There is no plain E code for EIGRP; EX means external EIGRP.",
-        "tr": "EIGRP için düz E kodu yok; EX external EIGRP demektir."
+        "en": "There is no plain E code for EIGRP; EX means external EIGRP."
       },
       "c": {
-        "en": "O is OSPF.",
-        "tr": "O OSPF'tir."
+        "en": "O is OSPF."
       },
       "d": {
-        "en": "R is RIP.",
-        "tr": "R RIP'tir."
+        "en": "R is RIP."
       }
     },
     "explanation": {
-      "en": "EIGRP routes use D (for DUAL, the algorithm EIGRP runs). There is no plain E code for EIGRP; O is OSPF and R is RIP.",
-      "tr": "EIGRP route'ları D kullanır (EIGRP'nin çalıştırdığı algoritma DUAL'dan). EIGRP için düz E kodu yoktur; O OSPF, R RIP'tir."
+      "en": "EIGRP routes use D (for DUAL, the algorithm EIGRP runs). There is no plain E code for EIGRP; O is OSPF and R is RIP."
     },
     "status": "review"
   },
@@ -146,17 +138,14 @@
     "correct": ["a"],
     "optionFeedback": {
       "c": {
-        "en": "Metrics of different protocols are not comparable; AD decides.",
-        "tr": "Farklı protokollerin metric'leri karşılaştırılamaz; AD karar verir."
+        "en": "Metrics of different protocols are not comparable; AD decides."
       },
       "d": {
-        "en": "Only one source wins for the same prefix.",
-        "tr": "Aynı prefix için sadece tek bir kaynak kazanır."
+        "en": "Only one source wins for the same prefix."
       }
     },
     "explanation": {
-      "en": "Both routes have the same prefix length, so administrative distance decides: OSPF (110) beats RIP (120). Metrics of different protocols are never compared.",
-      "tr": "İki route'un prefix uzunluğu aynı, bu yüzden administrative distance karar verir: OSPF (110) RIP'i (120) yener. Farklı protokollerin metric'leri hiç karşılaştırılmaz."
+      "en": "Both routes have the same prefix length, so administrative distance decides: OSPF (110) beats RIP (120). Metrics of different protocols are never compared."
     },
     "status": "review"
   }

@@ -5,8 +5,7 @@
     "kind": "fact",
     "title": "Traditional and controller-based management",
     "purpose": {
-      "en": "Traditional management configures each device by hand over the CLI, box by box. Controller-based networking uses a central controller, such as Cisco Catalyst Center (formerly DNA Center), that turns the intent you give it into configuration for many devices at once. Automation reduces typing errors and keeps devices consistent.",
-      "tr": "Geleneksel yönetimde her cihaz tek tek CLI üzerinden elle ayarlanır (box by box). Controller-based networking, Cisco Catalyst Center (eski adı DNA Center) gibi merkezi bir controller kullanır; controller verdiğin niyeti (intent) aynı anda birçok cihaz için konfigürasyona çevirir. Otomasyon yazım hatalarını azaltır ve cihazları tutarlı tutar."
+      "en": "Traditional management configures each device by hand over the CLI, box by box. Controller-based networking uses a central controller, such as Cisco Catalyst Center (formerly DNA Center), that turns the intent you give it into configuration for many devices at once. Automation reduces typing errors and keeps devices consistent."
     },
     "examRefs": [
       {
@@ -49,8 +48,7 @@
     "kind": "fact",
     "title": "Data, control and management planes",
     "purpose": {
-      "en": "The data plane forwards packets and frames. The control plane builds the tables used for forwarding (routing protocols, STP, ARP). The management plane is how admins reach and manage the device (SSH, SNMP, syslog). SDN moves much of the control plane to a central controller.",
-      "tr": "Data plane paketleri ve frame'leri iletir. Control plane iletim için kullanılan tabloları oluşturur (routing protokolleri, STP, ARP). Management plane yöneticilerin cihaza ulaşıp onu yönettiği kısımdır (SSH, SNMP, syslog). SDN control plane'in büyük kısmını merkezi bir controller'a taşır."
+      "en": "The data plane forwards packets and frames. The control plane builds the tables used for forwarding (routing protocols, STP, ARP). The management plane is how admins reach and manage the device (SSH, SNMP, syslog). SDN moves much of the control plane to a central controller."
     },
     "examRefs": [
       {
@@ -93,8 +91,7 @@
     "kind": "fact",
     "title": "Northbound and southbound APIs",
     "purpose": {
-      "en": "Northbound APIs connect apps and scripts to the controller, usually REST over HTTPS with JSON data. Southbound APIs connect the controller to the network devices, for example NETCONF, RESTCONF, OpenFlow, or SSH to the CLI.",
-      "tr": "Northbound API'ler uygulamaları ve script'leri controller'a bağlar; genelde HTTPS üzerinden REST ve JSON veri. Southbound API'ler controller'ı network cihazlarına bağlar; örneğin NETCONF, RESTCONF, OpenFlow veya CLI'a SSH."
+      "en": "Northbound APIs connect apps and scripts to the controller, usually REST over HTTPS with JSON data. Southbound APIs connect the controller to the network devices, for example NETCONF, RESTCONF, OpenFlow, or SSH to the CLI."
     },
     "examRefs": [
       {
@@ -137,8 +134,7 @@
     "kind": "fact",
     "title": "REST APIs",
     "purpose": {
-      "en": "REST APIs use HTTP methods for CRUD: POST creates, GET reads, PUT replaces, PATCH changes part of a resource, DELETE removes. Common status codes: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 500 Internal Server Error.",
-      "tr": "REST API'ler CRUD için HTTP metodlarını kullanır: POST oluşturur, GET okur, PUT değiştirir (tamamen), PATCH bir kaynağın bir kısmını değiştirir, DELETE siler. Yaygın durum kodları: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 500 Internal Server Error."
+      "en": "REST APIs use HTTP methods for CRUD: POST creates, GET reads, PUT replaces, PATCH changes part of a resource, DELETE removes. Common status codes: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 500 Internal Server Error."
     },
     "examRefs": [
       {
@@ -181,8 +177,7 @@
     "kind": "fact",
     "title": "JSON data",
     "purpose": {
-      "en": "JSON stores data as objects in curly braces, made of \"key\": value pairs separated by commas, and arrays in square brackets. Keys are strings in double quotes; a value is a string, number, true, false, null, an object or an array.",
-      "tr": "JSON veriyi süslü parantez içinde nesneler (object) olarak saklar; nesneler virgülle ayrılmış \"key\": value çiftlerinden oluşur. Diziler (array) köşeli parantez içindedir. Key'ler çift tırnaklı string'lerdir; bir değer string, sayı, true, false, null, bir nesne veya bir dizi olabilir."
+      "en": "JSON stores data as objects in curly braces, made of \"key\": value pairs separated by commas, and arrays in square brackets. Keys are strings in double quotes; a value is a string, number, true, false, null, an object or an array."
     },
     "examRefs": [
       {
@@ -225,8 +220,7 @@
     "kind": "fact",
     "title": "Ansible, Puppet and Chef",
     "purpose": {
-      "en": "Ansible is agentless: it connects to devices over SSH (or an API) and pushes changes. Its playbooks are written in YAML and its inventory lists the devices. Puppet (manifests) and Chef (recipes and cookbooks) normally use an agent on each managed node that pulls its configuration from a server.",
-      "tr": "Ansible agentless'tır: cihazlara SSH (veya bir API) üzerinden bağlanır ve değişiklikleri gönderir (push). Playbook'ları YAML ile yazılır ve inventory cihazları listeler. Puppet (manifest'ler) ve Chef (recipe'ler ve cookbook'lar) normalde her yönetilen cihazda konfigürasyonunu bir server'dan çeken (pull) bir agent kullanır."
+      "en": "Ansible is agentless: it connects to devices over SSH (or an API) and pushes changes. Its playbooks are written in YAML and its inventory lists the devices. Puppet (manifests) and Chef (recipes and cookbooks) normally use an agent on each managed node that pulls its configuration from a server."
     },
     "examRefs": [
       {

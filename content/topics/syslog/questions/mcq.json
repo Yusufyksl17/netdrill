@@ -35,8 +35,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The levels go 0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging.",
-      "tr": "Seviyeler şöyle: 0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging."
+      "en": "The levels go 0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging."
     },
     "status": "review"
   },
@@ -76,8 +75,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Lower numbers are more severe: 0 means the system is unusable.",
-      "tr": "Küçük numaralar daha ciddidir: 0, sistemin kullanılamaz olduğu anlamına gelir."
+      "en": "Lower numbers are more severe: 0 means the system is unusable."
     },
     "status": "review"
   },
@@ -118,13 +116,11 @@
     "correct": ["a"],
     "optionFeedback": {
       "c": {
-        "en": "That is the wrong direction: higher numbers are less severe.",
-        "tr": "Bu ters yön: büyük numaralar daha az ciddidir."
+        "en": "That is the wrong direction: higher numbers are less severe."
       }
     },
     "explanation": {
-      "en": "A level includes itself and everything more severe: warnings (4) sends 0, 1, 2, 3 and 4.",
-      "tr": "Bir seviye kendisini ve daha ciddi olan her şeyi kapsar: warnings (4) 0, 1, 2, 3 ve 4'ü gönderir."
+      "en": "A level includes itself and everything more severe: warnings (4) sends 0, 1, 2, 3 and 4."
     },
     "status": "review"
   },
@@ -164,8 +160,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "The number between the facility and the mnemonic is the severity: 5 = notifications. LINEPROTO is the facility, UPDOWN the mnemonic.",
-      "tr": "Facility ile mnemonic arasındaki numara severity'dir: 5 = notifications. LINEPROTO facility, UPDOWN mnemonic'tir."
+      "en": "The number between the facility and the mnemonic is the severity: 5 = notifications. LINEPROTO is the facility, UPDOWN the mnemonic."
     },
     "status": "review"
   },
@@ -205,8 +200,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Syslog uses UDP 514. 162 is SNMP traps, 69 is TFTP.",
-      "tr": "Syslog UDP 514 kullanır. 162 SNMP trap'leri, 69 TFTP'dir."
+      "en": "Syslog uses UDP 514. 162 is SNMP traps, 69 is TFTP."
     },
     "status": "review"
   },
@@ -247,21 +241,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "This changes the console, not your session.",
-        "tr": "Bu senin oturumunu değil, console'u değiştirir."
+        "en": "This changes the console, not your session."
       },
       "c": {
-        "en": "This stops messages from breaking your typing.",
-        "tr": "Bu mesajların yazmanı bölmesini durdurur."
+        "en": "This stops messages from breaking your typing."
       },
       "d": {
-        "en": "This shows the buffer once, not new messages live.",
-        "tr": "Bu buffer'ı bir kez gösterir, yeni mesajları canlı göstermez."
+        "en": "This shows the buffer once, not new messages live."
       }
     },
     "explanation": {
-      "en": "Log messages go to the console by default. terminal monitor shows them in your VTY session.",
-      "tr": "Log mesajları default olarak console'a gider. terminal monitor onları senin VTY oturumunda gösterir."
+      "en": "Log messages go to the console by default. terminal monitor shows them in your VTY session."
     },
     "status": "review"
   },
@@ -301,8 +291,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Timestamps let you order events across devices; with NTP the times also match between devices.",
-      "tr": "Timestamp'ler cihazlar arasında olayları sıralamanı sağlar; NTP ile zamanlar cihazlar arasında da tutar."
+      "en": "Timestamps let you order events across devices; with NTP the times also match between devices."
     },
     "status": "review"
   },
@@ -342,8 +331,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "logging buffered stores messages in memory. They are lost on reload, unlike a syslog server.",
-      "tr": "logging buffered mesajları memory'de tutar. Syslog server'ın aksine reload'da kaybolurlar."
+      "en": "logging buffered stores messages in memory. They are lost on reload, unlike a syslog server."
     },
     "status": "review"
   }

@@ -26,8 +26,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'enable' changes the prompt from SW1> to SW1#.",
-      "tr": "'enable' prompt'u SW1>'dan SW1#'e çevirir."
+      "en": "'enable' changes the prompt from SW1> to SW1#."
     },
     "status": "review"
   },
@@ -58,12 +57,10 @@
       "order": "strict"
     },
     "hint": {
-      "en": "Configuration mode is only reachable from privileged EXEC.",
-      "tr": "Configuration moduna sadece privileged EXEC'ten ulaşılır."
+      "en": "Configuration mode is only reachable from privileged EXEC."
     },
     "explanation": {
-      "en": "First 'enable' (SW1#), then 'configure terminal' (SW1(config)#). Abbreviations such as 'en' and 'conf t' are fine.",
-      "tr": "Önce 'enable' (SW1#), sonra 'configure terminal' (SW1(config)#). 'en' ve 'conf t' gibi kısaltmalar da olur."
+      "en": "First 'enable' (SW1#), then 'configure terminal' (SW1(config)#). Abbreviations such as 'en' and 'conf t' are fine."
     },
     "status": "review"
   },
@@ -95,8 +92,7 @@
       "alternatives": [["write memory"]]
     },
     "explanation": {
-      "en": "'copy running-config startup-config' (or 'write memory') saves the active configuration. Check it with 'show startup-config'.",
-      "tr": "'copy running-config startup-config' (veya 'write memory') aktif konfigürasyonu kaydeder. 'show startup-config' ile kontrol et."
+      "en": "'copy running-config startup-config' (or 'write memory') saves the active configuration. Check it with 'show startup-config'."
     },
     "status": "review"
   },
@@ -128,8 +124,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Show commands are EXEC commands; 'do' runs them from configuration mode.",
-      "tr": "Show komutları EXEC komutlarıdır; 'do' onları konfigürasyon modundan çalıştırır."
+      "en": "Show commands are EXEC commands; 'do' runs them from configuration mode."
     },
     "misconceptions": ["M-SHOW-IN-CONFIG"],
     "status": "review"
@@ -162,8 +157,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'end' (or Ctrl+Z) leaves every configuration mode at once. 'exit' would stop at global configuration.",
-      "tr": "'end' (veya Ctrl+Z) tüm konfigürasyon modlarından bir kerede çıkar. 'exit' global configuration'da dururdu."
+      "en": "'end' (or Ctrl+Z) leaves every configuration mode at once. 'exit' would stop at global configuration."
     },
     "status": "review"
   },
@@ -194,8 +188,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show version' (short: 'sh ver') shows the software and hardware summary of the device.",
-      "tr": "'show version' (kısaca 'sh ver') cihazın yazılım ve donanım özetini gösterir."
+      "en": "'show version' (short: 'sh ver') shows the software and hardware summary of the device."
     },
     "status": "review"
   },
@@ -227,8 +220,7 @@
       "alternatives": [["write erase"]]
     },
     "explanation": {
-      "en": "'erase startup-config' (or 'write erase') empties NVRAM; the device boots without a configuration after the next reload.",
-      "tr": "'erase startup-config' (veya 'write erase') NVRAM'i boşaltır; cihaz bir sonraki reload'dan sonra konfigürasyonsuz açılır."
+      "en": "'erase startup-config' (or 'write erase') empties NVRAM; the device boots without a configuration after the next reload."
     },
     "status": "review"
   },
@@ -259,12 +251,10 @@
       "order": "strict"
     },
     "hint": {
-      "en": "Type the show command, then a pipe and a filter: `| include <word>`.",
-      "tr": "show komutunu yaz, sonra bir pipe ve filtre: `| include <word>`."
+      "en": "Type the show command, then a pipe and a filter: `| include <word>`."
     },
     "explanation": {
-      "en": "The pipe `|` sends the output through a filter. `include hostname` keeps only the lines that contain hostname. The word is case-sensitive.",
-      "tr": "Pipe `|` çıktıyı bir filtreden geçirir. `include hostname` sadece hostname içeren satırları tutar. Kelime büyük/küçük harfe duyarlıdır."
+      "en": "The pipe `|` sends the output through a filter. `include hostname` keeps only the lines that contain hostname. The word is case-sensitive."
     },
     "status": "review"
   },
@@ -306,8 +296,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'interface <name>' selects the interface; the prompt becomes SW1(config-if)#. Short names like 'g0/1' or 'f0/1' are accepted.",
-      "tr": "'interface <name>' interface'i seçer; prompt SW1(config-if)# olur. 'g0/1' veya 'f0/1' gibi kısa adlar kabul edilir."
+      "en": "'interface <name>' selects the interface; the prompt becomes SW1(config-if)#. Short names like 'g0/1' or 'f0/1' are accepted."
     },
     "status": "review"
   },
@@ -339,8 +328,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'disable' takes you from SW1# back to SW1>. 'exit' at this prompt would end the session instead.",
-      "tr": "'disable' seni SW1#'ten SW1>'a geri götürür. Bu prompt'ta 'exit' ise oturumu bitirirdi."
+      "en": "'disable' takes you from SW1# back to SW1>. 'exit' at this prompt would end the session instead."
     },
     "status": "review"
   },
@@ -372,8 +360,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'exit' goes up one mode: SW1(config-if)# becomes SW1(config)#. 'end' would go all the way to SW1#.",
-      "tr": "'exit' bir mod yukarı çıkar: SW1(config-if)# SW1(config)# olur. 'end' ise SW1#'e kadar giderdi."
+      "en": "'exit' goes up one mode: SW1(config-if)# becomes SW1(config)#. 'end' would go all the way to SW1#."
     },
     "status": "review"
   },
@@ -404,8 +391,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'reload' restarts the device, which then boots with the startup configuration. Save first with 'copy running-config startup-config', or unsaved changes are lost.",
-      "tr": "'reload' cihazı yeniden başlatır; cihaz startup configuration ile açılır. Önce 'copy running-config startup-config' ile kaydet, yoksa kaydedilmemiş değişiklikler kaybolur."
+      "en": "'reload' restarts the device, which then boots with the startup configuration. Save first with 'copy running-config startup-config', or unsaved changes are lost."
     },
     "status": "review"
   },
@@ -436,8 +422,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show startup-config' (short: 'sh start') shows the saved configuration. Compare it with 'show running-config' to see what is not saved yet.",
-      "tr": "'show startup-config' (kısaca 'sh start') kayıtlı konfigürasyonu gösterir. Neyin henüz kaydedilmediğini görmek için 'show running-config' ile karşılaştır."
+      "en": "'show startup-config' (short: 'sh start') shows the saved configuration. Compare it with 'show running-config' to see what is not saved yet."
     },
     "status": "review"
   },
@@ -468,8 +453,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "'show history' lists the recent commands of this session. The up arrow (or Ctrl+P) brings them back one by one.",
-      "tr": "'show history' bu oturumdaki son komutları listeler. Yukarı ok (veya Ctrl+P) onları tek tek geri getirir."
+      "en": "'show history' lists the recent commands of this session. The up arrow (or Ctrl+P) brings them back one by one."
     },
     "status": "review"
   }

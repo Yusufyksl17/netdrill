@@ -40,8 +40,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "A (IPv4) and AAAA (IPv6) hold addresses. CNAME points to another name, MX names a mail server, PTR goes the other way.",
-      "tr": "A (IPv4) ve AAAA (IPv6) adres tutar. CNAME başka bir isme işaret eder, MX bir mail server belirtir, PTR ters yönde çalışır."
+      "en": "A (IPv4) and AAAA (IPv6) hold addresses. CNAME points to another name, MX names a mail server, PTR goes the other way."
     },
     "status": "review"
   },
@@ -86,8 +85,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "The name server answers queries; the domain name completes short names. ip dns server would make R1 a server.",
-      "tr": "Name server sorgulara cevap verir; domain name kısa isimleri tamamlar. ip dns server R1'i server yapardı."
+      "en": "The name server answers queries; the domain name completes short names. ip dns server would make R1 a server."
     },
     "status": "review"
   }

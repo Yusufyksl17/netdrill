@@ -36,21 +36,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The process ID is never sent in hellos, so a mismatch does not matter.",
-        "tr": "Process ID hello'larda hiç gönderilmez, bu yüzden uyuşmaması önemli değildir."
+        "en": "The process ID is never sent in hellos, so a mismatch does not matter."
       },
       "c": {
-        "en": "IOS never changes a process ID by itself.",
-        "tr": "IOS bir process ID'yi asla kendiliğinden değiştirmez."
+        "en": "IOS never changes a process ID by itself."
       },
       "d": {
-        "en": "2WAY is normal only between two DROTHERs, not caused by process IDs.",
-        "tr": "2WAY sadece iki DROTHER arasında normaldir, process ID'lerden kaynaklanmaz."
+        "en": "2WAY is normal only between two DROTHERs, not caused by process IDs."
       }
     },
     "explanation": {
-      "en": "The OSPF process ID only identifies the process inside one router. Unlike the EIGRP AS number, it need not match between neighbors.",
-      "tr": "OSPF process ID sadece bir router içindeki process'i tanımlar. EIGRP AS numarasının aksine komşular arasında aynı olması gerekmez."
+      "en": "The OSPF process ID only identifies the process inside one router. Unlike the EIGRP AS number, it need not match between neighbors."
     },
     "misconceptions": ["M-OSPF-PID-MATCH"],
     "status": "review"
@@ -92,21 +88,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "router-id is a router-mode command; typing it again does not apply it.",
-        "tr": "router-id bir router modu komutudur; tekrar yazmak onu uygulamaz."
+        "en": "router-id is a router-mode command; typing it again does not apply it."
       },
       "c": {
-        "en": "Shutting interfaces is disruptive and not needed.",
-        "tr": "Interface'leri shut etmek kesintiye yol açar ve gerekmez."
+        "en": "Shutting interfaces is disruptive and not needed."
       },
       "d": {
-        "en": "The command was accepted; it waits for the process to restart.",
-        "tr": "Komut kabul edildi; process'in yeniden başlamasını bekliyor."
+        "en": "The command was accepted; it waits for the process to restart."
       }
     },
     "explanation": {
-      "en": "A new router ID is used only after the OSPF process restarts: clear ip ospf process (or a reload). Then check it with show ip ospf.",
-      "tr": "Yeni bir router ID ancak OSPF process'i yeniden başlayınca kullanılır: clear ip ospf process (veya reload). Sonra show ip ospf ile kontrol et."
+      "en": "A new router ID is used only after the OSPF process restarts: clear ip ospf process (or a reload). Then check it with show ip ospf."
     },
     "misconceptions": ["M-OSPF-RID-NO-CLEAR"],
     "status": "review"
@@ -148,25 +140,20 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "10.1.1.1 is numerically higher, but loopbacks are preferred over physical interfaces.",
-        "tr": "10.1.1.1 sayıca daha yüksek ama loopback'ler fiziksel interface'lere tercih edilir."
+        "en": "10.1.1.1 is numerically higher, but loopbacks are preferred over physical interfaces."
       },
       "c": {
-        "en": "OSPF needs a real ID; it takes one from an interface.",
-        "tr": "OSPF gerçek bir ID ister; onu bir interface'ten alır."
+        "en": "OSPF needs a real ID; it takes one from an interface."
       },
       "d": {
-        "en": "No interface has 1.1.1.1.",
-        "tr": "Hiçbir interface'te 1.1.1.1 yok."
+        "en": "No interface has 1.1.1.1."
       }
     },
     "hint": {
-      "en": "Loopbacks are checked before physical interfaces.",
-      "tr": "Loopback'ler fiziksel interface'lerden önce kontrol edilir."
+      "en": "Loopbacks are checked before physical interfaces."
     },
     "explanation": {
-      "en": "Order: the router-id command, then the highest loopback address, then the highest up interface address. Loopback0 wins here.",
-      "tr": "Sıra: router-id komutu, sonra en yüksek loopback adresi, sonra up olan en yüksek interface adresi. Burada Loopback0 kazanır."
+      "en": "Order: the router-id command, then the highest loopback address, then the highest up interface address. Loopback0 wins here."
     },
     "status": "review"
   },
@@ -229,21 +216,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The area comes last: network, then the address and wildcard, then area 0.",
-        "tr": "Area en sona gelir: network, sonra adres ve wildcard, sonra area 0."
+        "en": "The area comes last: network, then the address and wildcard, then area 0."
       },
       "c": {
-        "en": "The OSPF network command needs an area.",
-        "tr": "OSPF network komutu bir area ister."
+        "en": "The OSPF network command needs an area."
       },
       "d": {
-        "en": "The wildcard is missing.",
-        "tr": "Wildcard eksik."
+        "en": "The wildcard is missing."
       }
     },
     "explanation": {
-      "en": "OSPF network statements take a wildcard and an area: /30 → 0.0.0.3. Check with show ip ospf interface brief.",
-      "tr": "OSPF network komutları bir wildcard ve bir area alır: /30 → 0.0.0.3. show ip ospf interface brief ile kontrol et."
+      "en": "OSPF network statements take a wildcard and an area: /30 → 0.0.0.3. Check with show ip ospf interface brief."
     },
     "status": "review"
   },
@@ -284,21 +267,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Cost changes path choice, not adjacency.",
-        "tr": "Cost yol seçimini değiştirir, komşuluğu değil."
+        "en": "Cost changes path choice, not adjacency."
       },
       "c": {
-        "en": "Reference bandwidth changes costs, not adjacency.",
-        "tr": "Reference bandwidth cost'ları değiştirir, komşuluğu değil."
+        "en": "Reference bandwidth changes costs, not adjacency."
       },
       "d": {
-        "en": "maximum-paths limits equal-cost routes only.",
-        "tr": "maximum-paths sadece eşit cost'lu route'ları sınırlar."
+        "en": "maximum-paths limits equal-cost routes only."
       }
     },
     "explanation": {
-      "en": "A passive interface sends no hellos, so the adjacency drops, yet its subnet is still advertised. Check Passive Interface(s) in show ip protocols.",
-      "tr": "Passive interface hello göndermez, bu yüzden adjacency düşer, ama subnet'i yine duyurulur. show ip protocols'te Passive Interface(s)'i kontrol et."
+      "en": "A passive interface sends no hellos, so the adjacency drops, yet its subnet is still advertised. Check Passive Interface(s) in show ip protocols."
     },
     "misconceptions": ["M-PASSIVE-TOWARD-NEIGHBOR"],
     "status": "review"
@@ -340,25 +319,20 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "That is the cost with the default reference bandwidth of 100 Mbps.",
-        "tr": "Bu default 100 Mbps reference bandwidth ile çıkan cost."
+        "en": "That is the cost with the default reference bandwidth of 100 Mbps."
       },
       "c": {
-        "en": "100 is the cost of a 100 Mbps (FastEthernet) interface with this reference.",
-        "tr": "100, bu referansla 100 Mbps (FastEthernet) bir interface'in cost'udur."
+        "en": "100 is the cost of a 100 Mbps (FastEthernet) interface with this reference."
       },
       "d": {
-        "en": "The reference is divided by the interface bandwidth.",
-        "tr": "Referans interface bandwidth'ine bölünür."
+        "en": "The reference is divided by the interface bandwidth."
       }
     },
     "hint": {
-      "en": "Cost = reference bandwidth / interface bandwidth, both in Mbps.",
-      "tr": "Cost = reference bandwidth / interface bandwidth, ikisi de Mbps."
+      "en": "Cost = reference bandwidth / interface bandwidth, both in Mbps."
     },
     "explanation": {
-      "en": "10000 Mbps / 1000 Mbps = 10. Set the same reference bandwidth on every router so all costs use one scale.",
-      "tr": "10000 Mbps / 1000 Mbps = 10. Tüm cost'ların aynı ölçeği kullanması için her router'da aynı reference bandwidth'i ayarla."
+      "en": "10000 Mbps / 1000 Mbps = 10. Set the same reference bandwidth on every router so all costs use one scale."
     },
     "misconceptions": ["M-REFBW-INCONSISTENT"],
     "status": "review"
@@ -400,25 +374,20 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Priority 0 means the router never becomes DR or BDR, whatever its RID.",
-        "tr": "Priority 0, RID'i ne olursa olsun router'ın asla DR veya BDR olmayacağı anlamına gelir."
+        "en": "Priority 0 means the router never becomes DR or BDR, whatever its RID."
       },
       "c": {
-        "en": "R1 ties with R3 on priority and loses on router ID; it becomes BDR.",
-        "tr": "R1 priority'de R3 ile berabere kalır ve router ID'de kaybeder; BDR olur."
+        "en": "R1 ties with R3 on priority and loses on router ID; it becomes BDR."
       },
       "d": {
-        "en": "Any priority from 1 to 255 can win.",
-        "tr": "1'den 255'e her priority kazanabilir."
+        "en": "Any priority from 1 to 255 can win."
       }
     },
     "hint": {
-      "en": "Priority first, router ID as a tie-breaker; one priority value means \"never\".",
-      "tr": "Önce priority, eşitlikte router ID; bir priority değeri \"asla\" demektir."
+      "en": "Priority first, router ID as a tie-breaker; one priority value means \"never\"."
     },
     "explanation": {
-      "en": "R1 and R3 tie on priority 1, so the higher router ID (3.3.3.3) wins: R3 is DR and R1 BDR. R2 is DROTHER. Check with show ip ospf neighbor.",
-      "tr": "R1 ve R3 priority 1'de eşit, bu yüzden yüksek router ID (3.3.3.3) kazanır: R3 DR, R1 BDR'dir. R2 DROTHER'dır. show ip ospf neighbor ile kontrol et."
+      "en": "R1 and R3 tie on priority 1, so the higher router ID (3.3.3.3) wins: R3 is DR and R1 BDR. R2 is DROTHER. Check with show ip ospf neighbor."
     },
     "status": "review"
   },
@@ -459,21 +428,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "OSPF's AD of 110 is higher than EIGRP's 90.",
-        "tr": "OSPF'in AD'si 110, EIGRP'nin 90'ından yüksektir."
+        "en": "OSPF's AD of 110 is higher than EIGRP's 90."
       },
       "c": {
-        "en": "Routes from different protocols are not load-balanced; the AD picks one.",
-        "tr": "Farklı protokollerden gelen route'lar arasında load balancing yapılmaz; AD birini seçer."
+        "en": "Routes from different protocols are not load-balanced; the AD picks one."
       },
       "d": {
-        "en": "OSPF cost and EIGRP metric are on different scales and are not compared.",
-        "tr": "OSPF cost ve EIGRP metric farklı ölçeklerdedir ve karşılaştırılmaz."
+        "en": "OSPF cost and EIGRP metric are on different scales and are not compared."
       }
     },
     "explanation": {
-      "en": "Between protocols the lower administrative distance wins: EIGRP internal 90 beats OSPF 110.",
-      "tr": "Protokoller arasında düşük administrative distance kazanır: EIGRP internal 90, OSPF 110'u yener."
+      "en": "Between protocols the lower administrative distance wins: EIGRP internal 90 beats OSPF 110."
     },
     "status": "review"
   },
@@ -514,25 +479,20 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "With broadcast on one end and point-to-point on the other, the adjacency may form but routing misbehaves.",
-        "tr": "Bir uçta broadcast, diğerinde point-to-point olunca komşuluk kurulabilir ama routing düzgün çalışmaz."
+        "en": "With broadcast on one end and point-to-point on the other, the adjacency may form but routing misbehaves."
       },
       "c": {
-        "en": "Priority only influences who wins the election; the election still happens.",
-        "tr": "Priority sadece seçimi kimin kazanacağını etkiler; seçim yine yapılır."
+        "en": "Priority only influences who wins the election; the election still happens."
       },
       "d": {
-        "en": "Passive interfaces send no hellos, so no adjacency forms.",
-        "tr": "Passive interface'ler hello göndermez, bu yüzden komşuluk kurulmaz."
+        "en": "Passive interfaces send no hellos, so no adjacency forms."
       }
     },
     "hint": {
-      "en": "The setting is per interface and both sides must agree.",
-      "tr": "Ayar interface bazındadır ve iki taraf uyuşmalı."
+      "en": "The setting is per interface and both sides must agree."
     },
     "explanation": {
-      "en": "The point-to-point network type has no DR/BDR election, and both ends must use the same type. Check with show ip ospf interface.",
-      "tr": "point-to-point network tipinde DR/BDR seçimi yoktur ve iki uç da aynı tipi kullanmalıdır. show ip ospf interface ile kontrol et."
+      "en": "The point-to-point network type has no DR/BDR election, and both ends must use the same type. Check with show ip ospf interface."
     },
     "misconceptions": ["M-OSPF-NETTYPE-MISMATCH"],
     "status": "review"
@@ -574,21 +534,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Hello and dead intervals are carried in hellos and must match.",
-        "tr": "Hello ve dead interval'lar hello'larda taşınır ve uyuşmalıdır."
+        "en": "Hello and dead intervals are carried in hellos and must match."
       },
       "c": {
-        "en": "OSPF never adjusts a neighbor's timers.",
-        "tr": "OSPF bir komşunun timer'larını asla ayarlamaz."
+        "en": "OSPF never adjusts a neighbor's timers."
       },
       "d": {
-        "en": "Mismatched hellos are ignored, so the neighbor times out.",
-        "tr": "Uyuşmayan hello'lar yok sayılır, bu yüzden komşu timeout olur."
+        "en": "Mismatched hellos are ignored, so the neighbor times out."
       }
     },
     "explanation": {
-      "en": "Hello and dead intervals must match on both ends. Set the same values on R2 or remove them from R1, then check with show ip ospf interface.",
-      "tr": "Hello ve dead interval'ları iki uçta aynı olmalıdır. R2'de aynı değerleri ayarla veya R1'den kaldır, sonra show ip ospf interface ile kontrol et."
+      "en": "Hello and dead intervals must match on both ends. Set the same values on R2 or remove them from R1, then check with show ip ospf interface."
     },
     "misconceptions": ["M-OSPF-TIMER-MISMATCH"],
     "status": "review"
@@ -630,21 +586,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "A passive interface is still an OSPF interface: it is listed and its network is advertised; it only sends no hellos.",
-        "tr": "Passive interface yine bir OSPF interface'idir: listelenir ve network'ü duyurulur; sadece hello göndermez."
+        "en": "A passive interface is still an OSPF interface: it is listed and its network is advertised; it only sends no hellos."
       },
       "c": {
-        "en": "Timers affect neighbors, not which interfaces are in OSPF. There is no OSPF neighbor on a LAN with only PCs anyway.",
-        "tr": "Timer'lar komşuları etkiler, hangi interface'lerin OSPF'te olduğunu değil. Zaten sadece PC olan bir LAN'da OSPF komşusu yoktur."
+        "en": "Timers affect neighbors, not which interfaces are in OSPF. There is no OSPF neighbor on a LAN with only PCs anyway."
       },
       "d": {
-        "en": "The router ID can be any interface address; that does not take an interface out of OSPF.",
-        "tr": "Router ID herhangi bir interface adresi olabilir; bu bir interface'i OSPF'ten çıkarmaz."
+        "en": "The router ID can be any interface address; that does not take an interface out of OSPF."
       }
     },
     "explanation": {
-      "en": "show ip ospf interface brief lists every interface OSPF runs on, passive ones too. A missing interface is not covered by any network statement or ip ospf area command.",
-      "tr": "show ip ospf interface brief OSPF'in çalıştığı her interface'i, passive olanlar dahil listeler. Eksik bir interface hiçbir network komutu veya ip ospf area komutu ile kapsanmıyordur."
+      "en": "show ip ospf interface brief lists every interface OSPF runs on, passive ones too. A missing interface is not covered by any network statement or ip ospf area command."
     },
     "status": "review"
   }

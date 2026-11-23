@@ -41,8 +41,7 @@
       }
     },
     "explanation": {
-      "en": "logging host names the syslog server.",
-      "tr": "logging host syslog server'ı belirtir."
+      "en": "logging host names the syslog server."
     },
     "status": "review"
   },
@@ -76,8 +75,7 @@
       }
     },
     "explanation": {
-      "en": "warnings is level 4, so 0–4 are sent.",
-      "tr": "warnings seviye 4'tür, bu yüzden 0–4 gönderilir."
+      "en": "warnings is level 4, so 0–4 are sent."
     },
     "status": "review"
   },
@@ -111,8 +109,7 @@
       }
     },
     "explanation": {
-      "en": "datetime uses the clock; uptime would show time since boot instead.",
-      "tr": "datetime clock'u kullanır; uptime ise boot'tan beri geçen süreyi gösterirdi."
+      "en": "datetime uses the clock; uptime would show time since boot instead."
     },
     "status": "review"
   }

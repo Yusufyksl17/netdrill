@@ -40,8 +40,7 @@
     ],
     "extraRight": ["Give out addresses"],
     "explanation": {
-      "en": "trust = server side, limit rate = starvation guard, vlan = where, information option = relay data.",
-      "tr": "trust = server tarafı, limit rate = starvation koruması, vlan = nerede, information option = relay verisi."
+      "en": "trust = server side, limit rate = starvation guard, vlan = where, information option = relay data."
     },
     "status": "review"
   }

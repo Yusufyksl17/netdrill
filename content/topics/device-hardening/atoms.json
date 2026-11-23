@@ -8,17 +8,14 @@
     "example": "hostname R1",
     "title": "Name the device",
     "purpose": {
-      "en": "Sets the device name; the prompt changes at once, e.g. `R1(config)#`.",
-      "tr": "Cihazın adını ayarlar; prompt hemen değişir, örneğin `R1(config)#`."
+      "en": "Sets the device name; the prompt changes at once, e.g. `R1(config)#`."
     },
     "defaults": {
-      "en": "A new device is called Router or Switch.",
-      "tr": "Yeni bir cihazın adı Router veya Switch'tir."
+      "en": "A new device is called Router or Switch."
     },
     "gotchas": [
       {
-        "en": "SSH keys cannot be generated while the default name is still set.",
-        "tr": "Varsayılan ad duruyorken SSH anahtarları üretilemez."
+        "en": "SSH keys cannot be generated while the default name is still set."
       }
     ],
     "verifyWith": ["cli-basics.show-running-config"],
@@ -38,29 +35,25 @@
     "example": "enable secret Cisc0Pass",
     "title": "Protect privileged EXEC with a hashed password",
     "purpose": {
-      "en": "Sets the password asked by `enable`, stored as a hash (type 5 on classic IOS; newer releases can use type 8 or 9).",
-      "tr": "`enable` komutunun sorduğu şifreyi hash olarak saklar (klasik IOS'ta type 5; yeni sürümler type 8 veya 9 kullanabilir)."
+      "en": "Sets the password asked by `enable`, stored as a hash (type 5 on classic IOS; newer releases can use type 8 or 9)."
     },
     "anatomy": [
       {
         "token": "enable",
         "meaning": {
-          "en": "The password for entering privileged EXEC",
-          "tr": "Privileged EXEC'e giriş şifresi"
+          "en": "The password for entering privileged EXEC"
         }
       },
       {
         "token": "secret",
         "meaning": {
-          "en": "Store it as a one-way hash",
-          "tr": "Tek yönlü hash olarak sakla"
+          "en": "Store it as a one-way hash"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "When both `enable secret` and `enable password` exist, only the secret is accepted.",
-        "tr": "Hem `enable secret` hem `enable password` varsa sadece secret kabul edilir."
+        "en": "When both `enable secret` and `enable password` exist, only the secret is accepted."
       }
     ],
     "verifyWith": ["device-hardening.show-run-include"],
@@ -80,17 +73,14 @@
     "example": "enable password OldPass1",
     "title": "Legacy enable password (plain text)",
     "purpose": {
-      "en": "Sets an enable password stored in plain text (type 0), or as weak type 7 after `service password-encryption`.",
-      "tr": "Düz metin (type 0) veya `service password-encryption` sonrası zayıf type 7 olarak saklanan bir enable şifresi ayarlar."
+      "en": "Sets an enable password stored in plain text (type 0), or as weak type 7 after `service password-encryption`."
     },
     "gotchas": [
       {
-        "en": "Ignored while an `enable secret` is configured.",
-        "tr": "Bir `enable secret` ayarlıyken dikkate alınmaz."
+        "en": "Ignored while an `enable secret` is configured."
       },
       {
-        "en": "Use `enable secret` instead; this form exists for old configurations.",
-        "tr": "Bunun yerine `enable secret` kullan; bu biçim eski konfigürasyonlar için var."
+        "en": "Use `enable secret` instead; this form exists for old configurations."
       }
     ],
     "verifyWith": ["device-hardening.show-run-include"],
@@ -110,17 +100,14 @@
     "example": "service password-encryption",
     "title": "Hide plain-text passwords (type 7)",
     "purpose": {
-      "en": "Encrypts every plain-text password in the configuration (line passwords, `enable password`, `username … password`) as type 7.",
-      "tr": "Konfigürasyondaki tüm düz metin şifreleri (line şifreleri, `enable password`, `username … password`) type 7 olarak şifreler."
+      "en": "Encrypts every plain-text password in the configuration (line passwords, `enable password`, `username … password`) as type 7."
     },
     "gotchas": [
       {
-        "en": "Type 7 is reversible: it only stops someone reading passwords over your shoulder.",
-        "tr": "Type 7 geri çözülebilir: sadece omzunun üstünden şifreyi okumayı engeller."
+        "en": "Type 7 is reversible: it only stops someone reading passwords over your shoulder."
       },
       {
-        "en": "`no service password-encryption` does not decrypt passwords that are already encrypted.",
-        "tr": "`no service password-encryption` zaten şifrelenmiş şifreleri çözmez."
+        "en": "`no service password-encryption` does not decrypt passwords that are already encrypted."
       }
     ],
     "verifyWith": ["device-hardening.show-run-lines"],
@@ -140,36 +127,31 @@
     "example": "username admin secret Adm1nPass",
     "title": "Create a local user account",
     "purpose": {
-      "en": "Creates a local username with a hashed password, used by `login local` on the lines.",
-      "tr": "Hash'lenmiş şifreli bir yerel kullanıcı oluşturur; line'larda `login local` bunu kullanır."
+      "en": "Creates a local username with a hashed password, used by `login local` on the lines."
     },
     "anatomy": [
       {
         "token": "username admin",
         "meaning": {
-          "en": "The account name",
-          "tr": "Hesap adı"
+          "en": "The account name"
         }
       },
       {
         "token": "privilege 15",
         "meaning": {
-          "en": "Optional: the user lands directly in privileged EXEC",
-          "tr": "İsteğe bağlı: kullanıcı doğrudan privileged EXEC'e girer"
+          "en": "Optional: the user lands directly in privileged EXEC"
         }
       },
       {
         "token": "secret",
         "meaning": {
-          "en": "Store the password as a hash",
-          "tr": "Şifreyi hash olarak sakla"
+          "en": "Store the password as a hash"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "`username … password …` stores the password in plain text (type 0, or 7 with service password-encryption); prefer `secret`.",
-        "tr": "`username … password …` şifreyi düz metin saklar (type 0, service password-encryption ile type 7); `secret` tercih et."
+        "en": "`username … password …` stores the password in plain text (type 0, or 7 with service password-encryption); prefer `secret`."
       }
     ],
     "verifyWith": ["device-hardening.show-run-include"],
@@ -189,8 +171,7 @@
     "example": "line console 0",
     "title": "Configure the console line",
     "purpose": {
-      "en": "Enters line configuration mode, `(config-line)#`, for the console port.",
-      "tr": "Console portu için line configuration moduna, `(config-line)#`, girer."
+      "en": "Enters line configuration mode, `(config-line)#`, for the console port."
     },
     "verifyWith": ["device-hardening.show-run-lines"],
     "examRefs": [
@@ -209,13 +190,11 @@
     "example": "line vty 0 15",
     "title": "Configure the VTY (Telnet/SSH) lines",
     "purpose": {
-      "en": "Enters line configuration mode for the virtual terminal lines used by Telnet and SSH.",
-      "tr": "Telnet ve SSH'ın kullandığı sanal terminal (VTY) line'ları için line configuration moduna girer."
+      "en": "Enters line configuration mode for the virtual terminal lines used by Telnet and SSH."
     },
     "gotchas": [
       {
-        "en": "Configure all the lines (0 15 on a 2960); a line you skip keeps its old settings and can let a session in.",
-        "tr": "Tüm line'ları ayarla (2960'ta 0 15); atladığın bir line eski ayarlarını korur ve bir oturumun girmesine izin verebilir."
+        "en": "Configure all the lines (0 15 on a 2960); a line you skip keeps its old settings and can let a session in."
       }
     ],
     "platformNotes": [
@@ -241,13 +220,11 @@
     "example": "password C0nsole1",
     "title": "Set a line password",
     "purpose": {
-      "en": "Sets the password of a console or VTY line. It is only asked for when `login` is also configured.",
-      "tr": "Bir console veya VTY line'ının şifresini ayarlar. Sadece `login` da ayarlıysa sorulur."
+      "en": "Sets the password of a console or VTY line. It is only asked for when `login` is also configured."
     },
     "gotchas": [
       {
-        "en": "Stored in plain text unless `service password-encryption` is on.",
-        "tr": "`service password-encryption` açık değilse düz metin saklanır."
+        "en": "Stored in plain text unless `service password-encryption` is on."
       }
     ],
     "verifyWith": ["device-hardening.show-run-lines"],
@@ -267,13 +244,11 @@
     "example": "login",
     "title": "Ask for the line password",
     "purpose": {
-      "en": "Makes the line ask for its `password` before giving a prompt.",
-      "tr": "Line'ın prompt vermeden önce kendi `password` şifresini sormasını sağlar."
+      "en": "Makes the line ask for its `password` before giving a prompt."
     },
     "gotchas": [
       {
-        "en": "Without a `password` on the line, VTY sessions are refused and IOS warns that login is disabled until a password is set (V-101).",
-        "tr": "Line'da `password` yoksa VTY oturumları reddedilir ve IOS, şifre ayarlanana kadar login'in kapalı olduğunu söyler (V-101)."
+        "en": "Without a `password` on the line, VTY sessions are refused and IOS warns that login is disabled until a password is set (V-101)."
       }
     ],
     "verifyWith": ["device-hardening.show-run-lines"],
@@ -293,17 +268,14 @@
     "example": "login local",
     "title": "Log in with local usernames",
     "purpose": {
-      "en": "Makes the line ask for a username and password from the local `username` accounts instead of the line password.",
-      "tr": "Line'ın, line şifresi yerine yerel `username` hesaplarından kullanıcı adı ve şifre sormasını sağlar."
+      "en": "Makes the line ask for a username and password from the local `username` accounts instead of the line password."
     },
     "gotchas": [
       {
-        "en": "Create at least one `username … secret …` first, or nobody can log in.",
-        "tr": "Önce en az bir `username … secret …` oluştur, yoksa kimse giriş yapamaz."
+        "en": "Create at least one `username … secret …` first, or nobody can log in."
       },
       {
-        "en": "The line `password` is ignored while `login local` is set.",
-        "tr": "`login local` ayarlıyken line `password` dikkate alınmaz."
+        "en": "The line `password` is ignored while `login local` is set."
       }
     ],
     "verifyWith": ["device-hardening.show-run-lines"],
@@ -323,28 +295,24 @@
     "example": "exec-timeout 5 0",
     "title": "Log out idle sessions",
     "purpose": {
-      "en": "Ends a session on the line after it has been idle for the given time.",
-      "tr": "Line'daki oturum belirtilen süre boyunca boşta kalırsa oturumu kapatır."
+      "en": "Ends a session on the line after it has been idle for the given time."
     },
     "anatomy": [
       {
         "token": "5",
         "meaning": {
-          "en": "Minutes",
-          "tr": "Dakika"
+          "en": "Minutes"
         }
       },
       {
         "token": "0",
         "meaning": {
-          "en": "Seconds (optional)",
-          "tr": "Saniye (isteğe bağlı)"
+          "en": "Seconds (optional)"
         }
       }
     ],
     "defaults": {
-      "en": "10 minutes. `exec-timeout 0 0` means never time out.",
-      "tr": "10 dakika. `exec-timeout 0 0` hiç zaman aşımı olmaz demektir."
+      "en": "10 minutes. `exec-timeout 0 0` means never time out."
     },
     "verifyWith": ["device-hardening.show-run-lines"],
     "examRefs": [
@@ -363,8 +331,7 @@
     "example": "logging synchronous",
     "title": "Keep log messages from breaking your typing",
     "purpose": {
-      "en": "Reprints the line you were typing after a log message appears, so the message does not split your command.",
-      "tr": "Bir log mesajı geldikten sonra yazdığın satırı yeniden basar, böylece mesaj komutunu bölmez."
+      "en": "Reprints the line you were typing after a log message appears, so the message does not split your command."
     },
     "verifyWith": ["device-hardening.show-run-lines"],
     "examRefs": [
@@ -383,36 +350,31 @@
     "example": "transport input ssh",
     "title": "Choose which protocols may use the VTY lines",
     "purpose": {
-      "en": "Limits the protocols accepted on the VTY lines; `ssh` allows SSH only and blocks Telnet.",
-      "tr": "VTY line'larında kabul edilen protokolleri sınırlar; `ssh` sadece SSH'a izin verir ve Telnet'i engeller."
+      "en": "Limits the protocols accepted on the VTY lines; `ssh` allows SSH only and blocks Telnet."
     },
     "anatomy": [
       {
         "token": "ssh",
         "meaning": {
-          "en": "SSH only (encrypted)",
-          "tr": "Sadece SSH (şifreli)"
+          "en": "SSH only (encrypted)"
         }
       },
       {
         "token": "telnet",
         "meaning": {
-          "en": "Telnet only (clear text)",
-          "tr": "Sadece Telnet (düz metin)"
+          "en": "Telnet only (clear text)"
         }
       },
       {
         "token": "all",
         "meaning": {
-          "en": "Any supported protocol",
-          "tr": "Desteklenen her protokol"
+          "en": "Any supported protocol"
         }
       },
       {
         "token": "none",
         "meaning": {
-          "en": "No remote access on these lines",
-          "tr": "Bu line'larda uzaktan erişim yok"
+          "en": "No remote access on these lines"
         }
       }
     ],
@@ -433,15 +395,13 @@
     "example": "banner motd #Authorized access only#",
     "title": "Set the message-of-the-day banner",
     "purpose": {
-      "en": "Shows a message to everyone who connects, before the login prompt.",
-      "tr": "Bağlanan herkese, login prompt'undan önce bir mesaj gösterir."
+      "en": "Shows a message to everyone who connects, before the login prompt."
     },
     "anatomy": [
       {
         "token": "#",
         "meaning": {
-          "en": "Delimiter: any character that is not in the text; the same character ends the banner",
-          "tr": "Ayraç (delimiter): metinde geçmeyen herhangi bir karakter; aynı karakter banner'ı bitirir"
+          "en": "Delimiter: any character that is not in the text; the same character ends the banner"
         }
       }
     ],
@@ -462,12 +422,10 @@
     "example": "no ip domain-lookup",
     "title": "Stop typos being looked up as hostnames",
     "purpose": {
-      "en": "Turns off DNS lookups, so a mistyped command at an EXEC prompt fails at once instead of waiting for a DNS reply.",
-      "tr": "DNS sorgularını kapatır; EXEC prompt'unda yanlış yazılan bir komut DNS cevabı beklemeden hemen hata verir."
+      "en": "Turns off DNS lookups, so a mistyped command at an EXEC prompt fails at once instead of waiting for a DNS reply."
     },
     "defaults": {
-      "en": "Domain lookup is on by default.",
-      "tr": "Domain lookup varsayılan olarak açıktır."
+      "en": "Domain lookup is on by default."
     },
     "verifyWith": ["cli-basics.show-running-config"],
     "examRefs": [
@@ -486,13 +444,11 @@
     "example": "security passwords min-length 8",
     "title": "Require a minimum password length",
     "purpose": {
-      "en": "Refuses new passwords and secrets shorter than the given length.",
-      "tr": "Belirtilen uzunluktan kısa yeni şifreleri ve secret'ları reddeder."
+      "en": "Refuses new passwords and secrets shorter than the given length."
     },
     "gotchas": [
       {
-        "en": "Passwords that already exist are not checked again.",
-        "tr": "Mevcut şifreler yeniden kontrol edilmez."
+        "en": "Passwords that already exist are not checked again."
       }
     ],
     "verifyWith": ["cli-basics.show-running-config"],
@@ -512,12 +468,10 @@
     "example": "show running-config | section line",
     "title": "Show the line configuration",
     "purpose": {
-      "en": "Shows only the `line con` and `line vty` sections of the running configuration.",
-      "tr": "Running configuration'ın sadece `line con` ve `line vty` bölümlerini gösterir."
+      "en": "Shows only the `line con` and `line vty` sections of the running configuration."
     },
     "lookFor": {
-      "en": "`password 7 …` (encrypted) or a plain password, `login` or `login local`, `exec-timeout` and `transport input`.",
-      "tr": "`password 7 …` (şifreli) veya düz şifre, `login` veya `login local`, `exec-timeout` ve `transport input`."
+      "en": "`password 7 …` (encrypted) or a plain password, `login` or `login local`, `exec-timeout` and `transport input`."
     },
     "platformNotes": [
       {
@@ -541,12 +495,10 @@
     "example": "show running-config | include enable|username",
     "title": "Find password lines in the configuration",
     "purpose": {
-      "en": "Shows only the configuration lines that contain the text, e.g. the enable and username lines.",
-      "tr": "Konfigürasyonda sadece metni içeren satırları gösterir, örneğin enable ve username satırlarını."
+      "en": "Shows only the configuration lines that contain the text, e.g. the enable and username lines."
     },
     "lookFor": {
-      "en": "`enable secret 5 …` (or 8/9) instead of `enable password`, and `username … secret …`.",
-      "tr": "`enable password` yerine `enable secret 5 …` (veya 8/9) ve `username … secret …`."
+      "en": "`enable secret 5 …` (or 8/9) instead of `enable password`, and `username … secret …`."
     },
     "examRefs": [
       {
@@ -561,8 +513,7 @@
     "kind": "fact",
     "title": "Password types in the configuration",
     "purpose": {
-      "en": "Type 0 is plain text, type 7 is the weak reversible encryption of service password-encryption, type 5 is an MD5 hash (enable secret on classic IOS), and types 8 and 9 are stronger hashes on newer IOS.",
-      "tr": "Type 0 düz metindir, type 7 service password-encryption'ın zayıf, geri çözülebilir şifrelemesidir, type 5 bir MD5 hash'idir (klasik IOS'ta enable secret), type 8 ve 9 yeni IOS'taki daha güçlü hash'lerdir."
+      "en": "Type 0 is plain text, type 7 is the weak reversible encryption of service password-encryption, type 5 is an MD5 hash (enable secret on classic IOS), and types 8 and 9 are stronger hashes on newer IOS."
     },
     "examRefs": [
       {
@@ -577,8 +528,7 @@
     "kind": "fact",
     "title": "enable secret wins over enable password",
     "purpose": {
-      "en": "If both are configured, `enable` accepts only the secret; the enable password is then never used.",
-      "tr": "İkisi de ayarlıysa `enable` sadece secret'ı kabul eder; enable password hiç kullanılmaz."
+      "en": "If both are configured, `enable` accepts only the secret; the enable password is then never used."
     },
     "examRefs": [
       {

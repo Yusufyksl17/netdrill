@@ -7,14 +7,7 @@ import { getTheme, setTheme, type Theme } from '@/app/theme';
 import { Segmented } from '@/components/Segmented';
 import { Button } from '@/components/ui/button';
 import { DAILY_GOAL_CHOICES, NEW_PER_DAY_CHOICES } from '@/core/srs/config';
-import type { ExplainLang } from '@/core/content/localize';
 import { downloadReminder } from '@/data/reminder';
-
-/** Commands, questions and the UI stay English; only explanations change (spec §4.8). */
-const EXPLAIN_LANG_OPTIONS: { value: ExplainLang; label: string }[] = [
-  { value: 'en', label: 'English' },
-  { value: 'tr', label: 'Türkçe' },
-];
 import {
   keySound,
   playKeySound,
@@ -106,14 +99,6 @@ export function ProfilePage() {
               </Button>
             )}
           </span>
-        </Row>
-        <Row label="Explanations" note="Learn cards and answer explanations">
-          <Segmented
-            label="Explanation language"
-            options={EXPLAIN_LANG_OPTIONS}
-            value={settings.explainLang}
-            onChange={(explainLang) => updateSettings({ explainLang })}
-          />
         </Row>
         <Row label="Daily reminder" note="added to your phone's calendar">
           <span className="flex items-center gap-1">

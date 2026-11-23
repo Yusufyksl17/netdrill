@@ -35,8 +35,7 @@
     ],
     "extraRight": ["critical"],
     "explanation": {
-      "en": "0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging.",
-      "tr": "0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging."
+      "en": "0 emergencies, 1 alerts, 2 critical, 3 errors, 4 warnings, 5 notifications, 6 informational, 7 debugging."
     },
     "status": "review"
   },
@@ -81,8 +80,7 @@
     ],
     "extraRight": ["The startup configuration"],
     "explanation": {
-      "en": "Each destination has its own level: trap (server), console, buffered and monitor.",
-      "tr": "Her hedefin kendi seviyesi vardır: trap (server), console, buffered ve monitor."
+      "en": "Each destination has its own level: trap (server), console, buffered and monitor."
     },
     "status": "review"
   }

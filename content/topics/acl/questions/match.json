@@ -35,8 +35,7 @@
     ],
     "extraRight": ["0.0.0.127 (/24)"],
     "explanation": {
-      "en": "Wildcard = 255.255.255.255 − subnet mask.",
-      "tr": "Wildcard = 255.255.255.255 − subnet mask."
+      "en": "Wildcard = 255.255.255.255 − subnet mask."
     },
     "status": "review"
   },
@@ -76,8 +75,7 @@
     ],
     "extraRight": ["443"],
     "explanation": {
-      "en": "IOS shows well-known ports by name: www 80, telnet 23, smtp 25, domain 53, ftp 21.",
-      "tr": "IOS iyi bilinen port'ları adıyla gösterir: www 80, telnet 23, smtp 25, domain 53, ftp 21."
+      "en": "IOS shows well-known ports by name: www 80, telnet 23, smtp 25, domain 53, ftp 21."
     },
     "status": "review"
   },
@@ -113,8 +111,7 @@
     ],
     "extraRight": ["show ip route"],
     "explanation": {
-      "en": "show access-lists has the lines and counters; show ip interface says which ACLs are applied in and out.",
-      "tr": "show access-lists satırları ve sayaçları gösterir; show ip interface hangi ACL'lerin in ve out uygulandığını söyler."
+      "en": "show access-lists has the lines and counters; show ip interface says which ACLs are applied in and out."
     },
     "status": "review"
   }

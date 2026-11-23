@@ -8,22 +8,19 @@
     "example": "ip name-server 8.8.8.8",
     "title": "Tell IOS which DNS server to ask",
     "purpose": {
-      "en": "Sets the DNS server(s) the device queries to turn names into addresses, e.g. for ping www.example.com.",
-      "tr": "Cihazın isimleri adreslere çevirmek için sorguladığı DNS server(lar)ı ayarlar, örneğin ping www.example.com için."
+      "en": "Sets the DNS server(s) the device queries to turn names into addresses, e.g. for ping www.example.com."
     },
     "anatomy": [
       {
         "token": "8.8.8.8",
         "meaning": {
-          "en": "DNS server; up to six can be listed",
-          "tr": "DNS server; altıya kadar listelenebilir"
+          "en": "DNS server; up to six can be listed"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "Lookups also need ip domain-lookup, which is on by default.",
-        "tr": "Sorgular ayrıca varsayılan olarak açık olan ip domain-lookup'a ihtiyaç duyar."
+        "en": "Lookups also need ip domain-lookup, which is on by default."
       }
     ],
     "verifyWith": ["dns.show-hosts"],
@@ -43,8 +40,7 @@
     "example": "ip host R2 10.0.12.2",
     "title": "Add a static host name",
     "purpose": {
-      "en": "Maps a name to an address locally, without asking a DNS server, like a hosts file.",
-      "tr": "Bir ismi DNS server'a sormadan, hosts dosyası gibi, yerel olarak bir adrese eşler."
+      "en": "Maps a name to an address locally, without asking a DNS server, like a hosts file."
     },
     "verifyWith": ["dns.show-hosts"],
     "examRefs": [
@@ -63,8 +59,7 @@
     "example": "ip dns server",
     "title": "Make the router answer DNS queries",
     "purpose": {
-      "en": "Turns on the router's own DNS server, so hosts can use it as their DNS server for its static entries.",
-      "tr": "Router'ın kendi DNS server'ını açar; host'lar static kayıtları için onu DNS server olarak kullanabilir."
+      "en": "Turns on the router's own DNS server, so hosts can use it as their DNS server for its static entries."
     },
     "verifyWith": ["dns.show-hosts"],
     "examRefs": [
@@ -83,12 +78,10 @@
     "example": "show hosts",
     "title": "Show the host table",
     "purpose": {
-      "en": "Lists the default domain, the DNS servers and the name-to-address entries, static and learned.",
-      "tr": "Varsayılan domain'i, DNS server'larını ve static ve öğrenilmiş isim-adres kayıtlarını listeler."
+      "en": "Lists the default domain, the DNS servers and the name-to-address entries, static and learned."
     },
     "lookFor": {
-      "en": "\"Name servers are …\"; perm = configured with ip host, temp = learned from DNS.",
-      "tr": "\"Name servers are …\"; perm = ip host ile ayarlanmış, temp = DNS'ten öğrenilmiş."
+      "en": "\"Name servers are …\"; perm = configured with ip host, temp = learned from DNS."
     },
     "examRefs": [
       {
@@ -103,8 +96,7 @@
     "kind": "fact",
     "title": "DNS port and job",
     "purpose": {
-      "en": "DNS turns names into IP addresses. Queries use UDP port 53; TCP 53 is used for large answers and zone transfers.",
-      "tr": "DNS isimleri IP adreslerine çevirir. Sorgular UDP port 53 kullanır; büyük cevaplar ve zone transfer'leri için TCP 53 kullanılır."
+      "en": "DNS turns names into IP addresses. Queries use UDP port 53; TCP 53 is used for large answers and zone transfers."
     },
     "examRefs": [
       {
@@ -119,8 +111,7 @@
     "kind": "fact",
     "title": "DNS record types",
     "purpose": {
-      "en": "A = IPv4 address, AAAA = IPv6 address, CNAME = alias to another name, MX = mail server, NS = name server of a zone, PTR = address to name (reverse lookup).",
-      "tr": "A = IPv4 adresi, AAAA = IPv6 adresi, CNAME = başka bir isme takma ad (alias), MX = mail server, NS = bir zone'un name server'ı, PTR = adresten isme (reverse lookup)."
+      "en": "A = IPv4 address, AAAA = IPv6 address, CNAME = alias to another name, MX = mail server, NS = name server of a zone, PTR = address to name (reverse lookup)."
     },
     "examRefs": [
       {
@@ -135,8 +126,7 @@
     "kind": "fact",
     "title": "Why a typo makes the router hang",
     "purpose": {
-      "en": "With domain lookup on, a mistyped word at an EXEC prompt is taken as a host name, and the router tries to resolve it (\"Translating ... domain server (255.255.255.255)\"). no ip domain-lookup stops this.",
-      "tr": "Domain lookup açıkken EXEC prompt'unda yanlış yazılan bir kelime host adı sanılır ve router onu çözmeye çalışır (\"Translating ... domain server (255.255.255.255)\"). no ip domain-lookup bunu durdurur."
+      "en": "With domain lookup on, a mistyped word at an EXEC prompt is taken as a host name, and the router tries to resolve it (\"Translating ... domain server (255.255.255.255)\"). no ip domain-lookup stops this."
     },
     "examRefs": [
       {

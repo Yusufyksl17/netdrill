@@ -24,8 +24,7 @@
     "lines": ["ipconfig /release", "ipconfig /renew", "ipconfig"],
     "distractors": ["ipconfig /flushdns"],
     "explanation": {
-      "en": "Release, renew, then check the new address.",
-      "tr": "Release, renew, sonra yeni adresi kontrol et."
+      "en": "Release, renew, then check the new address."
     },
     "status": "review"
   }

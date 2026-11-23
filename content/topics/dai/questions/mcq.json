@@ -36,21 +36,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "That is DHCP snooping.",
-        "tr": "Bu DHCP snooping."
+        "en": "That is DHCP snooping."
       },
       "c": {
-        "en": "That is port security.",
-        "tr": "Bu port security."
+        "en": "That is port security."
       },
       "d": {
-        "en": "That is storm control / STP.",
-        "tr": "Bu storm control / STP."
+        "en": "That is storm control / STP."
       }
     },
     "explanation": {
-      "en": "DAI drops ARP packets whose MAC-to-IP pairing does not match the binding table.",
-      "tr": "DAI, MAC-IP eşleşmesi binding tablosuyla uyuşmayan ARP paketlerini düşürür."
+      "en": "DAI drops ARP packets whose MAC-to-IP pairing does not match the binding table."
     },
     "status": "review"
   },
@@ -90,8 +86,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "DAI uses the MAC/IP/port bindings that DHCP snooping recorded (or an ARP ACL).",
-      "tr": "DAI, DHCP snooping'in kaydettiği MAC/IP/port binding'lerini (veya bir ARP ACL'i) kullanır."
+      "en": "DAI uses the MAC/IP/port bindings that DHCP snooping recorded (or an ARP ACL)."
     },
     "status": "review"
   },
@@ -131,8 +126,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "ARP coming from other infrastructure devices is checked where it entered the network, so uplinks are trusted.",
-      "tr": "Diğer altyapı cihazlarından gelen ARP, ağa girdiği yerde kontrol edilmiştir, bu yüzden uplink'lere trust verilir."
+      "en": "ARP coming from other infrastructure devices is checked where it entered the network, so uplinks are trusted."
     },
     "status": "review"
   },
@@ -172,8 +166,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Untrusted ports allow 15 pps by default; above that the port is err-disabled.",
-      "tr": "Untrusted port'lar default olarak 15 pps'e izin verir; üstünde port err-disabled olur."
+      "en": "Untrusted ports allow 15 pps by default; above that the port is err-disabled."
     },
     "status": "review"
   },
@@ -213,8 +206,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "With no binding table entry (and no ARP ACL), an untrusted port's ARP cannot be validated and is dropped.",
-      "tr": "Binding tablosunda kayıt (ve ARP ACL) yoksa untrusted bir port'un ARP'ı doğrulanamaz ve düşürülür."
+      "en": "With no binding table entry (and no ARP ACL), an untrusted port's ARP cannot be validated and is dropped."
     },
     "status": "review"
   },
@@ -254,8 +246,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Each validate line replaces the last one; put all checks in one line.",
-      "tr": "Her validate satırı bir öncekinin yerine geçer; bütün kontrolleri tek satıra koy."
+      "en": "Each validate line replaces the last one; put all checks in one line."
     },
     "status": "review"
   }

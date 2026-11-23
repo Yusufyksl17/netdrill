@@ -8,22 +8,19 @@
     "example": "ip domain-name netdrill.local",
     "title": "Set the domain name",
     "purpose": {
-      "en": "Gives the device a default domain. SSH needs it: the RSA key is named hostname.domain.",
-      "tr": "Cihaza varsayılan bir domain verir. SSH buna ihtiyaç duyar: RSA key'in adı hostname.domain'dir."
+      "en": "Gives the device a default domain. SSH needs it: the RSA key is named hostname.domain."
     },
     "anatomy": [
       {
         "token": "netdrill.local",
         "meaning": {
-          "en": "Domain added to the hostname, e.g. R1.netdrill.local",
-          "tr": "Hostname'e eklenen domain, örn. R1.netdrill.local"
+          "en": "Domain added to the hostname, e.g. R1.netdrill.local"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "Newer IOS releases also accept `ip domain name` (with a space).",
-        "tr": "Yeni IOS sürümleri `ip domain name` (boşluklu) biçimini de kabul eder."
+        "en": "Newer IOS releases also accept `ip domain name` (with a space)."
       }
     ],
     "verifyWith": ["ssh.show-ip-ssh"],
@@ -43,26 +40,22 @@
     "example": "crypto key generate rsa modulus 2048",
     "title": "Generate the RSA key pair",
     "purpose": {
-      "en": "Creates the RSA keys SSH uses to encrypt the session. Generating them turns the SSH server on.",
-      "tr": "SSH'ın oturumu şifrelemek için kullandığı RSA key'leri oluşturur. Bunları üretmek SSH server'ı açar."
+      "en": "Creates the RSA keys SSH uses to encrypt the session. Generating them turns the SSH server on."
     },
     "anatomy": [
       {
         "token": "modulus 2048",
         "meaning": {
-          "en": "Key size in bits; SSH version 2 needs at least 768",
-          "tr": "Bit olarak key boyutu; SSH version 2 en az 768 ister"
+          "en": "Key size in bits; SSH version 2 needs at least 768"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "Without `modulus`, IOS asks: \"How many bits in the modulus [512]:\". 512 is too short for SSH version 2.",
-        "tr": "`modulus` olmadan IOS sorar: \"How many bits in the modulus [512]:\". 512, SSH version 2 için çok kısadır."
+        "en": "Without `modulus`, IOS asks: \"How many bits in the modulus [512]:\". 512 is too short for SSH version 2."
       },
       {
-        "en": "IOS refuses while the hostname is still the default (Router/Switch) or no domain name is set.",
-        "tr": "Hostname hâlâ varsayılan (Router/Switch) ise veya domain name ayarlı değilse IOS reddeder."
+        "en": "IOS refuses while the hostname is still the default (Router/Switch) or no domain name is set."
       }
     ],
     "verifyWith": ["ssh.show-ip-ssh", "ssh.show-crypto-key"],
@@ -88,12 +81,10 @@
     "example": "ip ssh version 2",
     "title": "Allow only SSH version 2",
     "purpose": {
-      "en": "Makes the SSH server refuse the older, weaker SSH version 1.",
-      "tr": "SSH server'ın eski ve zayıf SSH version 1'i reddetmesini sağlar."
+      "en": "Makes the SSH server refuse the older, weaker SSH version 1."
     },
     "defaults": {
-      "en": "Both versions are accepted: show ip ssh says \"version 1.99\".",
-      "tr": "İki sürüm de kabul edilir: show ip ssh \"version 1.99\" der."
+      "en": "Both versions are accepted: show ip ssh says \"version 1.99\"."
     },
     "verifyWith": ["ssh.show-ip-ssh"],
     "examRefs": [
@@ -112,29 +103,25 @@
     "example": "access-class 10 in",
     "title": "Limit who can open a VTY session",
     "purpose": {
-      "en": "Applies a standard ACL to the VTY lines, so only the permitted source addresses can connect by SSH or Telnet.",
-      "tr": "VTY line'larına standard bir ACL uygular; sadece izin verilen kaynak adresler SSH veya Telnet ile bağlanabilir."
+      "en": "Applies a standard ACL to the VTY lines, so only the permitted source addresses can connect by SSH or Telnet."
     },
     "anatomy": [
       {
         "token": "10",
         "meaning": {
-          "en": "Number (or name) of a standard ACL",
-          "tr": "Standard bir ACL'in numarası (veya adı)"
+          "en": "Number (or name) of a standard ACL"
         }
       },
       {
         "token": "in",
         "meaning": {
-          "en": "Checks sessions coming in to this device",
-          "tr": "Bu cihaza gelen oturumları kontrol eder"
+          "en": "Checks sessions coming in to this device"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "On a line the command is `access-class`; `ip access-group` is for interfaces.",
-        "tr": "Line'da komut `access-class`'tır; `ip access-group` interface'ler içindir."
+        "en": "On a line the command is `access-class`; `ip access-group` is for interfaces."
       }
     ],
     "verifyWith": ["device-hardening.show-run-lines"],
@@ -154,22 +141,19 @@
     "example": "ssh -l admin 10.0.12.2",
     "title": "Connect to another device by SSH",
     "purpose": {
-      "en": "Opens an SSH session from this device to another one, logging in as the given user.",
-      "tr": "Bu cihazdan başka bir cihaza, verilen kullanıcıyla giriş yaparak SSH oturumu açar."
+      "en": "Opens an SSH session from this device to another one, logging in as the given user."
     },
     "anatomy": [
       {
         "token": "-l admin",
         "meaning": {
-          "en": "User name to log in with",
-          "tr": "Giriş yapılacak kullanıcı adı"
+          "en": "User name to log in with"
         }
       },
       {
         "token": "10.0.12.2",
         "meaning": {
-          "en": "Address of the SSH server",
-          "tr": "SSH server'ın adresi"
+          "en": "Address of the SSH server"
         }
       }
     ],
@@ -189,12 +173,10 @@
     "example": "show ip ssh",
     "title": "Show the SSH server status",
     "purpose": {
-      "en": "Shows whether the SSH server is enabled, which version it accepts, and its timeout and retries.",
-      "tr": "SSH server'ın açık olup olmadığını, hangi sürümü kabul ettiğini, timeout ve retry değerlerini gösterir."
+      "en": "Shows whether the SSH server is enabled, which version it accepts, and its timeout and retries."
     },
     "lookFor": {
-      "en": "\"SSH Enabled - version 2.0\" (1.99 = versions 1 and 2 both accepted; \"Disabled\" = no RSA key yet).",
-      "tr": "\"SSH Enabled - version 2.0\" (1.99 = version 1 ve 2 ikisi de kabul edilir; \"Disabled\" = henüz RSA key yok)."
+      "en": "\"SSH Enabled - version 2.0\" (1.99 = versions 1 and 2 both accepted; \"Disabled\" = no RSA key yet)."
     },
     "examRefs": [
       {
@@ -212,12 +194,10 @@
     "example": "show ssh",
     "title": "Show the active SSH sessions",
     "purpose": {
-      "en": "Lists the SSH sessions open to this device right now, with version, user and state.",
-      "tr": "Şu anda bu cihaza açık SSH oturumlarını sürüm, kullanıcı ve durumla listeler."
+      "en": "Lists the SSH sessions open to this device right now, with version, user and state."
     },
     "lookFor": {
-      "en": "One row per session: Version, Username and State (\"Session started\").",
-      "tr": "Her oturum için bir satır: Version, Username ve State (\"Session started\")."
+      "en": "One row per session: Version, Username and State (\"Session started\")."
     },
     "examRefs": [
       {
@@ -235,12 +215,10 @@
     "example": "show crypto key mypubkey rsa",
     "title": "Show the RSA public key",
     "purpose": {
-      "en": "Displays the RSA public key of the device, proving that a key pair exists.",
-      "tr": "Cihazın RSA public key'ini gösterir; bir key pair'in var olduğunu kanıtlar."
+      "en": "Displays the RSA public key of the device, proving that a key pair exists."
     },
     "lookFor": {
-      "en": "\"Key name: R1.netdrill.local\" and the key data; no output means no key, so no SSH.",
-      "tr": "\"Key name: R1.netdrill.local\" ve key verisi; çıktı yoksa key yok, yani SSH yok."
+      "en": "\"Key name: R1.netdrill.local\" and the key data; no output means no key, so no SSH."
     },
     "examRefs": [
       {
@@ -255,8 +233,7 @@
     "kind": "fact",
     "title": "SSH and Telnet ports",
     "purpose": {
-      "en": "SSH uses TCP port 22 and encrypts the whole session. Telnet uses TCP port 23 and sends everything, passwords included, in clear text.",
-      "tr": "SSH TCP port 22 kullanır ve tüm oturumu şifreler. Telnet TCP port 23 kullanır ve şifreler dahil her şeyi düz metin gönderir."
+      "en": "SSH uses TCP port 22 and encrypts the whole session. Telnet uses TCP port 23 and sends everything, passwords included, in clear text."
     },
     "examRefs": [
       {
@@ -271,8 +248,7 @@
     "kind": "fact",
     "title": "What SSH needs before it works",
     "purpose": {
-      "en": "A hostname other than the default, a domain name, an RSA key (768 bits or more for version 2), a way to log in (local user + login local) and VTY lines that accept SSH.",
-      "tr": "Varsayılandan farklı bir hostname, bir domain name, bir RSA key (version 2 için 768 bit veya fazlası), bir giriş yolu (yerel kullanıcı + login local) ve SSH kabul eden VTY line'ları."
+      "en": "A hostname other than the default, a domain name, an RSA key (768 bits or more for version 2), a way to log in (local user + login local) and VTY lines that accept SSH."
     },
     "examRefs": [
       {
@@ -287,8 +263,7 @@
     "kind": "fact",
     "title": "SCP and SFTP",
     "purpose": {
-      "en": "SCP and SFTP copy files over SSH (TCP port 22), so the file and the login are encrypted. TFTP (UDP 69) and FTP (TCP 20 and 21) send everything in clear text. Use SCP or SFTP to copy IOS images and configurations.",
-      "tr": "SCP ve SFTP dosyaları SSH (TCP port 22) üzerinden kopyalar; dosya ve giriş bilgileri şifrelenir. TFTP (UDP 69) ve FTP (TCP 20 ve 21) her şeyi düz metin gönderir. IOS image'larını ve konfigürasyonları kopyalamak için SCP veya SFTP kullan."
+      "en": "SCP and SFTP copy files over SSH (TCP port 22), so the file and the login are encrypted. TFTP (UDP 69) and FTP (TCP 20 and 21) send everything in clear text. Use SCP or SFTP to copy IOS images and configurations."
     },
     "examRefs": [
       {

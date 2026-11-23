@@ -24,8 +24,7 @@
     "lines": ["lldp run", "interface g0/0", "no lldp transmit"],
     "distractors": ["no lldp receive", "cdp enable"],
     "explanation": {
-      "en": "lldp run is global; the per-direction control is an interface command.",
-      "tr": "lldp run global; yön bazındaki kontrol bir interface komutudur."
+      "en": "lldp run is global; the per-direction control is an interface command."
     },
     "status": "review"
   },
@@ -54,8 +53,7 @@
     "lines": ["cdp run", "interface f0/1", "no cdp enable"],
     "distractors": ["no cdp run"],
     "explanation": {
-      "en": "cdp run keeps CDP on globally; no cdp enable switches it off on one port.",
-      "tr": "cdp run CDP'yi global olarak açık tutar; no cdp enable onu tek bir port'ta kapatır."
+      "en": "cdp run keeps CDP on globally; no cdp enable switches it off on one port."
     },
     "status": "review"
   }

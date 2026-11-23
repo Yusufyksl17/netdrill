@@ -35,8 +35,7 @@
     ],
     "extraRight": ["Wrong IP address"],
     "explanation": {
-      "en": "Status reports layer 1 and Protocol reports layer 2, so read them left to right: the first column that is down shows the layer to fix. IP mistakes do not show in these columns.",
-      "tr": "Status layer 1'i, Protocol layer 2'yi bildirir; soldan sağa oku: down olan ilk sütun düzeltilecek katmanı gösterir. IP hataları bu sütunlarda görünmez."
+      "en": "Status reports layer 1 and Protocol reports layer 2, so read them left to right: the first column that is down shows the layer to fix. IP mistakes do not show in these columns."
     },
     "status": "review"
   },
@@ -90,8 +89,7 @@
       }
     ],
     "explanation": {
-      "en": "'brief' is the quick health check, 'show interfaces' holds the layer 1/2 details and counters, and 'show ip interface' holds the layer 3 details such as ACLs.",
-      "tr": "'brief' hızlı sağlık kontrolüdür, 'show interfaces' layer 1/2 ayrıntılarını ve sayaçları, 'show ip interface' ise ACL'ler gibi layer 3 ayrıntılarını tutar."
+      "en": "'brief' is the quick health check, 'show interfaces' holds the layer 1/2 details and counters, and 'show ip interface' holds the layer 3 details such as ACLs."
     },
     "status": "review"
   },
@@ -141,8 +139,7 @@
     ],
     "extraRight": ["Sets the IP address"],
     "explanation": {
-      "en": "Only 'shutdown' takes the interface down; speed, duplex and MDI-X tune layer 1, and a description is just a label.",
-      "tr": "Interface'i sadece 'shutdown' kapatır; speed, duplex ve MDI-X layer 1'i ayarlar, description ise sadece bir etikettir."
+      "en": "Only 'shutdown' takes the interface down; speed, duplex and MDI-X tune layer 1, and a description is just a label."
     },
     "status": "review"
   }

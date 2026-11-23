@@ -32,8 +32,7 @@
       "order": "any"
     },
     "explanation": {
-      "en": "Both lines are needed.",
-      "tr": "İki satır da gerekli."
+      "en": "Both lines are needed."
     },
     "status": "review"
   },
@@ -68,8 +67,7 @@
       ]
     },
     "explanation": {
-      "en": "A VLAN list with commas.",
-      "tr": "Virgüllü bir VLAN listesi."
+      "en": "A VLAN list with commas."
     },
     "status": "review"
   },
@@ -101,8 +99,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Trusted ports may carry server messages.",
-      "tr": "Trusted port'lar server mesajı taşıyabilir."
+      "en": "Trusted ports may carry server messages."
     },
     "status": "review"
   },
@@ -134,8 +131,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "limit rate <pps> on the untrusted access port.",
-      "tr": "Untrusted access port'ta limit rate <pps>."
+      "en": "limit rate <pps> on the untrusted access port."
     },
     "status": "review"
   },
@@ -166,8 +162,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "A no command in global configuration.",
-      "tr": "Global configuration'da bir no komutu."
+      "en": "A no command in global configuration."
     },
     "status": "review"
   },
@@ -198,8 +193,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ip dhcp snooping lists VLANs and trusted ports.",
-      "tr": "show ip dhcp snooping VLAN'ları ve trusted port'ları listeler."
+      "en": "show ip dhcp snooping lists VLANs and trusted ports."
     },
     "status": "review"
   },
@@ -230,8 +224,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The binding table: MAC, IP, lease, VLAN, port.",
-      "tr": "Binding tablosu: MAC, IP, lease, VLAN, port."
+      "en": "The binding table: MAC, IP, lease, VLAN, port."
     },
     "status": "review"
   }

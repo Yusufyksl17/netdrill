@@ -85,12 +85,10 @@
       }
     ],
     "hint": {
-      "en": "1.99 is not a release number.",
-      "tr": "1.99 bir sürüm numarası değil."
+      "en": "1.99 is not a release number."
     },
     "explanation": {
-      "en": "1.99 means both versions are accepted, and ip ssh version 2 limits it to version 2. SSH shows as enabled only once an RSA key exists; it says nothing about the VTY lines or users.",
-      "tr": "1.99, iki versiyonun da kabul edildiği anlamına gelir; ip ssh version 2 bunu version 2 ile sınırlar. SSH ancak bir RSA key var olduğunda enabled görünür; VTY line'ları veya user'lar hakkında bir şey söylemez."
+      "en": "1.99 means both versions are accepted, and ip ssh version 2 limits it to version 2. SSH shows as enabled only once an RSA key exists; it says nothing about the VTY lines or users."
     },
     "status": "review"
   },
@@ -182,12 +180,10 @@
       }
     ],
     "hint": {
-      "en": "IN and OUT are two directions of the same connection.",
-      "tr": "IN ve OUT aynı bağlantının iki yönüdür."
+      "en": "IN and OUT are two directions of the same connection."
     },
     "explanation": {
-      "en": "show ssh lists one session as two rows, one per direction (IN and OUT). The single session is netops using SSH 2.0.",
-      "tr": "show ssh tek bir oturumu her yön için bir tane olmak üzere iki satır olarak listeler (IN ve OUT). Tek oturum, SSH 2.0 kullanan netops'tur."
+      "en": "show ssh lists one session as two rows, one per direction (IN and OUT). The single session is netops using SSH 2.0."
     },
     "status": "review"
   }

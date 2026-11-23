@@ -8,17 +8,14 @@
     "example": "ipv6 unicast-routing",
     "title": "Turn on IPv6 routing",
     "purpose": {
-      "en": "Lets the router forward IPv6 packets between its interfaces and send Router Advertisements. Without it the router only acts as an IPv6 host.",
-      "tr": "Router'ın IPv6 paketlerini interface'leri arasında iletmesini ve Router Advertisement göndermesini sağlar. Bu olmadan router sadece bir IPv6 host'u gibi davranır."
+      "en": "Lets the router forward IPv6 packets between its interfaces and send Router Advertisements. Without it the router only acts as an IPv6 host."
     },
     "defaults": {
-      "en": "Off on a router: IPv4 routing is on by default, IPv6 routing is not.",
-      "tr": "Router'da kapalı: IPv4 routing varsayılan olarak açıktır, IPv6 routing değildir."
+      "en": "Off on a router: IPv4 routing is on by default, IPv6 routing is not."
     },
     "gotchas": [
       {
-        "en": "Interfaces can have IPv6 addresses without it, but the router will not route IPv6.",
-        "tr": "Bu olmadan da interface'lerin IPv6 adresi olabilir ama router IPv6 route etmez."
+        "en": "Interfaces can have IPv6 addresses without it, but the router will not route IPv6."
       }
     ],
     "verifyWith": ["ipv6.show-ipv6-route"],
@@ -42,33 +39,28 @@
     "example": "ipv6 address 2001:db8:1::1/64",
     "title": "Give an interface an IPv6 address",
     "purpose": {
-      "en": "Sets a static IPv6 address with its prefix length. The interface also makes a link-local address on its own.",
-      "tr": "Prefix uzunluğuyla static bir IPv6 adresi ayarlar. Interface ayrıca kendi kendine bir link-local adres oluşturur."
+      "en": "Sets a static IPv6 address with its prefix length. The interface also makes a link-local address on its own."
     },
     "anatomy": [
       {
         "token": "2001:db8:1::1",
         "meaning": {
-          "en": "The address",
-          "tr": "Adres"
+          "en": "The address"
         }
       },
       {
         "token": "/64",
         "meaning": {
-          "en": "Prefix length, written right after the address with no space",
-          "tr": "Prefix uzunluğu, adresin hemen arkasına boşluksuz yazılır"
+          "en": "Prefix length, written right after the address with no space"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "Unlike IPv4 there is no mask: the prefix length follows a slash.",
-        "tr": "IPv4'ün aksine mask yoktur: prefix uzunluğu bir slash'tan sonra gelir."
+        "en": "Unlike IPv4 there is no mask: the prefix length follows a slash."
       },
       {
-        "en": "An interface can have several IPv6 addresses; a second ipv6 address command adds one, it does not replace the first.",
-        "tr": "Bir interface'in birden fazla IPv6 adresi olabilir; ikinci bir ipv6 address komutu bir adres ekler, ilkinin yerine geçmez."
+        "en": "An interface can have several IPv6 addresses; a second ipv6 address command adds one, it does not replace the first."
       }
     ],
     "verifyWith": ["ipv6.show-ipv6-interface-brief", "ipv6.show-ipv6-interface"],
@@ -92,8 +84,7 @@
     "example": "ipv6 address 2001:db8:1::/64 eui-64",
     "title": "Build the address with EUI-64",
     "purpose": {
-      "en": "You give only the /64 prefix; the router fills the 64-bit interface ID from its MAC address.",
-      "tr": "Sadece /64 prefix'i verirsin; router 64 bitlik interface ID'yi MAC adresinden doldurur."
+      "en": "You give only the /64 prefix; the router fills the 64-bit interface ID from its MAC address."
     },
     "verifyWith": ["ipv6.show-ipv6-interface-brief"],
     "examRefs": [
@@ -116,13 +107,11 @@
     "example": "ipv6 address fe80::1 link-local",
     "title": "Set the link-local address by hand",
     "purpose": {
-      "en": "Replaces the automatic link-local address (FE80::/10) with an easy one such as FE80::1, so neighbors and next hops are easy to read.",
-      "tr": "Otomatik link-local adresi (FE80::/10) FE80::1 gibi kolay bir adresle değiştirir; komşular ve next hop'lar kolay okunur."
+      "en": "Replaces the automatic link-local address (FE80::/10) with an easy one such as FE80::1, so neighbors and next hops are easy to read."
     },
     "gotchas": [
       {
-        "en": "No prefix length: a link-local address is always on the local link only.",
-        "tr": "Prefix uzunluğu yok: link-local adres her zaman sadece yerel bağlantıdadır."
+        "en": "No prefix length: a link-local address is always on the local link only."
       }
     ],
     "verifyWith": ["ipv6.show-ipv6-interface-brief"],
@@ -146,8 +135,7 @@
     "example": "ipv6 enable",
     "title": "Turn on IPv6 with only a link-local address",
     "purpose": {
-      "en": "Enables IPv6 on the interface and creates the automatic link-local address, without any global address.",
-      "tr": "Interface'te IPv6'yı açar ve global adres olmadan otomatik link-local adresi oluşturur."
+      "en": "Enables IPv6 on the interface and creates the automatic link-local address, without any global address."
     },
     "verifyWith": ["ipv6.show-ipv6-interface"],
     "examRefs": [
@@ -170,15 +158,13 @@
     "example": "ipv6 address autoconfig",
     "title": "Get an address with SLAAC",
     "purpose": {
-      "en": "Makes the interface build its own global address from the prefix in the Router Advertisements it hears (SLAAC).",
-      "tr": "Interface'in, duyduğu Router Advertisement'lardaki prefix'ten kendi global adresini oluşturmasını sağlar (SLAAC)."
+      "en": "Makes the interface build its own global address from the prefix in the Router Advertisements it hears (SLAAC)."
     },
     "anatomy": [
       {
         "token": "default",
         "meaning": {
-          "en": "Also add a default route through the router that sent the advertisement",
-          "tr": "Advertisement'ı gönderen router üzerinden bir default route da ekle"
+          "en": "Also add a default route through the router that sent the advertisement"
         }
       }
     ],
@@ -203,29 +189,25 @@
     "example": "ipv6 route 2001:db8:3::/64 2001:db8:12::2",
     "title": "Add an IPv6 static route",
     "purpose": {
-      "en": "Sends packets for a prefix to a next-hop address or out an interface, just like ip route for IPv4.",
-      "tr": "Bir prefix'e giden paketleri, IPv4'teki ip route gibi, bir next-hop adresine veya bir interface'ten gönderir."
+      "en": "Sends packets for a prefix to a next-hop address or out an interface, just like ip route for IPv4."
     },
     "anatomy": [
       {
         "token": "::/0",
         "meaning": {
-          "en": "The IPv6 default route",
-          "tr": "IPv6 default route"
+          "en": "The IPv6 default route"
         }
       },
       {
         "token": "g0/1 fe80::2",
         "meaning": {
-          "en": "Exit interface + link-local next hop",
-          "tr": "Çıkış interface'i + link-local next hop"
+          "en": "Exit interface + link-local next hop"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "A link-local next hop needs the exit interface too, because every link uses FE80::/10.",
-        "tr": "Link-local next hop çıkış interface'ine de ihtiyaç duyar, çünkü her bağlantı FE80::/10 kullanır."
+        "en": "A link-local next hop needs the exit interface too, because every link uses FE80::/10."
       }
     ],
     "verifyWith": ["ipv6.show-ipv6-route"],
@@ -249,12 +231,10 @@
     "example": "show ipv6 interface brief",
     "title": "List the IPv6 addresses of all interfaces",
     "purpose": {
-      "en": "One block per interface: its status and the IPv6 addresses on it, link-local first.",
-      "tr": "Her interface için bir blok: durumu ve üzerindeki IPv6 adresleri, önce link-local."
+      "en": "One block per interface: its status and the IPv6 addresses on it, link-local first."
     },
     "lookFor": {
-      "en": "[up/up] = working; FE80:: = the link-local address; \"unassigned\" = IPv6 not enabled there.",
-      "tr": "[up/up] = çalışıyor; FE80:: = link-local adres; \"unassigned\" = orada IPv6 açık değil."
+      "en": "[up/up] = working; FE80:: = the link-local address; \"unassigned\" = IPv6 not enabled there."
     },
     "examRefs": [
       {
@@ -276,12 +256,10 @@
     "example": "show ipv6 interface g0/0",
     "title": "Show the IPv6 details of one interface",
     "purpose": {
-      "en": "Shows the link-local and global addresses with their prefixes and the multicast groups the interface joined.",
-      "tr": "Link-local ve global adresleri prefix'leriyle ve interface'in katıldığı multicast group'larını gösterir."
+      "en": "Shows the link-local and global addresses with their prefixes and the multicast groups the interface joined."
     },
     "lookFor": {
-      "en": "\"IPv6 is enabled, link-local address is FE80::…\"; \"Joined group address(es)\": FF02::1, FF02::2 (router), FF02::1:FFxx:xxxx (solicited-node).",
-      "tr": "\"IPv6 is enabled, link-local address is FE80::…\"; \"Joined group address(es)\": FF02::1, FF02::2 (router), FF02::1:FFxx:xxxx (solicited-node)."
+      "en": "\"IPv6 is enabled, link-local address is FE80::…\"; \"Joined group address(es)\": FF02::1, FF02::2 (router), FF02::1:FFxx:xxxx (solicited-node)."
     },
     "examRefs": [
       {
@@ -303,12 +281,10 @@
     "example": "show ipv6 route",
     "title": "Show the IPv6 routing table",
     "purpose": {
-      "en": "Lists the IPv6 routes the router knows and how it learned each one.",
-      "tr": "Router'ın bildiği IPv6 route'larını ve her birini nasıl öğrendiğini listeler."
+      "en": "Lists the IPv6 routes the router knows and how it learned each one."
     },
     "lookFor": {
-      "en": "C = connected prefix, L = the router's own address (/128), S = static, O = OSPF. [1/0] = administrative distance / metric.",
-      "tr": "C = connected prefix, L = router'ın kendi adresi (/128), S = static, O = OSPF. [1/0] = administrative distance / metric."
+      "en": "C = connected prefix, L = the router's own address (/128), S = static, O = OSPF. [1/0] = administrative distance / metric."
     },
     "examRefs": [
       {
@@ -330,12 +306,10 @@
     "example": "show ipv6 neighbors",
     "title": "Show the IPv6 neighbor table",
     "purpose": {
-      "en": "IPv6's version of the ARP table: the MAC address learned for each neighbor IPv6 address through NDP.",
-      "tr": "ARP tablosunun IPv6 karşılığı: NDP ile her komşu IPv6 adresi için öğrenilen MAC adresi."
+      "en": "IPv6's version of the ARP table: the MAC address learned for each neighbor IPv6 address through NDP."
     },
     "lookFor": {
-      "en": "IPv6 Address, Age, Link-layer Addr (MAC), State (REACH, STALE…), Interface.",
-      "tr": "IPv6 Address, Age, Link-layer Addr (MAC), State (REACH, STALE…), Interface."
+      "en": "IPv6 Address, Age, Link-layer Addr (MAC), State (REACH, STALE…), Interface."
     },
     "examRefs": [
       {
@@ -354,8 +328,7 @@
     "kind": "fact",
     "title": "IPv6 address types",
     "purpose": {
-      "en": "Global unicast 2000::/3 (public, routed); unique local FC00::/7 (private, in practice FD00::/8); link-local FE80::/10 (one link only, every IPv6 interface has one); multicast FF00::/8. ::1 is loopback and :: is unspecified. IPv6 has no broadcast: FF02::1 reaches all nodes on the link and FF02::2 all routers.",
-      "tr": "Global unicast 2000::/3 (public, route edilir); unique local FC00::/7 (private, pratikte FD00::/8); link-local FE80::/10 (sadece tek bağlantı, her IPv6 interface'inde bir tane vardır); multicast FF00::/8. ::1 loopback, :: unspecified'dır. IPv6'da broadcast yoktur: FF02::1 bağlantıdaki tüm node'lara, FF02::2 tüm router'lara ulaşır."
+      "en": "Global unicast 2000::/3 (public, routed); unique local FC00::/7 (private, in practice FD00::/8); link-local FE80::/10 (one link only, every IPv6 interface has one); multicast FF00::/8. ::1 is loopback and :: is unspecified. IPv6 has no broadcast: FF02::1 reaches all nodes on the link and FF02::2 all routers."
     },
     "examRefs": [
       {
@@ -374,8 +347,7 @@
     "kind": "fact",
     "title": "Shortening IPv6 addresses",
     "purpose": {
-      "en": "An address is 8 groups of 4 hex digits. Two rules shorten it: drop the leading zeros in any group (0db8 → db8, 0000 → 0), and replace one run of all-zero groups with :: (only once in an address).",
-      "tr": "Bir adres 4 hex rakamlı 8 gruptan oluşur. İki kural onu kısaltır: her gruptaki baştaki sıfırları at (0db8 → db8, 0000 → 0) ve ardışık tamamen sıfır grupları bir kez :: ile değiştir (bir adreste sadece bir kez)."
+      "en": "An address is 8 groups of 4 hex digits. Two rules shorten it: drop the leading zeros in any group (0db8 → db8, 0000 → 0), and replace one run of all-zero groups with :: (only once in an address)."
     },
     "examRefs": [
       {
@@ -394,8 +366,7 @@
     "kind": "fact",
     "title": "How EUI-64 makes an interface ID",
     "purpose": {
-      "en": "Split the 48-bit MAC in half, insert FFFE in the middle, and flip the 7th bit of the first byte (00 → 02, 02 → 00). MAC 0050.56aa.bb01 gives 0250:56ff:feaa:bb01, written 250:56ff:feaa:bb01.",
-      "tr": "48 bitlik MAC'i ortadan ikiye böl, ortasına FFFE ekle ve ilk byte'ın 7. bitini çevir (00 → 02, 02 → 00). MAC 0050.56aa.bb01, 0250:56ff:feaa:bb01 verir; 250:56ff:feaa:bb01 olarak yazılır."
+      "en": "Split the 48-bit MAC in half, insert FFFE in the middle, and flip the 7th bit of the first byte (00 → 02, 02 → 00). MAC 0050.56aa.bb01 gives 0250:56ff:feaa:bb01, written 250:56ff:feaa:bb01."
     },
     "examRefs": [
       {
@@ -414,8 +385,7 @@
     "kind": "fact",
     "title": "NDP and SLAAC",
     "purpose": {
-      "en": "NDP (ICMPv6) replaces ARP: Neighbor Solicitation and Neighbor Advertisement map an IPv6 address to a MAC; Router Solicitation and Router Advertisement let hosts find routers and the link's prefix. With SLAAC a host takes the advertised /64 prefix and makes its own interface ID, then checks the address is free (DAD).",
-      "tr": "NDP (ICMPv6) ARP'ın yerini alır: Neighbor Solicitation ve Neighbor Advertisement bir IPv6 adresini MAC'e eşler; Router Solicitation ve Router Advertisement host'ların router'ları ve bağlantının prefix'ini bulmasını sağlar. SLAAC ile host duyurulan /64 prefix'i alır, kendi interface ID'sini oluşturur ve adresin boş olduğunu kontrol eder (DAD)."
+      "en": "NDP (ICMPv6) replaces ARP: Neighbor Solicitation and Neighbor Advertisement map an IPv6 address to a MAC; Router Solicitation and Router Advertisement let hosts find routers and the link's prefix. With SLAAC a host takes the advertised /64 prefix and makes its own interface ID, then checks the address is free (DAD)."
     },
     "examRefs": [
       {
@@ -434,8 +404,7 @@
     "kind": "fact",
     "title": "Solicited-node multicast",
     "purpose": {
-      "en": "For each unicast address an interface joins FF02::1:FFxx:xxxx, where xx:xxxx are the last 24 bits of that address. NDP sends its Neighbor Solicitations there instead of to everyone.",
-      "tr": "Bir interface her unicast adres için FF02::1:FFxx:xxxx group'una katılır; xx:xxxx o adresin son 24 bitidir. NDP, Neighbor Solicitation'larını herkese değil buraya gönderir."
+      "en": "For each unicast address an interface joins FF02::1:FFxx:xxxx, where xx:xxxx are the last 24 bits of that address. NDP sends its Neighbor Solicitations there instead of to everyone."
     },
     "examRefs": [
       {
@@ -454,8 +423,7 @@
     "kind": "fact",
     "title": "OSPFv3 for IPv6",
     "purpose": {
-      "en": "OSPFv3 routes IPv6. It still uses a 32-bit router ID written like an IPv4 address (set it by hand on a router with no IPv4 address), forms neighbors with link-local addresses, sends to FF02::5 (all OSPF routers) and FF02::6 (DR and BDR), and is enabled on each interface instead of with network statements.",
-      "tr": "OSPFv3 IPv6 için routing yapar. Yine IPv4 adresi gibi yazılan 32 bitlik bir router ID kullanır (IPv4 adresi olmayan bir router'da elle ayarla), komşulukları link-local adreslerle kurar, FF02::5 (tüm OSPF router'ları) ve FF02::6 (DR ve BDR) adreslerine gönderir ve network komutları yerine her interface'te açılır."
+      "en": "OSPFv3 routes IPv6. It still uses a 32-bit router ID written like an IPv4 address (set it by hand on a router with no IPv4 address), forms neighbors with link-local addresses, sends to FF02::5 (all OSPF routers) and FF02::6 (DR and BDR), and is enabled on each interface instead of with network statements."
     },
     "examRefs": [
       {

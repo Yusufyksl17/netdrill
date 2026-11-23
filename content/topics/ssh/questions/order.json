@@ -35,8 +35,7 @@
     ],
     "distractors": ["transport input telnet", "ip access-group 10 in"],
     "explanation": {
-      "en": "The key turns SSH on; version 2 is set next; the VTY lines then decide how users log in and that only SSH is accepted.",
-      "tr": "Key SSH'ı açar; sonra version 2 ayarlanır; ardından VTY line'ları user'ların nasıl giriş yapacağına ve sadece SSH'ın kabul edileceğine karar verir."
+      "en": "The key turns SSH on; version 2 is set next; the VTY lines then decide how users log in and that only SSH is accepted."
     },
     "status": "review"
   },
@@ -83,8 +82,7 @@
     ],
     "distractors": ["ip name-server {dom}"],
     "explanation": {
-      "en": "The domain must exist before the key is generated. The user can be created at any time, but SSH logins need it.",
-      "tr": "Key oluşturulmadan önce domain var olmalı. User her zaman oluşturulabilir ama SSH girişleri için gereklidir."
+      "en": "The domain must exist before the key is generated. The user can be created at any time, but SSH logins need it."
     },
     "status": "review"
   },
@@ -113,8 +111,7 @@
     "lines": ["line vty 0 15", "access-class 10 in"],
     "distractors": ["ip access-group 10 in", "access-class 10 out"],
     "explanation": {
-      "en": "access-class is a line command, so enter the VTY lines first.",
-      "tr": "access-class bir line komutudur, bu yüzden önce VTY line'larına gir."
+      "en": "access-class is a line command, so enter the VTY lines first."
     },
     "status": "review"
   }

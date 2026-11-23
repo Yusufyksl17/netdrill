@@ -8,29 +8,25 @@
     "example": "interface g0/0.10",
     "title": "Create a router subinterface",
     "purpose": {
-      "en": "Creates a logical subinterface on a router port, one per VLAN, for router-on-a-stick. The prompt becomes (config-subif)#.",
-      "tr": "Router-on-a-stick için bir router portunda, her VLAN için bir tane olmak üzere mantıksal bir subinterface oluşturur. Prompt (config-subif)# olur."
+      "en": "Creates a logical subinterface on a router port, one per VLAN, for router-on-a-stick. The prompt becomes (config-subif)#."
     },
     "anatomy": [
       {
         "token": "g0/0",
         "meaning": {
-          "en": "The physical port connected to the switch trunk",
-          "tr": "Switch trunk'ına bağlı fiziksel port"
+          "en": "The physical port connected to the switch trunk"
         }
       },
       {
         "token": ".10",
         "meaning": {
-          "en": "Subinterface number; matching it to the VLAN ID is a convention, not a rule",
-          "tr": "Subinterface numarası; VLAN ID ile aynı yapmak bir alışkanlıktır, kural değil"
+          "en": "Subinterface number; matching it to the VLAN ID is a convention, not a rule"
         }
       }
     ],
     "gotchas": [
       {
-        "en": "The physical interface still needs 'no shutdown'; it does not need an IP address.",
-        "tr": "Fiziksel interface yine de 'no shutdown' ister; IP adresi gerekmez."
+        "en": "The physical interface still needs 'no shutdown'; it does not need an IP address."
       }
     ],
     "verifyWith": ["inter-vlan.show-vlans", "interfaces-ipv4.show-ip-interface-brief"],
@@ -50,13 +46,11 @@
     "example": "encapsulation dot1q 10",
     "title": "Tie a subinterface to a VLAN",
     "purpose": {
-      "en": "Makes the subinterface send and receive frames tagged with this VLAN ID.",
-      "tr": "Subinterface'in bu VLAN ID ile tag'li frame'leri gönderip almasını sağlar."
+      "en": "Makes the subinterface send and receive frames tagged with this VLAN ID."
     },
     "gotchas": [
       {
-        "en": "Must come before 'ip address': IOS rejects an IP address on a subinterface without encapsulation.",
-        "tr": "'ip address'ten önce gelmelidir: IOS encapsulation'ı olmayan bir subinterface'e IP adresi vermez."
+        "en": "Must come before 'ip address': IOS rejects an IP address on a subinterface without encapsulation."
       }
     ],
     "verifyWith": ["inter-vlan.show-vlans"],
@@ -76,13 +70,11 @@
     "example": "encapsulation dot1q 99 native",
     "title": "Native VLAN subinterface",
     "purpose": {
-      "en": "Makes the subinterface handle the trunk's untagged native VLAN. Another way is to put that VLAN's IP on the physical interface.",
-      "tr": "Subinterface'in trunk'ın tag'siz native VLAN'ını işlemesini sağlar. Diğer yol, o VLAN'ın IP'sini fiziksel interface'e vermektir."
+      "en": "Makes the subinterface handle the trunk's untagged native VLAN. Another way is to put that VLAN's IP on the physical interface."
     },
     "gotchas": [
       {
-        "en": "The VLAN must match the native VLAN set on the switch trunk.",
-        "tr": "VLAN, switch trunk'ında ayarlı native VLAN ile aynı olmalıdır."
+        "en": "The VLAN must match the native VLAN set on the switch trunk."
       }
     ],
     "verifyWith": ["inter-vlan.show-vlans"],
@@ -102,21 +94,17 @@
     "example": "ip routing",
     "title": "Turn on routing on a multilayer switch",
     "purpose": {
-      "en": "Lets a multilayer switch (3560, 3650) route between its SVIs and routed ports.",
-      "tr": "Multilayer switch'in (3560, 3650) SVI'ları ve routed portları arasında routing yapmasını sağlar."
+      "en": "Lets a multilayer switch (3560, 3650) route between its SVIs and routed ports."
     },
     "defaults": {
-      "en": "Off on multilayer switches; on for routers.",
-      "tr": "Multilayer switch'lerde kapalı; router'larda açık."
+      "en": "Off on multilayer switches; on for routers."
     },
     "gotchas": [
       {
-        "en": "Without it, SVIs can be up/up and still nothing is routed between VLANs.",
-        "tr": "Bu olmadan SVI'lar up/up olsa bile VLAN'lar arasında hiçbir şey route edilmez."
+        "en": "Without it, SVIs can be up/up and still nothing is routed between VLANs."
       },
       {
-        "en": "Not available on an L2-only switch such as the 2960.",
-        "tr": "2960 gibi sadece L2 switch'lerde yoktur."
+        "en": "Not available on an L2-only switch such as the 2960."
       }
     ],
     "verifyWith": ["inter-vlan.show-ip-route"],
@@ -136,17 +124,14 @@
     "example": "interface vlan 10",
     "title": "Create an SVI",
     "purpose": {
-      "en": "Creates a switch virtual interface: the layer 3 interface of a VLAN, used as that VLAN's default gateway on a multilayer switch.",
-      "tr": "Bir switch virtual interface (SVI) oluşturur: bir VLAN'ın layer 3 interface'i; multilayer switch'te o VLAN'ın default gateway'i olarak kullanılır."
+      "en": "Creates a switch virtual interface: the layer 3 interface of a VLAN, used as that VLAN's default gateway on a multilayer switch."
     },
     "gotchas": [
       {
-        "en": "A new SVI is shut down: add 'no shutdown'.",
-        "tr": "Yeni bir SVI kapalıdır: 'no shutdown' ekle."
+        "en": "A new SVI is shut down: add 'no shutdown'."
       },
       {
-        "en": "It is up/up only while the VLAN exists and has at least one up, forwarding port.",
-        "tr": "Sadece VLAN varken ve en az bir up, forwarding portu varken up/up olur."
+        "en": "It is up/up only while the VLAN exists and has at least one up, forwarding port."
       }
     ],
     "verifyWith": ["interfaces-ipv4.show-ip-interface-brief", "inter-vlan.show-ip-route"],
@@ -166,17 +151,14 @@
     "example": "no switchport",
     "title": "Make a routed port",
     "purpose": {
-      "en": "Turns a multilayer switch port into a layer 3 port that takes an IP address directly, like a router interface.",
-      "tr": "Multilayer switch portunu, router interface'i gibi doğrudan IP adresi alan bir layer 3 porta çevirir."
+      "en": "Turns a multilayer switch port into a layer 3 port that takes an IP address directly, like a router interface."
     },
     "gotchas": [
       {
-        "en": "Not available on the L2-only 2960.",
-        "tr": "Sadece L2 olan 2960'ta yoktur."
+        "en": "Not available on the L2-only 2960."
       },
       {
-        "en": "The port leaves its VLAN; 'switchport' turns it back into a layer 2 port.",
-        "tr": "Port VLAN'ından çıkar; 'switchport' onu tekrar layer 2 porta çevirir."
+        "en": "The port leaves its VLAN; 'switchport' turns it back into a layer 2 port."
       }
     ],
     "verifyWith": ["interfaces-ipv4.show-ip-interface-brief"],
@@ -196,12 +178,10 @@
     "example": "show vlans",
     "title": "Router VLAN subinterfaces",
     "purpose": {
-      "en": "On a router, lists each 802.1Q VLAN with its subinterface and IP address.",
-      "tr": "Router'da her 802.1Q VLAN'ı subinterface'i ve IP adresiyle listeler."
+      "en": "On a router, lists each 802.1Q VLAN with its subinterface and IP address."
     },
     "lookFor": {
-      "en": "'Virtual LAN ID: 10 (IEEE 802.1Q Encapsulation)', the trunk subinterface and its address.",
-      "tr": "'Virtual LAN ID: 10 (IEEE 802.1Q Encapsulation)', trunk subinterface'i ve adresi."
+      "en": "'Virtual LAN ID: 10 (IEEE 802.1Q Encapsulation)', the trunk subinterface and its address."
     },
     "platformNotes": [
       {
@@ -225,12 +205,10 @@
     "example": "show ip route",
     "title": "Routes for the VLAN subnets",
     "purpose": {
-      "en": "Shows the routing table; each up/up subinterface, SVI or routed port adds a connected (C) and a local (L) route.",
-      "tr": "Routing table'ı gösterir; up/up olan her subinterface, SVI veya routed port bir connected (C) ve bir local (L) route ekler."
+      "en": "Shows the routing table; each up/up subinterface, SVI or routed port adds a connected (C) and a local (L) route."
     },
     "lookFor": {
-      "en": "A 'C' and an 'L' line for every VLAN subnet.",
-      "tr": "Her VLAN subnet'i için bir 'C' ve bir 'L' satırı."
+      "en": "A 'C' and an 'L' line for every VLAN subnet."
     },
     "examRefs": [
       {
@@ -245,8 +223,7 @@
     "kind": "fact",
     "title": "When an SVI is up/up",
     "purpose": {
-      "en": "An SVI is up/up only when the VLAN exists, at least one port in the VLAN (access port or trunk allowing it) is up and forwarding, and the SVI is not shut down.",
-      "tr": "Bir SVI sadece şu durumda up/up olur: VLAN vardır, VLAN'daki en az bir port (access port veya ona izin veren trunk) up ve forwarding'dir, ve SVI shutdown edilmemiştir."
+      "en": "An SVI is up/up only when the VLAN exists, at least one port in the VLAN (access port or trunk allowing it) is up and forwarding, and the SVI is not shut down."
     },
     "examRefs": [
       {
@@ -261,8 +238,7 @@
     "kind": "fact",
     "title": "ROAS needs a trunk",
     "purpose": {
-      "en": "The switch port facing a router-on-a-stick must be an 802.1Q trunk that allows every routed VLAN; an access port would carry only one VLAN, untagged.",
-      "tr": "Router-on-a-stick'e bakan switch portu, route edilen her VLAN'a izin veren bir 802.1Q trunk olmalıdır; access port sadece tek bir VLAN'ı tag'siz taşır."
+      "en": "The switch port facing a router-on-a-stick must be an 802.1Q trunk that allows every routed VLAN; an access port would carry only one VLAN, untagged."
     },
     "examRefs": [
       {
@@ -277,8 +253,7 @@
     "kind": "fact",
     "title": "Three ways to route between VLANs",
     "purpose": {
-      "en": "Router-on-a-stick: one router link, one subinterface per VLAN. SVIs: a multilayer switch routes between 'interface vlan' interfaces after 'ip routing'. Routed ports: 'no switchport' makes a switch port a layer 3 link, for example to a router.",
-      "tr": "Router-on-a-stick: tek router bağlantısı, her VLAN için bir subinterface. SVI'lar: multilayer switch, 'ip routing' sonrası 'interface vlan' interface'leri arasında routing yapar. Routed portlar: 'no switchport' bir switch portunu layer 3 bağlantıya çevirir, örneğin router'a giden."
+      "en": "Router-on-a-stick: one router link, one subinterface per VLAN. SVIs: a multilayer switch routes between 'interface vlan' interfaces after 'ip routing'. Routed ports: 'no switchport' makes a switch port a layer 3 link, for example to a router."
     },
     "examRefs": [
       {
@@ -293,8 +268,7 @@
     "kind": "fact",
     "title": "Hosts' default gateway",
     "purpose": {
-      "en": "Each host uses the IP address of its own VLAN's subinterface or SVI as its default gateway, in the same subnet as the host.",
-      "tr": "Her host, default gateway olarak kendi VLAN'ının subinterface'inin veya SVI'ının IP adresini kullanır; bu adres host ile aynı subnet'tedir."
+      "en": "Each host uses the IP address of its own VLAN's subinterface or SVI as its default gateway, in the same subnet as the host."
     },
     "examRefs": [
       {

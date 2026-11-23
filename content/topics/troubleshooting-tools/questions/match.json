@@ -34,8 +34,7 @@
     ],
     "extraRight": ["DHCP leases handed out by the router"],
     "explanation": {
-      "en": "Pair every configuration with the command that proves it worked; that habit is what simulation questions reward.",
-      "tr": "Her yapılandırmayı çalıştığını kanıtlayan komutla eşle; simulation sorularının ödüllendirdiği alışkanlık budur."
+      "en": "Pair every configuration with the command that proves it worked; that habit is what simulation questions reward."
     },
     "status": "review"
   },
@@ -79,8 +78,7 @@
     ],
     "extraRight": ["Default route (AD 0)"],
     "explanation": {
-      "en": "The code letter tells you the source; each source has its default administrative distance.",
-      "tr": "Kod harfi kaynağı söyler; her kaynağın kendi default administrative distance'ı vardır."
+      "en": "The code letter tells you the source; each source has its default administrative distance."
     },
     "status": "review"
   }

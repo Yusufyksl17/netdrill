@@ -102,12 +102,10 @@
       }
     ],
     "hint": {
-      "en": "Status is layer 1 and Protocol is layer 2.",
-      "tr": "Status layer 1, Protocol layer 2'dir."
+      "en": "Status is layer 1 and Protocol is layer 2."
     },
     "explanation": {
-      "en": "'administratively down' means shut (G0/1 has an address but was never enabled); down/down is layer 1 (G0/2); up/down is layer 2 (S0/0/0, for example mismatched encapsulation or a missing clock).",
-      "tr": "'administratively down' shutdown edilmiş demektir (G0/1'in adresi var ama hiç açılmamış); down/down layer 1'dir (G0/2); up/down layer 2'dir (S0/0/0, örneğin uyuşmayan encapsulation veya eksik clock)."
+      "en": "'administratively down' means shut (G0/1 has an address but was never enabled); down/down is layer 1 (G0/2); up/down is layer 2 (S0/0/0, for example mismatched encapsulation or a missing clock)."
     },
     "misconceptions": ["M-NOSHUT"],
     "status": "review"
@@ -236,12 +234,10 @@
       }
     ],
     "hint": {
-      "en": "Find the line that names the duplex, then the collision counters near the bottom.",
-      "tr": "Duplex'i belirten satırı bul, sonra alttaki collision sayaçlarına bak."
+      "en": "Find the line that names the duplex, then the collision counters near the bottom."
     },
     "explanation": {
-      "en": "A half-duplex port that counts late collisions is talking to a full-duplex peer. Make the settings match on both ends, then watch the counters in 'show interfaces'.",
-      "tr": "Late collision sayan half-duplex bir port, full-duplex bir karşı uçla konuşuyordur. Ayarları iki uçta aynı yap, sonra 'show interfaces'teki sayaçları izle."
+      "en": "A half-duplex port that counts late collisions is talking to a full-duplex peer. Make the settings match on both ends, then watch the counters in 'show interfaces'."
     },
     "misconceptions": ["M-DUPLEX-MISMATCH"],
     "status": "review"

@@ -44,8 +44,7 @@
     ],
     "correct": ["a", "c"],
     "explanation": {
-      "en": "AIOps correlates events, detects anomalies and predicts problems; it does not replace protocols.",
-      "tr": "AIOps olayları ilişkilendirir, anomaly'leri tespit eder ve sorunları önceden tahmin eder; protokollerin yerini almaz."
+      "en": "AIOps correlates events, detects anomalies and predicts problems; it does not replace protocols."
     },
     "status": "review"
   }

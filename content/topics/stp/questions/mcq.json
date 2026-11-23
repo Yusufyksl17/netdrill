@@ -42,21 +42,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "10000 is not a multiple of 4096; IOS lists the allowed values instead.",
-        "tr": "10000, 4096'nın katı değil; IOS bunun yerine izin verilen değerleri listeler."
+        "en": "10000 is not a multiple of 4096; IOS lists the allowed values instead."
       },
       "c": {
-        "en": "Not a multiple of 4096. Priorities go 0, 4096, 8192 … 61440.",
-        "tr": "4096'nın katı değil. Priority'ler 0, 4096, 8192 … 61440 diye gider."
+        "en": "Not a multiple of 4096. Priorities go 0, 4096, 8192 … 61440."
       },
       "d": {
-        "en": "Wrong order: the VLAN comes right after spanning-tree.",
-        "tr": "Yanlış sıra: VLAN spanning-tree'den hemen sonra gelir."
+        "en": "Wrong order: the VLAN comes right after spanning-tree."
       }
     },
     "explanation": {
-      "en": "The priority is set in steps of 4096 because the low 12 bits of the field carry the VLAN ID. 8192 is a valid step; IOS rejects the others. Verify with 'show spanning-tree vlan 10'.",
-      "tr": "Priority 4096'lık adımlarla ayarlanır, çünkü alanın düşük 12 biti VLAN ID'yi taşır. 8192 geçerli bir adımdır; IOS diğerlerini reddeder. 'show spanning-tree vlan 10' ile doğrula."
+      "en": "The priority is set in steps of 4096 because the low 12 bits of the field carry the VLAN ID. 8192 is a valid step; IOS rejects the others. Verify with 'show spanning-tree vlan 10'."
     },
     "misconceptions": ["M-STP-PRIORITY-STEP"],
     "status": "review"
@@ -98,21 +94,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "28672 is what \"root secondary\" sets.",
-        "tr": "28672 \"root secondary\"ın ayarladığı değerdir."
+        "en": "28672 is what \"root secondary\" sets."
       },
       "c": {
-        "en": "The macro does not jump to 0; 24576 already beats 32768.",
-        "tr": "Macro 0'a atlamaz; 24576 zaten 32768'i yener."
+        "en": "The macro does not jump to 0; 24576 already beats 32768."
       },
       "d": {
-        "en": "Not a multiple of 4096, so it is not a valid priority.",
-        "tr": "4096'nın katı değil, yani geçerli bir priority değil."
+        "en": "Not a multiple of 4096, so it is not a valid priority."
       }
     },
     "explanation": {
-      "en": "The root primary macro sets 24576 when that beats the current root; otherwise it goes 4096 below the root's priority. Verify with 'show spanning-tree vlan 20' (SW1 then shows 24596, as the VLAN number is added).",
-      "tr": "root primary makrosu, mevcut root'u yeniyorsa 24576 ayarlar; yoksa root'un priority'sinin 4096 altına iner. 'show spanning-tree vlan 20' ile doğrula (VLAN numarası eklendiği için SW1 24596 gösterir)."
+      "en": "The root primary macro sets 24576 when that beats the current root; otherwise it goes 4096 below the root's priority. Verify with 'show spanning-tree vlan 20' (SW1 then shows 24596, as the VLAN number is added)."
     },
     "misconceptions": ["M-STP-PRIORITY-STEP"],
     "status": "review"
@@ -154,21 +146,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "A switch-to-switch link must go through STP; PortFast there can create a temporary loop.",
-        "tr": "Switch-switch link'i STP'den geçmeli; orada PortFast geçici bir loop oluşturabilir."
+        "en": "A switch-to-switch link must go through STP; PortFast there can create a temporary loop."
       },
       "c": {
-        "en": "EtherChannel members to another switch are switch-to-switch links too.",
-        "tr": "Başka bir switch'e giden EtherChannel üyeleri de switch-switch link'idir."
+        "en": "EtherChannel members to another switch are switch-to-switch links too."
       },
       "d": {
-        "en": "PortFast on links to switches defeats loop prevention.",
-        "tr": "Switch'lere giden link'lerde PortFast loop önlemeyi boşa çıkarır."
+        "en": "PortFast on links to switches defeats loop prevention."
       }
     },
     "explanation": {
-      "en": "PortFast is for edge ports to end hosts: they skip listening and learning. On a link to a switch it could forward before STP has checked for a loop.",
-      "tr": "PortFast son kullanıcı cihazlarına giden edge portlar içindir: listening ve learning'i atlarlar. Bir switch'e giden bağlantıda, STP loop kontrolü yapmadan forwarding'e geçebilir."
+      "en": "PortFast is for edge ports to end hosts: they skip listening and learning. On a link to a switch it could forward before STP has checked for a loop."
     },
     "misconceptions": ["M-PORTFAST-ON-TRUNK"],
     "status": "review"
@@ -210,17 +198,14 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Blocking is normal STP behaviour; BPDU Guard shuts the port down instead.",
-        "tr": "Bloklamak normal STP davranışıdır; BPDU Guard ise port'u kapatır."
+        "en": "Blocking is normal STP behaviour; BPDU Guard shuts the port down instead."
       },
       "c": {
-        "en": "Dropping BPDUs silently is what BPDU Filter does.",
-        "tr": "BPDU'ları sessizce düşürmek BPDU Filter'ın işidir."
+        "en": "Dropping BPDUs silently is what BPDU Filter does."
       }
     },
     "explanation": {
-      "en": "BPDU Guard err-disables the port as soon as a BPDU arrives, which shuts it down. Check with 'show interfaces status err-disabled'.",
-      "tr": "BPDU Guard bir BPDU gelir gelmez portu err-disable yapar, yani kapatır. 'show interfaces status err-disabled' ile kontrol et."
+      "en": "BPDU Guard err-disables the port as soon as a BPDU arrives, which shuts it down. Check with 'show interfaces status err-disabled'."
     },
     "status": "review"
   },
@@ -261,21 +246,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The root bridge has no root port; all its ports are designated.",
-        "tr": "Root bridge'in root port'u yoktur; bütün port'ları designated'dır."
+        "en": "The root bridge has no root port; all its ports are designated."
       },
       "c": {
-        "en": "The lowest root path cost decides first; port priority is only a late tie-breaker (and lower wins).",
-        "tr": "Önce en düşük root path cost karar verir; port priority sadece geç bir eşitlik bozucudur (ve düşük olan kazanır)."
+        "en": "The lowest root path cost decides first; port priority is only a late tie-breaker (and lower wins)."
       },
       "d": {
-        "en": "Each segment has one designated port, not a root port.",
-        "tr": "Her segmentin bir designated port'u olur, root port'u değil."
+        "en": "Each segment has one designated port, not a root port."
       }
     },
     "explanation": {
-      "en": "The root bridge is a whole switch; its ports are all designated. Every other switch chooses exactly one root port: its best path toward the root bridge.",
-      "tr": "Root bridge bütün bir switch'tir; tüm portları designated'dır. Diğer her switch tam olarak bir root port seçer: root bridge'e doğru en iyi yolu."
+      "en": "The root bridge is a whole switch; its ports are all designated. Every other switch chooses exactly one root port: its best path toward the root bridge."
     },
     "misconceptions": ["M-ROOT-PORT-VS-ROOT-BRIDGE"],
     "status": "review"
@@ -317,21 +298,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "32768 is the configured part; the VLAN ID is added to it in the output.",
-        "tr": "32768 yapılandırılan kısımdır; çıktıda VLAN ID ona eklenir."
+        "en": "32768 is the configured part; the VLAN ID is added to it in the output."
       },
       "c": {
-        "en": "30 is only the VLAN ID part.",
-        "tr": "30 sadece VLAN ID kısmı."
+        "en": "30 is only the VLAN ID part."
       },
       "d": {
-        "en": "32769 is what VLAN 1 shows.",
-        "tr": "32769 VLAN 1'in gösterdiği değerdir."
+        "en": "32769 is what VLAN 1 shows."
       }
     },
     "explanation": {
-      "en": "The extended system ID adds the VLAN number to the configured priority: 32768 + 30 = 32798.",
-      "tr": "Extended system ID, ayarlanan priority'ye VLAN numarasını ekler: 32768 + 30 = 32798."
+      "en": "The extended system ID adds the VLAN number to the configured priority: 32768 + 30 = 32798."
     },
     "status": "review"
   },
@@ -372,25 +349,20 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "A higher cost makes Fa0/2 worse, not better.",
-        "tr": "Daha yüksek cost Fa0/2'yi daha iyi değil, daha kötü yapar."
+        "en": "A higher cost makes Fa0/2 worse, not better."
       },
       "c": {
-        "en": "On SW2 its own port priority does not decide; the sender's (root side) port priority breaks ties.",
-        "tr": "SW2'de kendi port priority'si karar vermez; eşitliği gönderenin (root tarafının) port priority'si bozar."
+        "en": "On SW2 its own port priority does not decide; the sender's (root side) port priority breaks ties."
       },
       "d": {
-        "en": "This changes the bridge priority, possibly making SW2 the root; it does not pick a port.",
-        "tr": "Bu bridge priority'yi değiştirir, belki SW2'yi root yapar; bir port seçmez."
+        "en": "This changes the bridge priority, possibly making SW2 the root; it does not pick a port."
       }
     },
     "hint": {
-      "en": "Cost is compared before anything else when a switch picks its root port.",
-      "tr": "Bir switch root port'unu seçerken her şeyden önce cost karşılaştırılır."
+      "en": "Cost is compared before anything else when a switch picks its root port."
     },
     "explanation": {
-      "en": "The lowest root path cost wins first, so lowering the cost on Fa0/2 makes it the best path. Verify with 'show spanning-tree vlan 10' on SW2.",
-      "tr": "Önce en düşük root path cost kazanır, bu yüzden Fa0/2'deki cost'u düşürmek onu en iyi yol yapar. SW2'de 'show spanning-tree vlan 10' ile doğrula."
+      "en": "The lowest root path cost wins first, so lowering the cost on Fa0/2 makes it the best path. Verify with 'show spanning-tree vlan 10' on SW2."
     },
     "misconceptions": ["M-ROOT-PORT-VS-ROOT-BRIDGE"],
     "status": "review"
@@ -432,21 +404,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Not a multiple of 16.",
-        "tr": "16'nın katı değil."
+        "en": "Not a multiple of 16."
       },
       "c": {
-        "en": "4096 is the step of the bridge priority, not of the port priority.",
-        "tr": "4096 port priority'nin değil, bridge priority'nin adımıdır."
+        "en": "4096 is the step of the bridge priority, not of the port priority."
       },
       "d": {
-        "en": "The highest port priority is 240.",
-        "tr": "En yüksek port priority 240'tır."
+        "en": "The highest port priority is 240."
       }
     },
     "explanation": {
-      "en": "Port priority goes in steps of 16 from 0 to 240; the default is 128. Lower is preferred.",
-      "tr": "Port priority 0'dan 240'a 16'lık adımlarla gider; varsayılan 128'dir. Düşük olan tercih edilir."
+      "en": "Port priority goes in steps of 16 from 0 to 240; the default is 128. Lower is preferred."
     },
     "misconceptions": ["M-STP-PRIORITY-STEP"],
     "status": "review"

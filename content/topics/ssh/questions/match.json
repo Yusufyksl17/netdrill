@@ -40,8 +40,7 @@
     ],
     "extraRight": ["The SSH users that are allowed to log in"],
     "explanation": {
-      "en": "show ip ssh is the server status, show ssh the sessions, and the key itself is under show crypto key mypubkey rsa.",
-      "tr": "show ip ssh server durumu, show ssh oturumlar, key'in kendisi ise show crypto key mypubkey rsa altındadır."
+      "en": "show ip ssh is the server status, show ssh the sessions, and the key itself is under show crypto key mypubkey rsa."
     },
     "status": "review"
   },
@@ -86,8 +85,7 @@
     ],
     "extraRight": ["Encrypts the passwords in the configuration"],
     "explanation": {
-      "en": "The domain name and the key come first; then the version and the VTY lines decide who may connect and how.",
-      "tr": "Önce domain name ve key gelir; sonra versiyon ve VTY line'ları kimin ve nasıl bağlanabileceğine karar verir."
+      "en": "The domain name and the key come first; then the version and the VTY lines decide who may connect and how."
     },
     "status": "review"
   },
@@ -127,8 +125,7 @@
     ],
     "extraRight": ["UDP 22"],
     "explanation": {
-      "en": "SSH replaces Telnet for device management: same job, TCP 22 instead of 23, and encrypted.",
-      "tr": "SSH, cihaz yönetiminde Telnet'in yerini alır: aynı iş, 23 yerine TCP 22 ve şifreli."
+      "en": "SSH replaces Telnet for device management: same job, TCP 22 instead of 23, and encrypted."
     },
     "status": "review"
   }

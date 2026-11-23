@@ -45,8 +45,7 @@
       }
     },
     "explanation": {
-      "en": "The wildcard is the inverted mask: /30 gives 0.0.0.3. Check with show ip eigrp interfaces.",
-      "tr": "Wildcard ters çevrilmiş mask'tır: /30, 0.0.0.3 verir. show ip eigrp interfaces ile kontrol et."
+      "en": "The wildcard is the inverted mask: /30 gives 0.0.0.3. Check with show ip eigrp interfaces."
     },
     "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
@@ -90,8 +89,7 @@
       }
     },
     "explanation": {
-      "en": "EIGRP's router ID command starts with eigrp; the router ID is shown by show ip protocols, which also says whether automatic summarisation is disabled.",
-      "tr": "EIGRP'nin router ID komutu eigrp ile başlar; router ID'yi show ip protocols gösterir, otomatik özetlemenin kapalı olup olmadığını da söyler."
+      "en": "EIGRP's router ID command starts with eigrp; the router ID is shown by show ip protocols, which also says whether automatic summarisation is disabled."
     },
     "status": "review"
   },
@@ -119,8 +117,7 @@
       }
     },
     "explanation": {
-      "en": "variance 2 installs feasible successors whose metric is less than 2 x the best metric. The default, 1, allows only equal-cost paths.",
-      "tr": "variance 2, metric'i en iyi metric'in 2 katından küçük olan feasible successor'ları kurar. Varsayılan 1 sadece eşit maliyetli yollara izin verir."
+      "en": "variance 2 installs feasible successors whose metric is less than 2 x the best metric. The default, 1, allows only equal-cost paths."
     },
     "status": "review"
   },
@@ -148,8 +145,7 @@
       }
     },
     "explanation": {
-      "en": "Only the topology table lists feasible successors; the routing table shows the successors alone.",
-      "tr": "Feasible successor'ları sadece topology table listeler; routing table sadece successor'ları gösterir."
+      "en": "Only the topology table lists feasible successors; the routing table shows the successors alone."
     },
     "status": "review"
   },
@@ -181,8 +177,7 @@
       }
     },
     "explanation": {
-      "en": "Neighbors come first: without them no D routes can appear. show ip route eigrp then filters the routing table to EIGRP routes.",
-      "tr": "Önce komşular gelir: onlar olmadan hiç D route'u görünmez. show ip route eigrp sonra routing table'ı EIGRP route'larına filtreler."
+      "en": "Neighbors come first: without them no D routes can appear. show ip route eigrp then filters the routing table to EIGRP routes."
     },
     "status": "review"
   }

@@ -8,13 +8,11 @@
     "example": "ip dhcp snooping",
     "title": "Turn on DHCP snooping",
     "purpose": {
-      "en": "Turns DHCP snooping on for the switch. It only acts on the VLANs you list with ip dhcp snooping vlan.",
-      "tr": "Switch'te DHCP snooping'i açar. Sadece ip dhcp snooping vlan ile listelediğin VLAN'larda çalışır."
+      "en": "Turns DHCP snooping on for the switch. It only acts on the VLANs you list with ip dhcp snooping vlan."
     },
     "gotchas": [
       {
-        "en": "Both lines are needed: ip dhcp snooping alone checks no VLAN, and the VLAN line alone does nothing.",
-        "tr": "İki satır da gerekir: tek başına ip dhcp snooping hiçbir VLAN'ı kontrol etmez, tek başına VLAN satırı da bir şey yapmaz."
+        "en": "Both lines are needed: ip dhcp snooping alone checks no VLAN, and the VLAN line alone does nothing."
       }
     ],
     "verifyWith": ["dhcp-snooping.show-snooping"],
@@ -34,8 +32,7 @@
     "example": "ip dhcp snooping vlan 10,20",
     "title": "Choose the VLANs to snoop",
     "purpose": {
-      "en": "Turns DHCP snooping on for the listed VLANs.",
-      "tr": "Listelenen VLAN'larda DHCP snooping'i açar."
+      "en": "Turns DHCP snooping on for the listed VLANs."
     },
     "verifyWith": ["dhcp-snooping.show-snooping"],
     "examRefs": [
@@ -54,17 +51,14 @@
     "example": "ip dhcp snooping trust",
     "title": "Trust the port toward the DHCP server",
     "purpose": {
-      "en": "Marks the port as trusted, so DHCP server messages (OFFER, ACK) are allowed in. Use it on the uplink toward the real server.",
-      "tr": "Portu trusted olarak işaretler; DHCP server mesajlarının (OFFER, ACK) girmesine izin verilir. Gerçek server'a giden uplink'te kullan."
+      "en": "Marks the port as trusted, so DHCP server messages (OFFER, ACK) are allowed in. Use it on the uplink toward the real server."
     },
     "defaults": {
-      "en": "Every port is untrusted.",
-      "tr": "Her port untrusted'dır."
+      "en": "Every port is untrusted."
     },
     "gotchas": [
       {
-        "en": "Forget the trust on the uplink and every client stops getting addresses: the real server's offers are dropped too.",
-        "tr": "Uplink'te trust'ı unutursan hiçbir client adres alamaz: gerçek server'ın offer'ları da düşürülür."
+        "en": "Forget the trust on the uplink and every client stops getting addresses: the real server's offers are dropped too."
       }
     ],
     "verifyWith": ["dhcp-snooping.show-snooping"],
@@ -84,12 +78,10 @@
     "example": "ip dhcp snooping limit rate 10",
     "title": "Limit DHCP messages on a port",
     "purpose": {
-      "en": "Sets how many DHCP packets per second an untrusted port may receive. More than that err-disables the port, which stops DHCP starvation.",
-      "tr": "Untrusted bir portun saniyede kaç DHCP paketi alabileceğini ayarlar. Fazlası portu err-disable yapar; bu DHCP starvation'ı durdurur."
+      "en": "Sets how many DHCP packets per second an untrusted port may receive. More than that err-disables the port, which stops DHCP starvation."
     },
     "defaults": {
-      "en": "No limit.",
-      "tr": "Limit yok."
+      "en": "No limit."
     },
     "verifyWith": ["dhcp-snooping.show-snooping"],
     "examRefs": [
@@ -108,12 +100,10 @@
     "example": "no ip dhcp snooping information option",
     "title": "Stop adding option 82",
     "purpose": {
-      "en": "When snooping is on, the switch adds DHCP option 82 (relay information) to client requests. Some DHCP servers, including an IOS router, drop those requests; this command stops the switch adding it.",
-      "tr": "Snooping açıkken switch client isteklerine DHCP option 82 (relay information) ekler. Bir IOS router dahil bazı DHCP server'lar bu istekleri düşürür; bu komut switch'in onu eklemesini durdurur."
+      "en": "When snooping is on, the switch adds DHCP option 82 (relay information) to client requests. Some DHCP servers, including an IOS router, drop those requests; this command stops the switch adding it."
     },
     "defaults": {
-      "en": "Option 82 is inserted.",
-      "tr": "Option 82 eklenir."
+      "en": "Option 82 is inserted."
     },
     "verifyWith": ["dhcp-snooping.show-snooping"],
     "examRefs": [
@@ -132,12 +122,10 @@
     "example": "show ip dhcp snooping",
     "title": "Show the DHCP snooping settings",
     "purpose": {
-      "en": "Shows whether snooping is on, which VLANs it covers and each port's trust state and rate limit.",
-      "tr": "Snooping'in açık olup olmadığını, hangi VLAN'ları kapsadığını ve her portun trust durumunu ve rate limit'ini gösterir."
+      "en": "Shows whether snooping is on, which VLANs it covers and each port's trust state and rate limit."
     },
     "lookFor": {
-      "en": "\"Switch DHCP snooping is enabled\", the VLAN list, then Trusted yes/no and Rate limit per interface.",
-      "tr": "\"Switch DHCP snooping is enabled\", VLAN listesi, sonra her interface için Trusted yes/no ve Rate limit."
+      "en": "\"Switch DHCP snooping is enabled\", the VLAN list, then Trusted yes/no and Rate limit per interface."
     },
     "examRefs": [
       {
@@ -155,12 +143,10 @@
     "example": "show ip dhcp snooping binding",
     "title": "Show the DHCP snooping binding table",
     "purpose": {
-      "en": "Lists what snooping learned from each successful DHCP exchange: MAC, IP, lease, VLAN and port.",
-      "tr": "Snooping'in her başarılı DHCP alışverişinden öğrendiklerini listeler: MAC, IP, lease, VLAN ve port."
+      "en": "Lists what snooping learned from each successful DHCP exchange: MAC, IP, lease, VLAN and port."
     },
     "lookFor": {
-      "en": "One row per client; DAI and IP Source Guard check traffic against this table.",
-      "tr": "Her client için bir satır; DAI ve IP Source Guard trafiği bu tabloya göre kontrol eder."
+      "en": "One row per client; DAI and IP Source Guard check traffic against this table."
     },
     "examRefs": [
       {
@@ -175,8 +161,7 @@
     "kind": "fact",
     "title": "What DHCP snooping stops",
     "purpose": {
-      "en": "On untrusted ports the switch drops DHCP server messages (OFFER, ACK, NAK), so a rogue DHCP server cannot hand out a fake gateway. It also checks client messages and records every lease in the binding table.",
-      "tr": "Untrusted portlarda switch DHCP server mesajlarını (OFFER, ACK, NAK) düşürür; böylece sahte (rogue) bir DHCP server sahte bir gateway dağıtamaz. Ayrıca client mesajlarını kontrol eder ve her lease'i binding table'a kaydeder."
+      "en": "On untrusted ports the switch drops DHCP server messages (OFFER, ACK, NAK), so a rogue DHCP server cannot hand out a fake gateway. It also checks client messages and records every lease in the binding table."
     },
     "examRefs": [
       {

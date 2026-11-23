@@ -39,8 +39,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "In a site-to-site VPN the two edge devices build the tunnel for whole networks, so the hosts do nothing special.",
-      "tr": "Site-to-site VPN'de iki kenar cihaz tüm ağlar için tunnel'ı kurar, bu yüzden host'lar özel bir şey yapmaz."
+      "en": "In a site-to-site VPN the two edge devices build the tunnel for whole networks, so the hosts do nothing special."
     },
     "status": "review"
   },
@@ -84,8 +83,7 @@
     ],
     "correct": ["b"],
     "explanation": {
-      "en": "A remote-access VPN connects one device, with a VPN client on it, to the company's VPN head-end.",
-      "tr": "Remote-access VPN, üzerinde VPN client olan tek bir cihazı şirketin VPN head-end'ine bağlar."
+      "en": "A remote-access VPN connects one device, with a VPN client on it, to the company's VPN head-end."
     },
     "status": "review"
   },
@@ -129,8 +127,7 @@
     ],
     "correct": ["c"],
     "explanation": {
-      "en": "Integrity uses a hash (such as SHA-256) to detect changes. Confidentiality is encryption; anti-replay stops copied packets from being accepted.",
-      "tr": "Integrity değişiklikleri tespit etmek için hash (SHA-256 gibi) kullanır. Confidentiality şifrelemedir; anti-replay kopyalanmış paketlerin kabul edilmesini engeller."
+      "en": "Integrity uses a hash (such as SHA-256) to detect changes. Confidentiality is encryption; anti-replay stops copied packets from being accepted."
     },
     "status": "review"
   },
@@ -174,8 +171,7 @@
     ],
     "correct": ["d"],
     "explanation": {
-      "en": "Encryption keeps the data secret: confidentiality. Hashing gives integrity; pre-shared keys or certificates authenticate the peers.",
-      "tr": "Şifreleme veriyi gizli tutar: confidentiality. Hash integrity sağlar; pre-shared key veya sertifikalar peer'ları authenticate eder."
+      "en": "Encryption keeps the data secret: confidentiality. Hashing gives integrity; pre-shared keys or certificates authenticate the peers."
     },
     "status": "review"
   },
@@ -219,8 +215,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "ESP encrypts and authenticates. AH only authenticates, GRE only tunnels, and IKE negotiates the keys.",
-      "tr": "ESP şifreler ve authenticate eder. AH sadece authenticate eder, GRE sadece tunnel yapar, IKE de key'leri müzakere eder."
+      "en": "ESP encrypts and authenticates. AH only authenticates, GRE only tunnels, and IKE negotiates the keys."
     },
     "status": "review"
   },
@@ -264,8 +259,7 @@
     ],
     "correct": ["b"],
     "explanation": {
-      "en": "AH authenticates the whole packet including the IP header, so NAT breaks it, and it gives no confidentiality.",
-      "tr": "AH, IP header dahil tüm paketi authenticate eder, bu yüzden NAT onu bozar; confidentiality de sağlamaz."
+      "en": "AH authenticates the whole packet including the IP header, so NAT breaks it, and it gives no confidentiality."
     },
     "status": "review"
   },
@@ -309,8 +303,7 @@
     ],
     "correct": ["c"],
     "explanation": {
-      "en": "IKE uses UDP 500. With NAT traversal it moves to UDP 4500.",
-      "tr": "IKE UDP 500 kullanır. NAT traversal ile UDP 4500'e geçer."
+      "en": "IKE uses UDP 500. With NAT traversal it moves to UDP 4500."
     },
     "status": "review"
   },
@@ -354,8 +347,7 @@
     ],
     "correct": ["d"],
     "explanation": {
-      "en": "Phase 1 authenticates the peers and builds the IKE SA; phase 2 then builds the IPsec SAs for the data.",
-      "tr": "Phase 1 peer'ları authenticate eder ve IKE SA'yı kurar; phase 2 sonra veri için IPsec SA'ları kurar."
+      "en": "Phase 1 authenticates the peers and builds the IKE SA; phase 2 then builds the IPsec SAs for the data."
     },
     "status": "review"
   },
@@ -399,8 +391,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Tunnel mode wraps the entire original packet; site-to-site VPNs use it. Transport mode keeps the original header.",
-      "tr": "Tunnel mode orijinal paketin tamamını sarar; site-to-site VPN'ler bunu kullanır. Transport mode orijinal header'ı korur."
+      "en": "Tunnel mode wraps the entire original packet; site-to-site VPNs use it. Transport mode keeps the original header."
     },
     "status": "review"
   },
@@ -444,8 +435,7 @@
     ],
     "correct": ["b"],
     "explanation": {
-      "en": "GRE carries the OSPF multicast traffic and IPsec encrypts it. GRE alone is not encrypted.",
-      "tr": "GRE OSPF multicast trafiğini taşır, IPsec de onu şifreler. GRE tek başına şifreli değildir."
+      "en": "GRE carries the OSPF multicast traffic and IPsec encrypts it. GRE alone is not encrypted."
     },
     "status": "review"
   },
@@ -489,8 +479,7 @@
     ],
     "correct": ["c"],
     "explanation": {
-      "en": "GRE (IP protocol 47) only encapsulates; add IPsec to encrypt it.",
-      "tr": "GRE (IP protocol 47) sadece encapsulate eder; şifrelemek için IPsec ekle."
+      "en": "GRE (IP protocol 47) only encapsulates; add IPsec to encrypt it."
     },
     "status": "review"
   }

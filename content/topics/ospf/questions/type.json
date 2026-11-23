@@ -49,8 +49,7 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "The process ID is local; the neighbor may use another. Check the adjacency with show ip ospf neighbor.",
-      "tr": "Process ID yereldir; komşu başka birini kullanabilir. Adjacency'yi show ip ospf neighbor ile kontrol et."
+      "en": "The process ID is local; the neighbor may use another. Check the adjacency with show ip ospf neighbor."
     },
     "misconceptions": ["M-MASK-AS-WILDCARD", "M-OSPF-PID-MATCH"],
     "status": "review"
@@ -99,8 +98,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "A /24 has wildcard 0.0.0.255. Check with show ip ospf interface brief.",
-      "tr": "/24'ün wildcard'ı 0.0.0.255'tir. show ip ospf interface brief ile kontrol et."
+      "en": "A /24 has wildcard 0.0.0.255. Check with show ip ospf interface brief."
     },
     "misconceptions": ["M-MASK-AS-WILDCARD"],
     "status": "review"
@@ -144,12 +142,10 @@
       "order": "strict"
     },
     "hint": {
-      "en": "A wildcard with no 1 bits matches exactly one address.",
-      "tr": "Hiç 1 biti olmayan bir wildcard tam olarak tek bir adresle eşleşir."
+      "en": "A wildcard with no 1 bits matches exactly one address."
     },
     "explanation": {
-      "en": "Wildcard 0.0.0.0 means every bit must match, so only the interface with exactly {ip} is enabled.",
-      "tr": "0.0.0.0 wildcard her bitin eşleşmesi gerektiği anlamına gelir, bu yüzden sadece tam olarak {ip} adresli interface açılır."
+      "en": "Wildcard 0.0.0.0 means every bit must match, so only the interface with exactly {ip} is enabled."
     },
     "status": "review"
   },
@@ -187,8 +183,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "router-id sets the ID by hand. If OSPF already runs, restart it with clear ip ospf process; check with show ip ospf.",
-      "tr": "router-id ID'yi elle ayarlar. OSPF zaten çalışıyorsa clear ip ospf process ile yeniden başlat; show ip ospf ile kontrol et."
+      "en": "router-id sets the ID by hand. If OSPF already runs, restart it with clear ip ospf process; check with show ip ospf."
     },
     "misconceptions": ["M-OSPF-RID-NO-CLEAR"],
     "status": "review"
@@ -220,8 +215,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "clear ip ospf process restarts the process so the new ID is used; the first line of show ip ospf shows it.",
-      "tr": "clear ip ospf process process'i yeniden başlatır, böylece yeni ID kullanılır; show ip ospf'un ilk satırı onu gösterir."
+      "en": "clear ip ospf process restarts the process so the new ID is used; the first line of show ip ospf shows it."
     },
     "misconceptions": ["M-OSPF-RID-NO-CLEAR"],
     "status": "review"
@@ -260,8 +254,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The LAN subnet is still advertised, but no hellos go to the PCs. Check Passive Interface(s) in show ip protocols.",
-      "tr": "LAN subnet'i yine duyurulur ama PC'lere hello gitmez. show ip protocols'te Passive Interface(s)'i kontrol et."
+      "en": "The LAN subnet is still advertised, but no hellos go to the PCs. Check Passive Interface(s) in show ip protocols."
     },
     "status": "review"
   },
@@ -299,12 +292,10 @@
       "order": "strict"
     },
     "hint": {
-      "en": "Two commands: one for all interfaces, one for the exception.",
-      "tr": "İki komut: biri tüm interface'ler için, biri istisna için."
+      "en": "Two commands: one for all interfaces, one for the exception."
     },
     "explanation": {
-      "en": "passive-interface default silences every interface; no passive-interface re-enables hellos toward the neighbor. Check with show ip protocols.",
-      "tr": "passive-interface default her interface'i susturur; no passive-interface komşuya doğru hello'ları tekrar açar. show ip protocols ile kontrol et."
+      "en": "passive-interface default silences every interface; no passive-interface re-enables hellos toward the neighbor. Check with show ip protocols."
     },
     "misconceptions": ["M-PASSIVE-TOWARD-NEIGHBOR"],
     "status": "review"
@@ -343,8 +334,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The value is in Mbps. Set the same on every OSPF router; show ip ospf shows it.",
-      "tr": "Değer Mbps cinsindendir. Her OSPF router'ında aynısını ayarla; show ip ospf onu gösterir."
+      "en": "The value is in Mbps. Set the same on every OSPF router; show ip ospf shows it."
     },
     "misconceptions": ["M-REFBW-INCONSISTENT"],
     "status": "review"
@@ -377,8 +367,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "R1 becomes an ASBR; other routers see O*E2 0.0.0.0/0 in show ip route ospf.",
-      "tr": "R1 bir ASBR olur; diğer router'lar show ip route ospf içinde O*E2 0.0.0.0/0 görür."
+      "en": "R1 becomes an ASBR; other routers see O*E2 0.0.0.0/0 in show ip route ospf."
     },
     "status": "review"
   },
@@ -418,8 +407,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The default is 4. The extra next hops appear in show ip route ospf.",
-      "tr": "Varsayılan 4'tür. Ek next hop'lar show ip route ospf içinde görünür."
+      "en": "The default is 4. The extra next hops appear in show ip route ospf."
     },
     "status": "review"
   },
@@ -462,8 +450,7 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "The interface command names both the process and the area. Check with show ip ospf interface brief.",
-      "tr": "Interface komutu hem process'i hem area'yı belirtir. show ip ospf interface brief ile kontrol et."
+      "en": "The interface command names both the process and the area. Check with show ip ospf interface brief."
     },
     "status": "review"
   },
@@ -502,8 +489,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "A manual cost overrides the bandwidth-based value. Check the Cost column of show ip ospf interface brief.",
-      "tr": "Elle verilen cost bandwidth'e dayalı değerin yerine geçer. show ip ospf interface brief'in Cost sütununu kontrol et."
+      "en": "A manual cost overrides the bandwidth-based value. Check the Cost column of show ip ospf interface brief."
     },
     "status": "review"
   },
@@ -541,8 +527,7 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "Priority 0 removes the interface from the election. After the next election the neighbors show R1 as DROTHER in show ip ospf neighbor.",
-      "tr": "Priority 0 interface'i seçimden çıkarır. Bir sonraki seçimden sonra komşular show ip ospf neighbor içinde R1'i DROTHER olarak gösterir."
+      "en": "Priority 0 removes the interface from the election. After the next election the neighbors show R1 as DROTHER in show ip ospf neighbor."
     },
     "status": "review"
   },
@@ -574,8 +559,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Do the same on the other end. show ip ospf interface then shows Network Type POINT_TO_POINT.",
-      "tr": "Aynısını karşı uçta da yap. show ip ospf interface sonra Network Type POINT_TO_POINT gösterir."
+      "en": "Do the same on the other end. show ip ospf interface then shows Network Type POINT_TO_POINT."
     },
     "misconceptions": ["M-OSPF-NETTYPE-MISMATCH"],
     "status": "review"
@@ -608,12 +592,10 @@
       "order": "any"
     },
     "hint": {
-      "en": "Two interface commands, one per timer.",
-      "tr": "İki interface komutu, her timer için bir tane."
+      "en": "Two interface commands, one per timer."
     },
     "explanation": {
-      "en": "Both timers must match the neighbor. Check the Timer intervals line of show ip ospf interface.",
-      "tr": "İki timer da komşuyla eşleşmelidir. show ip ospf interface'in Timer intervals satırını kontrol et."
+      "en": "Both timers must match the neighbor. Check the Timer intervals line of show ip ospf interface."
     },
     "misconceptions": ["M-OSPF-TIMER-MISMATCH"],
     "status": "review"
@@ -645,8 +627,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Neighbors must be up before O routes can appear in the routing table.",
-      "tr": "Routing table'da O route'ları görünmeden önce komşuların up olması gerekir."
+      "en": "Neighbors must be up before O routes can appear in the routing table."
     },
     "status": "review"
   },
@@ -677,8 +658,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The brief form fits each interface on one line: PID, Area, IP, Cost, State, Nbrs F/C.",
-      "tr": "Brief biçimi her interface'i tek satıra sığdırır: PID, Area, IP, Cost, State, Nbrs F/C."
+      "en": "The brief form fits each interface on one line: PID, Area, IP, Cost, State, Nbrs F/C."
     },
     "status": "review"
   },
@@ -715,8 +695,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The detailed form for one interface shows network type, cost, priority, DR/BDR and the hello/dead timers.",
-      "tr": "Tek bir interface için ayrıntılı biçim network tipini, cost'u, priority'yi, DR/BDR'ı ve hello/dead timer'larını gösterir."
+      "en": "The detailed form for one interface shows network type, cost, priority, DR/BDR and the hello/dead timers."
     },
     "status": "review"
   },
@@ -747,8 +726,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Expect one Router Link State per router in the area and one Net Link State per DR.",
-      "tr": "Area'daki her router için bir Router Link State ve her DR için bir Net Link State bekle."
+      "en": "Expect one Router Link State per router in the area and one Net Link State per DR."
     },
     "status": "review"
   },
@@ -779,8 +757,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ip protocols lists Routing for Networks, Passive Interface(s), the router ID and the distance (110).",
-      "tr": "show ip protocols Routing for Networks'ü, Passive Interface(s)'i, router ID'yi ve distance'ı (110) listeler."
+      "en": "show ip protocols lists Routing for Networks, Passive Interface(s), the router ID and the distance (110)."
     },
     "status": "review"
   },
@@ -811,8 +788,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show ip ospf neighbor lists each neighbor with its state. No line for R2 means no adjacency at all; a line stuck in INIT or EXSTART points to a different fault.",
-      "tr": "show ip ospf neighbor her komşuyu durumuyla listeler. R2 için satır yoksa hiç adjacency yok demektir; INIT veya EXSTART'ta takılı bir satır farklı bir hataya işaret eder."
+      "en": "show ip ospf neighbor lists each neighbor with its state. No line for R2 means no adjacency at all; a line stuck in INIT or EXSTART points to a different fault."
     },
     "status": "review"
   },
@@ -843,8 +819,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "OSPF can only form a neighbor over an interface that is up/up. The brief view shows each interface's address and status, but not the mask; for the mask use show ip interface on that interface.",
-      "tr": "OSPF sadece up/up olan bir interface üzerinden komşuluk kurabilir. Brief görünümü her interface'in adresini ve durumunu gösterir ama mask'ı göstermez; mask için o interface'te show ip interface kullan."
+      "en": "OSPF can only form a neighbor over an interface that is up/up. The brief view shows each interface's address and status, but not the mask; for the mask use show ip interface on that interface."
     },
     "status": "review"
   },
@@ -875,8 +850,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "An interface missing from this list is not in OSPF: no network statement or ip ospf area command covers it. Passive interfaces are still listed here.",
-      "tr": "Bu listede olmayan bir interface OSPF'te değildir: hiçbir network komutu veya ip ospf area komutu onu kapsamıyor. Passive interface'ler burada yine listelenir."
+      "en": "An interface missing from this list is not in OSPF: no network statement or ip ospf area command covers it. Passive interfaces are still listed here."
     },
     "status": "review"
   },
@@ -908,8 +882,7 @@
       "alternatives": [["show ip ospf interface"]]
     },
     "explanation": {
-      "en": "The detailed view shows the timers, together with the network type, priority and DR/BDR. Naming the interface shows only that one; without a name you get every OSPF interface. The brief view has none of these.",
-      "tr": "Ayrıntılı görünüm timer'ları network tipi, priority ve DR/BDR ile birlikte gösterir. Interface adını vermek sadece onu gösterir; ad olmadan her OSPF interface'ini görürsün. Brief görünümde bunların hiçbiri yoktur."
+      "en": "The detailed view shows the timers, together with the network type, priority and DR/BDR. Naming the interface shows only that one; without a name you get every OSPF interface. The brief view has none of these."
     },
     "status": "review"
   },
@@ -940,8 +913,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "The same command as at the start, now as proof: R2 is listed and its state begins with FULL.",
-      "tr": "Başlangıçtakiyle aynı komut, şimdi kanıt olarak: R2 listeleniyor ve durumu FULL ile başlıyor."
+      "en": "The same command as at the start, now as proof: R2 is listed and its state begins with FULL."
     },
     "status": "review"
   },
@@ -972,8 +944,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "OSPF routes are marked O. A FULL neighbor with no O route for a network means R2 is not advertising that network.",
-      "tr": "OSPF route'ları O ile işaretlenir. FULL bir komşu olup bir network için O route'u yoksa R2 o network'ü duyurmuyor demektir."
+      "en": "OSPF routes are marked O. A FULL neighbor with no O route for a network means R2 is not advertising that network."
     },
     "status": "review"
   },
@@ -1004,8 +975,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "R2 advertises the networks of the interfaces in this list. If its LAN interface is missing, OSPF does not know that network.",
-      "tr": "R2 bu listedeki interface'lerin network'lerini duyurur. LAN interface'i eksikse OSPF o network'ü bilmez."
+      "en": "R2 advertises the networks of the interfaces in this list. If its LAN interface is missing, OSPF does not know that network."
     },
     "status": "review"
   },
@@ -1036,8 +1006,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Under \"Routing for Networks\" show ip protocols lists the network statements, and below them the passive interfaces. A LAN network missing from that list is the fault.",
-      "tr": "show ip protocols \"Routing for Networks\" altında network komutlarını, onların altında passive interface'leri listeler. O listede eksik bir LAN network'ü hatadır."
+      "en": "Under \"Routing for Networks\" show ip protocols lists the network statements, and below them the passive interfaces. A LAN network missing from that list is the fault."
     },
     "status": "review"
   }

@@ -27,8 +27,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "switchport port-security turns the feature on.",
-      "tr": "switchport port-security özelliği açar."
+      "en": "switchport port-security turns the feature on."
     },
     "status": "review"
   },
@@ -66,8 +65,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "Port security needs a static access port first.",
-      "tr": "Port security önce static bir access port ister."
+      "en": "Port security needs a static access port first."
     },
     "status": "review"
   },
@@ -105,8 +103,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "maximum sets how many addresses are allowed.",
-      "tr": "maximum kaç adrese izin verildiğini ayarlar."
+      "en": "maximum sets how many addresses are allowed."
     },
     "status": "review"
   },
@@ -138,8 +135,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "A static secure address.",
-      "tr": "Static bir secure adres."
+      "en": "A static secure address."
     },
     "status": "review"
   },
@@ -171,8 +167,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "sticky writes learned addresses to the running-config.",
-      "tr": "sticky öğrenilen adresleri running-config'e yazar."
+      "en": "sticky writes learned addresses to the running-config."
     },
     "status": "review"
   },
@@ -204,8 +199,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "restrict drops, logs and counts.",
-      "tr": "restrict düşürür, log'lar ve sayar."
+      "en": "restrict drops, logs and counts."
     },
     "status": "review"
   },
@@ -237,8 +231,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "protect drops without logging.",
-      "tr": "protect log'lamadan düşürür."
+      "en": "protect drops without logging."
     },
     "status": "review"
   },
@@ -270,8 +263,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "aging time <minutes>.",
-      "tr": "aging time <minutes>."
+      "en": "aging time <minutes>."
     },
     "status": "review"
   },
@@ -308,8 +300,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show port-security interface <port>.",
-      "tr": "show port-security interface <port>."
+      "en": "show port-security interface <port>."
     },
     "status": "review"
   },
@@ -340,8 +331,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show port-security address lists every secure MAC and its type.",
-      "tr": "show port-security address her secure MAC'i ve tipini listeler."
+      "en": "show port-security address lists every secure MAC and its type."
     },
     "status": "review"
   },
@@ -372,8 +362,7 @@
       "order": "strict"
     },
     "explanation": {
-      "en": "show port-security gives one line per port.",
-      "tr": "show port-security her port için tek satır verir."
+      "en": "show port-security gives one line per port."
     },
     "status": "review"
   }

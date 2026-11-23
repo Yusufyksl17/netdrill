@@ -138,12 +138,11 @@ Joseph's check and this file updated.
   - [x] CCNA v2.0 exam codes on every topic (D-P9-05)
   - [ ] Joseph's check of the overnight work and of 2026-11-16 (below)
   - [x] Wireless principles concept quiz, the first v2.0 gap (D-P9-06)
-  - [x] Turkish explanations setting; all Learn cards translated (D-P9-07)
+  - [x] ~~Turkish explanations (D-P9-07)~~ removed: English only (D-P9-12)
   - [x] v2.0 gaps as concept quizzes: 5 new topics + OSPFv3, VRRP, SCP/SFTP facts (D-P9-08)
   - [ ] v2.0 command items: Packet Tracer checks V-500 … V-504, then typed practice
-  - [x] Turkish text for answer explanations, hints and option feedback (D-P9-07 addendum)
   - [x] Generated OSPF show outputs in labs; no stored lab outputs left (D-P9-09)
-  - [x] Content split by language: Turkish pack loads only for Türkçe (D-P9-10; per-topic packs not needed)
+  - [x] Per-topic content packs: not needed (D-P9-10, D-P9-12)
   - [x] Daily reminder as a calendar event (D-P9-11)
 
 ## Joseph's check — Phase 7
@@ -599,9 +598,7 @@ On https://netdrill.vercel.app (Ctrl+Shift+R first), phone:
 
 1. Practice → **Single-area OSPFv2** → Labs → a troubleshoot lab. Type `show ip ospf interface
 brief` and `show ip protocols`, fix the fault, type them again: the outputs change.
-2. Profile → **Explanations → Türkçe**, then Library → any command: Turkish text (it may take a
-   second the first time).
-3. Profile → **Daily reminder** → pick a time → **Add to calendar**. The phone asks to add the
+2. Profile → **Daily reminder** → pick a time → **Add to calendar**. The phone asks to add the
    event; check that the alert comes at that time.
 
 ## Joseph's check — Phase 9 overnight work
@@ -618,8 +615,6 @@ On https://netdrill.vercel.app (Ctrl+Shift+R first), phone:
 5. Topic pages show "Exam v1.1 … · v2.0 …"; RIPv2 says "Not in CCNA v2.0".
 6. Practice → **Wireless principles** (new, at the end of the list) → Quiz: 19 questions on
    bands, channels, SSID/BSS/ESS and interference.
-7. Profile → Learning → **Explanations → Türkçe**. Library → any command: the text is Turkish.
-   Answer a Quiz question (try a wrong one): the explanation and the hint are Turkish too.
-8. Practice → the end of the list: **Virtualization**, **IPsec and VPNs**, **Storm control and RA
+7. Practice → the end of the list: **Virtualization**, **IPsec and VPNs**, **Storm control and RA
    guard**, **Network management and automation**, **AI in network operations**. Each Quiz runs to
    the end; the AI topic page says "Exam v2.0: 5.1, 5.2 (new in v2.0)".

@@ -36,21 +36,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "NTP uses UDP.",
-        "tr": "NTP UDP kullanır."
+        "en": "NTP uses UDP."
       },
       "c": {
-        "en": "UDP 161 is SNMP.",
-        "tr": "UDP 161 SNMP'dir."
+        "en": "UDP 161 is SNMP."
       },
       "d": {
-        "en": "UDP 514 is syslog.",
-        "tr": "UDP 514 syslog'dur."
+        "en": "UDP 514 is syslog."
       }
     },
     "explanation": {
-      "en": "NTP runs over UDP port 123. 161 is SNMP and 514 is syslog.",
-      "tr": "NTP UDP port 123 üzerinde çalışır. 161 SNMP, 514 syslog'dur."
+      "en": "NTP runs over UDP port 123. 161 is SNMP and 514 is syslog."
     },
     "status": "review"
   },
@@ -91,21 +87,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "The client never has the same stratum as its server.",
-        "tr": "Client'ın stratum'u asla server'ıyla aynı olmaz."
+        "en": "The client never has the same stratum as its server."
       },
       "c": {
-        "en": "Lower numbers are closer to the reference.",
-        "tr": "Küçük numaralar referansa daha yakındır."
+        "en": "Lower numbers are closer to the reference."
       },
       "d": {
-        "en": "16 means unsynchronized.",
-        "tr": "16 senkronize değil demektir."
+        "en": "16 means unsynchronized."
       }
     },
     "explanation": {
-      "en": "A client is one step further from the reference clock than its server: 3 + 1 = 4.",
-      "tr": "Client, reference clock'a server'ından bir adım daha uzaktır: 3 + 1 = 4."
+      "en": "A client is one step further from the reference clock than its server: 3 + 1 = 4."
     },
     "status": "review"
   },
@@ -145,8 +137,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Usable strata are 1 to 15. 16 is how NTP marks a clock that is not synchronized.",
-      "tr": "Kullanılabilir stratum'lar 1 ile 15 arasıdır. 16, NTP'nin senkronize olmayan bir clock'u işaretleme şeklidir."
+      "en": "Usable strata are 1 to 15. 16 is how NTP marks a clock that is not synchronized."
     },
     "status": "review"
   },
@@ -187,21 +178,17 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "ntp server makes R1 a client.",
-        "tr": "ntp server R1'i client yapar."
+        "en": "ntp server makes R1 a client."
       },
       "c": {
-        "en": "ntp peer needs an address, and it is symmetric mode.",
-        "tr": "ntp peer bir adres ister ve simetrik moddur."
+        "en": "ntp peer needs an address, and it is symmetric mode."
       },
       "d": {
-        "en": "clock set only sets R1's own clock.",
-        "tr": "clock set sadece R1'in kendi clock'unu ayarlar."
+        "en": "clock set only sets R1's own clock."
       }
     },
     "explanation": {
-      "en": "ntp master makes R1 an authoritative server from its local clock (stratum 8 by default). Clients then point at R1 with ntp server.",
-      "tr": "ntp master, R1'i local clock'undan yetkili bir server yapar (default stratum 8). Client'lar sonra ntp server ile R1'i gösterir."
+      "en": "ntp master makes R1 an authoritative server from its local clock (stratum 8 by default). Clients then point at R1 with ntp server."
     },
     "status": "review"
   },
@@ -241,8 +228,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "Matching clocks make events in syslog and debug output comparable across devices; certificates and time-based ACLs need the right time too.",
-      "tr": "Saatlerin aynı olması, syslog ve debug çıktısındaki olayları cihazlar arasında karşılaştırılabilir yapar; sertifikalar ve zamana bağlı ACL'ler de doğru zamana ihtiyaç duyar."
+      "en": "Matching clocks make events in syslog and debug output comparable across devices; certificates and time-based ACLs need the right time too."
     },
     "status": "review"
   },
@@ -283,17 +269,14 @@
     "correct": ["a"],
     "optionFeedback": {
       "b": {
-        "en": "Global configuration has clock timezone, not clock set.",
-        "tr": "Global configuration'da clock set değil, clock timezone vardır."
+        "en": "Global configuration has clock timezone, not clock set."
       },
       "d": {
-        "en": "User EXEC cannot change the clock.",
-        "tr": "User EXEC clock'u değiştiremez."
+        "en": "User EXEC cannot change the clock."
       }
     },
     "explanation": {
-      "en": "clock set is an EXEC command (R1#). The time zone, by contrast, is set in global configuration.",
-      "tr": "clock set bir EXEC komutudur (R1#). Time zone ise global configuration'da ayarlanır."
+      "en": "clock set is an EXEC command (R1#). The time zone, by contrast, is set in global configuration."
     },
     "status": "review"
   },
@@ -333,8 +316,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "A loopback never goes down while the router runs, so servers and ACLs can expect one fixed source address.",
-      "tr": "Router çalıştığı sürece loopback hiç down olmaz, bu yüzden server'lar ve ACL'ler tek ve sabit bir source adres bekleyebilir."
+      "en": "A loopback never goes down while the router runs, so servers and ACLs can expect one fixed source address."
     },
     "status": "review"
   },
@@ -374,8 +356,7 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "ntp authenticate turns checking on, and the server line names the key the server signs with.",
-      "tr": "ntp authenticate kontrolü açar, server satırı da server'ın imzaladığı key'i belirtir."
+      "en": "ntp authenticate turns checking on, and the server line names the key the server signs with."
     },
     "status": "review"
   }

@@ -24,12 +24,10 @@
     "lines": ["router ospf 1", "router-id 1.1.1.1", "end", "clear ip ospf process", "show ip ospf"],
     "distractors": ["ospf router-id 1.1.1.1", "reload in 1"],
     "hint": {
-      "en": "The new ID is not used until the process restarts.",
-      "tr": "Yeni ID process yeniden başlayana kadar kullanılmaz."
+      "en": "The new ID is not used until the process restarts."
     },
     "explanation": {
-      "en": "The router ID is set in router mode; the running process uses it only after clear ip ospf process. show ip ospf then shows the new ID.",
-      "tr": "Router ID router modunda ayarlanır; çalışan process onu ancak clear ip ospf process sonrası kullanır. show ip ospf sonra yeni ID'yi gösterir."
+      "en": "The router ID is set in router mode; the running process uses it only after clear ip ospf process. show ip ospf then shows the new ID."
     },
     "misconceptions": ["M-OSPF-RID-NO-CLEAR"],
     "status": "review"
@@ -65,12 +63,10 @@
     ],
     "distractors": ["passive-interface g0/0"],
     "hint": {
-      "en": "The exception must come after the default.",
-      "tr": "İstisna default'tan sonra gelmeli."
+      "en": "The exception must come after the default."
     },
     "explanation": {
-      "en": "passive-interface default first, then the exception toward the neighbor. show ip protocols lists the passive interfaces.",
-      "tr": "Önce passive-interface default, sonra komşuya doğru istisna. show ip protocols passive interface'leri listeler."
+      "en": "passive-interface default first, then the exception toward the neighbor. show ip protocols lists the passive interfaces."
     },
     "misconceptions": ["M-PASSIVE-TOWARD-NEIGHBOR"],
     "status": "review"
@@ -100,8 +96,7 @@
     "lines": ["interface g0/1", "ip ospf 1 area 0", "end", "show ip ospf interface brief"],
     "distractors": ["network g0/1 area 0"],
     "explanation": {
-      "en": "ip ospf <pid> area <area> is an interface command, so the interface comes first. The brief output shows G0/1 with its area.",
-      "tr": "ip ospf <pid> area <area> bir interface komutudur, bu yüzden önce interface gelir. Brief çıktısı G0/1'i area'sıyla gösterir."
+      "en": "ip ospf <pid> area <area> is an interface command, so the interface comes first. The brief output shows G0/1 with its area."
     },
     "status": "review"
   }

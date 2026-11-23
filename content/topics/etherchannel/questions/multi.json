@@ -41,25 +41,20 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "Auto only answers; neither side starts PAgP.",
-        "tr": "Auto sadece cevap verir; iki taraf da PAgP'yi başlatmaz."
+        "en": "Auto only answers; neither side starts PAgP."
       },
       "d": {
-        "en": "Mode on sends no protocol packets, so the active side never gets an answer.",
-        "tr": "Mode on hiç protokol paketi göndermez, bu yüzden active taraf hiç cevap almaz."
+        "en": "Mode on sends no protocol packets, so the active side never gets an answer."
       },
       "e": {
-        "en": "LACP and PAgP do not talk to each other.",
-        "tr": "LACP ve PAgP birbiriyle konuşmaz."
+        "en": "LACP and PAgP do not talk to each other."
       }
     },
     "hint": {
-      "en": "Each side must speak the same protocol, and at least one must start.",
-      "tr": "Her iki taraf aynı protokolü konuşmalı ve en az biri başlatmalı."
+      "en": "Each side must speak the same protocol, and at least one must start."
     },
     "explanation": {
-      "en": "One side must actively negotiate with the same protocol: active with active/passive, desirable with desirable/auto. Mode on only works with on.",
-      "tr": "Bir taraf aynı protokolle aktif olarak pazarlık yapmalıdır: active ile active/passive, desirable ile desirable/auto. Mode on sadece on ile çalışır."
+      "en": "One side must actively negotiate with the same protocol: active with active/passive, desirable with desirable/auto. Mode on only works with on."
     },
     "misconceptions": ["M-LACP-PASSIVE-PASSIVE"],
     "status": "review"
@@ -106,25 +101,20 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "A description has no effect on bundling.",
-        "tr": "Description'ın bundling'e etkisi yoktur."
+        "en": "A description has no effect on bundling."
       },
       "d": {
-        "en": "Any ports can be bundled, e.g. Fa0/1 and Fa0/9.",
-        "tr": "Herhangi port'lar bundle edilebilir, örneğin Fa0/1 ve Fa0/9."
+        "en": "Any ports can be bundled, e.g. Fa0/1 and Fa0/9."
       },
       "e": {
-        "en": "CDP does not take part in the consistency check.",
-        "tr": "CDP tutarlılık kontrolüne katılmaz."
+        "en": "CDP does not take part in the consistency check."
       }
     },
     "hint": {
-      "en": "Think of what the bundle needs to treat the links as one.",
-      "tr": "Bundle'ın link'leri tek bir link gibi görmesi için neye ihtiyaç olduğunu düşün."
+      "en": "Think of what the bundle needs to treat the links as one."
     },
     "explanation": {
-      "en": "Members need the same speed/duplex and switchport settings; otherwise they are suspended. Descriptions and port numbering do not matter.",
-      "tr": "Üyelerin aynı speed/duplex ve switchport ayarlarına ihtiyacı vardır; yoksa suspended olurlar. Description'lar ve port numaraları önemli değildir."
+      "en": "Members need the same speed/duplex and switchport settings; otherwise they are suspended. Descriptions and port numbering do not matter."
     },
     "misconceptions": ["M-EC-ORDER"],
     "status": "review"

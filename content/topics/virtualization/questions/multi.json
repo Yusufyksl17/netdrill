@@ -44,8 +44,7 @@
     ],
     "correct": ["a", "c"],
     "explanation": {
-      "en": "Containers share the kernel, so they are small and quick to start. They do not boot their own OS and do not need a hypervisor.",
-      "tr": "Container'lar kernel'i paylaşır, bu yüzden küçüktür ve hızlı başlar. Kendi OS'larını boot etmezler ve hypervisor'e ihtiyaç duymazlar."
+      "en": "Containers share the kernel, so they are small and quick to start. They do not boot their own OS and do not need a hypervisor."
     },
     "status": "review"
   }

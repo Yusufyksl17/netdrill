@@ -44,8 +44,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "Exclusions and the pool itself are global; network, default-router and lease are pool settings.",
-      "tr": "Exclusion'lar ve pool'un kendisi global'dir; network, default-router ve lease pool ayarlarıdır."
+      "en": "Exclusions and the pool itself are global; network, default-router and lease are pool settings."
     },
     "status": "review"
   },
@@ -94,8 +93,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "The client sends Discover and Request; the server sends Offer and Ack (or Nak).",
-      "tr": "Client Discover ve Request gönderir; server Offer ve Ack (veya Nak) gönderir."
+      "en": "The client sends Discover and Request; the server sends Offer and Ack (or Nak)."
     },
     "status": "review"
   }

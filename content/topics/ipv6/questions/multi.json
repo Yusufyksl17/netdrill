@@ -40,8 +40,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "Link-local never leaves the link and unique local is private, like 10.0.0.0/8 in IPv4.",
-      "tr": "Link-local link'ten hiç çıkmaz, unique local ise private'tır; IPv4'teki 10.0.0.0/8 gibi."
+      "en": "Link-local never leaves the link and unique local is private, like 10.0.0.0/8 in IPv4."
     },
     "status": "review"
   },
@@ -90,8 +89,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "The interface creates its link-local address automatically. Multicast groups are listed only in show ipv6 interface.",
-      "tr": "Interface link-local adresini kendisi otomatik oluşturur. Multicast grupları sadece show ipv6 interface'te listelenir."
+      "en": "The interface creates its link-local address automatically. Multicast groups are listed only in show ipv6 interface."
     },
     "status": "review"
   },
@@ -140,8 +138,7 @@
     ],
     "correct": ["a", "b"],
     "explanation": {
-      "en": "The host asks with an RS and the router answers with an RA carrying the prefix.",
-      "tr": "Host RS ile sorar, router da prefix'i taşıyan bir RA ile cevap verir."
+      "en": "The host asks with an RS and the router answers with an RA carrying the prefix."
     },
     "status": "review"
   }

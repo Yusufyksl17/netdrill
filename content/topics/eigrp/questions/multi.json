@@ -41,21 +41,17 @@
     "correct": ["a", "b"],
     "optionFeedback": {
       "c": {
-        "en": "Hop count is RIP's metric.",
-        "tr": "Hop count RIP'in metric'idir."
+        "en": "Hop count is RIP's metric."
       },
       "d": {
-        "en": "Cost from a reference bandwidth is OSPF's metric.",
-        "tr": "Reference bandwidth'ten hesaplanan cost OSPF'in metric'idir."
+        "en": "Cost from a reference bandwidth is OSPF's metric."
       },
       "e": {
-        "en": "Reliability (K4, K5) and load (K2) have K value 0 by default.",
-        "tr": "Reliability (K4, K5) ve load'un (K2) K değeri default olarak 0'dır."
+        "en": "Reliability (K4, K5) and load (K2) have K value 0 by default."
       }
     },
     "explanation": {
-      "en": "The default K values are K1=1 and K3=1, so only bandwidth (the slowest link) and delay (the sum along the path) count. show ip protocols lists the K values.",
-      "tr": "Varsayılan K değerleri K1=1 ve K3=1'dir, bu yüzden sadece bandwidth (en yavaş bağlantı) ve delay (yol boyunca toplam) sayılır. show ip protocols K değerlerini listeler."
+      "en": "The default K values are K1=1 and K3=1, so only bandwidth (the slowest link) and delay (the sum along the path) count. show ip protocols lists the K values."
     },
     "status": "review"
   }

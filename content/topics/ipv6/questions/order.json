@@ -36,8 +36,7 @@
     "blockOrder": "any",
     "distractors": ["ip routing", "ipv6 address 2001:db8:{n}::1 255.255.255.0"],
     "explanation": {
-      "en": "IPv6 routing is a global command; the address goes in interface mode.",
-      "tr": "IPv6 routing global bir komuttur; adres interface modunda girilir."
+      "en": "IPv6 routing is a global command; the address goes in interface mode."
     },
     "status": "review"
   }

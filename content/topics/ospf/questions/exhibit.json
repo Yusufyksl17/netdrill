@@ -106,12 +106,10 @@
       }
     ],
     "hint": {
-      "en": "The State column shows the neighbor's role, not R1's.",
-      "tr": "State sütunu R1'in değil, komşunun rolünü gösterir."
+      "en": "The State column shows the neighbor's role, not R1's."
     },
     "explanation": {
-      "en": "The State column gives each neighbor's role: 4.4.4.4 is DR and 2.2.2.2 BDR. R1 is FULL with them but only 2WAY with 3.3.3.3, so R1 is a DROTHER too; G0/1 is point-to-point, shown as FULL/  -.",
-      "tr": "State sütunu her komşunun rolünü verir: 4.4.4.4 DR, 2.2.2.2 BDR'dir. R1 onlarla FULL ama 3.3.3.3 ile sadece 2WAY, yani R1 de bir DROTHER'dır; G0/1 point-to-point'tir ve FULL/  - olarak görünür."
+      "en": "The State column gives each neighbor's role: 4.4.4.4 is DR and 2.2.2.2 BDR. R1 is FULL with them but only 2WAY with 3.3.3.3, so R1 is a DROTHER too; G0/1 is point-to-point, shown as FULL/  -."
     },
     "status": "review"
   },
@@ -224,12 +222,10 @@
       }
     ],
     "hint": {
-      "en": "Compare the two outputs line by line; one difference does not matter.",
-      "tr": "İki çıktıyı satır satır karşılaştır; bir fark önemli değil."
+      "en": "Compare the two outputs line by line; one difference does not matter."
     },
     "explanation": {
-      "en": "Hellos carry the hello and dead intervals, and a mismatch makes each router ignore the other, so each is alone and elects itself DR. The process IDs differ too, but they are local and never need to match.",
-      "tr": "Hello'lar hello ve dead interval'larını taşır; uyuşmazlık her router'ın diğerini yok saymasına yol açar, böylece her biri yalnız kalır ve kendini DR seçer. Process ID'ler de farklı ama onlar yereldir ve asla aynı olmaları gerekmez."
+      "en": "Hellos carry the hello and dead intervals, and a mismatch makes each router ignore the other, so each is alone and elects itself DR. The process IDs differ too, but they are local and never need to match."
     },
     "misconceptions": ["M-OSPF-TIMER-MISMATCH", "M-OSPF-PID-MATCH"],
     "status": "review"

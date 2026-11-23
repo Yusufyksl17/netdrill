@@ -29,8 +29,7 @@
       }
     },
     "explanation": {
-      "en": "'configure terminal' (short: 'conf t') enters global configuration mode from privileged EXEC.",
-      "tr": "'configure terminal' (kısaca 'conf t') privileged EXEC'ten global configuration moduna girer."
+      "en": "'configure terminal' (short: 'conf t') enters global configuration mode from privileged EXEC."
     },
     "status": "review"
   },
@@ -68,8 +67,7 @@
       }
     },
     "explanation": {
-      "en": "The source comes first, then the destination: running-config (RAM) to startup-config (NVRAM).",
-      "tr": "Önce kaynak, sonra hedef gelir: running-config (RAM)'den startup-config (NVRAM)'e."
+      "en": "The source comes first, then the destination: running-config (RAM) to startup-config (NVRAM)."
     },
     "status": "review"
   },
@@ -103,8 +101,7 @@
       }
     },
     "explanation": {
-      "en": "'do' runs an EXEC command from any configuration mode.",
-      "tr": "'do' herhangi bir konfigürasyon modundan bir EXEC komutu çalıştırır."
+      "en": "'do' runs an EXEC command from any configuration mode."
     },
     "misconceptions": ["M-SHOW-IN-CONFIG"],
     "status": "review"

@@ -123,12 +123,10 @@
       }
     ],
     "hint": {
-      "en": "Entries count only inside their own VLAN.",
-      "tr": "Kayıtlar sadece kendi VLAN'ları içinde sayılır."
+      "en": "Entries count only inside their own VLAN."
     },
     "explanation": {
-      "en": "Entries are per VLAN, so 00d0.ba7e.5a02 is known only in VLAN 10 and a frame for it in VLAN 20 is flooded. Gi0/1 holds addresses from several VLANs, the sign of a trunk; STATIC entries never age out.",
-      "tr": "Kayıtlar VLAN başınadır, bu yüzden 00d0.ba7e.5a02 sadece VLAN 10'da bilinir ve VLAN 20'de ona giden bir frame flood edilir. Gi0/1 birkaç VLAN'dan adres tutuyor, bu bir trunk işaretidir; STATIC kayıtlar asla age out olmaz."
+      "en": "Entries are per VLAN, so 00d0.ba7e.5a02 is known only in VLAN 10 and a frame for it in VLAN 20 is flooded. Gi0/1 holds addresses from several VLANs, the sign of a trunk; STATIC entries never age out."
     },
     "status": "review"
   },
@@ -228,12 +226,10 @@
       }
     ],
     "hint": {
-      "en": "Read the Status column, then check whether the gateway is in SW1's subnet.",
-      "tr": "Status sütununu oku, sonra gateway'in SW1'in subnet'inde olup olmadığını kontrol et."
+      "en": "Read the Status column, then check whether the gateway is in SW1's subnet."
     },
     "explanation": {
-      "en": "Vlan1 is administratively down because of the shutdown line, so even local hosts get no reply. The gateway 192.168.1.1 is outside SW1's subnet 192.168.10.0/24, so traffic to other subnets would still fail after no shutdown.",
-      "tr": "Vlan1 shutdown satırı yüzünden administratively down, bu yüzden yerel host'lar bile cevap alamaz. Gateway 192.168.1.1, SW1'in subnet'i 192.168.10.0/24'ün dışında; no shutdown'dan sonra bile diğer subnet'lere giden trafik başarısız olur."
+      "en": "Vlan1 is administratively down because of the shutdown line, so even local hosts get no reply. The gateway 192.168.1.1 is outside SW1's subnet 192.168.10.0/24, so traffic to other subnets would still fail after no shutdown."
     },
     "misconceptions": ["M-SVI-DOWN"],
     "status": "review"

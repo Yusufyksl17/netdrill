@@ -100,12 +100,10 @@
       }
     ],
     "hint": {
-      "en": "perm = configured, temp = learned.",
-      "tr": "perm = yapılandırılmış, temp = öğrenilmiş."
+      "en": "perm = configured, temp = learned."
     },
     "explanation": {
-      "en": "perm entries come from ip host; temp entries are cached DNS answers that age out. The default domain is added to short names, so www becomes www.netdrill.local.",
-      "tr": "perm kayıtlar ip host'tan gelir; temp kayıtlar cache'lenmiş, süresi dolan DNS cevaplarıdır. Default domain kısa isimlere eklenir, yani www, www.netdrill.local olur."
+      "en": "perm entries come from ip host; temp entries are cached DNS answers that age out. The default domain is added to short names, so www becomes www.netdrill.local."
     },
     "status": "review"
   }
