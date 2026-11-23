@@ -228,7 +228,7 @@ export function ProfilePage() {
             or registered trademarks of Cisco Systems, Inc. All questions are original and do not
             contain exam content.
           </p>
-          <p>Code: MIT licence. Question content: CC BY-SA 4.0.</p>
+          <p>Code: MIT licence. Question content: CC BY-NC-SA 4.0.</p>
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" asChild>
               <Link to="/playground">

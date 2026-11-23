@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Content licence is now CC BY-NC-SA 4.0 (was CC BY-SA 4.0); code stays MIT.
 - OSPF topic: **How it works → DR/BDR election**, a step-by-step animated explainer with a quick
   check at the end (pilot).
 - More explainers: **STP root bridge and port roles**, **OSPF neighbor states**.

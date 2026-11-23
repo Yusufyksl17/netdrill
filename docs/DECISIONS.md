@@ -2,6 +2,16 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-11-23 — Content licence
+
+**D-LIC-01 · Content moves from CC BY-SA 4.0 to CC BY-NC-SA 4.0; code stays MIT (changes D-009).**
+Joseph wants the project to stay open, and a paid plan may come later (SaaS idea, 2026-10-23).
+CC BY-SA lets anyone copy the questions, explanations and Learn cards into a paid product; the
+NonCommercial term stops that while still letting learners and teachers share and adapt them.
+Changed: `CONTENT_LICENSE.md`, README badge and Licences section, Profile → About and developer tools text and the
+spec copy (D-009, file tree). The keyboard sound credits (CC0) are unchanged. The repository
+stays private until the project is complete and Joseph has tested it.
+
 ## 2026-11-17 — English only
 
 **D-P9-12 · The app is English only; the Turkish explanations are removed (reverses D-P9-07 and

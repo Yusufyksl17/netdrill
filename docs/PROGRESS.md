@@ -592,6 +592,11 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
 - OSPFv3 questions moved from OSPF to IPv6, after link-local addresses are taught (D-QA-12).
   Two wordings fixed (SCP/SFTP, AH and NAT).
 
+### 2026-11-23 (content licence)
+
+- Content licence changed to CC BY-NC-SA 4.0 (D-LIC-01); code stays MIT. Joseph's check: Profile →
+  About and developer tools shows "Question content: CC BY-NC-SA 4.0".
+
 ## Joseph's check — Phase 9, 2026-11-16
 
 On https://netdrill.vercel.app (Ctrl+Shift+R first), phone:

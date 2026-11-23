@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Yusufyksl17/netdrill/actions/workflows/ci.yml/badge.svg)](https://github.com/Yusufyksl17/netdrill/actions/workflows/ci.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
-[![Content: CC BY-SA 4.0](https://img.shields.io/badge/content-CC%20BY--SA%204.0-lightgrey.svg)](CONTENT_LICENSE.md)
+[![Content: CC BY-NC-SA 4.0](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey.svg)](CONTENT_LICENSE.md)
 [![Live demo](https://img.shields.io/badge/demo-netdrill.vercel.app-2dd4bf.svg)](https://netdrill.vercel.app)
 
 CLI command trainer for CCNA 200-301: spaced repetition, IOS-style prompts and troubleshooting
@@ -123,7 +123,7 @@ drills. The app is English only. Design choices and deviations from the spec are
 ## Licences
 
 - Code: [MIT](LICENSE)
-- Question content (`content/`): [CC BY-SA 4.0](CONTENT_LICENSE.md)
+- Question content (`content/`): [CC BY-NC-SA 4.0](CONTENT_LICENSE.md)
 - Keyboard sounds (`src/assets/keys/`): CC0 1.0 recordings, credited in [CREDITS.md](src/assets/keys/CREDITS.md)
 
 ## Disclaimer
