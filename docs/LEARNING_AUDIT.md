@@ -32,6 +32,23 @@ Spec §3 (learning design) is the yardstick.
 
 ## Log
 
+### 2026-11-21 — check 5 (after PR #38)
+
+What changed: OSPF labs generate `show ip ospf interface` (and `brief`) and `show ip protocols`
+from the lab state (D-P9-09) and the daily calendar reminder (D-P9-11). Turkish was removed in
+PR #39 (D-P9-12), so it is no longer checked.
+
+Checked: `content:check` (13 724 variants self-grade) and 3198 tests pass (after PR #39). In the three OSPF
+troubleshoot labs (passive interface, area mismatch, hello timers) the generated outputs point
+at the fault: `No Hellos (Passive interface)` and `Passive Interface(s)`, `Area 1` and
+`Number of areas … 2`, `Hello 5, Dead 20`. Field names, DR/BDR, the passive LAN as DR and the
+empty `show ip ospf neighbor` match IOS as far as known; exact layout stays on V-317 … V-320.
+The reminder `.ics` (daily, 10 minutes, alert at start, CRLF lines) and a Learn card were
+tried on a phone-size screen, with no page errors.
+
+Nothing to fix. Open: the same 9 `content:check` warnings, V-317 … V-320, V-425 and
+V-500 … V-504.
+
 ### 2026-11-14 — check 4 (after Phase 9)
 
 What changed: explainers (OSPF DR/BDR, STP, OSPF neighbor states), subnetting drill, port
