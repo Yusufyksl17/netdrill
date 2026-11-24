@@ -452,6 +452,12 @@
       }
     ],
     "verifyWith": ["cli-basics.show-running-config"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer has it on the 2911 but not on the 2960 (V-102, V-227)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",

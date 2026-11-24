@@ -150,10 +150,16 @@ describe('interfaces and console messages', () => {
 
   it('rejects a subnet that overlaps another interface', () => {
     const lab = twoRouters();
-    type(lab, 'R1', ['enable', 'conf t', 'interface g0/0']);
+    type(lab, 'R1', ['enable', 'conf t', 'interface g0/0', 'no shutdown']);
     expect(lab.run('R1', 'ip address 192.168.1.5 255.255.255.0').error?.message).toMatch(
       /overlaps with GigabitEthernet0\/1/,
     );
+  });
+
+  it('accepts an overlapping subnet on a shut interface', () => {
+    const lab = twoRouters();
+    type(lab, 'R1', ['enable', 'conf t', 'interface g0/0']);
+    expect(lab.run('R1', 'ip address 192.168.1.5 255.255.255.0').error).toBeUndefined();
   });
 });
 
@@ -245,7 +251,9 @@ describe('generated OSPF outputs (Phase 9)', () => {
     const lan = lab.run('R1', 'show ip ospf int g0/1').lines;
     expect(lan).toContain('    No Hellos (Passive interface)');
     expect(lan).toContain('  Neighbor Count is 0, Adjacent neighbor count is 0');
-    expect(lab.run('R1', 'show ip ospf interface g0/2').lines).toEqual([]);
+    expect(lab.run('R1', 'show ip ospf interface g0/2').lines).toEqual([
+      '%OSPF: OSPF not enabled on GigabitEthernet0/2',
+    ]);
   });
 
   it('changes after a fix: the timers line and the neighbor count follow the configuration', () => {
@@ -346,7 +354,7 @@ describe('switching', () => {
     const lab = new Lab(sw('c3560'), grammar);
     type(lab, 'SW1', ['enable', 'conf t', 'interface g0/1']);
     expect(lab.run('SW1', 'ip address 10.0.0.1 255.255.255.0').error?.message).toBe(
-      '% IP addresses may not be configured on L2 links.',
+      "% Invalid input detected at '^' marker.",
     );
     lab.run('SW1', 'no switchport');
     expect(lab.run('SW1', 'ip address 10.0.0.1 255.255.255.0').error).toBeUndefined();

@@ -299,6 +299,12 @@
     "lookFor": {
       "en": "One partner per member with its system ID and port; no partner means the other end does not speak LACP."
     },
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Not in Packet Tracer 9.0. Use show etherchannel summary or show etherchannel port-channel (V-157)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -320,6 +326,12 @@
     "lookFor": {
       "en": "Partner name (hostname) and partner port for each member."
     },
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Not in Packet Tracer 9.0. Use show etherchannel summary or show etherchannel port-channel (V-157)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",

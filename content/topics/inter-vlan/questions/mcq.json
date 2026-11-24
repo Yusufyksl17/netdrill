@@ -192,7 +192,7 @@
         "max": 999
       }
     },
-    "stem": "SW1 has 'interface vlan {vid}' with an IP address and 'no shutdown', and VLAN {vid} exists. The SVI stays down/down. What is the most likely cause?",
+    "stem": "SW1 has 'interface vlan {vid}' with an IP address and 'no shutdown', and VLAN {vid} exists. 'show ip interface brief' shows the SVI as up/down. What is the most likely cause?",
     "options": [
       {
         "id": "a",
@@ -230,7 +230,7 @@
       "en": "An SVI comes up only when its VLAN has at least one up, forwarding port (an access port in the VLAN or a trunk allowing it). Connect a device or check 'show vlan brief'."
     },
     "misconceptions": ["M-SVI-DOWN"],
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "inter-vlan.roas-trunk.mcq.001",
@@ -438,6 +438,6 @@
       "en": "The 'native' keyword makes the subinterface accept and send untagged frames for that VLAN, matching the switch's native VLAN. Check with 'show vlans' on R1."
     },
     "misconceptions": ["M-NATIVE-MISMATCH"],
-    "status": "draft"
+    "status": "review"
   }
 ]

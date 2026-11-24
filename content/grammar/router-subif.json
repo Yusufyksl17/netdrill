@@ -34,6 +34,17 @@
     ]
   },
   "siblings": {
-    "config-subif": ["description", "encapsulation", "ip", "ipv6", "shutdown"]
+    "config-subif": [
+      "arp",
+      "bandwidth",
+      "delay",
+      "description",
+      "encapsulation",
+      "ip",
+      "ipv6",
+      "mtu",
+      "shutdown",
+      "standby"
+    ]
   }
 }

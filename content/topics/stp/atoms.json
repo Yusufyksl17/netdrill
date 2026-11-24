@@ -39,6 +39,12 @@
       }
     ],
     "verifyWith": ["stp.show-spanning-tree-summary", "stp.show-spanning-tree"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer 9.0 offers only pvst and rapid-pvst (no mst); pvst is the default (V-140)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -222,6 +228,12 @@
       }
     ],
     "verifyWith": ["stp.show-spanning-tree-summary"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer accepts portfast default and portfast bpduguard default, but rejects portfast bpdufilter default and loopguard default (V-144)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -293,6 +305,12 @@
       }
     ],
     "verifyWith": ["stp.show-spanning-tree-interface"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer has only guard root on the interface; guard loop is missing (V-147)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -350,6 +368,12 @@
       }
     ],
     "verifyWith": ["stp.show-spanning-tree"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer has only the per-VLAN form (spanning-tree vlan 1 port-priority 64); the interface-wide form is missing (V-148)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -377,6 +401,12 @@
       }
     ],
     "verifyWith": ["stp.show-errdisable-recovery", "stp.show-err-disabled"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Not in Packet Tracer 9.0: the 2960 has no errdisable commands (V-146)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -461,6 +491,12 @@
     "lookFor": {
       "en": "Status \"err-disabled\" and the Reason column (bpduguard, psecure-violation …)."
     },
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Not in Packet Tracer 9.0. Use show interfaces f0/2 status: the Status column says err-disabled (V-145)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -482,6 +518,12 @@
     "lookFor": {
       "en": "\"Enabled\" next to the cause, \"Timer interval: 300 seconds\", and the list of interfaces with the time left."
     },
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Not in Packet Tracer 9.0 (V-146)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",

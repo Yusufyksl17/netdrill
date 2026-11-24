@@ -388,7 +388,7 @@
     "explanation": {
       "en": "Auto MDI-X lets a straight-through or a crossover cable work between any two devices, because the port swaps its pairs when needed."
     },
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "interfaces-ipv4.show-interfaces-status.mcq.001",

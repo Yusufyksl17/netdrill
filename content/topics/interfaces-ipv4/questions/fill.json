@@ -310,7 +310,7 @@
     "explanation": {
       "en": "'clock rate' on the DCE end supplies the clock for the link. 'show controllers serial0/0/0' shows the cable end and the clock rate."
     },
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "interfaces-ipv4.mdix.fill.001",
@@ -351,7 +351,7 @@
     "explanation": {
       "en": "Auto MDI-X works only while speed and duplex autonegotiate, so all three are 'auto'. 'show interfaces f0/1' shows the result."
     },
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "interfaces-ipv4.show-ip-interface.fill.001",

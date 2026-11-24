@@ -597,6 +597,15 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
 - Content licence changed to CC BY-NC-SA 4.0 (D-LIC-01); code stays MIT. Joseph's check: Profile →
   About and developer tools shows "Question content: CC BY-NC-SA 4.0".
 
+### 2026-11-23 (Packet Tracer checks)
+
+- All 156 items in `docs/VERIFY.md` were run in Packet Tracer 9.0.0 and have a result
+  (D-PT-01). 24 draft items moved to `review`; 5 stay `draft` because Packet Tracer lacks the
+  command. Content fixes: SVI up/down (V-127, V-311), EIGRP/OSPF `network` with a mask (V-183),
+  `ip ospf priority 0` on the DR (V-221), `ip routing` default (V-223), the `show controllers`
+  DCE/DTE lines (V-123), 25 Packet Tracer platform notes and the keyword lists. Simulator:
+  V-307, V-308, V-320.
+
 ## Joseph's check — Phase 9, 2026-11-16
 
 On https://netdrill.vercel.app (Ctrl+Shift+R first), phone:

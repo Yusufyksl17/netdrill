@@ -54,7 +54,7 @@
       "en": "An SVI follows its VLAN: the VLAN must exist, have an active forwarding port, and the SVI must not be shut. Check with 'show ip interface brief'."
     },
     "misconceptions": ["M-SVI-DOWN"],
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "inter-vlan.methods.multi.001",

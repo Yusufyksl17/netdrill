@@ -590,8 +590,8 @@
     ],
     "correct": ["c"],
     "explanation": {
-      "en": "The router must already accept SSH logins and have AAA authorization (`aaa new-model`, `aaa authorization exec default local`); then `ip scp server enable` turns on the SCP server."
+      "en": "The router must already accept SSH logins and have AAA authorization (`aaa new-model`, `aaa authorization exec default local`); then `ip scp server enable` turns on the SCP server. Packet Tracer accepts the command even without the AAA lines."
     },
-    "status": "draft"
+    "status": "review"
   }
 ]

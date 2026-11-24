@@ -101,6 +101,12 @@
       }
     ],
     "verifyWith": ["syslog.show-logging"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer accepts only the size (4096-2147483647), not a level (V-411)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",

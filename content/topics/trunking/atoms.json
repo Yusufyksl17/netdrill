@@ -46,6 +46,12 @@
         "en": "Does not exist on the 2960 or 3650: they support only 802.1Q."
       }
     ],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer's 3560 offers only dot1q (no isl); the 3650 has no encapsulation command and accepts switchport mode trunk at once (V-222, V-314)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -210,6 +216,12 @@
         "en": "A transparent switch keeps its own VLANs and does not sync from the domain."
       }
     ],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer 9.0 has server, client and transparent but no 'vtp mode off' (V-014)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -278,6 +290,12 @@
     "defaults": {
       "en": "Version 1."
     },
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer 9.0 offers only versions 1 and 2 (V-005)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",

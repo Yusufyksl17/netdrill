@@ -283,9 +283,8 @@ function applyIpAddress(
   }
   if (intf.switchport?.enabled && !name.startsWith('Vlan')) {
     // A Layer 2 switch port has no IP address; a 3560/3650 needs `no switchport` first.
-    return state.model === 'c2960'
-      ? "% Invalid input detected at '^' marker."
-      : '% IP addresses may not be configured on L2 links.';
+    // Packet Tracer prints the same parser error on the 2960, 3560 and 3650 (V-307).
+    return "% Invalid input detected at '^' marker.";
   }
   const address = t[2]!;
   const mask = t[3]!;
@@ -296,7 +295,9 @@ function applyIpAddress(
   ) {
     return `Bad mask /${prefix} for address ${address}`;
   }
-  for (const [other, o] of Object.entries(state.interfaces)) {
+  // The overlap check runs only on an enabled interface: on a shut one the address is
+  // accepted silently (Packet Tracer, V-308).
+  for (const [other, o] of intf.shutdown ? [] : Object.entries(state.interfaces)) {
     if (other === name) continue;
     if (o.ipv4.some((ip) => overlaps(ip, { address, mask }))) {
       return `% ${networkOf(address, mask)} overlaps with ${other}`;

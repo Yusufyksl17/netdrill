@@ -174,6 +174,6 @@
       "storm-control",
       "switchport"
     ],
-    "config-vlan": ["exit", "name", "no", "shutdown", "state"]
+    "config-vlan": ["exit", "name", "no", "remote-span", "shutdown", "state"]
   }
 }

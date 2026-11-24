@@ -392,8 +392,11 @@ export function showIpOspfInterface(
   const views = ospfInterfaceViews(devices, links, device);
   if (only !== undefined) {
     const v = views.find((x) => x.name.toLowerCase() === only);
-    // IOS prints nothing for an interface where OSPF is not enabled (V-320).
-    return v ? ospfInterfaceLines(v) : [];
+    if (v) return ospfInterfaceLines(v);
+    // An interface where OSPF is not enabled gets one message line (Packet Tracer, V-320).
+    const name =
+      Object.keys(devices[device]!.interfaces).find((n) => n.toLowerCase() === only) ?? only;
+    return [`%OSPF: OSPF not enabled on ${name}`];
   }
   return views.flatMap((v) => ospfInterfaceLines(v));
 }

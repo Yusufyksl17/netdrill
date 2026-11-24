@@ -31,7 +31,7 @@
           "Vlan1                  unassigned      YES unset  administratively down down",
           "Vlan10                 192.168.10.1    YES manual up                    up",
           "Vlan20                 192.168.20.1    YES manual up                    up",
-          "Vlan30                 192.168.30.1    YES manual down                  down",
+          "Vlan30                 192.168.30.1    YES manual up                    down",
           "Vlan40                 192.168.40.1    YES manual administratively down down",
           "FastEthernet0/1        unassigned      YES unset  up                    up",
           "GigabitEthernet0/1     10.0.0.2        YES manual up                    up"
@@ -48,7 +48,7 @@
       {
         "id": "i2",
         "type": "mcq",
-        "stem": "Vlan30 is enabled but down/down. What should you check first?",
+        "stem": "Vlan30 is up/down: enabled, but its line protocol is down. What should you check first?",
         "options": [
           {
             "id": "a",
@@ -117,7 +117,7 @@
       "en": "'administratively down' and 'down' have different causes."
     },
     "explanation": {
-      "en": "Vlan40 was never enabled ('administratively down'), so it needs 'no shutdown'. Vlan30 is enabled but down/down, which means VLAN 30 is missing or has no active port. G0/1 has an IP address, so it was made a routed port with 'no switchport'."
+      "en": "Vlan40 is shut down ('administratively down'), so it needs 'no shutdown'. Vlan30 is enabled (status up) but its protocol is down, which means VLAN 30 has no active port or is missing. G0/1 has an IP address, so it was made a routed port with 'no switchport'."
     },
     "misconceptions": ["M-SVI-DOWN"],
     "status": "review"

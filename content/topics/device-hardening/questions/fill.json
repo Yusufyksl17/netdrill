@@ -319,6 +319,6 @@
     "explanation": {
       "en": "security passwords min-length sets the rule for new passwords; username … secret stores a hash. Verify with show running-config | include username."
     },
-    "status": "draft"
+    "status": "review"
   }
 ]

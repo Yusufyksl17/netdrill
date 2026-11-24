@@ -371,7 +371,7 @@
     "explanation": {
       "en": "The minimum length applies to every new password or secret, so a 6-character secret is refused. Passwords that already existed are not checked again."
     },
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "device-hardening.banner-motd.mcq.001",

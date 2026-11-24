@@ -2,6 +2,25 @@
 
 Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
 
+## 2026-11-23 — Packet Tracer checks
+
+**D-PT-01 · Real IOS wins where Packet Tracer differs; every VERIFY item gets a result.**
+All 156 items in `docs/VERIFY.md` were run in Packet Tracer 9.0.0 (Claude drove Joseph's
+Packet Tracer). Each item now has one of four results: `verified`, `fixed`, `pt-differs` or
+`ios-only`. Where Packet Tracer and real IOS disagree (for example the Dead interval after a
+new Hello, `.STEP.` instead of `.INIT.`, VLANs 1002–1005 shown as `active`), NetDrill keeps the
+real IOS form, because the exam and real devices follow IOS. Commands that Packet Tracer lacks
+(`errdisable recovery`, `show lacp neighbor`, `snmp-server host`, …) stay in the content with a
+Packet Tracer platform note on the atom, so a learner who tries them in Packet Tracer knows why
+they fail. Items that test only such a command stay `draft` (hidden) until they are checked on
+real IOS: `mac address-table aging-time`, `show interfaces description`, `show vrrp brief`.
+Fixed because both Packet Tracer and IOS disagreed with NetDrill: a VLAN that exists with no
+active port gives an SVI `up/down`, not `down/down` (V-127); a new SVI other than Vlan1 starts
+enabled in Packet Tracer (V-311); the IP-on-a-switchport message is `% Invalid input` (V-307);
+the overlap check runs only on an enabled interface (V-308); `show ip ospf interface` on an
+interface without OSPF prints `%OSPF: OSPF not enabled on …` (V-320); and the keyword lists
+behind abbreviations gained the missing keywords (V-001, V-100).
+
 ## 2026-11-23 — Content licence
 
 **D-LIC-01 · Content moves from CC BY-SA 4.0 to CC BY-NC-SA 4.0; code stays MIT (changes D-009).**

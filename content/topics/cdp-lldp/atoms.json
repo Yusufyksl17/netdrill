@@ -124,6 +124,12 @@
       "en": "timer 30, holdtime 120, reinit 2 seconds."
     },
     "verifyWith": ["cdp-lldp.show-lldp"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Not in Packet Tracer 9.0: lldp offers only run (V-406)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",

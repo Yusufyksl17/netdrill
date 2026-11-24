@@ -134,7 +134,7 @@
     "explanation": {
       "en": "clear mac address-table dynamic flushes the learned entries; they come back as frames arrive. Check with show mac address-table."
     },
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "switch-basics.mac-static.type.001",
@@ -183,7 +183,7 @@
     "explanation": {
       "en": "The static entry needs the MAC, the VLAN and the port. Verify with show mac address-table static."
     },
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "switch-basics.aging-time.type.001",

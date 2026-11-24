@@ -64,7 +64,7 @@
         "en": "Without a wildcard the statement is classful: network 10.0.12.0 enables EIGRP on every interface in 10.0.0.0/8."
       },
       {
-        "en": "The second value is a wildcard (0.0.0.3 for a /30), not a subnet mask."
+        "en": "The second value is a wildcard (0.0.0.3 for a /30), not a subnet mask. IOS also accepts a mask here and stores it as the wildcard (255.255.255.252 becomes 0.0.0.3), but write the wildcard."
       }
     ],
     "verifyWith": ["eigrp.show-ip-eigrp-interfaces", "eigrp.show-ip-protocols"]

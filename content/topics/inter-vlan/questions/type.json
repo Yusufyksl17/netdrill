@@ -233,7 +233,7 @@
       "en": "The 'native' keyword makes the subinterface use untagged frames, matching the switch's native VLAN {nat}. Verify with 'show vlans'."
     },
     "misconceptions": ["M-NATIVE-MISMATCH"],
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "inter-vlan.ip-routing.type.001",
@@ -302,7 +302,7 @@
       "allowExtra": "navigation"
     },
     "explanation": {
-      "en": "The SVI is the VLAN's gateway; a new SVI is shut, so add 'no shutdown'. 'show ip interface brief' shows Vlan{vid} up/up once a port in VLAN {vid} is active."
+      "en": "The SVI is the VLAN's gateway; 'no shutdown' makes sure it is enabled. 'show ip interface brief' shows Vlan{vid} up/up once a port in VLAN {vid} is active."
     },
     "misconceptions": ["M-SVI-DOWN"],
     "status": "review"

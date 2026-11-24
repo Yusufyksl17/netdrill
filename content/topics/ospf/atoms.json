@@ -100,7 +100,7 @@
     ],
     "gotchas": [
       {
-        "en": "The second value is a wildcard, not a subnet mask."
+        "en": "The second value is a wildcard, not a subnet mask. IOS also accepts a mask here and stores it as the wildcard (255.255.255.252 becomes 0.0.0.3), but write the wildcard."
       },
       {
         "en": "A wildcard of 0.0.0.0 matches exactly one interface address."
@@ -225,6 +225,12 @@
       }
     ],
     "verifyWith": ["ospf.show-ip-route-ospf"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer offers no always keyword here (V-190)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -247,6 +253,12 @@
       "en": "4."
     },
     "verifyWith": ["ospf.show-ip-route-ospf"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Not in Packet Tracer 9.0 under router ospf; show ip protocols still shows Maximum path: 4 (V-190)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -289,7 +301,7 @@
     },
     "gotchas": [
       {
-        "en": "The election is not preemptive: a new higher priority wins only after the current DR goes away (or the process is cleared)."
+        "en": "The election is not preemptive: a new higher priority wins only after the current DR goes away (or the process is cleared). Priority 0 on the current DR is different: it gives up the role at once and the BDR takes over."
       }
     ],
     "verifyWith": ["ospf.show-ip-ospf-interface", "ospf.show-ip-ospf-neighbor"],
@@ -320,6 +332,12 @@
       }
     ],
     "verifyWith": ["ospf.show-ip-ospf-interface"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer 9.0 offers only 'ip ospf network point-to-point' (V-009)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",

@@ -195,8 +195,8 @@
     ],
     "correct": ["a"],
     "explanation": {
-      "en": "`storm-control broadcast level <percent>` sets the threshold; `storm-control action shutdown` or `trap` changes what happens above it."
+      "en": "`storm-control broadcast level <percent>` sets the threshold; `storm-control action shutdown` or `trap` changes what happens above it. Packet Tracer accepts the level line but has no `storm-control action`."
     },
-    "status": "draft"
+    "status": "review"
   }
 ]

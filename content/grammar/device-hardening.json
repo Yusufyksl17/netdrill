@@ -90,15 +90,22 @@
   "siblings": {
     "config-line": [
       "access-class",
+      "accounting",
+      "databits",
       "exec",
       "exec-timeout",
+      "flowcontrol",
       "history",
       "length",
       "logging",
       "login",
+      "motd-banner",
+      "parity",
       "password",
       "privilege",
       "session-timeout",
+      "speed",
+      "stopbits",
       "transport"
     ]
   }

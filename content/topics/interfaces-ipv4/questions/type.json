@@ -351,7 +351,7 @@
       "en": "With both ends on auto they negotiate the best common speed and full duplex, which ends the late collisions. Check the duplex line in 'show interfaces g0/1'."
     },
     "misconceptions": ["M-DUPLEX-MISMATCH"],
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "interfaces-ipv4.range.type.001",
@@ -507,7 +507,7 @@
     "explanation": {
       "en": "The DCE end supplies the clock with 'clock rate'. Verify with 'show controllers serial0/0/0'."
     },
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "interfaces-ipv4.mdix.type.001",
@@ -539,7 +539,7 @@
     "explanation": {
       "en": "'mdix auto' lets the port swap its pairs to suit the cable; it only works while speed and duplex are auto."
     },
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "interfaces-ipv4.show-ip-interface-brief.type.001",
@@ -736,7 +736,7 @@
     "explanation": {
       "en": "'show controllers' reports the cable end (DCE or DTE) and, on the DCE end, the clock rate."
     },
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "interfaces-ipv4.show-interfaces-description.type.001",

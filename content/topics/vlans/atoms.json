@@ -16,6 +16,12 @@
         "en": "VLANs 1002–1005 are reserved and cannot be created or deleted."
       }
     ],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer 9.0 takes one VLAN per 'vlan' command: lists and ranges such as 'vlan 10,20' or 'vlan 30-32' are rejected there (V-014)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",

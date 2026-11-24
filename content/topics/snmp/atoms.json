@@ -69,6 +69,12 @@
       "en": "Names the manager that receives the device's traps, with the SNMP version and community to use."
     },
     "verifyWith": ["snmp.show-snmp"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Not in Packet Tracer 9.0: snmp-server host is rejected (V-412)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",

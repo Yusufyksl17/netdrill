@@ -454,6 +454,6 @@
     "explanation": {
       "en": "security passwords min-length applies to every password and secret set afterwards. Verify with show running-config | include security."
     },
-    "status": "draft"
+    "status": "review"
   }
 ]

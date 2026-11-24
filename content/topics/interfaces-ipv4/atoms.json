@@ -260,7 +260,7 @@
     "platformNotes": [
       {
         "platform": "packet-tracer",
-        "note": "Check that 'mdix auto' is accepted (VERIFY V-122)."
+        "note": "Accepted on the 2960, 3560 and 3650, but not shown in show running-config: it is the default."
       }
     ],
     "examRefs": [
@@ -377,7 +377,7 @@
     "platformNotes": [
       {
         "platform": "packet-tracer",
-        "note": "Joseph found it missing in his Packet Tracer version (VERIFY V-121)."
+        "note": "Not in Packet Tracer 9.0 (2960 and 2911 both reject it); real IOS has it (VERIFY V-121)."
       }
     ],
     "examRefs": [
@@ -399,7 +399,7 @@
       "en": "For a serial interface, shows which cable end (DCE or DTE) is attached and the clock rate."
     },
     "lookFor": {
-      "en": "'DCE V.35' or 'DTE V.35', and 'clockrate 64000' on the DCE end."
+      "en": "'DCE V.35, clock rate 64000' on the DCE end; 'DTE V.35 TX and RX clocks detected' on the DTE end."
     },
     "examRefs": [
       {

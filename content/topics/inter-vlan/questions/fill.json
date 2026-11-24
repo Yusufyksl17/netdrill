@@ -172,7 +172,7 @@
       "en": "'native' makes the subinterface send and receive the native VLAN's frames untagged, as the switch does. Check with 'show vlans'."
     },
     "misconceptions": ["M-NATIVE-MISMATCH"],
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "inter-vlan.show-vlans.fill.001",

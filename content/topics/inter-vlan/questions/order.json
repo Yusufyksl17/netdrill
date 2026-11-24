@@ -81,7 +81,7 @@
     "blockOrder": "strict",
     "distractors": ["encapsulation dot1q {vid}", "switchport access vlan {vid}"],
     "explanation": {
-      "en": "'ip routing' and the SVI are both needed, and a new SVI must be enabled with 'no shutdown'. 'show ip route' then shows C and L routes for 192.168.{vid}.0/24 once the SVI is up."
+      "en": "'ip routing' and the SVI are both needed, and 'no shutdown' makes sure the SVI is enabled. 'show ip route' then shows C and L routes for 192.168.{vid}.0/24 once the SVI is up."
     },
     "misconceptions": ["M-IP-ROUTING-MISSING", "M-SVI-DOWN"],
     "status": "review"

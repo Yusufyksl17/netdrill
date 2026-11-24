@@ -76,7 +76,7 @@
     "explanation": {
       "en": "Filters go after a pipe, e.g. 'show running-config | include hostname'. The text after the keyword is case-sensitive."
     },
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "cli-basics.memory-types.match.001",

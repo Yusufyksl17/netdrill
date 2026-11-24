@@ -150,7 +150,7 @@
     "explanation": {
       "en": "A static entry names the MAC, the VLAN and the port, and never ages out. Verify with show mac address-table static."
     },
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "switch-basics.aging-time.fill.001",

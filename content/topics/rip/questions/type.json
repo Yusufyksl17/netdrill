@@ -80,7 +80,7 @@
     "explanation": {
       "en": "10.{o2}.1.1 is in class A network 10.0.0.0 and 192.168.{o3}.1 in class C network 192.168.{o3}.0. Check 'Routing for Networks' in 'show ip protocols'."
     },
-    "status": "draft"
+    "status": "review"
   },
   {
     "id": "rip.auto-summary.type.001",

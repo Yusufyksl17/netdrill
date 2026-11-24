@@ -33,6 +33,12 @@
     "lookFor": {
       "en": "Which port a MAC address sits behind (Ports column), its VLAN, and whether it is DYNAMIC or STATIC."
     },
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer 9.0 offers only dynamic, static and interface after 'show mac address-table' (no vlan or address filter); real IOS has all of them (V-108)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -54,7 +60,7 @@
     "platformNotes": [
       {
         "platform": "packet-tracer",
-        "note": "Older releases used `clear mac-address-table dynamic` (V-110)."
+        "note": "Packet Tracer 9.0 accepts both 'clear mac address-table dynamic' and the older 'clear mac-address-table dynamic' (V-110)."
       }
     ],
     "examRefs": [
@@ -96,6 +102,12 @@
       }
     ],
     "verifyWith": ["switch-basics.show-mac-address-table"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer stores it in show running-config in the older form 'mac-address-table static … vlan 1 interface FastEthernet0/1' (V-109)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -118,6 +130,12 @@
       "en": "300 seconds (5 minutes)."
     },
     "verifyWith": ["switch-basics.show-mac-address-table"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Not in Packet Tracer 9.0: 'mac address-table aging-time' is rejected; real IOS has it (V-111)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",

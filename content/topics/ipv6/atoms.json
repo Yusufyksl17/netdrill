@@ -169,6 +169,12 @@
       }
     ],
     "verifyWith": ["ipv6.show-ipv6-interface-brief"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Packet Tracer accepts ipv6 address autoconfig but not the default keyword (V-417)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",

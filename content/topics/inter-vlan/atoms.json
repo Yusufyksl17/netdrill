@@ -97,7 +97,7 @@
       "en": "Lets a multilayer switch (3560, 3650) route between its SVIs and routed ports."
     },
     "defaults": {
-      "en": "Off on multilayer switches; on for routers."
+      "en": "Off on the 3560 and other classic multilayer switches; on for routers. Some newer IOS-XE releases start with it on, so check with show running-config | include ip routing."
     },
     "gotchas": [
       {
@@ -108,6 +108,12 @@
       }
     ],
     "verifyWith": ["inter-vlan.show-ip-route"],
+    "platformNotes": [
+      {
+        "platform": "packet-tracer",
+        "note": "Off on both the 3560 and the 3650 in Packet Tracer 9.0 (V-223)."
+      }
+    ],
     "examRefs": [
       {
         "version": "v1.1",
@@ -128,7 +134,7 @@
     },
     "gotchas": [
       {
-        "en": "A new SVI is shut down: add 'no shutdown'."
+        "en": "Add 'no shutdown' to be sure the SVI is enabled. Vlan1 starts shut down; in Packet Tracer other new SVIs start enabled."
       },
       {
         "en": "It is up/up only while the VLAN exists and has at least one up, forwarding port."
@@ -186,7 +192,7 @@
     "platformNotes": [
       {
         "platform": "packet-tracer",
-        "note": "Router command (not 'show vlan' of a switch); output format to check (VERIFY V-126)."
+        "note": "Not in Packet Tracer 9.0: the 2911 rejects 'show vlans' (V-126). Use 'show running-config' or 'show ip interface brief' there."
       }
     ],
     "examRefs": [
