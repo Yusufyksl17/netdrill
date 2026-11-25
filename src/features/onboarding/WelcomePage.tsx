@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
-import { getSettings, updateSettings, type Settings } from '@/app/settings';
+import { getSettings, updateSettings } from '@/app/settings';
 import type { Topic } from '@/core/content';
 import { DAILY_GOAL_CHOICES } from '@/core/srs/config';
 import { Button } from '@/components/ui/button';
@@ -11,14 +11,10 @@ import topicsFile from '../../../content/topics.json';
 // Straight from topics.json, so a first visit does not wait for the content packs (spec §8.11).
 const TOPICS = [...(topicsFile as Topic[])].sort((a, b) => a.order - b.order);
 
-const ANSWER_MODES: { value: Settings['answerMode']; label: string; text: string }[] = [
-  { value: 'auto', label: 'Auto', text: 'Type on PC, tap words on phone' },
-  { value: 'type', label: 'Type', text: 'Always type commands' },
-  { value: 'tokens', label: 'Tokens', text: 'Always tap words' },
-];
-
 /**
- * First run (spec §7.2 Onboarding, ≤ 3 screens): welcome, topics studied, answer mode.
+ * First run (spec §7.2 Onboarding, ≤ 3 screens): welcome, topics studied, daily goal. The answer
+ * mode is not asked: Auto (type on a PC, tap words on a phone) fits a newcomer, and it can be
+ * changed in Profile (D-PUB-04).
  * `?edit=topics` (Profile → Topics I have studied) shows only the topics screen and goes back
  * to Profile.
  */
@@ -30,7 +26,6 @@ export function WelcomePage() {
   const [step, setStep] = useState(editTopics ? 1 : 0);
   const [studied, setStudied] = useState<string[]>(initial.studiedTopics);
   const [examDate, setExamDate] = useState(initial.examDate);
-  const [answerMode, setAnswerMode] = useState(initial.answerMode);
   const [goal, setGoal] = useState(initial.dailyGoal);
   const topics = TOPICS;
 
@@ -38,7 +33,6 @@ export function WelcomePage() {
     updateSettings({
       studiedTopics: studied,
       examDate,
-      answerMode,
       dailyGoal: goal,
       onboarded: true,
     });
@@ -77,6 +71,24 @@ export function WelcomePage() {
           <div className="space-y-5">
             <h1 className="text-2xl font-semibold tracking-tight">What have you studied?</h1>
             <p className="text-sm text-muted">Daily Review brings in new questions from these.</p>
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setStudied(topics.map((t) => t.id))}
+                disabled={studied.length === topics.length}
+              >
+                Select all
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setStudied([])}
+                disabled={studied.length === 0}
+              >
+                Clear
+              </Button>
+            </div>
             <ul className="space-y-2">
               {topics.map((t) => {
                 const on = studied.includes(t.id);
@@ -121,28 +133,8 @@ export function WelcomePage() {
 
         {step === 2 && (
           <div className="space-y-5">
-            <h1 className="text-2xl font-semibold tracking-tight">How do you want to answer?</h1>
-            <div role="group" aria-label="Answer mode" className="space-y-2">
-              {ANSWER_MODES.map((m) => (
-                <button
-                  key={m.value}
-                  type="button"
-                  aria-pressed={answerMode === m.value}
-                  onClick={() => setAnswerMode(m.value)}
-                  className={cn(
-                    'block w-full rounded-xl border-2 p-3 text-left transition-colors duration-150',
-                    answerMode === m.value
-                      ? 'border-accent bg-accent/10'
-                      : 'bg-surface hover:border-accent',
-                  )}
-                >
-                  <span className="block font-semibold">{m.label}</span>
-                  <span className="block text-sm text-muted">{m.text}</span>
-                </button>
-              ))}
-            </div>
+            <h1 className="text-2xl font-semibold tracking-tight">Your daily goal</h1>
             <div className="space-y-2">
-              <p className="font-medium">Daily goal</p>
               <div role="group" aria-label="Daily goal" className="flex gap-2">
                 {DAILY_GOAL_CHOICES.map((g) => (
                   <Button

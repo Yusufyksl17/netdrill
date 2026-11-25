@@ -34,13 +34,28 @@ describe('onboarding (spec §7.2)', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Get started' }));
     await userEvent.click(screen.getByRole('button', { name: /VLANs and access ports/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-    await userEvent.click(screen.getByRole('button', { name: /Tokens/ }));
+    expect(screen.queryByRole('button', { name: /Tokens/ })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: '10' }));
     await userEvent.click(screen.getByRole('button', { name: 'Start' }));
     expect(await screen.findByRole('img', { name: 'Daily goal: 0/10' }, OPTS)).toBeInTheDocument();
     const s = getSettings();
-    expect(s).toMatchObject({ onboarded: true, studiedTopics: ['vlans'], answerMode: 'tokens' });
+    expect(s).toMatchObject({ onboarded: true, studiedTopics: ['vlans'] });
     expect(s.dailyGoal).toBe(10);
+  });
+
+  it('Select all marks every topic and Clear removes them (D-PUB-04)', async () => {
+    renderAt('/welcome?edit=topics');
+    await userEvent.click(await screen.findByRole('button', { name: 'Select all' }, OPTS));
+    const topics = screen
+      .getAllByRole('button', { pressed: true })
+      .filter((b) => b.closest('li') !== null);
+    expect(topics.length).toBe(35);
+    await userEvent.click(screen.getByRole('button', { name: 'Clear' }));
+    expect(
+      screen
+        .getAllByRole('button')
+        .filter((b) => b.closest('li') && b.getAttribute('aria-pressed') === 'true'),
+    ).toHaveLength(0);
   });
 
   it('Skip goes straight to Home', async () => {

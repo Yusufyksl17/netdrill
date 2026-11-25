@@ -5,6 +5,12 @@ choices the spec leaves open. Newest first.
 
 ## 2026-11-25 — Before going public
 
+**D-PUB-04 · First visit: Select all, and no answer-mode question.** The topics screen gets
+**Select all** and **Clear** (someone who finished the course had to tap 35 topics). The answer
+mode screen is gone: a newcomer cannot judge Auto / Type / Tokens, and Auto (type on a PC, tap
+words on a phone) is the default; it stays in Profile. The third screen now asks only the daily
+goal. Joseph approved on 2026-11-25.
+
 **D-PUB-01 · The project spec leaves the repository.** `docs/PROJECT_SPEC.md` held Joseph's full
 name and personal notes. Before the repository goes public it is removed; the spec stays in the
 project's own files and is still the reference (docs cite it as "project spec §…"). The test that

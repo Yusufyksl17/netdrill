@@ -611,6 +611,7 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
 - Feedback for a different command fixed (D-PUB-02), phone lab layout and topology labels
   (D-PUB-03), README brought up to date (35 topics, roadmap, VERIFY, two new screenshots), the
   spec removed from the repository (D-PUB-01).
+- First visit: Select all / Clear on the topics screen, no answer-mode question (D-PUB-04).
 
 ## Joseph's check — Phase 9, 2026-11-16
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- First visit: **Select all** / **Clear** for topics; the answer-mode question is gone (Auto by
+  default, still in Profile).
 - Typing a different command (e.g. `show vlan` for "create VLAN") now says so, instead of
   "Part of the configuration is missing".
 - Labs on a phone show the tasks first; interface labels in diagrams no longer overlap.
