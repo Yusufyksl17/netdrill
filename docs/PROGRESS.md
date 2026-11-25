@@ -1,6 +1,6 @@
 # Progress
 
-Phase plan: `PROJECT_SPEC.md` §9. Each phase ends with tests green, a deployed preview,
+Phase plan: project spec §9 (kept outside this repository). Each phase ends with tests green, a deployed preview,
 Joseph's check and this file updated.
 
 ## Phase checklist
@@ -605,6 +605,12 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
   `ip ospf priority 0` on the DR (V-221), `ip routing` default (V-223), the `show controllers`
   DCE/DTE lines (V-123), 25 Packet Tracer platform notes and the keyword lists. Simulator:
   V-307, V-308, V-320.
+
+### 2026-11-25 (before going public)
+
+- Feedback for a different command fixed (D-PUB-02), phone lab layout and topology labels
+  (D-PUB-03), README brought up to date (35 topics, roadmap, VERIFY, two new screenshots), the
+  spec removed from the repository (D-PUB-01).
 
 ## Joseph's check — Phase 9, 2026-11-16
 

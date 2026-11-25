@@ -1,7 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { checkContent, loadContent, QuestionSchema, sourceFromFiles } from '@/core/content';
-import spec from '../../docs/PROJECT_SPEC.md?raw';
+import { checkContent, loadContent, sourceFromFiles } from '@/core/content';
 
 const json = import.meta.glob<unknown>('/content/**/*.json', { eager: true, import: 'default' });
 const files = Object.entries(json).map(([path, data]) => ({ path: path.slice(1), data }));
@@ -64,16 +63,5 @@ describe('Wave 1 content (Phase 5)', () => {
         expect([topic.id, types.has(type as never)]).toEqual([topic.id, true]);
       }
     }
-  });
-});
-
-describe('spec appendix B', () => {
-  it('every sample question fits the schema', () => {
-    const appendix = spec.slice(spec.indexOf('## Appendix B'), spec.indexOf('## Appendix C'));
-    const samples = [...appendix.matchAll(/```json\n([\s\S]*?)```/g)].map(
-      (m) => JSON.parse(m[1]!) as unknown,
-    );
-    expect(samples).toHaveLength(10);
-    for (const sample of samples) expect(QuestionSchema.safeParse(sample).error).toBeUndefined();
   });
 });

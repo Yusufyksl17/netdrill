@@ -78,6 +78,7 @@ export type ErrorClass =
   | 'missing-filter'
   | 'extra-part'
   | 'missing-line'
+  | 'missing-command'
   | 'extra-line'
   | 'wrong-order'
   | 'wrong-command'

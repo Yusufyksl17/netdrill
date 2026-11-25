@@ -13,6 +13,7 @@ export const ERROR_FEEDBACK: Record<ErrorClass, string> = {
   'extra-part':
     'The command is right, but it has an extra part at the end that the task does not ask for.',
   'missing-line': 'Part of the configuration is missing.',
+  'missing-command': 'The command the task asks for is missing.',
   'extra-line': 'There is a command that the task does not need.',
   'wrong-order': 'The commands are right, but the order matters here.',
   'wrong-command': 'This is a valid command, but not the one the task asks for.',

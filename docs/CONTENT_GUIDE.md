@@ -1,7 +1,7 @@
 # Content guide
 
 How NetDrill questions are written and reviewed. The full content model is in
-`PROJECT_SPEC.md` §4; this page is the short version for contributors.
+the project spec §4 (kept outside this repository); this page is the short version for contributors.
 
 ## Where content lives
 

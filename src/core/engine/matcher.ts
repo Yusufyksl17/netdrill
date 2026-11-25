@@ -140,6 +140,8 @@ interface Comparison {
   errorClass?: ErrorClass;
   diff?: GradeResult['diff'];
   score: number;
+  /** Nothing required was typed, but another command was (e.g. a `show` for a config task). */
+  typedOther?: boolean;
 }
 
 /** Strict order: the expected lines appear in order; anything in between must be tolerated. */
@@ -201,7 +203,10 @@ function compare(
   }
   if (remaining.length === 0) return { outcome: 'incorrect', errorClass: 'extra-line', score };
   if (matched === 0 && harmful.length === 0) {
-    return { outcome: 'incorrect', errorClass: 'missing-line', score };
+    // None of the task's lines was typed. Moving between modes (enable, conf t) does not count
+    // as an answer, so "part of the configuration is missing" would mislead (design review #1).
+    const typedOther = user.some((u) => !onlyMoves(u.line));
+    return { outcome: 'incorrect', errorClass: 'missing-command', score, typedOther };
   }
   return { outcome: 'incorrect', errorClass: 'wrong-command', score };
 }
@@ -312,7 +317,12 @@ export function grade(input: GradeInput, opts: SessionOptions): GradeResult {
       recovered: retry ? 'answer' : 'path',
     };
   }
-  if (rejected && (best!.errorClass === 'missing-line' || best!.errorClass === undefined)) {
+  if (
+    rejected &&
+    (best!.errorClass === 'missing-line' ||
+      best!.errorClass === 'missing-command' ||
+      best!.errorClass === undefined)
+  ) {
     // A required line is missing and IOS rejected a line: the last rejected line is most likely
     // the failed try at it, and its IOS message says best what went wrong. Otherwise (a wrong
     // value, an extra line) the comparison says it, and a typo elsewhere is beside the point.
@@ -342,7 +352,7 @@ export function grade(input: GradeInput, opts: SessionOptions): GradeResult {
 
   return {
     outcome: best!.outcome,
-    errorClass: best!.errorClass,
+    errorClass: best!.typedOther ? 'wrong-command' : best!.errorClass,
     normalizedInput,
     expected,
     diff: best!.diff,

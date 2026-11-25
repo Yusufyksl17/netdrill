@@ -109,7 +109,9 @@ export function LabView(props: QuestionViewProps<LabQuestion>) {
             <Terminal {...props} device={device} onDevice={setDevice} rootCause={rootCause} />
           )}
         </div>
-        <div className="min-w-0 space-y-4">
+        {/* On a phone the tasks come first, above the diagram and the terminal (design review
+            #3); on a wide screen they sit in the right column. */}
+        <div className="contents lg:block lg:min-w-0 lg:space-y-4">
           {troubleshoot?.rootCause && (
             <SubItems
               items={[troubleshoot.rootCause]}
@@ -121,7 +123,9 @@ export function LabView(props: QuestionViewProps<LabQuestion>) {
           {mode === 'guided' ? (
             <Guided {...props} rootCause={rootCause} />
           ) : (
-            <TaskList q={q} parts={result?.parts} />
+            <div className="order-first min-w-0 lg:order-none">
+              <TaskList q={q} parts={result?.parts} />
+            </div>
           )}
         </div>
       </div>

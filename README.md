@@ -15,8 +15,8 @@ drills. React + TypeScript PWA.
 </p>
 
 <p>
-  <img src="docs/images/desktop-practice.png" alt="Practice: the topic grid on a desktop" width="420">
-  <img src="docs/images/desktop-lab.png" alt="An OSPF config lab: topology, tasks and a terminal for R1, R2 and R3" width="420">
+  <img src="docs/images/desktop-practice.png" alt="Practice: quick drills and the topic grid on a desktop" width="420">
+  <img src="docs/images/desktop-lab.png" alt="An OSPF config lab: topology, tasks and a terminal for R1 and R2" width="420">
 </p>
 
 ## Why
@@ -41,9 +41,10 @@ drills. React + TypeScript PWA.
 | L4    | Configure a small topology until every task passes | Config labs                                 |
 | L5    | Read outputs, find the fault, fix it               | Exhibits, investigate scenarios, fault labs |
 
-Also: a daily review queue, an exam mode (20 questions in 30 minutes), scenario sets, 29 topics
-from CLI basics to NAT, ACLs, IPv6, HSRP, switch security and PC commands, and an optional
-account that syncs progress between devices.
+Also: a daily review queue, an exam mode (20 questions in 30 minutes), scenario sets, 35 topics
+from CLI basics to NAT, ACLs, IPv6, HSRP, switch security, wireless and automation, step-by-step
+animations (OSPF DR/BDR, STP, OSPF neighbor states), subnetting and port-number drills, and an
+optional account that syncs progress between devices.
 
 ## Try it
 
@@ -109,16 +110,16 @@ Sign-in and sync need a Supabase project (`.env.example`); without it the app ru
 
 Questions are JSON files under `content/`, one folder per topic. Every question is checked
 against its schema and graded against its own answer in CI. How questions are written, and how
-to report a wrong one, is in [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md). Items still to be
-confirmed in Packet Tracer are listed in [docs/VERIFY.md](docs/VERIFY.md).
+to report a wrong one, is in [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md). Commands and
+outputs were checked in Cisco Packet Tracer 9.0; the result for each one, and where Packet Tracer
+differs from real IOS, is in [docs/VERIFY.md](docs/VERIFY.md).
 
 ## Roadmap
 
-Phases 0–8 (engine, content system, practice, spaced repetition, diagnose, accounts, labs, v1.0)
-are done; see [docs/PROGRESS.md](docs/PROGRESS.md). Next: step-by-step animations of protocol
-behaviour (starting with the OSPF DR/BDR election), show outputs generated from labs and subnetting
-drills. The app is English only. Design choices and deviations from the spec are in
-[docs/DECISIONS.md](docs/DECISIONS.md).
+Phases 0–8 (engine, content system, practice, spaced repetition, diagnose, accounts, labs,
+v1.0) are done, and Phase 9 added animations, generated lab outputs, drills and the CCNA v2.0
+topics; see [docs/PROGRESS.md](docs/PROGRESS.md). Next: design polish before a wider release.
+The app is English only. Design choices are in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Licences
 

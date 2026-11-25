@@ -1,6 +1,6 @@
 # Waiting for verification
 
-Commands and outputs to check in Packet Tracer or on real IOS (`PROJECT_SPEC.md` §4.9).
+Commands and outputs to check in Packet Tracer or on real IOS (project spec §4.9).
 All 156 items were checked in Packet Tracer 9.0.0 on 2026-11-23 (2960-24TT IOS 15.0, 2911 IOS
 15.1(4)M5, 3560-24PS IOS 12.2(37)SE1, 3650-24PS, 4321 IOS-XE). The result of each item is in
 [Packet Tracer results](#packet-tracer-results-2026-11-23) at the end; the raw outputs are kept

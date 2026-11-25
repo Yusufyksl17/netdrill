@@ -1,6 +1,45 @@
 # Decisions
 
-Deviations from `PROJECT_SPEC.md` and choices the spec leaves open. Newest first.
+Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
+choices the spec leaves open. Newest first.
+
+## 2026-11-25 — Before going public
+
+**D-PUB-01 · The project spec leaves the repository.** `docs/PROJECT_SPEC.md` held Joseph's full
+name and personal notes. Before the repository goes public it is removed; the spec stays in the
+project's own files and is still the reference (docs cite it as "project spec §…"). The test that
+parsed the spec's Appendix B samples went with it; every real question is still checked against
+the schema by `content:check`. The file stays in the git history.
+
+**D-PUB-02 · A different command is not "part of the configuration".** When none of the task's
+lines was typed, the feedback no longer says "Part of the configuration is missing". If another
+command was typed (for example `show vlan` for "create VLAN 783"), it says "This is a valid
+command, but not the one the task asks for."; if only `enable` / `configure terminal` were typed,
+it says "The command the task asks for is missing." (new class `missing-command`).
+
+**D-PUB-03 · Labs on a phone: tasks first, labels apart.** On a narrow screen the task list comes
+above the diagram and the terminal (it was below the terminal). Interface labels that would
+overlap each other or a device name move further along their link or to the other side of it.
+Labs stay open on phones; a lock was not needed.
+
+## 2026-11-23 — Packet Tracer checks
+
+**D-PT-01 · Real IOS wins where Packet Tracer differs; every VERIFY item gets a result.**
+All 156 items in `docs/VERIFY.md` were run in Packet Tracer 9.0.0 (Claude drove Joseph's
+Packet Tracer). Each item now has one of four results: `verified`, `fixed`, `pt-differs` or
+`ios-only`. Where Packet Tracer and real IOS disagree (for example the Dead interval after a
+new Hello, `.STEP.` instead of `.INIT.`, VLANs 1002–1005 shown as `active`), NetDrill keeps the
+real IOS form, because the exam and real devices follow IOS. Commands that Packet Tracer lacks
+(`errdisable recovery`, `show lacp neighbor`, `snmp-server host`, …) stay in the content with a
+Packet Tracer platform note on the atom, so a learner who tries them in Packet Tracer knows why
+they fail. Items that test only such a command stay `draft` (hidden) until they are checked on
+real IOS: `mac address-table aging-time`, `show interfaces description`, `show vrrp brief`.
+Fixed because both Packet Tracer and IOS disagreed with NetDrill: a VLAN that exists with no
+active port gives an SVI `up/down`, not `down/down` (V-127); a new SVI other than Vlan1 starts
+enabled in Packet Tracer (V-311); the IP-on-a-switchport message is `% Invalid input` (V-307);
+the overlap check runs only on an enabled interface (V-308); `show ip ospf interface` on an
+interface without OSPF prints `%OSPF: OSPF not enabled on …` (V-320); and the keyword lists
+behind abbreviations gained the missing keywords (V-001, V-100).
 
 ## 2026-11-23 — Packet Tracer checks
 

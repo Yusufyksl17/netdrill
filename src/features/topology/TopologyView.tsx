@@ -9,6 +9,7 @@ import {
 } from '@/core/diagnose/topology';
 import { useOverflows } from '@/lib/useOverflows';
 import { cn } from '@/lib/utils';
+import { along, placeLabels, type Box, type LabelEnd, type Point } from './labels';
 
 /**
  * Topology diagram (spec §7.6): our own SVG, scaled to the container. Positions come from the
@@ -23,11 +24,6 @@ type Link = Topology['links'][number];
 const SCALE = 4;
 const PAD = 58;
 const ICON = 22;
-
-interface Point {
-  x: number;
-  y: number;
-}
 
 function layout(topo: Topology) {
   const xs = topo.devices.map((d) => d.x);
@@ -104,14 +100,6 @@ function DeviceIcon({ type }: { type: Device['type'] }) {
         />
       );
   }
-}
-
-/** Point `t` of the way from a to b, moved `off` pixels to the side. */
-function along(a: Point, b: Point, t: number, off = 0): Point {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const len = Math.hypot(dx, dy) || 1;
-  return { x: a.x + dx * t + (-dy / len) * off, y: a.y + dy * t + (dx / len) * off };
 }
 
 function LinkShape({ a, b, link }: { a: Point; b: Point; link: Link }) {
@@ -211,6 +199,25 @@ export function TopologyView({
   const pos = new Map(topo.devices.map((d) => [d.id, at(d.x, d.y)]));
   const figureRef = useRef<HTMLElement>(null);
   const overflows = useOverflows(figureRef);
+  // Interface labels: near each end of a link, moved out of each other's way (labels.ts).
+  const ends: LabelEnd[] = [];
+  for (const link of topo.links) {
+    const a = pos.get(link.a[0]);
+    const b = pos.get(link.b[0]);
+    if (!a || !b) continue;
+    ends.push({ from: a, to: b, text: shortInterface(link.a[1]), side: -11 });
+    ends.push({ from: b, to: a, text: shortInterface(link.b[1]), side: 11 });
+  }
+  const obstacles: Box[] = topo.devices.flatMap((d) => {
+    const p = pos.get(d.id)!;
+    const name = deviceLabel(d);
+    const w = name.length * 8 + 6;
+    return [
+      { x: p.x - ICON - 4, y: p.y - ICON - 4, w: (ICON + 4) * 2, h: (ICON + 4) * 2 },
+      { x: p.x - w / 2, y: p.y + ICON + 8, w, h: 17 },
+    ];
+  });
+  const spots = placeLabels(ends, obstacles);
   const canSelect = (id: string) =>
     onSelect !== undefined && (selectable === undefined || selectable.includes(id));
 
@@ -233,9 +240,9 @@ export function TopologyView({
           const a = pos.get(link.a[0]);
           const b = pos.get(link.b[0]);
           if (!a || !b) return null;
-          // Interface labels sit near each end, a little to the side of the line.
-          const ea = along(a, b, Math.min(0.3, 46 / (Math.hypot(b.x - a.x, b.y - a.y) || 1)), -11);
-          const eb = along(b, a, Math.min(0.3, 46 / (Math.hypot(b.x - a.x, b.y - a.y) || 1)), 11);
+          const k = topo.links.slice(0, i).filter((l) => pos.has(l.a[0]) && pos.has(l.b[0])).length;
+          const ea = spots[2 * k]!;
+          const eb = spots[2 * k + 1]!;
           return (
             <g key={i} role="img" aria-label={describeLink(topo, link)}>
               <LinkShape a={a} b={b} link={link} />

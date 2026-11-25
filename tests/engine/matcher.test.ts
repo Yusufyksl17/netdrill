@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { defaultGrammar, grade, type CommandAnswer, type GradeInput } from '@/core/engine';
+import {
+  defaultGrammar,
+  ERROR_FEEDBACK,
+  grade,
+  type CommandAnswer,
+  type GradeInput,
+} from '@/core/engine';
 
 const opts = { grammar: defaultGrammar(), model: 'c2960' as const };
 const atGlobal = { hostname: 'SW1', mode: 'global' as const };
@@ -76,6 +82,29 @@ describe('matcher (spec §5.5)', () => {
       text: "% Invalid input detected at '^' marker.",
       caretColumn: 0,
     });
+  });
+
+  it('does not call a different command "part of the configuration" (design review #1)', () => {
+    // Joseph's screenshot: "Create VLAN 783" from SW1>, answered with enable + show vlan.
+    const start = { hostname: 'SW1', mode: 'user-exec' as const };
+    const answer: CommandAnswer = {
+      lines: ['vlan 783'],
+      order: 'mode-aware',
+      allowExtra: 'navigation',
+    };
+    const prefix = ['enable', 'configure terminal'];
+    const run = (input: string) => grade({ input, start, answer, prefix }, opts);
+
+    const other = run('enable\nshow vlan');
+    expect(other.outcome).toBe('incorrect');
+    expect(other.errorClass).toBe('wrong-command');
+    expect(ERROR_FEEDBACK[other.errorClass!]).not.toMatch(/Part of the configuration/);
+
+    const onlyPath = run('enable\nconfigure terminal');
+    expect(onlyPath.outcome).toBe('incorrect');
+    expect(onlyPath.errorClass).toBe('missing-command');
+
+    expect(run('enable\nconfigure terminal\nvlan 783').outcome).toBe('correct');
   });
 
   it('a rejected line the learner then types right does not fail the answer (D-QA-09)', () => {
