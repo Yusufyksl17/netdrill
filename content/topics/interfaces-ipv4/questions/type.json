@@ -314,7 +314,7 @@
   },
   {
     "id": "interfaces-ipv4.duplex.type.001",
-    "rev": 2,
+    "rev": 3,
     "type": "type-command",
     "topicId": "interfaces-ipv4",
     "atoms": ["interfaces-ipv4.duplex", "interfaces-ipv4.speed"],
@@ -327,7 +327,7 @@
         "code": "1.4"
       }
     ],
-    "stem": "G0/1 on R1 was fixed at 100/half and now counts late collisions. The switch on the other end uses auto. Put G0/1 back to autonegotiation for both settings.",
+    "stem": "G0/1 on R1 was fixed at 100/full. The switch port on the other end uses auto, falls back to half duplex and now counts late collisions. Put G0/1 back to autonegotiation for both settings.",
     "context": {
       "device": "R1",
       "mode": "config-if",
@@ -348,7 +348,7 @@
       "en": "Both commands take the same keyword to negotiate."
     },
     "explanation": {
-      "en": "With both ends on auto they negotiate the best common speed and full duplex, which ends the late collisions. Check the duplex line in 'show interfaces g0/1'."
+      "en": "An auto port that gets no negotiation from a fixed 100 Mb/s port senses the speed but falls back to half duplex: a duplex mismatch, with late collisions on the half-duplex side. With both ends on auto they negotiate the best common speed and full duplex. Check the duplex line in 'show interfaces g0/1'."
     },
     "misconceptions": ["M-DUPLEX-MISMATCH"],
     "status": "review"

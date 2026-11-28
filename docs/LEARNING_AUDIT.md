@@ -32,6 +32,30 @@ Spec §3 (learning design) is the yardstick.
 
 ## Log
 
+### 2026-11-28 — check 6 (after the Packet Tracer checks and going-public work)
+
+What changed: every VERIFY item was run in Packet Tracer (D-PT-01) and 24 questions left draft;
+wrong-command feedback (D-PUB-02); phone lab layout (D-PUB-03); first visit with Select all and no
+answer-mode screen (D-PUB-04); the content licence (D-LIC-01).
+
+Checked: `content:check` (3 warnings, down from 9) and 3201 tests pass. All 24 newly visible
+questions read for accuracy and concepts before use (MDI-X, clock rate and `show controllers`,
+duplex, static MAC entries, `clear mac address-table dynamic`, ROAS `native`, SVI up
+conditions, `security passwords min-length`, OSPFv3, SCP server, storm control, RIP on a 3650,
+output filters). The first-visit screens tried on a phone-size screen, with no page errors.
+
+Fixed:
+
+- The duplex question said R1 was fixed at 100/half against an auto switch. The auto side then
+  also runs half duplex, so there is no mismatch and no reason for late collisions. It now says
+  100/full, and the explanation says why the auto side falls back to half (M-DUPLEX-MISMATCH).
+- The username question could set a minimum of 10 and then a 9-character password, which IOS
+  refuses (D-QA-13).
+- D-PT-01 appeared twice in DECISIONS.md.
+
+Open: the 3 `content:check` warnings (`show interfaces description` and `mac address-table
+aging-time` wait on real IOS; `vtp version` has no question).
+
 ### 2026-11-21 — check 5 (after PR #38)
 
 What changed: OSPF labs generate `show ip ospf interface` (and `brief`) and `show ip protocols`

@@ -613,6 +613,12 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
   spec removed from the repository (D-PUB-01).
 - First visit: Select all / Clear on the topics screen, no answer-mode question (D-PUB-04).
 
+### 2026-11-28 (learning check 6)
+
+- The 24 questions that the Packet Tracer checks moved out of draft read for accuracy. Two
+  fixed: the duplex question now describes a real mismatch (100/full against auto), and the
+  password length fits the minimum (D-QA-13). A duplicated D-PT-01 entry in DECISIONS removed.
+
 ## Joseph's check — Phase 9, 2026-11-16
 
 On https://netdrill.vercel.app (Ctrl+Shift+R first), phone:
