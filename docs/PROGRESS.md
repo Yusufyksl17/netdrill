@@ -134,6 +134,7 @@ Joseph's check and this file updated.
   - [x] Joseph's check of the pilot (below): passed 2026-11-07, no changes, text stays English
   - [x] Session counter fix: only unsolved questions while some are left (D-QA-11)
   - [x] Subnetting drill (D-P9-02) and port number flash cards (D-P9-03)
+  - [x] Port cards: CCNA ports only, 27 → 19 (D-P9-13)
   - [x] Explainers: STP root bridge and port roles, OSPF neighbor states (D-P9-04)
   - [x] CCNA v2.0 exam codes on every topic (D-P9-05)
   - [ ] Joseph's check of the overnight work and of 2026-11-16 (below)

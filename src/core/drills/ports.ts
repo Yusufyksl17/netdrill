@@ -20,7 +20,10 @@ export interface Port {
   transport: 'TCP' | 'UDP' | 'TCP and UDP';
 }
 
-/** Well-known ports the CCNA 200-301 expects (IANA assignments). */
+/**
+ * Well-known ports the CCNA 200-301 expects (IANA assignments), CCNA only (D-P9-13): the
+ * services in the exam topics plus AAA. Reviews of removed cards stay stored and are ignored.
+ */
 export const PORTS: Port[] = [
   { id: 'ftp-data', name: 'FTP (data)', what: 'file transfer, data', port: '20', transport: 'TCP' },
   {
@@ -65,7 +68,6 @@ export const PORTS: Port[] = [
   { id: 'http', name: 'HTTP', what: 'web, not encrypted', port: '80', transport: 'TCP' },
   { id: 'pop3', name: 'POP3', what: 'downloading email', port: '110', transport: 'TCP' },
   { id: 'ntp', name: 'NTP', what: 'time sync', port: '123', transport: 'UDP' },
-  { id: 'imap', name: 'IMAP', what: 'reading email on the server', port: '143', transport: 'TCP' },
   { id: 'snmp', name: 'SNMP', what: 'device monitoring (get/set)', port: '161', transport: 'UDP' },
   {
     id: 'snmp-trap',
@@ -74,14 +76,8 @@ export const PORTS: Port[] = [
     port: '162',
     transport: 'UDP',
   },
-  { id: 'bgp', name: 'BGP', what: 'routing between ISPs', port: '179', transport: 'TCP' },
-  { id: 'ldap', name: 'LDAP', what: 'directory lookups', port: '389', transport: 'TCP' },
   { id: 'https', name: 'HTTPS', what: 'web over TLS', port: '443', transport: 'TCP' },
-  { id: 'smb', name: 'SMB', what: 'Windows file sharing', port: '445', transport: 'TCP' },
   { id: 'syslog', name: 'Syslog', what: 'log messages to a server', port: '514', transport: 'UDP' },
-  { id: 'ldaps', name: 'LDAPS', what: 'LDAP over TLS', port: '636', transport: 'TCP' },
-  { id: 'imaps', name: 'IMAPS', what: 'IMAP over TLS', port: '993', transport: 'TCP' },
-  { id: 'pop3s', name: 'POP3S', what: 'POP3 over TLS', port: '995', transport: 'TCP' },
   {
     id: 'radius-auth',
     name: 'RADIUS (authentication)',
@@ -96,7 +92,6 @@ export const PORTS: Port[] = [
     port: '1813',
     transport: 'UDP',
   },
-  { id: 'rdp', name: 'RDP', what: 'Windows remote desktop', port: '3389', transport: 'TCP' },
 ];
 
 export type Direction = 'to-port' | 'to-name';

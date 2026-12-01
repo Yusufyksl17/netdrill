@@ -3,6 +3,15 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2026-11-28 — Port cards: CCNA only
+
+**D-P9-13 · The port deck keeps only the ports the CCNA uses (changes D-P9-03).** Joseph noticed
+ports he never meets in CCNA material. The deck drops 8 cards: IMAP 143 and BGP 179 (outside the
+exam) and LDAP 389, SMB 445, LDAPS 636, IMAPS 993, POP3S 995, RDP 3389 (Network+/Security+
+material). 19 ports stay: the services in the exam topics (FTP, SSH, Telnet, SMTP, DNS, DHCP,
+TFTP, HTTP, POP3, NTP, SNMP, HTTPS, Syslog) and AAA (TACACS+, RADIUS). Joseph chose removing over
+a "CCNA / extra" setting. Old reviews of removed cards stay in storage and are ignored.
+
 ## 2026-11-28 — A wrong value that looks right
 
 **D-QA-14 · "A value is different" names the value.** Joseph got "Not quite" for
