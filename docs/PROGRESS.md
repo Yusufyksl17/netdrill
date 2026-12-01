@@ -619,6 +619,11 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
   fixed: the duplex question now describes a real mismatch (100/full against auto), and the
   password length fits the minimum (D-QA-13). A duplicated D-PT-01 entry in DECISIONS removed.
 
+### 2026-11-28 (wrong value that looks right)
+
+- A "value is different" answer now says which value and names look-alike characters, after
+  `LAN1O` (letter O) looked identical to `LAN10` (D-QA-14).
+
 ## Joseph's check — Phase 9, 2026-11-16
 
 On https://netdrill.vercel.app (Ctrl+Shift+R first), phone:

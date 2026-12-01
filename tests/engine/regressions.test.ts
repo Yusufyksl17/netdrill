@@ -8,6 +8,7 @@ import {
   type CliState,
   type CommandAnswer,
   type DeviceModel,
+  valueDiffLines,
 } from '@/core/engine';
 import { VALUE_PARSERS } from '@/core/engine/values';
 import { line, run } from './helpers';
@@ -492,5 +493,35 @@ describe('router modes per protocol', () => {
     );
     expect(s.lines.map((l) => l.error)).toEqual([undefined, undefined, undefined]);
     expect(s.final.mode).toBe('config-router-ospf');
+  });
+});
+
+describe('a look-alike value is pointed out (Joseph, 2026-11-28)', () => {
+  // `LAN1O` (letter O) looked the same as `LAN10` on screen, so "a value is different" read as
+  // a wrong verdict for a right answer.
+  const answer: CommandAnswer = { lines: ['dns-server 8.8.8.8'], order: 'strict' };
+  const R1: CliState = { hostname: 'R1', mode: 'user-exec' };
+  const prefix = ['enable', 'configure terminal', 'ip dhcp pool LAN10'];
+  const gradeIt = (input: string) =>
+    grade({ input, start: R1, answer, prefix }, { grammar, model: 'isr2911' });
+
+  it('grades the pool name with a letter O as a different value and names the character', () => {
+    const r = gradeIt('en\nconf t\nip dhcp pool LAN1O\ndns-server 8.8.8.8');
+    expect(r.outcome).toBe('incorrect');
+    expect(r.errorClass).toBe('wrong-value');
+    expect(valueDiffLines(r.diff)).toEqual([
+      'You typed `LAN1O`, the answer has `LAN10`: the letter O, not the number 0.',
+    ]);
+  });
+
+  it('still accepts the right pool name', () => {
+    expect(gradeIt('en\nconf t\nip dhcp pool LAN10\ndns-server 8.8.8.8').outcome).toBe('correct');
+  });
+
+  it('names a plain different value without a look-alike note', () => {
+    expect(valueDiffLines([{ line: 0, tokenIndex: 1, got: '20', expected: '10' }])).toEqual([
+      'You typed `20`, the answer has `10`.',
+    ]);
+    expect(valueDiffLines([{ line: 0, tokenIndex: 1, expected: '10' }])).toEqual([]);
   });
 });

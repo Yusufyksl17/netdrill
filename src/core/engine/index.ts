@@ -29,6 +29,6 @@ export {
 } from './normalize';
 export { grade, parseExpected, type GradeInput } from './matcher';
 export { gradeHost, type HostShell, type HostGradeInput } from './host';
-export { ERROR_FEEDBACK } from './feedback';
+export { ERROR_FEEDBACK, valueDiffLines } from './feedback';
 export { defaultGrammar, GRAMMAR_PACKS } from './defaultGrammar';
 export { DETECTED_MISCONCEPTIONS } from './misconceptions';

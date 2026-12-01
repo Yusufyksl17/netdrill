@@ -2,7 +2,7 @@ import { ChevronDown, Flame } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { isIosContext, pathLines, type QuestionResult } from '@/core/content';
-import { ERROR_FEEDBACK } from '@/core/engine';
+import { ERROR_FEEDBACK, valueDiffLines } from '@/core/engine';
 import { RichText } from '@/components/RichText';
 import { Button } from '@/components/ui/button';
 import { practiceContent, type PracticeQuestion } from '@/data/practice';
@@ -128,6 +128,11 @@ export function Feedback({
     (command?.errorClass && outcome !== 'correct' && !command.iosMessage
       ? ERROR_FEEDBACK[command.errorClass]
       : undefined);
+  // Which value differs: a look-alike such as `LAN1O` for `LAN10` is easy to miss.
+  const valueLines =
+    !misconception && errorLine && command?.errorClass === 'wrong-value'
+      ? valueDiffLines(command.diff)
+      : [];
   const lines = answerLines(q, dontKnow);
   const showAnswer = outcome !== 'correct' && lines;
   // Abbreviations are expanded so the learner sees the full form (spec §3.5).
@@ -199,6 +204,11 @@ export function Feedback({
             <RichText text={errorLine} />
           </p>
         )}
+        {valueLines.map((l) => (
+          <p key={l} className="text-sm font-medium">
+            <RichText text={l} />
+          </p>
+        ))}
 
         {showAnswer && (
           <div className="space-y-1">

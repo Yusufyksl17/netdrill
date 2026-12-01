@@ -3,6 +3,14 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2026-11-28 — A wrong value that looks right
+
+**D-QA-14 · "A value is different" names the value.** Joseph got "Not quite" for
+`ip dhcp pool LAN1O` (letter O) against `LAN10` (zero); on screen the two looked the same, so the
+verdict looked wrong. The grader was right. The feedback now adds a line such as "You typed
+`LAN1O`, the answer has `LAN10`: the letter O, not the number 0." for every wrong value, and
+names look-alike characters (O/0, l/1, I/1).
+
 ## 2026-11-28 — Learning check 6
 
 **D-QA-13 · A generated password must satisfy the generated minimum length.**
