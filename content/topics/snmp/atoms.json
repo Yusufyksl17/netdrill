@@ -44,7 +44,7 @@
     "kind": "config",
     "mode": "global",
     "syntax": "snmp-server {location|contact} <text>",
-    "example": "snmp-server location Istanbul-HQ",
+    "example": "snmp-server location Building1-Floor2",
     "title": "Set the SNMP location and contact",
     "purpose": {
       "en": "Fills in where the device is and who looks after it, which the manager reads as sysLocation and sysContact."

@@ -61,7 +61,7 @@
         "right": "Lets managers read with that string"
       },
       {
-        "left": "snmp-server location Istanbul-HQ",
+        "left": "snmp-server location Building1-Floor2",
         "right": "Sets sysLocation"
       },
       {

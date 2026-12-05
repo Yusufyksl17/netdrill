@@ -300,7 +300,7 @@
   },
   {
     "id": "ntp.clock-timezone.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "ntp",
     "atoms": ["ntp.clock-timezone"],
@@ -313,7 +313,7 @@
         "code": "4.2"
       }
     ],
-    "stem": "Set R1's time zone to TRT, 3 hours ahead of UTC.",
+    "stem": "Set R1's time zone to EST, 5 hours behind UTC.",
     "context": {
       "device": "R1",
       "mode": "global",
@@ -321,12 +321,12 @@
       "model": "isr2911"
     },
     "answer": {
-      "lines": ["clock timezone TRT 3"],
+      "lines": ["clock timezone EST -5"],
       "order": "strict",
       "nameCase": "insensitive"
     },
     "explanation": {
-      "en": "clock timezone <name> <offset> is a global command."
+      "en": "clock timezone <name> <offset> is a global command. A zone behind UTC takes a negative offset."
     },
     "status": "review"
   },

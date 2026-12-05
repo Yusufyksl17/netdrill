@@ -77,7 +77,7 @@
   },
   {
     "id": "snmp.location-contact.type.001",
-    "rev": 1,
+    "rev": 2,
     "type": "type-command",
     "topicId": "snmp",
     "atoms": ["snmp.location-contact"],
@@ -90,7 +90,7 @@
         "code": "4.4"
       }
     ],
-    "stem": "Set R1's SNMP location to Istanbul-HQ.",
+    "stem": "Set R1's SNMP location to Building1-Floor2.",
     "context": {
       "device": "R1",
       "mode": "global",
@@ -98,7 +98,7 @@
       "model": "isr2911"
     },
     "answer": {
-      "lines": ["snmp-server location Istanbul-HQ"],
+      "lines": ["snmp-server location Building1-Floor2"],
       "order": "strict",
       "nameCase": "insensitive"
     },

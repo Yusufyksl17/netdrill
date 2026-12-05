@@ -3,6 +3,15 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2026-12-04 — Global examples
+
+**D-CNT-01 · Examples are global, not Turkey-specific.** NetDrill is for learners everywhere, so
+values in commands do not point at one country. `clock timezone TRT 3` becomes
+`clock timezone EST -5` (a well-known zone, and it shows that a zone behind UTC takes a negative
+offset); `snmp-server location Istanbul-HQ` becomes `snmp-server location Building1-Floor2`. The
+two typing questions moved to rev 2. A sweep of all content found no other Turkish names,
+places, domains or +3 offsets.
+
 ## 2026-11-28 — Port cards: CCNA only
 
 **D-P9-13 · The port deck keeps only the ports the CCNA uses (changes D-P9-03).** Joseph noticed

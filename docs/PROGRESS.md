@@ -625,6 +625,11 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
 - A "value is different" answer now says which value and names look-alike characters, after
   `LAN1O` (letter O) looked identical to `LAN10` (D-QA-14).
 
+### 2026-12-04 (global examples)
+
+- Turkey-specific example values replaced with global ones: `clock timezone EST -5` and SNMP
+  location `Building1-Floor2` (D-CNT-01).
+
 ## Joseph's check — Phase 9, 2026-11-16
 
 On https://netdrill.vercel.app (Ctrl+Shift+R first), phone:

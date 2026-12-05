@@ -165,7 +165,7 @@
     "kind": "config",
     "mode": "global",
     "syntax": "clock timezone <name> <hours-offset> [<minutes-offset>]",
-    "example": "clock timezone TRT 3",
+    "example": "clock timezone EST -5",
     "title": "Set the time zone",
     "purpose": {
       "en": "Gives the clock a time zone name and its offset from UTC, so times are shown in local time."

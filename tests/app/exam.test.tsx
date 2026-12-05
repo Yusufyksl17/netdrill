@@ -21,8 +21,11 @@ describe('exam mode', () => {
       await screen.findByRole('button', { name: 'Start exam' }, { timeout: 5000 }),
     );
     expect(screen.getByLabelText('Time left')).toHaveTextContent(`${EXAM.minutes}:00`);
-    // No Check, no hint, no "I don't know": only Skip and Next.
-    expect(screen.queryByRole('button', { name: /Check|Hint|know/ })).not.toBeInTheDocument();
+    // No Check, no hint, no "I don't know": only Skip and Next. Exact names, so an answer option
+    // such as "... to a known destination" does not match.
+    expect(
+      screen.queryByRole('button', { name: /^(Check|Check my work|Hint|I don't know)$/ }),
+    ).not.toBeInTheDocument();
     for (let i = 0; i < EXAM.length; i++) {
       await userEvent.click(screen.getByRole('button', { name: 'Skip' }));
     }
