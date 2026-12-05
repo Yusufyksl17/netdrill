@@ -32,6 +32,21 @@ Spec §3 (learning design) is the yardstick.
 
 ## Log
 
+### 2026-12-05 — check 7 (after PRs #46 and #47)
+
+What changed: the port cards keep only the 21 CCNA ports (D-P9-13), and a wrong value now gets
+a line that names it, with O/0 and l/1 look-alikes spelled out (D-QA-14). PR #48 (global
+examples: `clock timezone EST -5`, `snmp-server location Building1-Floor2`) is open; its
+commands are correct IOS.
+
+Checked: `content:check` (3 warnings) and 3204 tests pass. All 21 port cards match the IANA
+numbers and transports. In the browser, a wrong VLAN name in a Commands answer showed "You typed
+FINANCO, the answer has FINANCE", and a different command showed the D-PUB-02 message, with no
+page errors. In the grader, a wrong interface or IP names the value, and `1O` or `192.168.1.l`
+is refused by IOS syntax first, as on a real device.
+
+Nothing to fix. Open: the same 3 `content:check` warnings.
+
 ### 2026-11-28 — check 6 (after the Packet Tracer checks and going-public work)
 
 What changed: every VERIFY item was run in Packet Tracer (D-PT-01) and 24 questions left draft;
