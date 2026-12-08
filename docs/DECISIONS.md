@@ -3,6 +3,19 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2026-12-05 — Clean history before going public
+
+**D-PUB-05 · The repository restarts with a history that never held the spec.** D-PUB-01 took
+`docs/PROJECT_SPEC.md` out of the tree, but old commits still held it. The history was rewritten
+with `git filter-repo` to drop that one file; every other file and commit message is unchanged,
+and the `main` tree is identical. GitHub keeps every pull request's commits in hidden refs that
+only GitHub Support can remove, so a rewrite in place would still show the file on old pull
+request pages. Joseph chose a new repository instead: the old one stays private as
+`netdrill-archive` (full pull request history), and this repository starts from the rewritten
+`main`. Pull request numbers such as (#46) in commit messages refer to the archive. A scan of
+the whole history found no secrets: `.env.production` holds only the public Supabase URL and
+publishable key (D-P6-01).
+
 ## 2026-12-04 — Global examples
 
 **D-CNT-01 · Examples are global, not Turkey-specific.** NetDrill is for learners everywhere, so
