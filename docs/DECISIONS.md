@@ -9,7 +9,7 @@ choices the spec leaves open. Newest first.
 Joseph found CAPWAP missing and the deck showing "2/11" because spaced repetition picked only
 due and new cards. He wants to see every port, every round, as often as he likes. Changes:
 
-- CAPWAP control UDP 5246 and data UDP 5247 added (wireless, exam topic 2.6/2.7): 21 ports. IMAP
+- CAPWAP control UDP 5246 and data UDP 5247 added (wireless architectures, lightweight APs and the WLC): 21 ports. IMAP
   and BGP stay out (D-P9-13).
 - One card per port, service → port. The port → service side is dropped, so a round of N ports is
   N cards.
