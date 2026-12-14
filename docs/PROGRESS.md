@@ -135,6 +135,7 @@ Joseph's check and this file updated.
   - [x] Session counter fix: only unsolved questions while some are left (D-QA-11)
   - [x] Subnetting drill (D-P9-02) and port number flash cards (D-P9-03)
   - [x] Port cards: CCNA ports only, 27 → 19 (D-P9-13)
+  - [x] Port cards: CAPWAP added (21 ports), simple shuffled loop instead of FSRS (D-P9-14)
   - [x] Explainers: STP root bridge and port roles, OSPF neighbor states (D-P9-04)
   - [x] CCNA v2.0 exam codes on every topic (D-P9-05)
   - [ ] Joseph's check of the overnight work and of 2026-11-16 (below)
@@ -629,6 +630,12 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
 
 - Turkey-specific example values replaced with global ones: `clock timezone EST -5` and SNMP
   location `Building1-Floor2` (D-CNT-01).
+
+### 2026-12-14 (port cards loop)
+
+- Port cards: CAPWAP control 5246 and data 5247 added (21 ports, one card each, service → port).
+  Every round shows all 21 in a new random order: Show answer, then Next; no grading and no
+  spaced repetition (D-P9-14).
 
 ## Joseph's check — Phase 9, 2026-11-16
 
