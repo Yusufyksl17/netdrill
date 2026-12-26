@@ -3,10 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { routes } from '@/app/routes';
-import { CARDS } from '@/core/drills/ports';
+import { PORTS } from '@/core/drills/ports';
 import { makeRound } from '@/core/drills/subnet';
 import { db } from '@/data/db';
-import { loadPortReviews, loadSubnetBest } from '@/data/drills';
+import { loadSubnetBest } from '@/data/drills';
 
 const NOW = 1_763_100_000_000;
 
@@ -65,21 +65,23 @@ describe('subnetting drill', () => {
 });
 
 describe('port cards', () => {
-  it('flips, grades, saves the first answer and brings a missed card back', async () => {
+  it('shows every port once: Show answer, then Next; a new round has the same cards', async () => {
     const user = userEvent.setup();
     renderAt('/drill/ports');
-    const counter = await screen.findByText(/^1\/8$/, undefined, { timeout: 5000 });
-    expect(counter).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: 'Show answer' }));
-    await user.click(screen.getByRole('button', { name: /didn.t know/ }));
-    // The missed card is added again later in the round.
-    expect(screen.getByText(/^2\/9$/)).toBeTruthy();
-    await user.click(screen.getByRole('button', { name: 'Show answer' }));
-    await user.click(screen.getByRole('button', { name: 'I knew it' }));
-    await waitFor(async () => expect(await loadPortReviews()).toHaveLength(2));
-    const reviews = await loadPortReviews();
-    expect(reviews.map((r) => r.rating)).toEqual([1, 3]);
-    expect(reviews.every((r) => CARDS.some((c) => c.id === r.questionId))).toBe(true);
+    const n = PORTS.length;
+    expect(await screen.findByText(`1/${n}`, undefined, { timeout: 5000 })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Next' })).toBeNull();
+    const seen = new Set<string>();
+    for (let i = 0; i < n; i++) {
+      await user.click(screen.getByRole('button', { name: 'Show answer' }));
+      const card = screen.getByRole('button', { name: /^.+: \d+$/ });
+      seen.add(card.getAttribute('aria-label')!);
+      await user.click(screen.getByRole('button', { name: 'Next' }));
+    }
+    expect(seen.size).toBe(n);
+    expect(screen.getByText('Round done')).toBeTruthy();
+    await user.click(screen.getByRole('button', { name: /Shuffle and go again/ }));
+    expect(screen.getByText(`1/${n}`)).toBeTruthy();
   });
 });
 

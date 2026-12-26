@@ -3,6 +3,23 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2026-12-14 — Port cards: full CCNA list, simple loop
+
+**D-P9-14 · Port cards are a shuffled loop of every CCNA port (changes D-P9-03, D-P9-13).**
+Joseph found CAPWAP missing and the deck showing "2/11" because spaced repetition picked only
+due and new cards. He wants to see every port, every round, as often as he likes. Changes:
+
+- CAPWAP control UDP 5246 and data UDP 5247 added (wireless architectures, lightweight APs and the WLC): 21 ports. IMAP
+  and BGP stay out (D-P9-13).
+- One card per port, service → port. The port → service side is dropped, so a round of N ports is
+  N cards.
+- A round shows all cards once in a random order: **Show answer**, then **Next**. No "I knew it"
+  / "I didn't", no FSRS, nothing stored. At the end, **Shuffle and go again** starts the same
+  cards in a new order (the last card never opens the next round).
+- Trade-off noted to Joseph: without grading, ports he already knows take as much time as the
+  ones he does not; he preferred the full deck every time. Old answers under
+  `drill.ports.reviews` are no longer read; Erase progress still clears them.
+
 ## 2026-12-05 — Clean history before going public
 
 **D-PUB-05 · The repository restarts with a history that never held the spec.** D-PUB-01 took

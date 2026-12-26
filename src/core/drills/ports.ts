@@ -1,12 +1,9 @@
-import { State } from 'ts-fsrs';
 import { createRng } from '../content/prng';
-import type { Rating } from '../srs/rating';
-import { deriveCards, isDue, type ReviewLike } from '../srs/scheduler';
 
 /**
- * Port number flash cards (Phase 9, D-P9-03): two-way cards (service → port, port → service),
- * graded by the learner with "I knew it" / "I didn't", scheduled with the same FSRS replay as
- * the questions. Pure: no React, no storage.
+ * Port number flash cards (Phase 9, D-P9-03, D-P9-14): one card per port (service → port). A
+ * round shows every card once in a new random order: Show answer, then Next. No grading and no
+ * spaced repetition, so every port comes back every round. Pure: no React, no storage.
  */
 
 export interface Port {
@@ -21,8 +18,8 @@ export interface Port {
 }
 
 /**
- * Well-known ports the CCNA 200-301 expects (IANA assignments), CCNA only (D-P9-13): the
- * services in the exam topics plus AAA. Reviews of removed cards stay stored and are ignored.
+ * Well-known ports the CCNA 200-301 expects (IANA assignments), CCNA only (D-P9-13, D-P9-14):
+ * the services in the exam topics, AAA and the wireless controller tunnel (CAPWAP).
  */
 export const PORTS: Port[] = [
   { id: 'ftp-data', name: 'FTP (data)', what: 'file transfer, data', port: '20', transport: 'TCP' },
@@ -92,96 +89,31 @@ export const PORTS: Port[] = [
     port: '1813',
     transport: 'UDP',
   },
+  {
+    id: 'capwap-control',
+    name: 'CAPWAP (control)',
+    what: 'lightweight AP ↔ WLC, control messages',
+    port: '5246',
+    transport: 'UDP',
+  },
+  {
+    id: 'capwap-data',
+    name: 'CAPWAP (data)',
+    what: 'lightweight AP ↔ WLC, client traffic',
+    port: '5247',
+    transport: 'UDP',
+  },
 ];
 
-export type Direction = 'to-port' | 'to-name';
-
-export interface FlashCard {
-  /** `port.<id>.<direction>` */
-  id: string;
-  port: Port;
-  direction: Direction;
-}
-
-export const CARDS: FlashCard[] = PORTS.flatMap((port) =>
-  (['to-port', 'to-name'] as const).map((direction) => ({
-    id: `port.${port.id}.${direction}`,
-    port,
-    direction,
-  })),
-);
-
-export interface FlashReview extends ReviewLike {
-  rating: Rating;
-}
-
-/** "I knew it" schedules like Good, "I didn't" like Again. */
-export const KNEW: Rating = 3;
-export const MISSED: Rating = 1;
-
-/** New cards let in per round, so the deck is learnt a few at a time. */
-export const NEW_PER_ROUND = 8;
-
-export interface DeckState {
-  /** Due today, most overdue first. */
-  due: FlashCard[];
-  /** Never seen. */
-  fresh: FlashCard[];
-  /** Seen and not due yet. */
-  later: FlashCard[];
-}
-
-export function deckState(reviews: readonly FlashReview[], now: Date = new Date()): DeckState {
-  const cards = deriveCards(reviews, { now });
-  const due: { card: FlashCard; at: number }[] = [];
-  const fresh: FlashCard[] = [];
-  const later: FlashCard[] = [];
-  for (const card of CARDS) {
-    const c = cards.get(card.id);
-    if (!c || c.state === State.New) fresh.push(card);
-    else if (isDue(c, now)) due.push({ card, at: c.due.getTime() });
-    else later.push(card);
-  }
-  return { due: due.sort((a, b) => a.at - b.at).map((d) => d.card), fresh, later };
-}
-
-/**
- * One round: everything due, then up to NEW_PER_ROUND new cards (the two sides of a port are
- * not shown back to back). When nothing is due and nothing is new, the round reviews the whole
- * deck ("keep going": Joseph wants an endless loop).
- */
-export function buildRound(state: DeckState, seed: number): FlashCard[] {
+/** A round: every port once, shuffled with a Fisher-Yates shuffle. */
+export function buildRound(seed: number, after?: Port): Port[] {
   const rng = createRng(seed);
-  const shuffle = <T>(xs: T[]) => {
-    const out = [...xs];
-    for (let i = out.length - 1; i > 0; i--) {
-      const j = rng.int(0, i);
-      [out[i], out[j]] = [out[j]!, out[i]!];
-    }
-    return out;
-  };
-  let round = [...state.due, ...shuffle(state.fresh).slice(0, NEW_PER_ROUND)];
-  if (round.length === 0) round = shuffle([...state.later]);
-  return spreadPairs(shuffle(round));
-}
-
-/** Keep the two sides of the same port apart. */
-function spreadPairs(cards: FlashCard[]): FlashCard[] {
-  const rest = [...cards];
-  const out: FlashCard[] = [];
-  while (rest.length > 0) {
-    const last = out.at(-1)?.port.id;
-    const i = rest.findIndex((c) => c.port.id !== last);
-    out.push(rest.splice(i === -1 ? 0 : i, 1)[0]!);
+  const out = [...PORTS];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = rng.int(0, i);
+    [out[i], out[j]] = [out[j]!, out[i]!];
   }
-  return out;
-}
-
-/** A missed card comes back this many cards later in the same round (or at the end). */
-export const MISSED_GAP = 4;
-
-export function requeueMissed(queue: FlashCard[], index: number): FlashCard[] {
-  const out = [...queue];
-  out.splice(Math.min(out.length, index + 1 + MISSED_GAP), 0, queue[index]!);
+  // The last card of the previous round does not open the next one.
+  if (after && out.length > 1 && out[0]!.id === after.id) [out[0], out[1]] = [out[1]!, out[0]!];
   return out;
 }
