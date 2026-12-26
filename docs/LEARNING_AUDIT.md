@@ -32,6 +32,21 @@ Spec §3 (learning design) is the yardstick.
 
 ## Log
 
+### 2026-12-19 — check 8 (new repository; covers the missed 2026-12-12 check)
+
+What changed: the global examples (D-CNT-01: `clock timezone EST -5`,
+`snmp-server location Building1-Floor2`) and the move to a clean repository (D-PUB-05, docs
+only). The 2026-12-12 run did not fire, so this entry covers both weeks. The open port cards
+change (D-P9-14, CAPWAP UDP 5246 and 5247) is on its own pull request and was read: the numbers
+are right.
+
+Checked: `content:check` (3 warnings) and 3204 tests pass on the new `main`. The new NTP and SNMP
+examples are valid IOS, and the NTP explanation now says a zone behind UTC takes a negative
+offset. Home, Practice, a topic page, both drills, Review and Profile load on a phone-size screen
+with no page errors.
+
+Nothing to fix. Open: the same 3 `content:check` warnings.
+
 ### 2026-12-05 — check 7 (after PRs #46 and #47)
 
 What changed: the port cards keep only the 21 CCNA ports (D-P9-13), and a wrong value now gets
