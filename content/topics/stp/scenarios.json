@@ -9,7 +9,7 @@
     "steps": [
       "stp.show-err-disabled.type.002",
       "stp.show-spanning-tree-summary.type.001",
-      "stp.bpduguard.exhibit.001",
+      "stp.bpduguard.exhibit.002",
       "stp.show-errdisable-recovery.type.002",
       "stp.show-spanning-tree.match.001"
     ],

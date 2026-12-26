@@ -9,8 +9,8 @@
     "steps": [
       "inter-vlan.show-vlans.type.002",
       "inter-vlan.show-ip-interface-brief.type.001",
-      "inter-vlan.roas-encapsulation.exhibit.001",
       "inter-vlan.show-interfaces-trunk.type.001",
+      "inter-vlan.roas-encapsulation.exhibit.002",
       "inter-vlan.gateway.mcq.001",
       "inter-vlan.show-vlans.match.001"
     ],

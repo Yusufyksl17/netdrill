@@ -63,7 +63,7 @@ export function learningState(
   const newToday = [...firstSeen.values()].filter((t) => localDate(new Date(t)) === today).length;
 
   const due = questions
-    .filter((q) => !LAB_TYPES.includes(q.type))
+    .filter((q) => !LAB_TYPES.includes(q.type) && !q.scenarioOnly)
     .filter((q) => {
       const card = cards.get(q.id);
       return card !== undefined && isDue(card, now);

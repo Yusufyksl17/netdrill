@@ -211,5 +211,139 @@
       "en": "The subinterface number is only a label; 'encapsulation dot1Q 30' makes G0/0.20 answer VLAN 30 frames, so VLAN 20 has no gateway. 'show vlans' on R1 would show 192.168.20.1 under VLAN 30."
     },
     "status": "review"
+  },
+  {
+    "id": "inter-vlan.roas-encapsulation.exhibit.002",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "inter-vlan",
+    "atoms": ["inter-vlan.roas-encapsulation", "inter-vlan.show-vlans", "inter-vlan.roas-trunk"],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 4,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.1"
+      }
+    ],
+    "stem": "PCs in VLAN 10 reach their gateway, but PCs in VLAN 20 cannot reach 192.168.20.1 on R1. Both outputs below look healthy. Use them to answer.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "R1",
+        "command": "show ip interface brief",
+        "lines": [
+          "Interface              IP-Address      OK? Method Status                Protocol",
+          "GigabitEthernet0/0     unassigned      YES unset  up                    up",
+          "GigabitEthernet0/0.10  192.168.10.1    YES manual up                    up",
+          "GigabitEthernet0/0.20  192.168.20.1    YES manual up                    up",
+          "GigabitEthernet0/1     unassigned      YES unset  administratively down down",
+          "GigabitEthernet0/2     unassigned      YES unset  administratively down down"
+        ],
+        "source": "authored"
+      },
+      {
+        "id": "e2",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show interfaces trunk",
+        "lines": [
+          "Port        Mode         Encapsulation  Status        Native vlan",
+          "Gi0/1       on           802.1q         trunking      1",
+          "",
+          "Port        Vlans allowed on trunk",
+          "Gi0/1       10,20",
+          "",
+          "Port        Vlans allowed and active in management domain",
+          "Gi0/1       10,20",
+          "",
+          "Port        Vlans in spanning tree forwarding state and not pruned",
+          "Gi0/1       10,20"
+        ],
+        "source": "authored"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "G0/0.20 is up/up with 192.168.20.1, and the trunk carries VLAN 20. What is the most likely fault left on R1?",
+        "options": [
+          {
+            "id": "a",
+            "text": "G0/0.20 is tagged with the wrong VLAN in its encapsulation dot1Q line"
+          },
+          {
+            "id": "b",
+            "text": "G0/0 needs an IP address"
+          },
+          {
+            "id": "c",
+            "text": "VLAN 20 is not allowed on the trunk"
+          },
+          {
+            "id": "d",
+            "text": "G0/0.20 is administratively down"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "In router-on-a-stick the physical interface needs no address; VLAN 10 works without one."
+          },
+          "c": {
+            "en": "The trunk output lists 10,20 as allowed, active and forwarding."
+          },
+          "d": {
+            "en": "show ip interface brief shows it up/up."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Which R1 command shows the VLAN each subinterface really serves?",
+        "options": [
+          {
+            "id": "a",
+            "text": "show vlans"
+          },
+          {
+            "id": "b",
+            "text": "show vlan brief"
+          },
+          {
+            "id": "c",
+            "text": "show interfaces trunk"
+          },
+          {
+            "id": "d",
+            "text": "show ip route"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "That is the switch command; a router uses show vlans (or the running-config)."
+          },
+          "c": {
+            "en": "On R1 subinterfaces are not switch trunks; this is a switch command."
+          },
+          "d": {
+            "en": "The connected route for 192.168.20.0/24 is there whatever VLAN tag the subinterface uses."
+          }
+        }
+      }
+    ],
+    "hint": {
+      "en": "Neither output shows the 802.1Q tag that a subinterface uses."
+    },
+    "explanation": {
+      "en": "The subinterface number (.20) is only a label. Status up/up and a correct IP say nothing about the tag in 'encapsulation dot1Q'; if it names another VLAN, R1 never answers VLAN 20 frames. show vlans on R1 (or show running-config) shows the tag."
+    },
+    "scenarioOnly": true,
+    "status": "review"
   }
 ]

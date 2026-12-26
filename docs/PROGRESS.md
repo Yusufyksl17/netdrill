@@ -637,6 +637,12 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
   Every round shows all 21 in a new random order: Show answer, then Next; no grading and no
   spaced repetition (D-P9-14).
 
+### 2026-12-26 (scenario output questions)
+
+- The STP, OSPF ("not neighbors") and inter-VLAN scenario sets no longer repeat a Diagnose
+  exhibit: each has a new output question that only the set asks (`scenarioOnly`, D-UX-09).
+  New outputs wait on V-520 … V-522.
+
 ## Joseph's check — Phase 9, 2026-11-16
 
 On https://netdrill.vercel.app (Ctrl+Shift+R first), phone:

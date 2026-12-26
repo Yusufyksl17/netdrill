@@ -263,5 +263,167 @@
     },
     "misconceptions": ["M-ERRDISABLE-RECOVERY"],
     "status": "review"
+  },
+  {
+    "id": "stp.bpduguard.exhibit.002",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "stp",
+    "atoms": ["stp.bpduguard-default", "stp.portfast", "stp.errdisable-recovery"],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "2.5"
+      }
+    ],
+    "stem": "Fa0/9 (\"Lab-desk\") on SW1 went down when a user plugged a small switch into it. Use SW1's log and the port's configuration to answer.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "cli-output",
+        "device": "SW1",
+        "command": "show logging | include 0/9",
+        "lines": [
+          "000031: *Dec 26 10:14:02.118: %SPANTREE-2-BLOCK_BPDUGUARD: Received BPDU on port FastEthernet0/9 with BPDU Guard enabled. Disabling port.",
+          "000032: *Dec 26 10:14:02.118: %PM-4-ERR_DISABLE: bpduguard error detected on Fa0/9, putting Fa0/9 in err-disable state",
+          "000033: *Dec 26 10:14:03.125: %LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/9, changed state to down",
+          "000034: *Dec 26 10:14:04.122: %LINK-3-UPDOWN: Interface FastEthernet0/9, changed state to down"
+        ],
+        "source": "authored"
+      },
+      {
+        "id": "e2",
+        "kind": "config",
+        "device": "SW1",
+        "lines": [
+          "interface FastEthernet0/9",
+          " description Lab-desk",
+          " switchport access vlan 10",
+          " switchport mode access",
+          " spanning-tree portfast",
+          "!"
+        ],
+        "source": "authored"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "mcq",
+        "stem": "Fa0/9 has no 'spanning-tree bpduguard enable' line, yet BPDU Guard shut it down. Why?",
+        "options": [
+          {
+            "id": "a",
+            "text": "'spanning-tree portfast bpduguard default' is set globally, and Fa0/9 is a PortFast port"
+          },
+          {
+            "id": "b",
+            "text": "BPDU Guard is on for every switch port by default"
+          },
+          {
+            "id": "c",
+            "text": "'spanning-tree portfast' on a port turns BPDU Guard on by itself"
+          },
+          {
+            "id": "d",
+            "text": "The small switch sent a BPDU with a lower priority than SW1"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "Out of the box BPDU Guard is off; it was turned on, here by the global PortFast default."
+          },
+          "c": {
+            "en": "PortFast and BPDU Guard are separate features; the global 'bpduguard default' links them."
+          },
+          "d": {
+            "en": "BPDU Guard reacts to any BPDU, whatever its priority. A better BPDU matters to Root Guard."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Which message shows that the port was put in the err-disabled state?",
+        "options": [
+          {
+            "id": "a",
+            "text": "%PM-4-ERR_DISABLE"
+          },
+          {
+            "id": "b",
+            "text": "%LINK-3-UPDOWN"
+          },
+          {
+            "id": "c",
+            "text": "%LINEPROTO-5-UPDOWN"
+          },
+          {
+            "id": "d",
+            "text": "None; err-disabled is only visible in show commands"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "That only says the link went down; a cable pull prints the same message."
+          },
+          "c": {
+            "en": "That only says the line protocol went down, not why."
+          },
+          "d": {
+            "en": "The %PM-4-ERR_DISABLE message names the cause (bpduguard) and the err-disable state."
+          }
+        }
+      },
+      {
+        "id": "i3",
+        "type": "mcq",
+        "stem": "The admin wants SW1 to bring such ports back by itself after the default 300 seconds. Which global command does that?",
+        "options": [
+          {
+            "id": "a",
+            "text": "errdisable recovery cause bpduguard"
+          },
+          {
+            "id": "b",
+            "text": "errdisable recovery interval 300"
+          },
+          {
+            "id": "c",
+            "text": "no spanning-tree portfast bpduguard default"
+          },
+          {
+            "id": "d",
+            "text": "spanning-tree bpdufilter enable"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "The interval only sets the timer; no cause recovers until 'errdisable recovery cause' turns it on."
+          },
+          "c": {
+            "en": "That removes the protection instead of recovering the port."
+          },
+          "d": {
+            "en": "BPDU Filter hides BPDUs and can let a loop form; it does not recover anything."
+          }
+        }
+      }
+    ],
+    "hint": {
+      "en": "Read the message that names bpduguard, then look for a bpduguard line in the port's config."
+    },
+    "explanation": {
+      "en": "The log says BPDU Guard disabled Fa0/9 (%SPANTREE-2-BLOCK_BPDUGUARD) and put it in err-disable (%PM-4-ERR_DISABLE). The port's config has only 'spanning-tree portfast', so the global 'spanning-tree portfast bpduguard default' applied. Ports recover by themselves only after 'errdisable recovery cause bpduguard'; otherwise use shutdown / no shutdown once the switch is gone."
+    },
+    "misconceptions": ["M-ERRDISABLE-RECOVERY"],
+    "scenarioOnly": true,
+    "status": "review"
   }
 ]

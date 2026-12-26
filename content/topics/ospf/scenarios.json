@@ -11,7 +11,7 @@
       "ospf.show-ip-interface-brief.type.001",
       "ospf.show-ip-ospf-interface.type.003",
       "ospf.show-ip-ospf-interface.type.004",
-      "ospf.timers.exhibit.001",
+      "ospf.timers.exhibit.002",
       "ospf.show-ip-ospf-neighbor.type.003",
       "ospf.show-for-symptom.match.001"
     ],

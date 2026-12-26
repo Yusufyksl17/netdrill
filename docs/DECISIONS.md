@@ -3,6 +3,27 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2026-12-26 — Scenario sets without repeated output questions
+
+**D-UX-09 · A scenario set's output question is its own (`scenarioOnly`).** Joseph met the STP
+set's exhibit (`stp.bpduguard.exhibit.001`) in Diagnose first and noticed the set asked the very
+same question. D-UX-08 had reused existing questions, and STP, OSPF and inter-VLAN each have only
+two Diagnose items, so the repeat was easy to spot and asked nothing new the second time. Joseph
+chose new questions that only sets ask:
+
+- New optional question field `scenarioOnly: true`. Such a question is left out of topic
+  sessions (Commands, Quiz, Diagnose), daily reviews and exams; it is reached only through its
+  set. It still counts for mastery, and a wrong answer still returns with the other mistakes.
+  The loader reports a `scenarioOnly` question that no set uses.
+- New steps with different outputs: `stp.bpduguard.exhibit.002` (log + port config: global
+  BPDU Guard default, which message means err-disable, `errdisable recovery cause`),
+  `ospf.timers.exhibit.002` (both running-configs: the two timer lines, how to restore the
+  defaults) and `inter-vlan.roas-encapsulation.exhibit.002` (`show ip interface brief` and
+  `show interfaces trunk` both healthy: the fault must be the dot1Q tag; placed after the trunk
+  step). The `.001` exhibits stay in Diagnose.
+- Typed, mcq and match steps are still shared with Commands and Quiz, as the format says; only
+  the output questions repeated whole stories.
+
 ## 2026-12-14 — Port cards: full CCNA list, simple loop
 
 **D-P9-14 · Port cards are a shuffled loop of every CCNA port (changes D-P9-03, D-P9-13).**

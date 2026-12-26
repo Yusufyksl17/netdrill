@@ -229,5 +229,152 @@
     },
     "misconceptions": ["M-OSPF-TIMER-MISMATCH", "M-OSPF-PID-MATCH"],
     "status": "review"
+  },
+  {
+    "id": "ospf.timers.exhibit.002",
+    "rev": 1,
+    "type": "exhibit",
+    "topicId": "ospf",
+    "atoms": ["ospf.timers", "ospf.neighbor-requirements", "ospf.router-ospf"],
+    "level": 5,
+    "skill": "troubleshoot",
+    "difficulty": 3,
+    "examRefs": [
+      {
+        "version": "v1.1",
+        "code": "3.4"
+      }
+    ],
+    "stem": "R1 and R2 share 10.0.12.0/30 on G0/0 but are not OSPF neighbors. Compare the OSPF part of their running-configs.",
+    "exhibits": [
+      {
+        "id": "e1",
+        "kind": "config",
+        "device": "R1",
+        "lines": [
+          "interface GigabitEthernet0/0",
+          " ip address 10.0.12.1 255.255.255.252",
+          " duplex auto",
+          " speed auto",
+          "!",
+          "router ospf 1",
+          " router-id 1.1.1.1",
+          " network 10.0.12.0 0.0.0.3 area 0",
+          "!"
+        ],
+        "source": "authored"
+      },
+      {
+        "id": "e2",
+        "kind": "config",
+        "device": "R2",
+        "lines": [
+          "interface GigabitEthernet0/0",
+          " ip address 10.0.12.2 255.255.255.252",
+          " ip ospf hello-interval 5",
+          " ip ospf dead-interval 20",
+          " duplex auto",
+          " speed auto",
+          "!",
+          "router ospf 10",
+          " router-id 2.2.2.2",
+          " network 10.0.12.0 0.0.0.3 area 0",
+          "!"
+        ],
+        "source": "authored"
+      }
+    ],
+    "items": [
+      {
+        "id": "i1",
+        "type": "multi-select",
+        "selectCount": 2,
+        "stem": "Which two lines on R2 stop the routers from becoming neighbors?",
+        "options": [
+          {
+            "id": "a",
+            "text": "ip ospf hello-interval 5"
+          },
+          {
+            "id": "b",
+            "text": "ip ospf dead-interval 20"
+          },
+          {
+            "id": "c",
+            "text": "router ospf 10"
+          },
+          {
+            "id": "d",
+            "text": "router-id 2.2.2.2"
+          },
+          {
+            "id": "e",
+            "text": "network 10.0.12.0 0.0.0.3 area 0"
+          }
+        ],
+        "correct": ["a", "b"],
+        "optionFeedback": {
+          "c": {
+            "en": "The process ID is local to each router; 1 and 10 can still be neighbors."
+          },
+          "d": {
+            "en": "Router IDs must be different, and 1.1.1.1 and 2.2.2.2 are."
+          },
+          "e": {
+            "en": "Both routers put 10.0.12.0/30 in area 0, so the network and area match."
+          }
+        }
+      },
+      {
+        "id": "i2",
+        "type": "mcq",
+        "stem": "Which change on R2's G0/0 brings both timers back to the defaults that R1 uses?",
+        "options": [
+          {
+            "id": "a",
+            "text": "no ip ospf hello-interval and no ip ospf dead-interval"
+          },
+          {
+            "id": "b",
+            "text": "router ospf 1 instead of router ospf 10"
+          },
+          {
+            "id": "c",
+            "text": "ip ospf hello-interval 40"
+          },
+          {
+            "id": "d",
+            "text": "clear ip ospf process"
+          }
+        ],
+        "correct": ["a"],
+        "optionFeedback": {
+          "b": {
+            "en": "Changing the process ID does not touch the timers, and it never had to match."
+          },
+          "c": {
+            "en": "40 is the default dead interval; the default hello on Ethernet is 10."
+          },
+          "d": {
+            "en": "Restarting OSPF keeps the configured timers, so they still do not match."
+          }
+        }
+      },
+      {
+        "id": "i3",
+        "type": "short-answer",
+        "stem": "Which hello interval, in seconds, does R1 use on G0/0?",
+        "accept": ["10"]
+      }
+    ],
+    "hint": {
+      "en": "Lines that appear on only one router are the first suspects."
+    },
+    "explanation": {
+      "en": "R2 sets hello 5 and dead 20 on G0/0; R1 has no timer lines, so it uses the Ethernet defaults hello 10 and dead 40. Hello and dead intervals must match, so each router ignores the other's hellos. Removing both lines on R2 fixes it. The process IDs (1 and 10) differ but are local."
+    },
+    "misconceptions": ["M-OSPF-TIMER-MISMATCH", "M-OSPF-PID-MATCH"],
+    "scenarioOnly": true,
+    "status": "review"
   }
 ]
