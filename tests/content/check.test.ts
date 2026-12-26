@@ -96,6 +96,13 @@ describe('content check', () => {
     expect(issues.map((i) => i.message)).toContain('step "vlans.nope.type.001" is not a question');
   });
 
+  it('requires a scenarioOnly question to be a step of a scenario set (D-UX-09)', () => {
+    const { issues } = loadContent(source([vlanAtom], [typeQ({ scenarioOnly: true })]));
+    expect(issues.map((i) => i.message)).toContain(
+      'scenarioOnly question is not a step of any scenario set',
+    );
+  });
+
   it('warns about atoms that cannot be practised or mastered', () => {
     const accessAtom = atom('access', {
       kind: 'config',

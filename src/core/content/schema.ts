@@ -195,6 +195,11 @@ const QuestionBase = {
   explanation: LocalizedSchema,
   misconceptions: z.array(MisconceptionIdSchema).optional(),
   tags: z.array(z.string().min(1)).optional(),
+  /**
+   * Asked only as a step of a scenario set (D-UX-09): left out of normal sessions, reviews and
+   * exams, so the set does not repeat a question the learner already met in Diagnose or Quiz.
+   */
+  scenarioOnly: z.literal(true).optional(),
   status: z.enum(['draft', 'review', 'published']),
 };
 

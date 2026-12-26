@@ -223,5 +223,15 @@ export function loadContent(
       bundle.scenarios.push({ item: scenario, path: file.path });
     }
   }
+  const inScenario = new Set(bundle.scenarios.flatMap(({ item }) => item.steps));
+  for (const { item, path } of bundle.questions) {
+    if (item.scenarioOnly && !inScenario.has(item.id)) {
+      issues.push({
+        severity: 'error',
+        where: `${path} [${item.id}]`,
+        message: 'scenarioOnly question is not a step of any scenario set',
+      });
+    }
+  }
   return { bundle, issues };
 }

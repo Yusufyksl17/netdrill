@@ -139,6 +139,8 @@ A scenario set (D-UX-07) is one problem worked through with several questions in
 so the learner compares the commands that look at it back to back. Fields: `id`
 (`<topic>.<slug>`), `topicId`, `title`, `problem` (shown above every step), `steps` (question
 ids of the same topic, at least 3) and `status`. The steps are ordinary questions and also appear
-in normal sessions, so write each stem so it reads well alone. A good set moves from the most
+in normal sessions, so write each stem so it reads well alone. Do not reuse an `exhibit` or
+`investigate` question in a set: write a new one with `"scenarioOnly": true`, which keeps it out
+of normal sessions, reviews and exams (D-UX-09). A good set moves from the most
 direct check to the cause and ends with a comparison (a match of "question I have" → "command
 that answers it") or a check that proves the fix.

@@ -272,6 +272,14 @@ and stay `draft` (hidden in the app) until checked.
 | V-503 | `ip scp server enable`           | `ssh.scp-sftp.mcq.103`                 | 2911 with SSH working: `aaa new-model`, `aaa authorization exec default local`, `ip scp server enable`. Accepted? Is the AAA authorization line needed?                                          | verified |
 | V-504 | `storm-control broadcast level`  | `storm-ra-guard.storm-control.mcq.103` | 2960: `interface f0/1`, `storm-control ?`, `storm-control broadcast level 20`, `storm-control action ?`. Copy what `?` lists and whether the level line is accepted.                             | verified |
 
+### Scenario-only outputs (V-520 … V-539)
+
+| ID    | Item                                    | Where it is used                            | What to test in Packet Tracer                                                                                                                                                                                                 | Status |
+| ----- | --------------------------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| V-520 | BPDU Guard log messages and port config | `stp.bpduguard.exhibit.002` (review)        | 2960 SW1: `spanning-tree portfast default`, `spanning-tree portfast bpduguard default`; Fa0/9 access VLAN 10 with `spanning-tree portfast`; connect a second switch. Copy the console messages and `show run \| section 0/9`. | open   |
+| V-521 | OSPF timer lines in running-config      | `ospf.timers.exhibit.002` (review)          | 2911 R2 G0/0: `ip ospf hello-interval 5`, `ip ospf dead-interval 20`. In `show run \| section GigabitEthernet0/0`, which `ip ospf` line comes first, and where (before `duplex`)?                                             | open   |
+| V-522 | ROAS `show ip interface brief`          | `inter-vlan.roas-encapsulation.exhibit.002` | 2911 R1: G0/0 no IP, G0/0.10 and G0/0.20 with addresses. Copy `show ip interface brief` (Method of G0/0, subinterface names). SW1 `show interfaces trunk` on Gi0/1 allowing 10,20.                                            | open   |
+
 ## Packet Tracer results (2026-11-23)
 
 | ID    | Status     | Result                                                                                                                                                                                                                                                                                                                                                         |

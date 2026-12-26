@@ -65,6 +65,8 @@ export function practiceContent(): PracticeContent {
   for (const { item } of bundle.questions) {
     if (item.status === 'draft' || !isGradable(item) || !isPracticeQuestion(item)) continue;
     questions.set(item.id, item);
+    // Scenario-only steps (D-UX-09) are reached through their set, never a topic session.
+    if (item.scenarioOnly) continue;
     byTopic.set(item.topicId, [...(byTopic.get(item.topicId) ?? []), item]);
     if (item.type === 'type-command') {
       // Lines with {params} still in them are skipped; their words are not real tokens.
@@ -121,6 +123,6 @@ export function examQuestions(
       .map((t) => t.id),
   );
   return [...content.questions.values()].filter(
-    (q) => inScope.has(q.topicId) && types.includes(q.type),
+    (q) => !q.scenarioOnly && inScope.has(q.topicId) && types.includes(q.type),
   );
 }
