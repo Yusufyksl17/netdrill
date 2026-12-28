@@ -219,7 +219,7 @@
   },
   {
     "id": "ospf.timers.troubleshoot.001",
-    "rev": 1,
+    "rev": 2,
     "type": "troubleshoot-lab",
     "topicId": "ospf",
     "atoms": ["ospf.timers", "ospf.neighbor-requirements"],
@@ -274,7 +274,7 @@
     "tasks": [
       {
         "id": "t1",
-        "text": "Make R1 and R2 OSPF neighbors again, with the default timers.",
+        "text": "Make R1 and R2 OSPF neighbors again.",
         "checks": [
           {
             "device": "R1",
@@ -284,8 +284,9 @@
           },
           {
             "device": "R2",
-            "path": ["interfaces", "GigabitEthernet0/0", "ospf", "hello"],
-            "op": "absent"
+            "path": ["ospfNeighbors"],
+            "op": "includes",
+            "value": "R1"
           }
         ],
         "solution": [
@@ -323,7 +324,7 @@
     },
     "commandProfile": ["cli-basics", "ospf"],
     "explanation": {
-      "en": "R2's G0/0 has `ip ospf hello-interval 5`, which also sets its dead interval to 20. R1 uses 10 and 40. Hello and dead intervals must match, so the hellos are ignored. `no ip ospf hello-interval` puts both back to 10 and 40."
+      "en": "R2's G0/0 has `ip ospf hello-interval 5`, which also sets its dead interval to 20. R1 uses 10 and 40. Hello and dead intervals must match, so the hellos are ignored. Two fixes work: `no ip ospf hello-interval` on R2 puts it back to the defaults (10 and 40), or `ip ospf hello-interval 5` on R1 matches R2 (dead 20 follows). The shown solution is the first one."
     },
     "status": "review"
   }
