@@ -151,3 +151,28 @@ describe('content check of labs', () => {
     expect(check(q)).toMatch(/generated from the lab state/);
   });
 });
+
+describe('troubleshoot labs accept any fix that restores the state', () => {
+  const timers = lab('ospf.timers.troubleshoot.001') as QuestionOf<'troubleshoot-lab'>;
+  const onR1 = (lines: string[]) => {
+    const model = canonicalResponse(timers);
+    if (model.type !== 'troubleshoot-lab') throw new Error('shape');
+    return {
+      ...model,
+      devices: { R1: ['enable', 'configure terminal', 'interface g0/0', ...lines, 'end'] },
+    };
+  };
+
+  it('OSPF timers: matching R2 from R1 is correct too', () => {
+    expect(grade(timers, canonicalResponse(timers)).outcome).toBe('correct');
+    expect(grade(timers, onR1(['ip ospf hello-interval 5'])).outcome).toBe('correct');
+    expect(
+      grade(timers, onR1(['ip ospf hello-interval 5', 'ip ospf dead-interval 20'])).outcome,
+    ).toBe('correct');
+  });
+
+  it('OSPF timers: a change that leaves the timers different is still wrong', () => {
+    expect(grade(timers, onR1(['ip ospf dead-interval 20'])).outcome).not.toBe('correct');
+    expect(grade(timers, onR1(['ip ospf hello-interval 10'])).outcome).not.toBe('correct');
+  });
+});

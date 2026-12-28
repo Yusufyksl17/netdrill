@@ -643,6 +643,12 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
   exhibit: each has a new output question that only the set asks (`scenarioOnly`, D-UX-09).
   New outputs wait on V-520 … V-522.
 
+### 2026-12-28 (OSPF timer lab accepts either side)
+
+- `ospf.timers.troubleshoot.001` (rev 2) passes when the adjacency comes back, whether R2 returns
+  to the default timers or R1 matches R2's 5/20 (D-QA-15). Other troubleshoot labs checked: none
+  rejects a valid fix the same way.
+
 ## Joseph's check — Phase 9, 2026-11-16
 
 On https://netdrill.vercel.app (Ctrl+Shift+R first), phone:

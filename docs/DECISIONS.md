@@ -3,6 +3,18 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2026-12-28 — A troubleshoot lab grades the fixed state, not one way to fix it
+
+**D-QA-15 · The OSPF timer lab accepts matching the timers from either router.** Joseph fixed
+`ospf.timers.troubleshoot.001` by typing `ip ospf hello-interval 5` and `ip ospf dead-interval 20`
+on R1. The adjacency came up, but the lab said "Almost!": its task asked for "the default timers"
+and checked that R2 had no hello-interval line, so only `no ip ospf hello-interval` on R2 passed.
+On a real network, and on the exam, both fixes are right: hello and dead only have to match. The
+task now reads "Make R1 and R2 OSPF neighbors again." and checks that each router lists the
+other as a neighbor (rev 2). The explanation names both fixes. A review of the other troubleshoot
+labs found none that rejects a working fix: the area lab says "Fix R2 without changing R1" and
+checks that, and the others check only the end state.
+
 ## 2026-12-26 — Scenario sets without repeated output questions
 
 **D-UX-09 · A scenario set's output question is its own (`scenarioOnly`).** Joseph met the STP
