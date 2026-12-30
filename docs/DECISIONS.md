@@ -3,6 +3,19 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2026-12-30 — A finished activity says how long its review is
+
+**D-UX-10 · A finished activity card keeps "9/9" and names the review length.** Joseph finished
+all 9 NAT Commands questions, tapped the card to repeat them and saw `1/17`: once every question
+is solved, a session is a review (D-QA-11) in which the 4 templates with parameters come back up
+to 3 times with new values (D-UX-05, D-QA-07), so 9 + 4 + 4 = 17. He did not want the count
+replaced: the learner must still see that the activity is done, and review is their choice. Now a
+finished card shows `✓ 9/9`, and its description reads `Done · Review 17 questions`; tapping it
+starts that review. The number comes from the same `buildSession` call as the session
+(`plannedSessionSize`, `src/features/practice/topicSession.ts`), so it matches the counter for
+20 or 40. Unfinished cards are unchanged. A wrong answer in a review does not lower the topic
+ring: a question counts as solved once it was answered correctly.
+
 ## 2026-12-30 — Equivalent ACL entries are the same answer
 
 **D-QA-16 · The Commands grader compares ACL entries in their canonical form.** An answer like

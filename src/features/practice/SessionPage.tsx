@@ -44,6 +44,7 @@ import { LabView } from './questions/LabView';
 import { MatchView } from './questions/MatchView';
 import { OrderLinesView } from './questions/OrderLinesView';
 import { TypeCommandView } from './questions/TypeCommandView';
+import { topicSessionLength } from './topicSession';
 import type { Draft, QuestionViewProps } from './questions/types';
 import { dontKnowResult, TYPE_LABEL } from './questionMeta';
 import { SessionSummary, type SessionLogEntry } from './SessionSummary';
@@ -95,8 +96,7 @@ export function SessionPage() {
   const questions = content.byTopic.get(topicId) ?? [];
   const requested = Number(search.get('n')) || settings.sessionLength;
   // A lab takes minutes: a Labs session is each of the topic's labs once (D-P7-06).
-  const labCount = questions.filter(isLab).length;
-  const length = Math.min(Math.max(1, search.get('mode') === 'labs' ? labCount : requested), 50);
+  const length = topicSessionLength(questions, search.get('mode'), requested);
   const atom = search.get('atom') ?? undefined;
   const activity = search.get('mode');
   const types = activity && activity in ACTIVITIES ? ACTIVITIES[activity as Activity] : undefined;
