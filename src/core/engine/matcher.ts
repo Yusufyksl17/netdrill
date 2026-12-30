@@ -1,3 +1,4 @@
+import { canonicalAclParts } from './acl';
 import { runSession, type SessionLine, type SessionOptions } from './normalize';
 import type { LinePart } from './resolve';
 import type { CliState, CommandAnswer, ErrorClass, GradeResult } from './types';
@@ -57,7 +58,7 @@ function keyOf(line: SessionLine, answer: CommandAnswer): string {
   if (!parsed) return line.text;
   const insensitive = (answer.nameCase ?? 'insensitive') === 'insensitive';
   // `do show …` in config mode and `show …` after leaving config mode are the same answer.
-  const text = partsKey(parsed.inner?.parts ?? parsed.parts, insensitive);
+  const text = partsKey(partsOf(line), insensitive);
   // `any` is multiset equality of the lines (spec §5.5); the other rules also check the context.
   return answer.order === 'any' ? text : `${placeOf(line)}|${text}`;
 }
@@ -92,8 +93,10 @@ function formOf(line: SessionLine): string | undefined {
   return `${parsed.negated ? 'no ' : ''}${parsed.signature.signature.pattern}`;
 }
 
+/** The parts compared between answer and input: equivalent ACL forms are made one (D-QA-16). */
 function partsOf(line: SessionLine): LinePart[] {
-  return line.parsed?.inner?.parts ?? line.parsed?.parts ?? [];
+  const parsed = line.parsed?.inner ?? line.parsed;
+  return parsed ? canonicalAclParts(parsed) : [];
 }
 
 /** The line that entered the context `line` ran in (e.g. `vlan 41` for `name SALES`). */

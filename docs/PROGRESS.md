@@ -643,6 +643,13 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
   exhibit: each has a new output question that only the set asks (`scenarioOnly`, D-UX-09).
   New outputs wait on V-520 … V-522.
 
+### 2026-12-30 (equivalent ACL answers)
+
+- Commands answers for ACL entries accept the equivalent IOS forms: `host X` / `X 0.0.0.0`,
+  `any` / `0.0.0.0 255.255.255.255`, bare `X` in standard ACLs, and port names or numbers after
+  `eq` (D-QA-16). `ftp-data` added to the TCP port keywords. Tests:
+  `tests/engine/acl-equivalence.test.ts`.
+
 ### 2026-12-28 (OSPF timer lab accepts either side)
 
 - `ospf.timers.troubleshoot.001` (rev 2) passes when the adjacency comes back, whether R2 returns

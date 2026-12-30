@@ -3,6 +3,21 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2026-12-30 — Equivalent ACL entries are the same answer
+
+**D-QA-16 · The Commands grader compares ACL entries in their canonical form.** An answer like
+`access-list 135 permit tcp 192.168.147.0 0.0.0.255 10.0.0.80 0.0.0.0 eq 80` was marked wrong
+when the item expected `… host 10.0.0.80 eq www`, though IOS stores both the same. Both the
+learner's line and the expected line now go through `canonicalAclParts`
+(`src/core/engine/acl.ts`) before comparing, for numbered and named ACLs: `X 0.0.0.0` = `host X`,
+`0.0.0.0 255.255.255.255` = `any`, a bare `X` = `host X` (standard ACLs only; in an extended ACL
+IOS rejects a bare address, and so does the parser), and a port name after `eq` = its number.
+Port names stay tied to their protocol: the grammar only accepts TCP names after `tcp` and UDP
+names after `udp` (`tcp … eq tftp` is invalid IOS), so the check rejects them as before. Each
+address slot is rewritten in place, so source and destination order still matter. `ftp-data`
+(TCP 20) was added to the TCP port keywords. A real wildcard (e.g. `0.0.0.255`) is never
+rewritten.
+
 ## 2026-12-28 — A troubleshoot lab grades the fixed state, not one way to fix it
 
 **D-QA-15 · The OSPF timer lab accepts matching the timers from either router.** Joseph fixed
