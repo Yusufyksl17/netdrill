@@ -1,6 +1,7 @@
 import {
   ArrowLeft,
   BookOpen,
+  Check,
   ListChecks,
   Network,
   PlayCircle,
@@ -17,6 +18,7 @@ import { practiceContent } from '@/data/practice';
 import { Segmented } from '@/components/Segmented';
 import { explainersForTopic } from '@/features/explainers/explainers';
 import { cn } from '@/lib/utils';
+import { plannedSessionSize } from './topicSession';
 import { Ring } from './ui';
 
 const ACTIVITY_INFO: Record<Activity, { title: string; text: string; icon: typeof Terminal }> = {
@@ -103,6 +105,13 @@ export function TopicPage() {
             );
             if (list.length === 0) return null;
             const { title, text, icon: Icon } = ACTIVITY_INFO[activity];
+            const solvedHere = list.filter((q) => solved.has(q.id)).length;
+            // A finished activity keeps its count and says what tapping it starts (D-UX-10):
+            // a review whose length matches the session counter.
+            const finished = solvedHere === list.length;
+            const reviewSize = finished
+              ? plannedSessionSize(questions, learning, activity, settings.sessionLength)
+              : 0;
             return (
               <Link
                 key={activity}
@@ -118,11 +127,17 @@ export function TopicPage() {
                 <span className="min-w-0 flex-1">
                   <span className="block text-lg font-semibold">{title}</span>
                   <span className={cn('block text-sm', i === 0 ? 'opacity-80' : 'text-muted')}>
-                    {text}
+                    {finished ? `Done · Review ${reviewSize} questions` : text}
                   </span>
                 </span>
-                <span className={cn('text-sm tabular-nums', i === 0 ? 'opacity-80' : 'text-muted')}>
-                  {list.filter((q) => solved.has(q.id)).length}/{list.length}
+                <span
+                  className={cn(
+                    'inline-flex items-center gap-1 text-sm tabular-nums',
+                    i === 0 ? 'opacity-80' : 'text-muted',
+                  )}
+                >
+                  {finished && <Check className="size-4" aria-label="Done" />}
+                  {solvedHere}/{list.length}
                 </span>
               </Link>
             );

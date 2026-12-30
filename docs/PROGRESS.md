@@ -650,6 +650,12 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
   `eq` (D-QA-16). `ftp-data` added to the TCP port keywords. Tests:
   `tests/engine/acl-equivalence.test.ts`.
 
+### 2026-12-30 (finished activity shows its review length)
+
+- A finished Commands, Quiz, Diagnose or Labs card keeps `✓ 9/9` and says
+  `Done · Review N questions`, N = the session's real length (D-UX-10). Test in
+  `tests/app/practice.test.tsx`.
+
 ### 2026-12-28 (OSPF timer lab accepts either side)
 
 - `ospf.timers.troubleshoot.001` (rev 2) passes when the adjacency comes back, whether R2 returns

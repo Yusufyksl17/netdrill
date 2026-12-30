@@ -273,6 +273,41 @@ describe('practice flow', () => {
     expect(screen.getByText(/^0 of \d+ questions solved$/)).toBeInTheDocument();
   });
 
+  it('a finished activity keeps its count and says how long the review is (D-UX-10)', async () => {
+    const typing = (practiceContent().byTopic.get('nat') ?? []).filter(
+      (q) => q.type === 'type-command',
+    );
+    await db.attempts.bulkAdd(
+      typing.map((q) => ({
+        id: crypto.randomUUID(),
+        questionId: q.id,
+        questionRev: q.rev,
+        answeredAt: new Date().toISOString(),
+        outcome: 'correct' as const,
+        rating: 2 as const,
+        answerMode: 'typed' as const,
+        hintsUsed: 0,
+        guessed: false,
+        synced: 0 as const,
+      })),
+    );
+    renderAt('/practice/nat');
+    const card = await screen.findByRole(
+      'link',
+      { name: /Commands.*Done · Review \d+ questions/ },
+      { timeout: 5000 },
+    );
+    expect(card).toHaveTextContent(`${typing.length}/${typing.length}`);
+    const review = Number(/Review (\d+) questions/.exec(card.textContent ?? '')![1]);
+    // Templates with parameters come back with new values, so the review is longer.
+    expect(review).toBeGreaterThan(typing.length);
+    // The Quiz card is not finished and keeps its description.
+    expect(screen.getByRole('link', { name: /Quiz.*Choose, match/ })).toBeInTheDocument();
+    cleanup();
+    renderAt('/session/nat?mode=commands');
+    expect(await screen.findByText(`1/${review}`, {}, { timeout: 5000 })).toBeInTheDocument();
+  }, 20_000);
+
   it('a new command: Learn card first, and the answer right after it counts as helped', async () => {
     renderAt('/session/cli-basics?atom=cli-basics.show-history&n=1');
     // `enable`, typed on the way to the answer, is taught first (D-QA-08).
