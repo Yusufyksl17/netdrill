@@ -21,7 +21,7 @@
         "noPattern": "access-list <number:100-199>"
       },
       {
-        "pattern": "access-list <number:100-199> {permit|deny} tcp {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any} [eq {<number:0-65535>|www|telnet|ftp|smtp|pop3|domain}]",
+        "pattern": "access-list <number:100-199> {permit|deny} tcp {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any} [eq {<number:0-65535>|www|telnet|ftp|ftp-data|smtp|pop3|domain}]",
         "atom": "acl.extended-numbered"
       },
       {
@@ -35,7 +35,7 @@
         "noPattern": "access-list <number:2000-2699>"
       },
       {
-        "pattern": "access-list <number:2000-2699> {permit|deny} tcp {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any} [eq {<number:0-65535>|www|telnet|ftp|smtp|pop3|domain}]",
+        "pattern": "access-list <number:2000-2699> {permit|deny} tcp {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any} [eq {<number:0-65535>|www|telnet|ftp|ftp-data|smtp|pop3|domain}]",
         "atom": "acl.extended-numbered"
       },
       {
@@ -81,7 +81,7 @@
         "noPattern": "<number:1-2147483647>"
       },
       {
-        "pattern": "[<number:1-2147483647>] {permit|deny} tcp {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any} [eq {<number:0-65535>|www|telnet|ftp|smtp|pop3|domain}]",
+        "pattern": "[<number:1-2147483647>] {permit|deny} tcp {<ipv4> <wildcard>|host <ipv4>|any} {<ipv4> <wildcard>|host <ipv4>|any} [eq {<number:0-65535>|www|telnet|ftp|ftp-data|smtp|pop3|domain}]",
         "atom": "acl.named-entry"
       },
       {
