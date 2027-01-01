@@ -308,6 +308,57 @@ describe('practice flow', () => {
     expect(await screen.findByText(`1/${review}`, {}, { timeout: 5000 })).toBeInTheDocument();
   }, 20_000);
 
+  it('Start over sets one topic back to 0 and leaves the others (D-UX-11)', async () => {
+    const earlier = new Date(Date.now() - 60_000).toISOString();
+    const pick = (topic: string) =>
+      (practiceContent().byTopic.get(topic) ?? []).filter((q) => q.type === 'type-command');
+    const rows = [...pick('nat').slice(0, 3), ...pick('vlans').slice(0, 2)].map((q) => ({
+      id: crypto.randomUUID(),
+      questionId: q.id,
+      questionRev: q.rev,
+      answeredAt: earlier,
+      outcome: 'correct' as const,
+      rating: 3 as const,
+      answerMode: 'typed' as const,
+      hintsUsed: 0,
+      guessed: false,
+      synced: 0 as const,
+    }));
+    await db.attempts.bulkAdd(rows);
+    updateSettings({ topicResets: {} });
+    renderAt('/practice/nat');
+    expect(
+      await screen.findByText(/^3 of \d+ questions solved$/, {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Start over' }));
+    const dialog = screen.getByRole('alertdialog', { name: 'Start this topic over' });
+    // Cancel changes nothing.
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    expect(screen.getByText(/^3 of \d+ questions solved$/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Start over' }));
+    await userEvent.click(
+      within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Start over' }),
+    );
+    expect(await screen.findByText(/^0 of \d+ questions solved$/)).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('This topic starts fresh');
+    // Nothing is left to reset, so the link is gone; the answers themselves are kept (streak).
+    expect(screen.queryByRole('button', { name: 'Start over' })).not.toBeInTheDocument();
+    expect(await db.attempts.count()).toBe(5);
+    cleanup();
+    renderAt('/practice/vlans');
+    expect(
+      await screen.findByText(/^2 of \d+ questions solved$/, {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    cleanup();
+    // A topic never started shows no Start over.
+    renderAt('/practice/ospf');
+    expect(
+      await screen.findByText(/^0 of \d+ questions solved$/, {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Start over' })).not.toBeInTheDocument();
+    updateSettings({ topicResets: {} });
+  }, 20_000);
+
   it('a new command: Learn card first, and the answer right after it counts as helped', async () => {
     renderAt('/session/cli-basics?atom=cli-basics.show-history&n=1');
     // `enable`, typed on the way to the answer, is taught first (D-QA-08).

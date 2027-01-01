@@ -4,6 +4,7 @@ import { DONT_KNOW, LAB_TYPES, MAX_REVIEWS_PER_DAY } from '@/core/srs/config';
 import { computeMastery, isUnlocked, topicMastery, type AtomMastery } from '@/core/srs/mastery';
 import { deriveCards, dueForecast, isDue, overdueDays, type Card } from '@/core/srs/scheduler';
 import { computeStreak, type StreakInfo } from '@/core/stats/streak';
+import { visibleAttempts } from '@/core/stats/resets';
 import { localDate, solvedQuestions } from '@/core/stats/stats';
 import type { ReviewCandidate, SessionCandidate } from '@/core/practice/session';
 import { useAttempts, type Attempt } from './db';
@@ -15,6 +16,7 @@ import { practiceContent, type PracticeContent, type PracticeQuestion } from './
  */
 
 export interface LearningState {
+  /** Answers that count: those from before a topic's "Start over" are left out (D-UX-11). */
   attempts: Attempt[];
   cards: Map<string, Card>;
   mastery: Map<string, AtomMastery>;
@@ -42,15 +44,22 @@ export interface LearningState {
 export function learningState(
   content: PracticeContent,
   attempts: Attempt[],
-  settings: Pick<Settings, 'dailyGoal' | 'newPerDay' | 'examDate' | 'studiedTopics'>,
+  settings: Pick<Settings, 'dailyGoal' | 'newPerDay' | 'examDate' | 'studiedTopics'> &
+    Partial<Pick<Settings, 'topicResets'>>,
   now: Date = new Date(),
 ): LearningState {
   const opts = { examDate: settings.examDate, now };
-  const known = attempts.filter((a) => content.questions.has(a.questionId));
+  // The streak counts every answer: starting a topic over does not undo the days studied.
+  const streak = computeStreak(attempts, settings.dailyGoal, now);
+  const counted = visibleAttempts(
+    attempts,
+    (id) => content.questions.get(id)?.topicId,
+    settings.topicResets ?? {},
+  );
+  const known = counted.filter((a) => content.questions.has(a.questionId));
   const cards = deriveCards(known, opts);
   const questions = [...content.questions.values()];
   const mastery = computeMastery(questions, known, cards, opts);
-  const streak = computeStreak(attempts, settings.dailyGoal, now);
 
   const today = localDate(now);
   const firstSeen = new Map<string, string>();
@@ -98,7 +107,7 @@ export function learningState(
     .map((a) => content.questions.get(a.questionId)!);
 
   return {
-    attempts,
+    attempts: counted,
     cards,
     mastery,
     streak,
@@ -120,12 +129,18 @@ export function learningState(
 export function useLearning(): LearningState | undefined {
   const attempts = useAttempts();
   const settings = useSettings();
-  const { dailyGoal, newPerDay, examDate, studiedTopics } = settings;
+  const { dailyGoal, newPerDay, examDate, studiedTopics, topicResets } = settings;
   return useMemo(
     () =>
       attempts &&
-      learningState(practiceContent(), attempts, { dailyGoal, newPerDay, examDate, studiedTopics }),
-    [attempts, dailyGoal, newPerDay, examDate, studiedTopics],
+      learningState(practiceContent(), attempts, {
+        dailyGoal,
+        newPerDay,
+        examDate,
+        studiedTopics,
+        topicResets,
+      }),
+    [attempts, dailyGoal, newPerDay, examDate, studiedTopics, topicResets],
   );
 }
 

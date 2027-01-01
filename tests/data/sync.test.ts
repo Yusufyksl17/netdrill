@@ -275,3 +275,61 @@ describe('settings: last write wins (spec §8.6)', () => {
     expect(getSettings().studiedTopics).toEqual([]);
   });
 });
+
+describe('topic resets: merged, not last write wins (D-UX-11)', () => {
+  it('a reset on one device reaches the other, even after it changed another setting', async () => {
+    const server = new FakeServer();
+    // Phone: starts NAT over and syncs.
+    updateSettings({ topicResets: { nat: '2027-01-01T18:00:00.000Z' } });
+    await syncSettings(server);
+    expect(server.settings?.settings.topicResets).toEqual({ nat: '2027-01-01T18:00:00.000Z' });
+    // PC: had not synced yet and changed its daily goal after the phone's reset.
+    localStorage.clear();
+    updateSettings({ topicResets: {}, dailyGoal: 40 });
+    server.settings!.updated_at = '2026-01-01T00:00:00.000Z';
+    await syncSettings(server);
+    // The PC's newer goal wins, and the reset is kept on both sides.
+    expect(getSettings().topicResets).toEqual({ nat: '2027-01-01T18:00:00.000Z' });
+    expect(server.settings?.settings.dailyGoal).toBe(40);
+    expect(server.settings?.settings.topicResets).toEqual({ nat: '2027-01-01T18:00:00.000Z' });
+  });
+
+  it('keeps the later reset per topic and adds local ones to a newer account copy', async () => {
+    const server = new FakeServer();
+    updateSettings({
+      topicResets: { nat: '2027-01-01T10:00:00.000Z', vlans: '2027-01-01T10:00:00.000Z' },
+    });
+    server.settings = {
+      settings: { dailyGoal: 50, topicResets: { nat: '2027-01-01T12:00:00.000Z' } },
+      updated_at: new Date(Date.now() + 60_000).toISOString(),
+    };
+    await syncSettings(server);
+    const both = { nat: '2027-01-01T12:00:00.000Z', vlans: '2027-01-01T10:00:00.000Z' };
+    expect(getSettings().dailyGoal).toBe(50);
+    expect(getSettings().topicResets).toEqual(both);
+    expect(server.settings.settings.topicResets).toEqual(both);
+  });
+
+  it('an account copy from an older app version without resets does not drop them', async () => {
+    const server = new FakeServer();
+    updateSettings({ topicResets: { nat: '2027-01-01T10:00:00.000Z' } });
+    server.settings = {
+      settings: { dailyGoal: 50 },
+      updated_at: new Date(Date.now() + 60_000).toISOString(),
+    };
+    await syncSettings(server);
+    expect(getSettings().topicResets).toEqual({ nat: '2027-01-01T10:00:00.000Z' });
+    expect(server.settings.settings.topicResets).toEqual({ nat: '2027-01-01T10:00:00.000Z' });
+  });
+
+  it('ignores malformed resets from the account', async () => {
+    const server = new FakeServer();
+    updateSettings({ topicResets: {} });
+    server.settings = {
+      settings: { topicResets: { nat: 'yesterday' } },
+      updated_at: new Date(Date.now() + 60_000).toISOString(),
+    };
+    await syncSettings(server);
+    expect(getSettings().topicResets).toEqual({});
+  });
+});
