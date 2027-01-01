@@ -664,6 +664,12 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
   so a second device follows it. Tests: `tests/srs/resets.test.ts`, `tests/data/sync.test.ts`,
   `tests/app/practice.test.tsx`.
 
+### 2027-01-01 (exam review shows your answers)
+
+- Exam review shows what the learner answered on every question type (chosen options, blanks,
+  typed lines, order, matches, labs); chosen options say **Your answer** (D-UX-12). Test in
+  `tests/app/exam.test.tsx`.
+
 ### 2027-01-01 (channel-protocol accepted in EtherChannel answers)
 
 - Commands answers may add `channel-protocol lacp` (with mode active/passive) or

@@ -12,6 +12,7 @@ export function ChoiceView({
   question: q,
   seed,
   result,
+  review = false,
   onDraft,
 }: QuestionViewProps<ChoiceQuestion>) {
   const multi = q.type === 'multi-select';
@@ -97,6 +98,16 @@ export function ChoiceView({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block break-words">{o.text}</span>
+                {review && isSel && (
+                  <span
+                    className={cn(
+                      'mt-1 block text-xs font-semibold tracking-wide uppercase',
+                      isRight ? 'text-success' : 'text-danger',
+                    )}
+                  >
+                    Your answer
+                  </span>
+                )}
                 {fb && <span className="mt-1 block text-sm text-muted">{fb}</span>}
               </span>
             </button>

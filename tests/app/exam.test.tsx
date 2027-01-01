@@ -40,4 +40,41 @@ describe('exam mode', () => {
     expect(within(feedback).getByRole('button', { name: 'Next' })).toBeInTheDocument();
     // Twenty clicks through full question screens take a while on a busy CI machine.
   }, 30_000);
+
+  it("shows the learner's own answers in the review (D-UX-12)", async () => {
+    render(
+      <RouterProvider router={createMemoryRouter(routes, { initialEntries: ['/review/exam'] })} />,
+    );
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Start exam' }, { timeout: 5000 }),
+    );
+    // Answer the choice questions with their first option, skip the rest.
+    let answered = 0;
+    for (let i = 0; i < EXAM.length; i++) {
+      const options = screen.queryByRole('group', { name: 'Options' });
+      if (options) {
+        await userEvent.click(within(options).getAllByRole('button')[0]!);
+        await userEvent.click(screen.getByRole('button', { name: /^(Next|Finish)$/ }));
+        answered += 1;
+      } else {
+        await userEvent.click(screen.getByRole('button', { name: 'Skip' }));
+      }
+    }
+    expect(await screen.findByText('Exam finished')).toBeInTheDocument();
+    if (answered === 0) return;
+
+    await userEvent.click(screen.getByRole('button', { name: 'Review answers' }));
+    // The results screen unmounted the questions before, so the review showed blank answers.
+    for (let i = 0; i < EXAM.length; i++) {
+      const options = screen.queryByRole('group', { name: 'Options' });
+      if (options) {
+        expect(within(options).getByText('Your answer')).toBeInTheDocument();
+        expect(within(options).getAllByRole('button', { pressed: true })).toHaveLength(1);
+        return;
+      }
+      const feedback = screen.getByRole('region', { name: 'Feedback' });
+      await userEvent.click(within(feedback).getByRole('button', { name: /Next|Back to results/ }));
+    }
+    throw new Error('no choice question in the review');
+  }, 30_000);
 });

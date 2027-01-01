@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Exam review now shows your own answers on every question type; the options you chose say
+  **Your answer**.
 - Topic pages: **Start over** sets one topic back to 0 (after a confirmation), on every
   synced device. Other topics and the streak stay.
 - First visit: **Select all** / **Clear** for topics; the answer-mode question is gone (Auto by
