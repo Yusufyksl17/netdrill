@@ -1,5 +1,11 @@
 import type { CompiledGrammar, CompiledSignature, Path, PathElement } from './grammar';
-import { parseInterface, parseInterfaceRangeDetailed, resolveType } from './interfaces';
+import {
+  parseInterface,
+  parseInterfaceRangeDetailed,
+  resolveType,
+  typesFor,
+  type InterfaceType,
+} from './interfaces';
 import { isConfigMode, MODES } from './modes';
 import { tokenize, type Token } from './tokenize';
 import type { ArgType, DeviceModel, IosMode } from './types';
@@ -71,6 +77,8 @@ interface State {
   pos: number;
   parts: LinePart[];
   negated: boolean;
+  /** Parked at the end of the line after an interface type with no number yet (`int gig`). */
+  parked?: boolean;
 }
 
 /** Signatures usable on this model. */
@@ -302,7 +310,7 @@ function walk(line: string, tokens: Token[], opts: ResolveOptions, stopAt: numbe
       if (m === 'incomplete') {
         // Parked at the end of the line without completing: reported as `% Incomplete command.`
         anyArg = true;
-        push(byPos, { ...s, pos: tokens.length });
+        push(byPos, { ...s, pos: tokens.length, parked: true });
       } else if (Array.isArray(m)) {
         anyArg = true;
         for (const r of m) {
@@ -485,16 +493,35 @@ export function completeLine(line: string, opts: ResolveOptions): Completion {
   if (live.length === 0) return unchanged();
   const { words, siblingWords } = keywordsAt(live, last, opts);
   const typed = tok.text.toLowerCase();
-  const candidates = [...new Set([...words, ...siblingWords])]
+  const keywords = [...new Set([...words, ...siblingWords])]
     .filter((w) => w.startsWith(typed))
     .sort();
-  const word = candidates.includes(typed)
-    ? typed
-    : candidates.length === 1
-      ? candidates[0]
-      : undefined;
-  if (!word) return unchanged(candidates);
-  return { line: `${line.slice(0, tok.start)}${word} `, completed: true, candidates };
+  const types = interfaceTypesAt(live, opts.model).filter((t) => t.toLowerCase().startsWith(typed));
+  const candidates = [...keywords, ...types];
+  const head = line.slice(0, tok.start);
+  if (keywords.includes(typed) || (keywords.length === 1 && types.length === 0)) {
+    const word = keywords.includes(typed) ? typed : keywords[0]!;
+    return { line: `${head}${word} `, completed: true, candidates };
+  }
+  // An interface type completes to its full name with no space, like IOS: `int po` → `int
+  // Port-channel`, then the number follows (`Port-channel5`). Only when the parser would accept
+  // the typed prefix too, so Tab never turns an invalid word into a valid one.
+  if (keywords.length === 0 && types.length === 1 && resolveType(typed, opts.model) === types[0]) {
+    if (tok.text === types[0]) return unchanged(candidates);
+    return { line: `${head}${types[0]}`, completed: true, candidates };
+  }
+  return unchanged(candidates);
+}
+
+const INTERFACE_ARGS: ArgType[] = ['interface', 'subinterface', 'interface-range'];
+
+/** Interface types that may start here: some live state expects an interface argument. */
+function interfaceTypesAt(live: State[], model?: DeviceModel): InterfaceType[] {
+  const expects = live.some((s) => {
+    const el = s.path[s.elem]!;
+    return !s.parked && el.kind === 'arg' && INTERFACE_ARGS.includes(el.type);
+  });
+  return expects ? typesFor(model) : [];
 }
 
 /**
@@ -515,11 +542,16 @@ export function helpAt(line: string, opts: ResolveOptions): string[] {
   const args = new Set<string>();
   for (const s of live) {
     const el = s.path[s.elem]!;
-    if (el.kind === 'arg') {
-      args.add(el.min !== undefined ? `<${el.min}-${el.max}>` : `<${el.type}>`);
+    if (el.kind !== 'arg') continue;
+    if (INTERFACE_ARGS.includes(el.type)) {
+      // `interface ?` lists the interface types, `interface gig ?` asks for the number.
+      if (s.parked) args.add('<number>');
+      continue;
     }
+    args.add(el.min !== undefined ? `<${el.min}-${el.max}>` : `<${el.type}>`);
   }
   const out = [...new Set([...words, ...siblingWords])].sort();
+  out.push(...interfaceTypesAt(live, opts.model));
   out.push(...[...args].sort());
   if (tokens.length > 0 && states.some((s) => s.elem === s.path.length)) out.push('<cr>');
   return out;
