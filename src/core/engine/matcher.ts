@@ -86,6 +86,29 @@ function keyed(lines: SessionLine[], answer: CommandAnswer): Keyed[] {
   return lines.map((line, index) => ({ key: keyOf(line, answer), line, index }));
 }
 
+/** The EtherChannel protocol a `channel-group … mode …` line negotiates with, if any. */
+function groupProtocol(line: SessionLine): 'lacp' | 'pagp' | undefined {
+  const parts = line.parsed?.parts;
+  if (!parts || line.parsed!.negated || parts[0]?.text !== 'channel-group') return undefined;
+  const mode = parts[3]?.text;
+  if (mode === 'active' || mode === 'passive') return 'lacp';
+  if (mode === 'desirable' || mode === 'auto') return 'pagp';
+  return undefined;
+}
+
+/**
+ * `channel-protocol lacp|pagp` only restates what the answer's `channel-group … mode …` in the
+ * same place already says (active/passive = LACP, desirable/auto = PAgP), so it changes
+ * nothing (D-QA-17, Joseph 2027-01-01). A protocol that does not match the mode is still extra.
+ */
+function redundantProtocol(line: SessionLine, expected: SessionLine[]): boolean {
+  const parts = line.parsed?.parts;
+  if (!parts || line.parsed!.negated || parts[0]?.text !== 'channel-protocol') return false;
+  const protocol = parts[1]?.text;
+  const place = placeOf(line);
+  return expected.some((e) => placeOf(e) === place && groupProtocol(e) === protocol);
+}
+
 /** The command form of a line, used to pair "same command, other value" lines. */
 function formOf(line: SessionLine): string | undefined {
   const parsed = line.parsed?.inner ?? line.parsed;
@@ -296,7 +319,8 @@ export function grade(input: GradeInput, opts: SessionOptions): GradeResult {
     const tolerated = (k: Keyed) =>
       (navOptional && isExitOrEnd(k.line)) ||
       (allowNav && isShowLine(k.line)) ||
-      (prefix.length > 0 && onlyMoves(k.line));
+      (prefix.length > 0 && onlyMoves(k.line)) ||
+      redundantProtocol(k.line, own);
     const c = compare(user, required, answer, tolerated, session.lines, alt);
     if (!best || c.score > best.score || (c.outcome === 'correct' && best.outcome !== 'correct')) {
       best = c;
