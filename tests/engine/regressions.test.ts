@@ -525,3 +525,63 @@ describe('a look-alike value is pointed out (Joseph, 2026-11-28)', () => {
     expect(valueDiffLines([{ line: 0, tokenIndex: 1, expected: '10' }])).toEqual([]);
   });
 });
+
+describe('a channel-protocol line that matches the mode is accepted (Joseph, 2027-01-01)', () => {
+  const SW: CliState = { hostname: 'SW1', mode: 'user-exec' };
+  const gradeIt = (input: string, lines: string[], range: string) =>
+    grade(
+      {
+        input,
+        start: SW,
+        answer: { lines, order: 'strict' },
+        prefix: ['enable', 'configure terminal', `interface range ${range}`],
+      },
+      { grammar, model: 'c3560' },
+    );
+  const l3 = ['no switchport', 'channel-group 1 mode active'];
+  const head = 'en\nconf t\ninterface range g0/1 - 2\nno switchport\n';
+
+  it('accepts channel-protocol lacp before mode active', () => {
+    const r = gradeIt(`${head}channel-protocol lacp\nchannel-group 1 mode active`, l3, 'g0/1 - 2');
+    expect(r.outcome).toBe('correct');
+  });
+
+  it('accepts channel-protocol lacp after mode active', () => {
+    const r = gradeIt(`${head}channel-group 1 mode active\nchannel-protocol lacp`, l3, 'g0/1 - 2');
+    expect(r.outcome).toBe('correct');
+  });
+
+  it('accepts channel-protocol pagp with mode desirable and auto', () => {
+    for (const mode of ['desirable', 'auto']) {
+      const r = gradeIt(
+        `en\nconf t\ninterface range f0/8 , f0/13\nchannel-protocol pagp\nchannel-group 2 mode ${mode}`,
+        [`channel-group 2 mode ${mode}`],
+        'f0/8 , f0/13',
+      );
+      expect(r.outcome).toBe('correct');
+    }
+  });
+
+  it('still rejects a protocol that does not match the mode', () => {
+    const r = gradeIt(`${head}channel-protocol pagp\nchannel-group 1 mode active`, l3, 'g0/1 - 2');
+    expect(r.outcome).not.toBe('correct');
+  });
+
+  it('still rejects channel-protocol with mode on', () => {
+    const r = gradeIt(
+      `en\nconf t\ninterface range f0/1 - 2\nchannel-protocol lacp\nchannel-group 1 mode on`,
+      ['channel-group 1 mode on'],
+      'f0/1 - 2',
+    );
+    expect(r.outcome).not.toBe('correct');
+  });
+
+  it('still rejects a range with more ports than the task asks for', () => {
+    const r = gradeIt(
+      'en\nconf t\ninterface range f0/8 - 13\nchannel-protocol pagp\nchannel-group 2 mode desirable',
+      ['channel-group 2 mode desirable'],
+      'f0/8 , f0/13',
+    );
+    expect(r.outcome).not.toBe('correct');
+  });
+});

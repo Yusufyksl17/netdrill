@@ -3,6 +3,19 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2027-01-01 — A matching channel-protocol line is accepted
+
+**D-QA-17 · `channel-protocol` that matches the channel-group mode is not an extra command.**
+Joseph typed `channel-protocol lacp` before `channel-group 1 mode active` on a Layer 3 LACP item
+and got "There is a command that the task does not need." On IOS the line is optional and
+harmless: `active`/`passive` already mean LACP and `desirable`/`auto` already mean PAgP. The
+Commands grader now tolerates a `channel-protocol lacp|pagp` line when the answer has a
+`channel-group … mode …` line in the same interface (or range) whose mode uses that protocol,
+before or after it (`redundantProtocol`, `src/core/engine/matcher.ts`). It applies to every
+EtherChannel item, no content change. A protocol that does not match the mode (`pagp` with
+`active`) and any protocol with `mode on` are still extra, and so is a range that selects more
+ports than asked (`f0/8 - 13` for `f0/8 , f0/13`).
+
 ## 2027-01-01 — Start a topic over
 
 **D-UX-11 · "Start over" on a topic hides its old answers instead of deleting them.** Joseph
