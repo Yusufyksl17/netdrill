@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Topic pages: **Start over** sets one topic back to 0 (after a confirmation), on every
+  synced device. Other topics and the streak stay.
 - First visit: **Select all** / **Clear** for topics; the answer-mode question is gone (Auto by
   default, still in Profile).
 - Typing a different command (e.g. `show vlan` for "create VLAN") now says so, instead of

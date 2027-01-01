@@ -1,5 +1,10 @@
 import {
+  applyMergedTopicResets,
   applyRemoteSettings,
+  getSettings,
+  mergeTopicResets,
+  readTopicResets,
+  sameTopicResets,
   settingsUpdatedAt,
   syncedSettings,
   type SyncedSettings,
@@ -163,16 +168,30 @@ async function storePulled(rows: RemoteAttempt[]): Promise<number> {
 /**
  * Last write wins (spec §8.6). `preferRemote` is for the first sign-in on a device: the
  * account's settings come to the device instead of the guest defaults replacing them.
+ *
+ * Topic resets (D-UX-11) are merged instead: both sides keep every reset, the later one per
+ * topic, so a reset on the phone is not lost when the PC changes another setting later.
  */
 export async function syncSettings(api: SyncApi, preferRemote = false): Promise<void> {
   const remote = await api.getSettings();
   const local = settingsUpdatedAt();
   const remoteTime = remote ? Date.parse(remote.updated_at) : NaN;
   const localTime = local ? Date.parse(local) : NaN;
+  const localResets = getSettings().topicResets;
+  const remoteResets = readTopicResets(remote?.settings.topicResets);
+  const merged = mergeTopicResets(localResets, remoteResets);
+  const serverBehind = remote !== null && !sameTopicResets(merged, remoteResets);
   if (remote && (preferRemote || !local || remoteTime > localTime)) {
-    applyRemoteSettings(remote.settings, new Date(remoteTime).toISOString());
-  } else if (!remote || localTime > remoteTime) {
+    applyRemoteSettings(
+      { ...remote.settings, topicResets: merged },
+      new Date(remoteTime).toISOString(),
+    );
+    if (serverBehind) await api.putSettings(syncedSettings(), new Date().toISOString());
+  } else if (!remote || localTime > remoteTime || serverBehind) {
+    if (!sameTopicResets(merged, localResets)) applyMergedTopicResets(merged);
     await api.putSettings(syncedSettings(), local || new Date().toISOString());
+  } else if (!sameTopicResets(merged, localResets)) {
+    applyMergedTopicResets(merged);
   }
 }
 

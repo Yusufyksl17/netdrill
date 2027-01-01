@@ -1,5 +1,7 @@
 import { Binary, ChevronRight, Hash, Lock, PlayCircle } from 'lucide-react';
 import { Link } from 'react-router';
+import { useSettings } from '@/app/settings';
+import { visibleAttempts } from '@/core/stats/resets';
 import { solvedQuestions } from '@/core/stats/stats';
 import { useAttempts } from '@/data/db';
 import { practiceContent } from '@/data/practice';
@@ -26,7 +28,10 @@ const DRILLS = [
 export function PracticePage() {
   const content = practiceContent();
   const attempts = useAttempts() ?? [];
-  const solved = solvedQuestions(attempts);
+  const { topicResets } = useSettings();
+  const solved = solvedQuestions(
+    visibleAttempts(attempts, (id) => content.questions.get(id)?.topicId, topicResets),
+  );
   const ready = content.topics.filter((t) => (content.byTopic.get(t.id)?.length ?? 0) > 0);
   const coming = content.topics.filter((t) => !ready.includes(t));
 

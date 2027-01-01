@@ -3,6 +3,24 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2027-01-01 — Start a topic over
+
+**D-UX-11 · "Start over" on a topic hides its old answers instead of deleting them.** Joseph
+wanted to repeat a topic he had half done and forgotten (Commands 7/12), but a session only asks
+what is not solved yet. A topic page with answers now shows a small **Start over** next to
+"Commands in this topic"; it asks "Start this topic over?" first. Confirming stores the time in
+the synced setting `topicResets` (topic id → ISO time). Answers in that topic from before the
+time stop counting for the ring, the activity counts, FSRS cards, mastery, Mistakes and weak
+spots (`visibleAttempts`, `src/core/stats/resets.ts`, applied in `learningState` and on the
+topic grid), so every question comes back as new. Nothing is deleted: attempts are append-only
+and synced as a union (spec §8.6), so deleting rows on one device would bring them back from
+the account or from a second device that still holds them. A time mark works on every device
+once it syncs, also for old answers a second device pushes later. The streak and "Download my
+data" still include every answer. Resets are merged per topic (later time wins) instead of last
+write wins, so another device changing, say, the daily goal cannot undo a reset; a device on an
+older app version that drops the key is repaired at the next sync of an updated device. No
+database change is needed.
+
 ## 2026-12-30 — A finished activity says how long its review is
 
 **D-UX-10 · A finished activity card keeps "9/9" and names the review length.** Joseph finished

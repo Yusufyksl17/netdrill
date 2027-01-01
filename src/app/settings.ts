@@ -28,7 +28,14 @@ export interface Settings {
   sessionLength: number;
   /** Time of the daily calendar reminder, "HH:MM" (per device, D-P9-11). */
   reminderTime: string;
+  /**
+   * "Start over" per topic (D-UX-11): topic id → ISO time of the reset. Answers in that topic
+   * from before the time no longer count. Nothing is deleted, so every device agrees.
+   */
+  topicResets: TopicResets;
 }
+
+export type TopicResets = Record<string, string>;
 
 const KEY = 'netdrill.settings';
 const DEFAULTS: Settings = {
@@ -44,6 +51,7 @@ const DEFAULTS: Settings = {
   keyVolume: 0.6,
   sessionLength: SESSION_LENGTH_CHOICES[0],
   reminderTime: '19:00',
+  topicResets: {},
 };
 
 /**
@@ -58,6 +66,7 @@ export const SYNCED_SETTINGS = [
   'onboarded',
   'cliHelp',
   'sessionLength',
+  'topicResets',
 ] as const satisfies readonly (keyof Settings)[];
 export type SyncedSettings = Pick<Settings, (typeof SYNCED_SETTINGS)[number]>;
 
@@ -111,10 +120,54 @@ export function applyRemoteSettings(remote: Record<string, unknown>, updatedAt: 
     const fallback = DEFAULTS[k];
     const ok = Array.isArray(fallback)
       ? Array.isArray(value) && value.every((v) => typeof v === 'string')
-      : typeof value === typeof fallback;
+      : k === 'topicResets'
+        ? isTopicResets(value)
+        : typeof value === typeof fallback;
     if (ok) patch[k] = value;
   }
   write({ ...current, ...(patch as Partial<Settings>) }, updatedAt);
+}
+
+function isTopicResets(value: unknown): value is TopicResets {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    !Array.isArray(value) &&
+    Object.values(value).every((v) => typeof v === 'string' && !Number.isNaN(Date.parse(v)))
+  );
+}
+
+/** The topic resets in a settings object from the account; `{}` when missing or malformed. */
+export function readTopicResets(value: unknown): TopicResets {
+  return isTopicResets(value) ? value : {};
+}
+
+/**
+ * Resets from two devices together: for each topic the later one wins. Resets are merged, not
+ * last-write-wins, so a setting changed on another device cannot undo a reset made here.
+ */
+export function mergeTopicResets(a: TopicResets, b: TopicResets): TopicResets {
+  const out: TopicResets = { ...a };
+  for (const [topic, at] of Object.entries(b)) {
+    const mine = out[topic];
+    if (mine === undefined || Date.parse(at) > Date.parse(mine)) out[topic] = at;
+  }
+  return out;
+}
+
+export function sameTopicResets(a: TopicResets, b: TopicResets): boolean {
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length && keys.every((k) => a[k] === b[k]);
+}
+
+/** Start a topic over (D-UX-11): its answers so far stop counting, on every synced device. */
+export function resetTopic(topicId: string, now: Date = new Date()): void {
+  updateSettings({ topicResets: { ...current.topicResets, [topicId]: now.toISOString() } });
+}
+
+/** Resets that came from the account, merged in without changing when settings last changed here. */
+export function applyMergedTopicResets(topicResets: TopicResets): void {
+  write({ ...current, topicResets });
 }
 
 export function subscribeSettings(listener: () => void): () => void {

@@ -656,6 +656,14 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
   `Done · Review N questions`, N = the session's real length (D-UX-10). Test in
   `tests/app/practice.test.tsx`.
 
+### 2027-01-01 (Start over on a topic)
+
+- A topic page that has answers shows **Start over** next to "Commands in this topic". After a
+  confirmation the topic's ring, counts, cards, mastery and mistakes go back to 0; other topics,
+  the streak and the answer log stay (D-UX-11). The reset is a synced setting merged per topic,
+  so a second device follows it. Tests: `tests/srs/resets.test.ts`, `tests/data/sync.test.ts`,
+  `tests/app/practice.test.tsx`.
+
 ### 2026-12-28 (OSPF timer lab accepts either side)
 
 - `ospf.timers.troubleshoot.001` (rev 2) passes when the adjacency comes back, whether R2 returns
