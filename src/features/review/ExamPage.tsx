@@ -1,5 +1,5 @@
 import { ChevronLeft, Clock, Timer, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useSettings } from '@/app/settings';
 import { gradeQuestion, makeVariant, type QuestionResult } from '@/core/content';
@@ -243,6 +243,9 @@ function ExamPlayer({ items, onRestart }: { items: SessionItem[]; onRestart: () 
       ? answers[i]?.result
       : (answers[i]?.result ?? dontKnowResult(variants[i]!.question));
 
+  // The results screen sits on top of the player, which stays mounted (hidden) under it: the
+  // question views keep each answer the learner gave, so the review can show it (D-UX-12).
+  let results: ReactNode = null;
   if (phase === 'done') {
     const byTopic = new Map<string, { right: number; total: number }>();
     variants.forEach((v, i) => {
@@ -253,7 +256,7 @@ function ExamPlayer({ items, onRestart }: { items: SessionItem[]; onRestart: () 
     });
     const title = new Map(content.topics.map((t) => [t.id, t.title]));
     const order = new Map(content.topics.map((t) => [t.id, t.order]));
-    return (
+    results = (
       <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center gap-6 px-4 pt-10 pb-8">
         <h1 className="text-2xl font-semibold tracking-tight">Exam finished</h1>
         <Ring
@@ -310,139 +313,148 @@ function ExamPlayer({ items, onRestart }: { items: SessionItem[]; onRestart: () 
   const q = current.question;
   const lastReview = reviewIndex + 1 >= variants.length;
   return (
-    <div className="flex min-h-dvh flex-col bg-bg">
-      <header className="mx-auto flex w-full max-w-2xl items-center gap-3 px-4 pt-4 pb-2">
-        {phase === 'running' ? (
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="End exam"
-            onClick={() => setConfirmEnd(true)}
-          >
-            <X className="size-6" />
-          </Button>
-        ) : (
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label="Back to results"
-            onClick={() => setPhase('done')}
-          >
-            <X className="size-6" />
-          </Button>
-        )}
-        <ProgressBar
-          value={(shown + (phase === 'review' ? 1 : 0)) / variants.length}
-          label={`Exam: question ${shown + 1}`}
-        />
-        <span className="w-12 text-right text-sm text-muted tabular-nums">
-          {shown + 1}/{variants.length}
-        </span>
-        {phase === 'running' && (
-          <span
-            aria-label="Time left"
-            className={cn(
-              'flex w-16 items-center justify-end gap-1 text-sm font-semibold tabular-nums',
-              left < 5 * 60_000 ? 'text-warning' : 'text-muted',
-            )}
-          >
-            <Clock className="size-4" aria-hidden="true" />
-            {clock(left)}
-          </span>
-        )}
-      </header>
-
-      {confirmEnd && phase === 'running' && (
-        <div
-          role="alertdialog"
-          aria-label="End the exam?"
-          className="mx-auto w-full max-w-2xl px-4"
-        >
-          <div className="flex flex-wrap items-center gap-2 rounded-xl border-2 border-warning bg-warning/10 p-3 text-sm">
-            <p className="min-w-0 flex-1">End the exam? Questions not answered count as wrong.</p>
-            <Button size="sm" variant="outline" onClick={() => setConfirmEnd(false)}>
-              Keep going
+    <>
+      {results}
+      <div hidden={phase === 'done'} className="flex min-h-dvh flex-col bg-bg">
+        <header className="mx-auto flex w-full max-w-2xl items-center gap-3 px-4 pt-4 pb-2">
+          {phase === 'running' ? (
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="End exam"
+              onClick={() => setConfirmEnd(true)}
+            >
+              <X className="size-6" />
             </Button>
-            <Button size="sm" onClick={finish}>
-              End exam
+          ) : (
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Back to results"
+              onClick={() => setPhase('done')}
+            >
+              <X className="size-6" />
             </Button>
-          </div>
-        </div>
-      )}
-
-      <main
-        className={cn(
-          'mx-auto w-full flex-1 space-y-5 px-4 pt-4 pb-8',
-          q.type === 'exhibit' ? 'max-w-6xl' : 'max-w-2xl',
-        )}
-      >
-        <div className="space-y-2">
-          <p className="text-sm font-semibold tracking-wide text-accent uppercase">
-            {q.type === 'multi-select' ? `Choose ${q.selectCount}` : TYPE_LABEL[q.type]}
-          </p>
-          <h1 className="text-xl leading-snug font-semibold md:text-2xl">{q.stem}</h1>
-        </div>
-        {/* Answered questions stay mounted (hidden), so the review shows the learner's own
-            answer with its marks. */}
-        {variants.map((v, i) =>
-          i <= index || phase === 'review' ? (
-            <div key={i} hidden={i !== shown}>
-              <QuestionView
-                question={v.question}
-                seed={v.seed}
-                result={resultAt(i)}
-                onDraft={i === index && phase === 'running' ? setDraft : () => undefined}
-                onSubmit={() => (i === index && draft ? advance(false) : undefined)}
-              />
-            </div>
-          ) : null,
-        )}
-      </main>
-
-      <footer className="sticky bottom-0 z-10">
-        {phase === 'review' ? (
-          <Feedback
-            key={reviewIndex}
-            question={q}
-            result={resultAt(reviewIndex)!}
-            typed={answers[reviewIndex]?.typed}
-            combo={0}
-            seed={current.seed}
-            guessed={false}
-            unanswered={answers[reviewIndex] === undefined}
-            continueLabel={lastReview ? 'Back to results' : 'Next'}
-            onContinue={() => {
-              if (lastReview) setPhase('done');
-              else {
-                setReviewIndex(reviewIndex + 1);
-                window.scrollTo({ top: 0 });
-              }
-            }}
+          )}
+          <ProgressBar
+            value={(shown + (phase === 'review' ? 1 : 0)) / variants.length}
+            label={`Exam: question ${shown + 1}`}
           />
-        ) : (
-          <div className="border-t bg-surface">
-            <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-              <Button
-                variant="ghost"
-                onClick={() => advance(true)}
-                className="h-12 rounded-xl text-muted"
-              >
-                Skip
+          <span className="w-12 text-right text-sm text-muted tabular-nums">
+            {shown + 1}/{variants.length}
+          </span>
+          {phase === 'running' && (
+            <span
+              aria-label="Time left"
+              className={cn(
+                'flex w-16 items-center justify-end gap-1 text-sm font-semibold tabular-nums',
+                left < 5 * 60_000 ? 'text-warning' : 'text-muted',
+              )}
+            >
+              <Clock className="size-4" aria-hidden="true" />
+              {clock(left)}
+            </span>
+          )}
+        </header>
+
+        {confirmEnd && phase === 'running' && (
+          <div
+            role="alertdialog"
+            aria-label="End the exam?"
+            className="mx-auto w-full max-w-2xl px-4"
+          >
+            <div className="flex flex-wrap items-center gap-2 rounded-xl border-2 border-warning bg-warning/10 p-3 text-sm">
+              <p className="min-w-0 flex-1">End the exam? Questions not answered count as wrong.</p>
+              <Button size="sm" variant="outline" onClick={() => setConfirmEnd(false)}>
+                Keep going
               </Button>
-              <Button
-                onClick={() => advance(false)}
-                disabled={!draft}
-                className={cn(
-                  'ml-auto h-12 min-w-28 rounded-xl text-base font-semibold sm:min-w-36',
-                  !draft && 'opacity-40',
-                )}
-              >
-                {index + 1 >= variants.length ? 'Finish' : 'Next'}
+              <Button size="sm" onClick={finish}>
+                End exam
               </Button>
             </div>
           </div>
         )}
-      </footer>
-    </div>
+
+        <main
+          className={cn(
+            'mx-auto w-full flex-1 space-y-5 px-4 pt-4 pb-8',
+            q.type === 'exhibit' ? 'max-w-6xl' : 'max-w-2xl',
+          )}
+        >
+          <div className="space-y-2">
+            <p className="text-sm font-semibold tracking-wide text-accent uppercase">
+              {q.type === 'multi-select' ? `Choose ${q.selectCount}` : TYPE_LABEL[q.type]}
+            </p>
+            <h1 className="text-xl leading-snug font-semibold md:text-2xl">{q.stem}</h1>
+          </div>
+          {/* Answered questions stay mounted (hidden), so the review shows the learner's own
+            answer with its marks. After the exam, a question with no saved answer (skipped, or
+            on screen when time ran out) starts empty, so a half-made choice does not look like
+            an answer. */}
+          {variants.map((v, i) =>
+            i <= index || phase !== 'running' ? (
+              <div
+                key={`${i}-${phase === 'running' || answers[i] ? 'kept' : 'empty'}`}
+                hidden={phase === 'done' || i !== shown}
+              >
+                <QuestionView
+                  question={v.question}
+                  seed={v.seed}
+                  result={resultAt(i)}
+                  review={phase !== 'running'}
+                  onDraft={i === index && phase === 'running' ? setDraft : () => undefined}
+                  onSubmit={() => (i === index && draft ? advance(false) : undefined)}
+                />
+              </div>
+            ) : null,
+          )}
+        </main>
+
+        <footer className="sticky bottom-0 z-10">
+          {phase === 'review' ? (
+            <Feedback
+              key={reviewIndex}
+              question={q}
+              result={resultAt(reviewIndex)!}
+              typed={answers[reviewIndex]?.typed}
+              combo={0}
+              seed={current.seed}
+              guessed={false}
+              unanswered={answers[reviewIndex] === undefined}
+              continueLabel={lastReview ? 'Back to results' : 'Next'}
+              onContinue={() => {
+                if (lastReview) setPhase('done');
+                else {
+                  setReviewIndex(reviewIndex + 1);
+                  window.scrollTo({ top: 0 });
+                }
+              }}
+            />
+          ) : (
+            <div className="border-t bg-surface">
+              <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+                <Button
+                  variant="ghost"
+                  onClick={() => advance(true)}
+                  className="h-12 rounded-xl text-muted"
+                >
+                  Skip
+                </Button>
+                <Button
+                  onClick={() => advance(false)}
+                  disabled={!draft}
+                  className={cn(
+                    'ml-auto h-12 min-w-28 rounded-xl text-base font-semibold sm:min-w-36',
+                    !draft && 'opacity-40',
+                  )}
+                >
+                  {index + 1 >= variants.length ? 'Finish' : 'Next'}
+                </Button>
+              </div>
+            </div>
+          )}
+        </footer>
+      </div>
+    </>
   );
 }

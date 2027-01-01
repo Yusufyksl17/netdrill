@@ -16,6 +16,8 @@ export interface QuestionViewProps<Q extends PracticeQuestion = PracticeQuestion
   seed: number;
   /** Set once the answer was checked; the view then shows what was right and wrong. */
   result?: QuestionResult;
+  /** Exam review: mark the learner's own picks as "Your answer" (D-UX-12). */
+  review?: boolean;
   onDraft: (draft: Draft | undefined) => void;
   /** Ask the player to check the current answer (Enter in a terminal). */
   onSubmit: () => void;

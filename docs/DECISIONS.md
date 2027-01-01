@@ -3,6 +3,21 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2027-01-01 — Exam review shows the learner's own answers
+
+**D-UX-12 · The exam player stays mounted under the results screen.** Joseph reviewed an exam
+and could not see what he had answered: a multi-select showed only the right options in green, a
+fill-blank graded correct had an empty blank, and a typed command showed only `R1>`. The answers
+were graded and kept, but the "Exam finished" screen replaced the player, so every question view
+(which holds the learner's picks, chips or typed lines) unmounted; "Review answers" mounted them
+again empty. The player now stays mounted and hidden under the results screen, so the review
+shows each answer as given, with its marks, for every question type. A question with no saved
+answer (skipped, or on screen when time ran out) is mounted fresh after the exam, so a half-made
+choice does not look like an answer; it shows "Not answered". In the review, a chosen option
+also says **Your answer** (green if right, red if wrong), so a missed right option is the green
+one without it. Exams finished before this change cannot show answers: the picks were never
+stored, only the attempt outcome.
+
 ## 2027-01-01 — Tab and ? know interface types
 
 **D-QA-18 · Tab and `?` complete and list interface types.** Joseph typed `interface port` on a
