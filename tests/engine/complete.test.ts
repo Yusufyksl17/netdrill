@@ -3,6 +3,7 @@ import {
   completeLine,
   defaultGrammar,
   helpAt,
+  resolveLine,
   type DeviceModel,
   type IosMode,
 } from '@/core/engine';
@@ -63,6 +64,48 @@ describe('Tab completion (spec §5.6)', () => {
     expect(complete('switchport trunk enc', 'config-if', 'c3560').line).toBe(
       'switchport trunk encapsulation ',
     );
+  });
+});
+
+describe('interface types in Tab and ?', () => {
+  const opts = (mode: IosMode, model?: DeviceModel) => ({ grammar, mode, model });
+
+  it('completes an interface type to its full name with no space', () => {
+    expect(complete('interface port', 'global', 'c2960').line).toBe('interface Port-channel');
+    expect(complete('int po', 'global').line).toBe('int Port-channel');
+    expect(complete('interface g', 'global', 'isr4321').line).toBe('interface GigabitEthernet');
+    expect(complete('interface lo', 'global').line).toBe('interface Loopback');
+    expect(complete('interface range fa', 'global', 'c2960').line).toBe(
+      'interface range FastEthernet',
+    );
+    expect(complete('show interfaces vl', 'priv-exec', 'c2960').line).toBe('show interfaces Vlan');
+  });
+
+  it('does not complete a prefix the parser would not accept', () => {
+    // `p` is shorter than the accepted `po` (spec App. C.2).
+    expect(complete('interface p', 'global').completed).toBe(false);
+    expect(complete('interface Port-channel', 'global').completed).toBe(false);
+  });
+
+  it('respects the device model', () => {
+    // Routers in NetDrill have no Port-channel.
+    expect(complete('interface port', 'global', 'isr4321').completed).toBe(false);
+    expect(helpAt('interface port', opts('global', 'isr4321'))).toEqual([]);
+  });
+
+  it('lists matching types for a partial word and all types after a space', () => {
+    expect(helpAt('interface port', opts('global', 'c2960'))).toEqual(['Port-channel']);
+    const all = helpAt('interface ', opts('global', 'c2960'));
+    expect(all).toEqual(expect.arrayContaining(['range', 'FastEthernet', 'Port-channel', 'Vlan']));
+    expect(all).not.toContain('Serial');
+    expect(all).not.toContain('<interface>');
+    expect(helpAt('interface gig ', opts('global', 'c2960'))).toEqual(['<number>']);
+  });
+
+  it('parses the completed type with the number', () => {
+    const line = `${complete('interface port', 'global', 'c2960').line}5`;
+    const r = resolveLine(line, opts('global', 'c2960'));
+    expect(r.ok && r.normalized).toBe('interface Port-channel5');
   });
 });
 

@@ -676,6 +676,12 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
   `channel-protocol pagp` (with desirable/auto); a mismatched protocol or `mode on` is still
   wrong (D-QA-17). Tests in `tests/engine/regressions.test.ts`.
 
+### 2027-01-01 (Tab and ? know interface types)
+
+- `interface port?` no longer says `% Unrecognized command`: Tab and `?` now complete and list
+  interface types of the device model (D-QA-18), in Commands, Labs and Diagnose. Tests in
+  `tests/engine/complete.test.ts`.
+
 ### 2026-12-28 (OSPF timer lab accepts either side)
 
 - `ospf.timers.troubleshoot.001` (rev 2) passes when the adjacency comes back, whether R2 returns

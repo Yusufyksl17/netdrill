@@ -18,6 +18,18 @@ also says **Your answer** (green if right, red if wrong), so a missed right opti
 one without it. Exams finished before this change cannot show answers: the picks were never
 stored, only the attempt outcome.
 
+## 2027-01-01 — Tab and ? know interface types
+
+**D-QA-18 · Tab and `?` complete and list interface types.** Joseph typed `interface port` on a
+switch, pressed `?` and got `% Unrecognized command`, though `interface port-channel 5` is right.
+The interface name was one argument (`<interface>`), so help only knew keywords and a partial type
+word matched nothing, for every type (`int gi`, `int lo`, `int vl` too). Now, wherever a command
+expects an interface (`interface`, `interface range`, `show interfaces`, …), the types of the
+device model are candidates: `interface port?` lists `Port-channel`, `interface ?` lists `range`
+and the model's types instead of `<interface>`, `interface gig ?` shows `<number>`, and Tab turns
+`int po` into `int Port-channel` with no space, so `5` can follow directly, like IOS. Tab only
+completes a prefix the parser accepts (`po`, not `p`, spec App. C.2). Grading is unchanged.
+
 ## 2027-01-01 — A matching channel-protocol line is accepted
 
 **D-QA-17 · `channel-protocol` that matches the channel-group mode is not an extra command.**
