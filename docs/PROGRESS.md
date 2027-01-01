@@ -664,6 +664,12 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
   so a second device follows it. Tests: `tests/srs/resets.test.ts`, `tests/data/sync.test.ts`,
   `tests/app/practice.test.tsx`.
 
+### 2027-01-01 (channel-protocol accepted in EtherChannel answers)
+
+- Commands answers may add `channel-protocol lacp` (with mode active/passive) or
+  `channel-protocol pagp` (with desirable/auto); a mismatched protocol or `mode on` is still
+  wrong (D-QA-17). Tests in `tests/engine/regressions.test.ts`.
+
 ### 2027-01-01 (Tab and ? know interface types)
 
 - `interface port?` no longer says `% Unrecognized command`: Tab and `?` now complete and list
