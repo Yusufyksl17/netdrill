@@ -3,6 +3,18 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2027-01-01 — Tab and ? know interface types
+
+**D-QA-18 · Tab and `?` complete and list interface types.** Joseph typed `interface port` on a
+switch, pressed `?` and got `% Unrecognized command`, though `interface port-channel 5` is right.
+The interface name was one argument (`<interface>`), so help only knew keywords and a partial type
+word matched nothing, for every type (`int gi`, `int lo`, `int vl` too). Now, wherever a command
+expects an interface (`interface`, `interface range`, `show interfaces`, …), the types of the
+device model are candidates: `interface port?` lists `Port-channel`, `interface ?` lists `range`
+and the model's types instead of `<interface>`, `interface gig ?` shows `<number>`, and Tab turns
+`int po` into `int Port-channel` with no space, so `5` can follow directly, like IOS. Tab only
+completes a prefix the parser accepts (`po`, not `p`, spec App. C.2). Grading is unchanged.
+
 ## 2027-01-01 — Start a topic over
 
 **D-UX-11 · "Start over" on a topic hides its old answers instead of deleting them.** Joseph
