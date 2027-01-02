@@ -97,16 +97,38 @@ function mac(text: string): ValueResult {
 }
 
 function ipv6(text: string): ValueResult {
-  // Light check: hex groups and colons, at most one `::`. Full validation arrives with IPv6 content.
-  const valid =
-    /^[0-9a-f:]+$/i.test(text) && text.includes(':') && (text.match(/::/g) ?? []).length <= 1;
-  return valid ? ok(text.toLowerCase()) : bad();
+  const value = compressIpv6(text);
+  return value ? ok(value) : bad();
+}
+
+/**
+ * One spelling per IPv6 address (RFC 5952), or undefined if it is not one: lower case, no
+ * leading zeros, `::` for the longest run of zero groups. IOS stores every spelling the same.
+ */
+function compressIpv6(text: string): string | undefined {
+  const halves = text.toLowerCase().split('::');
+  if (halves.length > 2) return undefined;
+  const [head, tail] = halves.map((h) => (h === '' ? [] : h.split(':')));
+  const given = [...head!, ...(tail ?? [])];
+  if (given.some((g) => !/^[0-9a-f]{1,4}$/.test(g))) return undefined;
+  if (tail ? given.length > 7 : given.length !== 8) return undefined;
+  const zeros = Array<string>(8 - given.length).fill('0');
+  const groups = [...head!, ...zeros, ...(tail ?? [])].map((g) => parseInt(g, 16).toString(16));
+  let start = 0;
+  let length = 0;
+  for (let i = 0; i < 8; i++) {
+    let n = 0;
+    while (groups[i + n] === '0') n++;
+    if (n > length) [start, length] = [i, n];
+  }
+  if (length < 2) return groups.join(':');
+  return `${groups.slice(0, start).join(':')}::${groups.slice(start + length).join(':')}`;
 }
 
 function ipv6Prefix(text: string): ValueResult {
   const m = /^(.+)\/(\d{1,3})$/.exec(text);
-  if (!m || Number(m[2]) > 128 || !ipv6(m[1]!).ok) return bad();
-  return ok(text.toLowerCase());
+  const address = m && Number(m[2]) <= 128 ? compressIpv6(m[1]!) : undefined;
+  return address ? ok(`${address}/${Number(m![2])}`) : bad();
 }
 
 function ipv4Prefix(text: string): ValueResult {

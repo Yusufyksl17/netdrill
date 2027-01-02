@@ -23,7 +23,8 @@
     },
     "answer": {
       "lines": ["router rip", "version 2"],
-      "order": "mode-aware"
+      "order": "mode-aware",
+      "allowExtra": "navigation"
     },
     "explanation": {
       "en": "'router rip' needs no number and enters router configuration mode, where 'version 2' is set. 'show ip protocols' then shows send and receive version 2."
@@ -72,7 +73,8 @@
         "network 10.0.0.0",
         "network 192.168.{o3}.0"
       ],
-      "order": "mode-aware"
+      "order": "mode-aware",
+      "allowExtra": "navigation"
     },
     "hint": {
       "en": "Each network line takes the classful network: class A for 10.x, class C for 192.168.x."

@@ -656,6 +656,12 @@ Passed 2026-11-07: after the clearer-text round Joseph said everything is fine, 
   `Done · Review N questions`, N = the session's real length (D-UX-10). Test in
   `tests/app/practice.test.tsx`.
 
+### 2027-01-02 (learning check 9: equivalent answers)
+
+- The grader accepts more spellings of a correct answer: syslog level numbers, IPv6 addresses,
+  `ip domain name` / `ip domain lookup`, `end` after the RIP answers, and ports or VTY lines
+  configured in two steps (D-QA-19). V-523 asks for a check of `ip domain name`.
+
 ### 2027-01-01 (Start over on a topic)
 
 - A topic page that has answers shows **Start over** next to "Commands in this topic". After a

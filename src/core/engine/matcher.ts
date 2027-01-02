@@ -1,4 +1,4 @@
-import { canonicalAclParts } from './acl';
+import { canonicalParts } from './equivalent';
 import { runSession, type SessionLine, type SessionOptions } from './normalize';
 import type { LinePart } from './resolve';
 import type { CliState, CommandAnswer, ErrorClass, GradeResult } from './types';
@@ -116,10 +116,10 @@ function formOf(line: SessionLine): string | undefined {
   return `${parsed.negated ? 'no ' : ''}${parsed.signature.signature.pattern}`;
 }
 
-/** The parts compared between answer and input: equivalent ACL forms are made one (D-QA-16). */
+/** The parts compared between answer and input: equivalent forms are made one (D-QA-16, D-QA-19). */
 function partsOf(line: SessionLine): LinePart[] {
   const parsed = line.parsed?.inner ?? line.parsed;
-  return parsed ? canonicalAclParts(parsed) : [];
+  return parsed ? canonicalParts(parsed) : [];
 }
 
 /** The line that entered the context `line` ran in (e.g. `vlan 41` for `name SALES`). */

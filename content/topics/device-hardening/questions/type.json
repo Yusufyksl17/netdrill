@@ -299,7 +299,17 @@
     "answer": {
       "lines": ["line vty 0 15", "login local", "transport input ssh"],
       "order": "mode-aware",
-      "allowExtra": "navigation"
+      "allowExtra": "navigation",
+      "alternatives": [
+        [
+          "line vty 0 4",
+          "login local",
+          "transport input ssh",
+          "line vty 5 15",
+          "login local",
+          "transport input ssh"
+        ]
+      ]
     },
     "hint": {
       "en": "Lines 0 to 15; then two line commands."

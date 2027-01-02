@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- More correct answers count as correct: syslog levels as numbers, IPv6 addresses in any spelling,
+  `ip domain name` / `ip domain lookup`, and ports or VTY lines configured one group at a time.
 - Exam review now shows your own answers on every question type; the options you chose say
   **Your answer**.
 - Topic pages: **Start over** sets one topic back to 0 (after a confirmation), on every

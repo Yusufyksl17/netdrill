@@ -9,6 +9,12 @@
         "noPattern": "ip domain-name [<word>]"
       },
       {
+        "pattern": "ip domain name <word>",
+        "atom": "ssh.domain-name",
+        "negatable": true,
+        "noPattern": "ip domain name [<word>]"
+      },
+      {
         "pattern": "crypto key generate rsa [general-keys] [modulus <number:360-4096>]",
         "atom": "ssh.crypto-key"
       },
