@@ -32,6 +32,26 @@ Spec §3 (learning design) is the yardstick.
 
 ## Log
 
+### 2027-01-02 — check 9 (after PRs #2 and #4 to #11)
+
+What changed: port cards as a plain loop (D-P9-14), output questions that only scenario sets ask
+(D-UX-09), finished cards with their review length (D-UX-10), Start over on a topic (D-UX-11),
+the learner's answers in the exam review (D-UX-12), and the grader accepting more correct answers
+(D-QA-15 to D-QA-18). On 2026-12-26 nothing had changed since check 8, so there is no entry.
+
+Checked: `content:check` (3 warnings) and all tests pass. The ports loop, the exam review and Start over
+work on a phone-size screen with no page errors. The three new output questions were read for
+accuracy and concepts before use (their exact outputs wait as V-520 to V-522).
+
+Found and fixed (D-QA-19): other valid IOS forms of the Commands answers were typed into the
+grader, and some were marked wrong: `logging trap 4`, long IPv6 addresses, `ip domain name`,
+`end` after the RIP answers, and two ports or VTY ranges configured one by one.
+
+Note: port cards no longer use spacing or grading (checklist 1 and 4). That is Joseph's choice
+(D-P9-14), so it stays.
+
+Open: the same 3 `content:check` warnings; V-520 to V-523.
+
 ### 2026-12-19 — check 8 (new repository; covers the missed 2026-12-12 check)
 
 What changed: the global examples (D-CNT-01: `clock timezone EST -5`,

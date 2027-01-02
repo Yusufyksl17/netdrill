@@ -123,7 +123,15 @@
         "channel-group {grp} mode desirable"
       ],
       "order": "mode-aware",
-      "allowExtra": "navigation"
+      "allowExtra": "navigation",
+      "alternatives": [
+        [
+          "interface FastEthernet0/{a}",
+          "channel-group {grp} mode desirable",
+          "interface FastEthernet0/{b}",
+          "channel-group {grp} mode desirable"
+        ]
+      ]
     },
     "hint": {
       "en": "Use interface range with a comma between the two ports."

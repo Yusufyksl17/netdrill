@@ -3,6 +3,29 @@
 Deviations from the project spec (kept outside this repository since 2026-11-25, D-PUB-01) and
 choices the spec leaves open. Newest first.
 
+## 2027-01-02 — Same config, other spelling
+
+**D-QA-19 · A correct answer written another way is correct.** Four of Joseph's reports in one
+week were the same kind of bug: a right answer marked wrong (OSPF timers, ACL forms,
+`channel-protocol`). Learning check 9 typed other valid forms of the Commands answers to find the
+rest before he does. Now accepted:
+
+- a syslog level as number or name, for `logging trap`, `console` and `monitor`. The `trap`
+  question rejected `logging trap 4`, while its own explanation says both work;
+- an IPv6 address in any spelling (`2001:0DB8:1:0:0:0:0:1` = `2001:db8:1::1`). A text that is not
+  an IPv6 address (`1:2:3`) is now refused, as IOS does, instead of counted as a wrong value;
+- `ip domain name` and `ip domain lookup` (V-106 had verified the second; the first is V-523).
+  They gave `% Ambiguous command`, which no router prints for them;
+- `end` or `exit` after the RIP answers, as in every other routing question;
+- PAgP on two ports one interface at a time, and `line vty 0 4` plus `line vty 5 15` for all 16
+  lines, when the task does not ask for one range.
+
+The syslog and `ip domain` rules are in `src/core/engine/equivalent.ts`, IPv6 in `values.ts`; the
+last two points are changes to the questions' answers. Still wrong on purpose: another banner delimiter than the one the task names, and single
+interfaces where the task says "one interface range". A host address under a wider wildcard
+(`network 10.0.5.77 0.0.0.255 area 0` for the network 10.0.5.0/24) also stays wrong: IOS stores
+the same line, but the task gives the network address to use.
+
 ## 2027-01-01 — Exam review shows the learner's own answers
 
 **D-UX-12 · The exam player stays mounted under the results screen.** Joseph reviewed an exam

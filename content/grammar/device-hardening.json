@@ -45,6 +45,11 @@
         "negatable": true
       },
       {
+        "pattern": "ip domain lookup",
+        "atom": "device-hardening.no-domain-lookup",
+        "negatable": true
+      },
+      {
         "pattern": "security passwords min-length <number:0-16>",
         "atom": "device-hardening.min-length",
         "negatable": true,
